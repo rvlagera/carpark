@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.calculator
 
+import dev.themobileapps.cp3.service.SystemParameterService
 import org.openxava.calculators.ICalculator
 
 class DefaultFieldValueCalculator : ICalculator {
@@ -13,7 +14,11 @@ class DefaultFieldValueCalculator : ICalculator {
         return when (fieldName) {
             "Rate.startDay" -> {
                 key = "Default Rate Start Day"
-                null
+                SystemParameterService().getParameterValue(key)
+            }
+            "Rate.endDay" -> {
+                key = "Default Rate End Day"
+                SystemParameterService().getParameterValue(key)
             }
             else -> null
         }

@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.model
 
+import dev.themobileapps.cp3.utility.Common
 import org.openxava.annotations.Hidden
 import org.openxava.annotations.ReadOnly
 import org.openxava.annotations.Stereotype
@@ -40,10 +41,7 @@ open class IdentifiableWithNotesTagsUserLog {
 
     @PrePersist
     fun recordCreated() {
-        var currentUser = Users.getCurrentUserInfo()?.email
-        if (currentUser.isNullOrBlank()) {
-            currentUser = Users.getCurrent()
-        }
+        val currentUser = Common().getCurrentUser()
         val now = Date()
         this.createdBy = currentUser
         this.dateCreated = now
@@ -53,11 +51,8 @@ open class IdentifiableWithNotesTagsUserLog {
 
     @PreUpdate
     fun recordUpdated() {
-        var currentUser = Users.getCurrentUserInfo()?.email
-        if (currentUser.isNullOrBlank()) {
-            currentUser = Users.getCurrent()
-        }
-        var now = Date()
+        val currentUser = Common().getCurrentUser()
+        val now = Date()
         this.updatedBy = currentUser
         this.dateUpdated = now
     }
