@@ -4,7 +4,7 @@ import org.openxava.annotations.Hidden
 import javax.persistence.*
 
 @MappedSuperclass
-class Identifiable {
+open class Identifiable {
 
     @Id
     @Hidden
