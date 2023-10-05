@@ -1,8 +1,6 @@
 package dev.themobileapps.cp3.model
 
-import dev.themobileapps.cp3.utility.getCurrentUser
 import org.openxava.annotations.*
-import org.openxava.jpa.XPersistence
 import javax.persistence.*
 
 @Entity
@@ -29,6 +27,5 @@ class SystemParameter : IdentifiableWithNotesTagsUserLog() {
     var value: String? = null
 
     var description: String? = null
-
 
 }
