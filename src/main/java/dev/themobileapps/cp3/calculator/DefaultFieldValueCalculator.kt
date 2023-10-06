@@ -1,5 +1,7 @@
 package dev.themobileapps.cp3.calculator
 
+import dev.themobileapps.cp3.enums.DayOfWeek
+import dev.themobileapps.cp3.enums.TerminalStatus
 import dev.themobileapps.cp3.service.SystemParameterService
 import org.openxava.calculators.ICalculator
 
@@ -14,11 +16,30 @@ class DefaultFieldValueCalculator : ICalculator {
         return when (fieldName) {
             "Rate.startDay" -> {
                 key = "Default Rate Start Day"
-                SystemParameterService().getParameterValue(key)
+                value = SystemParameterService().getParameterValue(key)
+                if (value != null) {
+                    DayOfWeek.valueOf(value)
+                } else {
+                    null
+                }
             }
             "Rate.endDay" -> {
                 key = "Default Rate End Day"
-                SystemParameterService().getParameterValue(key)
+                value = SystemParameterService().getParameterValue(key)
+                if (value != null) {
+                    DayOfWeek.valueOf(value)
+                } else {
+                    null
+                }
+            }
+            "Terminal.status" -> {
+                key = "Default Terminal Status"
+                value = SystemParameterService().getParameterValue(key)
+                if (value != null) {
+                    TerminalStatus.valueOf(value)
+                } else {
+                    null
+                }
             }
             else -> null
         }

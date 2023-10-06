@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.model
 
+import dev.themobileapps.cp3.calculator.DefaultFieldValueCalculator
 import org.openxava.annotations.*
 import javax.persistence.*
 
@@ -16,7 +17,7 @@ class SystemParameter : IdentifiableWithNotesTagsUserLog() {
     var key: String? = null
 
     @Column(name = "applies_to", length = 50, nullable = false)
-    @DefaultValueCalculator(value = DefaultValueCalculator::class,
+    @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
         properties = arrayOf(PropertyValue(name = "fieldName",
             value = "SystemParameter.appliesTo")))
     var appliesTo: String? = null
