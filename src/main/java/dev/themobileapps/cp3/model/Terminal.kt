@@ -46,6 +46,7 @@ class Terminal : IdentifiableWithNotesTagsUserLog() {
     var location: String? = null
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
 //    @DefaultValueCalculator(value = EnumCalculator::class,
 //        properties = arrayOf(PropertyValue(name = "enumType", value = "dev.themobileapps.cp3.enums.TerminalStatus"),
 //            PropertyValue(name = "value", value = "DayClose")))

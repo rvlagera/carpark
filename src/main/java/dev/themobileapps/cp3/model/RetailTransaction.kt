@@ -1,0 +1,147 @@
+package dev.themobileapps.cp3.model
+
+import dev.themobileapps.cp3.enums.RetailTransactionStatus
+import org.openxava.annotations.DescriptionsList
+import org.openxava.annotations.ReadOnly
+import org.openxava.annotations.Stereotype
+import org.openxava.annotations.Tab
+import org.openxava.annotations.View
+import java.math.BigDecimal
+import java.util.Date
+import javax.persistence.*
+
+@Entity
+@Table(name = "retail_transaction")
+@View(name = "Standard", members = "#id; payUponEntry, cardUid; " +
+        "timeOfEntry, timeOfExit; parkingDuration, plateNo; parkerType, notes; " +
+        "status; gracePeriod, complimentary; lostCard; " +
+        "discountType; discountName, discountNo; subtotal; vatDiscount, discount; " +
+        "totalAmount; transNo, reprintNo; orDate, orNo; vatSales, vat; " +
+        "vatExempt, zeroRated; cashier; transactionDay, transactionShift;"
+)
+@Tab(properties = "id; payUponEntry, cardUid; timeOfEntry, timeOfExit, plateNo, " +
+        "parkerType.code, notes, status, totalAmount, transNo, orDate, orNo",
+    defaultOrder = "\${id DESC}")
+class RetailTransaction {
+
+    @Id
+    @ReadOnly
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Int? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "terminal_id")
+    @DescriptionsList(descriptionProperties = "code, description")
+    var terminal: Terminal? = null
+
+    @Column(name = "pay_upon_entry", nullable = false)
+    var payUponEntry: Boolean? = null
+
+    @Column(name = "card_uid", length = 20)
+    var cardUid: String? = null
+
+    @Column(name = "time_of_entry", nullable = false)
+    var timeOfEntry: Date? = null
+
+    @Column(name = "time_of_exit")
+    var timeOfExit: Date? = null
+
+    @Column(name = "parking_duration", nullable = false)
+    var parkingDuration: Int? = null
+
+    @Column(name = "plate_no", length = 20)
+    var plateNo: String? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "retail_parker_type_id")
+    @DescriptionsList(descriptionProperties = "code, description")
+    var parkerType: RetailParkerType? = null
+
+    var notes: String? = null
+
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    var status: RetailTransactionStatus? = null
+
+    @Column(name = "grace_period", nullable = false)
+    var gracePeriod: Boolean? = null
+
+    @Column(nullable = false)
+    var complimentary: Boolean? = null
+
+    @Column(name = "lost_card", nullable = false)
+    var lostCard: Boolean? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "discount_type_id")
+    @DescriptionsList(descriptionProperties = "code, description")
+    var discountType: DiscountType? = null
+
+    @Column(name = "discount_name", length = 50)
+    var discountName: String? = null
+
+    @Column(name = "discount_no", length = 50)
+    var discountNo: String? = null
+
+    @Column(nullable = false)
+    @Stereotype("MONEY")
+    var subtotal: BigDecimal? = null
+
+    @Column(name = "vat_discount", nullable = false)
+    @Stereotype("MONEY")
+    var varDiscount: BigDecimal? = null
+
+    @Column(nullable = false)
+    @Stereotype("MONEY")
+    var discount: BigDecimal? = null
+
+    @Column(name = "total_amount", nullable = false)
+    @Stereotype("MONEY")
+    var totalAmount: BigDecimal? = null
+
+    @Column(name = "trans_no", nullable = false)
+    var transNo: Int? = null
+
+    @Column(name = "or_date", nullable = false)
+    @Stereotype("DATETIME")
+    var orDate: Date? = null
+
+    @Column(name = "or_no", nullable = false)
+    var orNo: Int? = null
+
+    @Column(name = "reprint_no", nullable = false)
+    var reprintNo: Int? = null
+
+    @Column(name = "vat_sales", nullable = false)
+    @Stereotype("MONEY")
+    var vatSales: BigDecimal? = null
+
+    @Column(nullable = false)
+    @Stereotype("MONEY")
+    var vat: BigDecimal? = null
+
+    @Column(name = "vat_exempt", nullable = false)
+    @Stereotype("MONEY")
+    var vatExempt: BigDecimal? = null
+
+    @Column(name = "zero_rated", nullable = false)
+    @Stereotype("MONEY")
+    var zeroRated: BigDecimal? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_access_id")
+    @DescriptionsList(descriptionProperties = "username, firstName, lastName")
+    var cashier: UserAccess? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "transaction_day_id")
+    @DescriptionsList(descriptionProperties = "openedAt, closedAt")
+    var transactionDay: TransactionDay? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "transaction_shift_id")
+    @DescriptionsList(descriptionProperties = "openedAt, closedAt")
+    var transactionShift: TransactionShift? = null
+
+
+}
