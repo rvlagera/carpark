@@ -143,5 +143,4 @@ class RetailTransaction {
     @DescriptionsList(descriptionProperties = "openedAt, closedAt")
     var transactionShift: TransactionShift? = null
 
-
 }
