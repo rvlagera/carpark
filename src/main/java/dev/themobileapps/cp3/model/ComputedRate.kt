@@ -1,13 +1,14 @@
 package dev.themobileapps.cp3.model
 
 import java.math.BigDecimal
-import java.util.Date
+import java.time.LocalDateTime
 
 class ComputedRate(
     computed: Boolean,
-    referenceTime: Date,
+    referenceTime: LocalDateTime,
     amount: BigDecimal,
     rateCode: String,
     period: Any,
+    periodDuration: Int,
     withError: Boolean,
 )

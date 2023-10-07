@@ -186,5 +186,15 @@ class TransactionDay : Identifiable() {
     @Column(name = "adjvat_others_cnt", nullable = false)
     var adjvatOthersCnt: Int? = null
 
+    @Column(name = "vat_payable", nullable = false)
+    @Stereotype("MONEY")
+    var vatPayable: BigDecimal? = null
+
+    @Column(name = "net_sales", nullable = false)
+    @Stereotype("MONEY")
+    var netSales: BigDecimal? = null
+
+    @Column(name = "z_counter", nullable = false)
+    private var zCounter: Int? = null
 
 }
