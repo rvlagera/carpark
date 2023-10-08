@@ -5,19 +5,19 @@ import org.openxava.annotations.ReadOnly
 import org.openxava.annotations.Tab
 import org.openxava.annotations.View
 import java.util.Date
-import javax.persistence.Column
-import javax.persistence.Entity
-import javax.persistence.FetchType
-import javax.persistence.JoinColumn
-import javax.persistence.ManyToOne
-import javax.persistence.Table
+import javax.persistence.*
 
 @Entity
 @Table(name = "retail_entry")
-@View(members = "#timeOfEntry; cardUid; plateNo; user; ")
+@View(members = "#id; timeOfEntry; cardUid; plateNo; user; ")
 @Tab(properties = "timeOfEntry, cardUid, plateNo, user.username",
     defaultOrder = "\${timeOfEntry} desc")
-class RetailEntry : Identifiable() {
+class RetailEntry {
+
+    @Id
+    @ReadOnly
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Int? = null
 
     @Column(name = "time_of_entry", nullable = false)
     @ReadOnly
