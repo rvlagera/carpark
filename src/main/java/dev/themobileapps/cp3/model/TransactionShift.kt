@@ -9,7 +9,8 @@ import javax.persistence.*
 
 @Entity
 @Table(name = "transaction_shift")
-@View(members = "#terminal, transactionDay; openedAt, openedBy; " +
+@View(members = "#cashier; openedAt; openedBy; closedAt; closedBy; ")
+@View(name = "Standard", members = "#terminal, transactionDay; openedAt, openedBy; " +
         "closedAt, closedBy; cashier, cashFund; " +
         "begOrNo, endOrNo; begTransNo, endTransNo; " +
         "grossSales, grossSalesCnt; vatSales, vatSalesCnt; " +

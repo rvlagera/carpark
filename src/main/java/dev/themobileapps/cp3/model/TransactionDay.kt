@@ -13,7 +13,7 @@ import javax.persistence.*
 @Entity
 @Table(name = "transaction_day")
 @View(members = "#openedAt; openedBy; closedAt; closedBy; ")
-@View(name = "Standard", members = "#terminal, transactionDay; " +
+@View(name = "Standard", members = "#terminal; " +
         "openedAt, openedBy; closedAt, closedBy; " +
         "begOrNo, endOrNo; begTransNo, endTransNo; " +
         "begGrandSales, endGrandSales; " +
@@ -26,7 +26,7 @@ import javax.persistence.*
         "adjvatDsenior, adjvatDseniorCnt; adjvatDpwd, adjvatDpwdCnt; " +
         "adjvatDothers, adjvatDothersCnt; adjvatReturns, adjvatReturnsCnt; " +
         "adjvatOthers, adjvatOthersCnt; " +
-        "vatPayable; netSales; zCounter; " +
+        "vatPayable; netSales; zcounter; " +
         "shifts {shifts}; ")
 @Tab(properties = "terminal.code, openedAt, openedBy.username, " +
         "closedAt, closedBy.username",
@@ -195,6 +195,6 @@ class TransactionDay : Identifiable() {
     var netSales: BigDecimal? = null
 
     @Column(name = "z_counter", nullable = false)
-    private var zCounter: Int? = null
+    var zcounter: Int? = null
 
 }
