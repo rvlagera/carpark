@@ -6,18 +6,21 @@ import dev.themobileapps.cp3.enums.DayOfWeek
 import org.openxava.annotations.*
 import org.openxava.calculators.FalseCalculator
 import org.openxava.calculators.StringCalculator
+import java.util.Date
 import javax.persistence.*
 
 @Entity
-@Table(name = "base_rate")
+@Table(name = "holiday_rate",
+    indexes = arrayOf(Index(columnList = "parker_type_id, start_date",
+        unique = true)))
 @View(members = "#parkerType; description; atEntry; " +
-        "startDay, startTime; endDay, endTime; atOnce; " +
+        "startDate; endDate; atOnce; " +
         "notes, tags; createdBy, dateCreated; updatedBy, dateUpdated; " +
         "initialRate { initialRate }; " +
         "subsequentRate { subsequentRate }; ")
 @Tab(properties = "parkerType.code, description, atEntry, " +
         "startDay, startTime, endDay, endTime, atOnce",
-    defaultOrder = "\${parkerType.code}, \${startDay}, \${startTime}")
+    defaultOrder = "\${parkerType.code}, \${startDate}")
 class HolidayRate : IdentifiableWithNotesTagsUserLog() {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -34,35 +37,16 @@ class HolidayRate : IdentifiableWithNotesTagsUserLog() {
     @DefaultValueCalculator(FalseCalculator::class)
     var atEntry: Boolean? = null
 
-    @Column(name = "start_day", nullable = false)
+    @Column(name = "start_date", nullable = false)
+    @Stereotype("DATETIME")
     @Required
-    @Enumerated(EnumType.STRING)
-    @DefaultValueCalculator(value = DefaultValueCalculator::class,
-        properties = arrayOf(PropertyValue(name = "fieldName", value = "Rate.startDay")))
-    var startDay: DayOfWeek? = null
+    var startDate:Date? = null
 
-    @Column(name = "start_time", length = 5, nullable = false)
+    @Column(name = "end_date", nullable = false)
+    @Stereotype("DATETIME")
     @Required
-    @Stereotype("TIME")
-    @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "string", value = "00:00")))
-    var startTime: String? = null
-
-    @Column(name = "end_day", nullable = false)
-    @Required
-    @Enumerated(EnumType.STRING)
-    @DefaultValueCalculator(value = DefaultValueCalculator::class,
-        properties = arrayOf(PropertyValue(name = "fieldName", value = "Rate.endDay")))
     @OnChange(OnChangeEndDayAction::class)
-    var endDay: DayOfWeek? = null
-
-    @Column(name = "end_time", length = 5, nullable = false)
-    @Required
-    @Stereotype("TIME")
-    @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "string", value = "23:59")))
-    @OnChange(OnChangeEndTimeAction::class)
-    var endTime: String? = null
+    var endDate: Date? = null
 
     @Column(name = "at_once", nullable = false)
     @DefaultValueCalculator(FalseCalculator::class)

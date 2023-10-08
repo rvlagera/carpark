@@ -30,7 +30,7 @@ import javax.persistence.*
         "shifts {shifts}; ")
 @Tab(properties = "terminal.code, openedAt, openedBy.username, " +
         "closedAt, closedBy.username",
-    defaultOrder = "\${terminal.code}, \${openedAt} DESC")
+    defaultOrder = "\${terminal.code}, \${openedAt} desc")
 class TransactionDay : Identifiable() {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

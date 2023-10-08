@@ -16,7 +16,7 @@ import javax.persistence.*
 @Tab(properties = "id; terminal.code, transactionShift.cashier.username, " +
         "voidNo, voidDate, refOrNo, transNo, voidedAmount, voidedVat, " +
         "notes, reprintNo",
-    defaultOrder = "\${id DESC}")
+    defaultOrder = "\${id} desc")
 class VoidTransaction {
 
     @Id

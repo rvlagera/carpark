@@ -21,7 +21,7 @@ import javax.persistence.*
 )
 @Tab(properties = "id; payUponEntry, cardUid; timeOfEntry, timeOfExit, plateNo, " +
         "parkerType.code, notes, status, totalAmount, transNo, orDate, orNo",
-    defaultOrder = "\${id DESC}")
+    defaultOrder = "\${id} desc")
 class RetailTransaction {
 
     @Id

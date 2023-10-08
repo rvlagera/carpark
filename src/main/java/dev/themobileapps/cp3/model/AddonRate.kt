@@ -10,7 +10,9 @@ import org.openxava.calculators.StringCalculator
 import javax.persistence.*
 
 @Entity
-@Table(name = "addon_rate")
+@Table(name = "addon_rate",
+    indexes = arrayOf(Index(columnList = "parker_type_id, start_day, start_time",
+        unique = true)))
 @View(members = "#parkerType; description; atEntry; " +
         "startDay, startTime; endDay, endTime; atOnce; " +
         "notes, tags; createdBy, dateCreated; updatedBy, dateUpdated; " +

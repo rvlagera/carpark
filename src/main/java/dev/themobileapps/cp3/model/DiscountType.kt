@@ -13,8 +13,7 @@ import javax.persistence.Table
 
 @Entity
 @Table(name = "discount_type")
-@View(members = "#code; active; description; " +
-        "discountPercent; withoutVat; ")
+@View(members = "#code; active; description; discountPercent; withoutVat; ")
 @View(name = "Standard", members = "#code; active; description; " +
         "discountPercent; withoutVat; " +
         "tags; createdBy, dateCreated; updatedBy, dateUpdated; " +

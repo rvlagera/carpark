@@ -16,7 +16,7 @@ import javax.persistence.Table
 @Table(name = "retail_entry")
 @View(members = "#timeOfEntry; cardUid; plateNo; user; ")
 @Tab(properties = "timeOfEntry, cardUid, plateNo, user.username",
-    defaultOrder = "\${timeOfEntry DESC}")
+    defaultOrder = "\${timeOfEntry} desc")
 class RetailEntry : Identifiable() {
 
     @Column(name = "time_of_entry", nullable = false)

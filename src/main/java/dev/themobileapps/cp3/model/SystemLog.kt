@@ -13,7 +13,7 @@ import javax.persistence.Table
 @Table(name = "system_log")
 @View(members = "#loggedAt; loggedBy; action; description; ")
 @Tab(properties = "loggedAt, loggedBy, action, description",
-    defaultOrder = "\${loggedAt} DESC")
+    defaultOrder = "\${loggedAt} desc")
 class SystemLog : Identifiable() {
 
     @Column(name = "logged_at", nullable = false)

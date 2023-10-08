@@ -12,7 +12,7 @@ import javax.persistence.*
         "firstName, lastName; " +
         "notes, tags; createdBy, dateCreated; updatedBy, dateUpdated; ")
 @Tab(properties = "username, active, userType, firstName, lastName, tags",
-    defaultOrder = "${"$"}{username}")
+    defaultOrder = "\${username}")
 class UserAccess : IdentifiableWithNotesTagsUserLog() {
 
     @Column(nullable = false, length = 50, unique = true)

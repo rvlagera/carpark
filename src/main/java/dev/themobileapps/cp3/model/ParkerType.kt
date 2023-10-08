@@ -16,7 +16,7 @@ import javax.persistence.Table
         "tags; createdBy, dateCreated; updatedBy, dateUpdated; " +
         "notes { notes }; ")
 @Tab(properties = "code, active, description, tags",
-    defaultOrder = "${"$"}{code}")
+    defaultOrder = "\${code}")
 class ParkerType : IdentifiableWithNotesMemoTagsUserLog() {
 
     @Column(nullable = false, length = 20, unique = true)

@@ -135,7 +135,7 @@ class Terminal : IdentifiableWithNotesTagsUserLog() {
     @Column(name = "facility_address2", nullable = false)
     @Required
     @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "value", value = "")))
+        properties = arrayOf(PropertyValue(name = "string", value = "")))
     var facilityAddress2: String? = null
 
     @Column(name = "company_tin", nullable = false)
@@ -153,7 +153,7 @@ class Terminal : IdentifiableWithNotesTagsUserLog() {
     @Column(name = "vendor_address2", nullable = false)
     @Required
     @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "value", value = "")))
+        properties = arrayOf(PropertyValue(name = "string", value = "")))
     var vendorAddress2: String? = null
 
     @Column(name = "vendor_tin", nullable = false)
