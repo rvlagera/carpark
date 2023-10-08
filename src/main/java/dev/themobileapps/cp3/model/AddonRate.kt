@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.model
 
 import dev.themobileapps.cp3.action.OnChangeEndDayAction
 import dev.themobileapps.cp3.action.OnChangeEndTimeAction
+import dev.themobileapps.cp3.calculator.DefaultFieldValueCalculator
 import dev.themobileapps.cp3.enums.DayOfWeek
 import org.openxava.annotations.*
 import org.openxava.calculators.FalseCalculator
@@ -21,11 +22,11 @@ import javax.persistence.*
 class AddonRate : IdentifiableWithNotesTagsUserLog() {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "retail_parker_type_id")
+    @JoinColumn(name = "parker_type_id")
     @NoCreate @NoModify
-    @Required
     @DescriptionsList(descriptionProperties = "code, description", order = "code")
-    var parkerType: RetailParkerType? = null
+    @Required
+    var parkerType: ParkerType? = null
 
     var description: String? = null
 
@@ -34,10 +35,10 @@ class AddonRate : IdentifiableWithNotesTagsUserLog() {
     var atEntry: Boolean? = null
 
     @Column(name = "start_day", nullable = false)
-    @Required
     @Enumerated(EnumType.STRING)
-    @DefaultValueCalculator(value = DefaultValueCalculator::class,
+    @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
         properties = arrayOf(PropertyValue(name = "fieldName", value = "Rate.startDay")))
+    @Required
     var startDay: DayOfWeek? = null
 
     @Column(name = "start_time", length = 5, nullable = false)
@@ -50,7 +51,7 @@ class AddonRate : IdentifiableWithNotesTagsUserLog() {
     @Column(name = "end_day", nullable = false)
     @Required
     @Enumerated(EnumType.STRING)
-    @DefaultValueCalculator(value = DefaultValueCalculator::class,
+    @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
         properties = arrayOf(PropertyValue(name = "fieldName", value = "Rate.endDay")))
     @OnChange(OnChangeEndDayAction::class)
     var endDay: DayOfWeek? = null

@@ -53,9 +53,9 @@ class RetailTransaction {
     var plateNo: String? = null
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "retail_parker_type_id")
+    @JoinColumn(name = "parker_type_id")
     @DescriptionsList(descriptionProperties = "code, description")
-    var parkerType: RetailParkerType? = null
+    var parkerType: ParkerType? = null
 
     var notes: String? = null
 

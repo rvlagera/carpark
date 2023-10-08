@@ -7,7 +7,7 @@ import org.openxava.calculators.ICalculator
 
 class DefaultFieldValueCalculator : ICalculator {
 
-    val fieldName: String? = null
+    var fieldName: String? = null
 
     override fun calculate(): Any? {
         var key: String?

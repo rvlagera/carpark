@@ -10,14 +10,14 @@ import javax.persistence.Entity
 import javax.persistence.Table
 
 @Entity
-@Table(name = "retail_parker_type")
+@Table(name = "parker_type")
 @View(members = "#code; active; description; ")
 @View(name = "Standard", members = "#code; active; description; " +
         "tags; createdBy, dateCreated; updatedBy, dateUpdated; " +
         "notes { notes }; ")
 @Tab(properties = "code, active, description, tags",
     defaultOrder = "${"$"}{code}")
-class RetailParkerType : IdentifiableWithNotesMemoTagsUserLog() {
+class ParkerType : IdentifiableWithNotesMemoTagsUserLog() {
 
     @Column(nullable = false, length = 20, unique = true)
     @Required

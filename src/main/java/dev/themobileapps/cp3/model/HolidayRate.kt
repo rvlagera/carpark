@@ -21,12 +21,12 @@ import javax.persistence.*
 class HolidayRate : IdentifiableWithNotesTagsUserLog() {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "retail_parker_type_id")
+    @JoinColumn(name = "parker_type_id")
     @NoCreate
     @NoModify
     @Required
     @DescriptionsList(descriptionProperties = "code, description", order = "code")
-    var parkerType: RetailParkerType? = null
+    var parkerType: ParkerType? = null
 
     var description: String? = null
 

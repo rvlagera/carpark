@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.model
 
 import dev.themobileapps.cp3.calculator.DefaultFieldValueCalculator
 import org.openxava.annotations.*
+import org.openxava.calculators.StringCalculator
 import javax.persistence.*
 
 @Entity
@@ -12,17 +13,17 @@ import javax.persistence.*
     defaultOrder = "\${key}, \${appliesTo}")
 class SystemParameter : IdentifiableWithNotesTagsUserLog() {
 
-    @Column(length = 250, nullable = false)
+    @Column(nullable = false)
     @Required
     var key: String? = null
 
     @Column(name = "applies_to", length = 50, nullable = false)
-    @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
-        properties = arrayOf(PropertyValue(name = "fieldName",
-            value = "SystemParameter.appliesTo")))
+    @DefaultValueCalculator(value = StringCalculator::class,
+        properties = arrayOf(PropertyValue(name = "string", value = "*")))
+    @Required
     var appliesTo: String? = null
 
-    @Column(columnDefinition = "text")
+    @Column(nullable = false, columnDefinition = "text")
     @Stereotype("MEMO")
     @Required
     var value: String? = null
