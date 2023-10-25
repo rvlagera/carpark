@@ -1,0 +1,35 @@
+package dev.themobileapps.cp3.core.dto
+
+import java.math.BigDecimal
+import java.time.LocalDateTime
+
+data class RetailTransactionDto(
+    var id: Int? = null,
+    var payUponEntry: Boolean? = null,
+    var cardUid: String? = null,
+    var timeOfEntry: LocalDateTime? = null,
+    var timeOfExit: LocalDateTime? = null,
+    var parkingDuration: Int? = null,
+    var plateNo: String? = null,
+    var parkerType: String? = null,
+    var notes: String? = null,
+    var status: String? = null,
+    var gracePeriod: Boolean? = null,
+    var complimentary: Boolean? = null,
+    var lostCard: Boolean? = null,
+    var discountType: String? = null,
+    var discountName: String? = null,
+    var discountNo: String? = null,
+    var subtotal: BigDecimal? = null,
+    var vatDiscount: BigDecimal? = null,
+    var discount: BigDecimal? = null,
+    var totalAmount: BigDecimal? = null,
+    var transNo: Int? = null,
+    var orDate: LocalDateTime? = null,
+    var orNo: Int? = null,
+    var reprintNo: Int? = null,
+    var vatSales: BigDecimal? = null,
+    var vat: BigDecimal? = null,
+    var vatExempt: BigDecimal? = null,
+    var zeroRated: BigDecimal? = null
+)

@@ -1,0 +1,116 @@
+package dev.themobileapps.cp3.core.model
+
+import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
+import jakarta.persistence.*
+import java.math.BigDecimal
+import java.time.LocalDateTime
+
+
+@Entity
+@Table(name = "retail_transaction")
+class RetailTransaction {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Int? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "terminal_id")
+    var terminal: Terminal? = null
+
+    @Column(name = "pay_upon_entry", nullable = false)
+    var payUponEntry: Boolean? = null
+
+    @Column(name = "card_uid", length = 20)
+    var cardUid: String? = null
+
+    @Column(name = "time_of_entry", nullable = false)
+    var timeOfEntry: LocalDateTime? = null
+
+    @Column(name = "time_of_exit")
+    var timeOfExit: LocalDateTime? = null
+
+    @Column(name = "parking_duration", nullable = false)
+    var parkingDuration: Int? = null
+
+    @Column(name = "plate_no", length = 20)
+    var plateNo: String? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "parker_type_id")
+    var parkerType: ParkerType? = null
+
+    var notes: String? = null
+
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    var status: RetailTransactionStatus? = null
+
+    @Column(name = "grace_period", nullable = false)
+    var gracePeriod: Boolean? = null
+
+    @Column(nullable = false)
+    var complimentary: Boolean? = null
+
+    @Column(name = "lost_card", nullable = false)
+    var lostCard: Boolean? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "discount_type_id")
+    var discountType: DiscountType? = null
+
+    @Column(name = "discount_name", length = 50)
+    var discountName: String? = null
+
+    @Column(name = "discount_no", length = 50)
+    var discountNo: String? = null
+
+    @Column(nullable = false)
+    var subtotal: BigDecimal? = null
+
+    @Column(name = "vat_discount", nullable = false)
+    var vatDiscount: BigDecimal? = null
+
+    @Column(nullable = false)
+    var discount: BigDecimal? = null
+
+    @Column(name = "total_amount", nullable = false)
+    var totalAmount: BigDecimal? = null
+
+    @Column(name = "trans_no", nullable = false)
+    var transNo: Int? = null
+
+    @Column(name = "or_date", nullable = false)
+    var orDate: LocalDateTime? = null
+
+    @Column(name = "or_no", nullable = false)
+    var orNo: Int? = null
+
+    @Column(name = "reprint_no", nullable = false)
+    var reprintNo: Int? = null
+
+    @Column(name = "vat_sales", nullable = false)
+    var vatSales: BigDecimal? = null
+
+    @Column(nullable = false)
+    var vat: BigDecimal? = null
+
+    @Column(name = "vat_exempt", nullable = false)
+    var vatExempt: BigDecimal? = null
+
+    @Column(name = "zero_rated", nullable = false)
+    var zeroRated: BigDecimal? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_access_id")
+    var cashier: UserAccess? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "transaction_day_id")
+    var transactionDay: TransactionDay? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "transaction_shift_id")
+    var transactionShift: TransactionShift? = null
+
+}
