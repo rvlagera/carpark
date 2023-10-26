@@ -21,4 +21,10 @@ class UserAccessService @Autowired constructor(
         }
     }
 
+    fun getUserAccess(userAccessId: Int?): UserAccess? {
+        if (userAccessId == null) return null
+
+        return repository.findById(userAccessId).orElse(null)
+    }
+
 }

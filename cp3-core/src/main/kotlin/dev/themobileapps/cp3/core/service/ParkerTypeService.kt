@@ -20,4 +20,10 @@ class ParkerTypeService @Autowired constructor(
             null
         }
     }
+
+    fun getParkerType(parkerTypeId: Int?): ParkerType? {
+        if (parkerTypeId == null) return null
+
+        return repository.findById(parkerTypeId).orElse(null)
+    }
 }
