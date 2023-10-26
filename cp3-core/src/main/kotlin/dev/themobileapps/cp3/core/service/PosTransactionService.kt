@@ -12,6 +12,7 @@ import java.math.RoundingMode
 class PosTransactionService @Autowired constructor(
     val terminalService: TerminalService,
     val transactionDayService: TransactionDayService,
+    val transactionShiftService: TransactionShiftService,
     val discountTypeService: DiscountTypeService,
     val systemParameterService: SystemParameterService
 ) {
@@ -55,6 +56,7 @@ class PosTransactionService @Autowired constructor(
                                         transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
                                 day.adjvatDseniorCnt = day.adjvatDseniorCnt!! + 1
                             }
+
                             "PWD" -> {
                                 day.deductPwd = day.deductPwd!! +
                                         transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
@@ -63,6 +65,7 @@ class PosTransactionService @Autowired constructor(
                                         transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
                                 day.adjvatDpwdCnt = day.adjvatDpwdCnt!! + 1
                             }
+
                             else -> {
                                 day.deductOthers = day.deductOthers!! +
                                         transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
@@ -73,16 +76,115 @@ class PosTransactionService @Autowired constructor(
                             }
                         }
                     }
-
-
                 }
-
-
+                day.netSales = day.netSales!! + transaction.totalAmount!!.setScale(2, RoundingMode.HALF_UP)
+                day.vatPayable = day.vatPayable!! + transaction.vat!!.setScale(2, RoundingMode.HALF_UP)
+                transactionDayService.save(day)
             }
+
+            val shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+            if (shift != null) {
+                if (shift.begOrNo == 0)
+                    shift.begOrNo = transaction.orNo
+                shift.endOrNo = transaction.orNo
+                if (shift.begTransNo == 0)
+                    shift.begTransNo = transaction.transNo
+                shift.endTransNo = transaction.transNo
+                shift.grossSales = shift.grossSales!! + transaction.subtotal!!
+                shift.grossSalesCnt = shift.grossSalesCnt!! + 1
+                shift.vat = shift.vat!! + transaction.vat!! + transaction.vatDiscount!!
+                shift.vatCnt = shift.vatCnt!! + 1
+                shift.vatSales = shift.vatSales!! + transaction.vatSales!!
+                if (transaction.vatSales!! > BigDecimal.ZERO)
+                    shift.vatSalesCnt = shift.vatSalesCnt!! + 1
+                shift.vatExempt = shift.vatExempt!! + transaction.vatExempt!!
+                if (transaction.vatExempt!! > BigDecimal.ZERO)
+                    shift.vatExemptCnt = shift.vatExemptCnt!! + 1
+                // senior, pwd, other
+                val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
+                if (discountType != null) {
+                    val key = "Default Discount Type"
+                    val defaultDiscountType = systemParameterService.getParameterValue(key, null)
+                    if (defaultDiscountType != null && discountType.code == defaultDiscountType) {
+                        // do nothing
+                    } else {
+                        when (discountType.code) {
+                            "SC" -> {
+                                shift.deductSenior = shift.deductSenior!! +
+                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.deductSeniorCnt = shift.deductSeniorCnt!! + 1
+                                shift.adjvatDsenior = shift.adjvatDsenior!! +
+                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.adjvatDseniorCnt = shift.adjvatDseniorCnt!! + 1
+                            }
+
+                            "PWD" -> {
+                                shift.deductPwd = shift.deductPwd!! +
+                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.deductPwdCnt = shift.deductPwdCnt!! + 1
+                                shift.adjvatDpwd = shift.adjvatDpwd!! +
+                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.adjvatDpwdCnt = shift.adjvatDpwdCnt!! + 1
+                            }
+
+                            else -> {
+                                shift.deductOthers = shift.deductOthers!! +
+                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.deductOthersCnt = shift.deductOthersCnt!! + 1
+                                shift.adjvatDothers = shift.adjvatDothers!! +
+                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.adjvatDothersCnt = shift.adjvatDothersCnt!! + 1
+                            }
+                        }
+                    }
+                }
+                shift.netSales = shift.netSales!! + transaction.totalAmount!!.setScale(2, RoundingMode.HALF_UP)
+                shift.vatPayable = shift.vatPayable!! + transaction.vat!!.setScale(2, RoundingMode.HALF_UP)
+                transactionShiftService.save(shift)
+            }
+
         }
     }
 
-    fun updateVoidCounters(voidTransaction: VoidTransaction) {
+    fun updateVoidCounters(transaction: VoidTransaction) {
+        val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
+        if (terminal != null) {
+            val day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+            if (day != null) {
+                if (day.begTransNo == 0)
+                    day.begTransNo = transaction.transNo
+                day.endTransNo = transaction.transNo
 
+                day.deductVoids = day.deductVoids!! + transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP)
+                day.deductVoidsCnt = day.deductVoidsCnt!! + 1
+                day.adjvatOthers = day.adjvatOthers!! + transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                if (transaction.voidedVat!! > BigDecimal.ZERO)
+                    day.adjvatOthersCnt = day.adjvatOthersCnt!! + 1
+                day.vatPayable = day.vatPayable!! - transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                day.netSales = day.netSales!! -
+                        transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP) -
+                        transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                transactionDayService.save(day)
+            }
+
+            val shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+            if (shift != null) {
+                if (shift.begTransNo == 0)
+                    shift.begTransNo = transaction.transNo
+                shift.endTransNo = transaction.transNo
+
+                shift.deductVoids = shift.deductVoids!! + transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP)
+                shift.deductVoidsCnt = shift.deductVoidsCnt!! + 1
+                shift.adjvatOthers = shift.adjvatOthers!! + transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                if (transaction.voidedVat!! > BigDecimal.ZERO)
+                    shift.adjvatOthersCnt = shift.adjvatOthersCnt!! + 1
+                shift.vatPayable = shift.vatPayable!! - transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                shift.netSales = shift.netSales!! -
+                        transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP) -
+                        transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                transactionShiftService.save(shift)
+            }
+
+        }
     }
 }
