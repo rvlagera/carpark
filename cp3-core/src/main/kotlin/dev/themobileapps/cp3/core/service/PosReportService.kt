@@ -5,6 +5,7 @@ import dev.themobileapps.cp3.core.repository.DiscountTypeRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import java.io.File
+import java.time.format.DateTimeFormatter
 
 @Service
 class PosReportService @Autowired constructor(
@@ -21,7 +22,7 @@ class PosReportService @Autowired constructor(
         val (includeStart, includeEnd) = getIncludeLines(filename)
         val file = File(templateFolder, filename)
         val lines = file.readLines()
-        
+
         val parsedLines: List<String> = parseReceipt(lines, transaction)
 
     }
@@ -34,29 +35,77 @@ class PosReportService @Autowired constructor(
         val parsedLines: MutableList<String> = mutableListOf()
 
         for (line in lines) {
-            var parsedLine = ""
-            with (line) {
-                parsedLine = when {
-                    contains("%%REPRINT_NO%%") ->
-                        line.replace("%%REPRINT_NO%%", transaction.reprintNo!!.toString() ?: "")
-                    contains("%%OR_NO%%") ->
-                        line.replace("%%OR_NO%%", transaction.orNo!!.toString() ?: "")
-                    contains("%%CASHIER_NAME%%") ->
-                        line.replace("%%CASHIER_NAME%%", userAccessService.getUserAccess(transaction.cashier!!.id!!)!!.username!! ?: "")
-                    contains("%%TERMINAL_NAME%%") ->
-                        line.replace("%%TERMINAL_NAME%%", terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!! ?: "")
-                    contains("%%PLATE_NO%%") ->
-                        line.replace("%%PLATE_NO%%", transaction.plateNo!! ?: "")
-                    contains("%%PARKER_TYPE_DISPLAY%%") ->
-                        line.replace("%%PARKER_TYPE_DISPLAY%%", parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code!! ?: "")
+            var parsedLine = line
+            parsedLine =
+                if (parsedLine.contains("%%REPRINT_NO%%"))
+                    parsedLine.replace("%%REPRINT_NO%%", transaction.reprintNo!!.toString() ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%OR_NO%%"))
+                    parsedLine.replace("%%OR_NO%%", transaction.orNo!!.toString().padStart(10, '0') ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%CASHIER_NAME%%"))
+                    parsedLine.replace("%%CASHIER_NAME%%",
+                        userAccessService.getUserAccess(transaction.cashier!!.id!!)!!.username!! ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TERMINAL_NAME%%"))
+                    parsedLine.replace("%%TERMINAL_NAME%%",
+                        terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!! ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PLATE_NO%%"))
+                    parsedLine.replace("%%PLATE_NO%%", transaction.plateNo!! ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PARKER_TYPE_DISPLAY%%"))
+                    parsedLine.replace("%%PARKER_TYPE_DISPLAY%%",
+                        parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code!! ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DATE_IN%%"))
+                    parsedLine.replace("%%DATE_IN%%",
+                        DateTimeFormatter.ofPattern("MM/dd/yyyy").format(transaction.timeOfEntry!!))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TIME_IN%%"))
+                    parsedLine.replace("%%TIME_IN%%",
+                        DateTimeFormatter.ofPattern("HH:mma").format(transaction.timeOfEntry!!))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DATE_OUT%%"))
+                    parsedLine.replace("%%DATE_OUT%%",
+                        DateTimeFormatter.ofPattern("MM/dd/yyyy").format(transaction.timeOfExit!!))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TIME_OUT%%"))
+                    parsedLine.replace("%%TIME_OUT%%",
+                        DateTimeFormatter.ofPattern("HH:mma").format(transaction.timeOfExit!!))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DURATION%%"))
+                    parsedLine.replace("%%DURATION%%", formatDuration(transaction.parkingDuration))
+                else parsedLine
 
-                    else -> line
-                }
-            }
             parsedLines.add(parsedLine)
         }
 
         return parsedLines
+    }
+
+    private fun formatDuration(duration: Int?): String {
+        var result = ""
+        if (duration == null) return result
+
+        val hours = duration / 60
+        val minutes = duration % 60
+        if (hours > 0) {
+            result += "$hours hr. "
+        }
+        result += "$minutes min."
+
+        return  result
     }
 
     private fun getTemplateFolder(): String {
@@ -79,10 +128,12 @@ class PosReportService @Autowired constructor(
                     filename =
                         "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}_senior.txt"
                 }
+
                 "PWD" -> {
                     filename =
                         "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}_pwd.txt"
                 }
+
                 else -> {
                     filename =
                         "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}.txt"
