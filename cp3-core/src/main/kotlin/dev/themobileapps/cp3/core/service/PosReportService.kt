@@ -1,14 +1,16 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.model.RetailTransaction
-import dev.themobileapps.cp3.core.repository.DiscountTypeRepository
+import dev.themobileapps.cp3.core.model.Terminal
+import dev.themobileapps.cp3.core.model.VoidTransaction
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import java.io.File
 import java.math.BigDecimal
+import java.math.RoundingMode
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
-import java.text.NumberFormat
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 @Service
@@ -42,50 +44,46 @@ class PosReportService @Autowired constructor(
             var parsedLine = line
             parsedLine =
                 if (parsedLine.contains("%%REPRINT_NO%%"))
-                    parsedLine.replace("%%REPRINT_NO%%", transaction.reprintNo!!.toString() ?: "")
+                    parsedLine.replace("%%REPRINT_NO%%", transaction.reprintNo!!.toString())
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%OR_NO%%"))
-                    parsedLine.replace("%%OR_NO%%", transaction.orNo!!.toString().padStart(10, '0') ?: "")
+                    parsedLine.replace("%%OR_NO%%", transaction.orNo!!.toString().padStart(10, '0'))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%CASHIER_NAME%%"))
                     parsedLine.replace("%%CASHIER_NAME%%",
-                        userAccessService.getUserAccess(transaction.cashier!!.id!!)!!.username!! ?: "")
+                        userAccessService.getUserAccess(transaction.cashier!!.id!!)!!.username!!)
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))
                     parsedLine.replace("%%TERMINAL_NAME%%",
-                        terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!! ?: "")
+                        terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!!)
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%PLATE_NO%%"))
-                    parsedLine.replace("%%PLATE_NO%%", transaction.plateNo!! ?: "")
+                    parsedLine.replace("%%PLATE_NO%%", transaction.plateNo ?: "")
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%PARKER_TYPE_DISPLAY%%"))
                     parsedLine.replace("%%PARKER_TYPE_DISPLAY%%",
-                        parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code!! ?: "")
+                        parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code!!)
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DATE_IN%%"))
-                    parsedLine.replace("%%DATE_IN%%",
-                        DateTimeFormatter.ofPattern("MM/dd/yyyy").format(transaction.timeOfEntry!!))
+                    parsedLine.replace("%%DATE_IN%%", formatDate(transaction.timeOfEntry))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIME_IN%%"))
-                    parsedLine.replace("%%TIME_IN%%",
-                        DateTimeFormatter.ofPattern("HH:mma").format(transaction.timeOfEntry!!))
+                    parsedLine.replace("%%TIME_IN%%", formatTime(transaction.timeOfEntry))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DATE_OUT%%"))
-                    parsedLine.replace("%%DATE_OUT%%",
-                        DateTimeFormatter.ofPattern("MM/dd/yyyy").format(transaction.timeOfExit!!))
+                    parsedLine.replace("%%DATE_OUT%%", formatDate(transaction.timeOfExit))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIME_OUT%%"))
-                    parsedLine.replace("%%TIME_OUT%%",
-                        DateTimeFormatter.ofPattern("HH:mma").format(transaction.timeOfExit!!))
+                    parsedLine.replace("%%TIME_OUT%%", formatTime(transaction.timeOfExit))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DURATION%%"))
@@ -97,64 +95,64 @@ class PosReportService @Autowired constructor(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%SUBTOTAL%%"))
-                    parsedLine.replace("%%SUBTOTAL%%", formatCurrency(transaction.subtotal!!))
+                    parsedLine.replace("%%SUBTOTAL%%", formatCurrency(transaction.subtotal))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DISCOUNT%%"))
-                    parsedLine.replace("%%DISCOUNT%%", formatCurrency(transaction.discount!!))
+                    parsedLine.replace("%%DISCOUNT%%", formatCurrency(transaction.discount))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TOTAL_AMOUNT%%"))
-                    parsedLine.replace("%%TOTAL_AMOUNT%%", formatCurrency(transaction.totalAmount!!))
+                    parsedLine.replace("%%TOTAL_AMOUNT%%", formatCurrency(transaction.totalAmount))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%VAT_SALES%%"))
-                    parsedLine.replace("%%VAT_SALES%%", formatCurrency(transaction.vatSales!!))
+                    parsedLine.replace("%%VAT_SALES%%", formatCurrency(transaction.vatSales))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%VAT_AMOUNT%%"))
-                    parsedLine.replace("%%VAT_AMOUNT%%", formatCurrency(transaction.vat!!))
+                    parsedLine.replace("%%VAT_AMOUNT%%", formatCurrency(transaction.vat))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%VAT_EXEMPT%%"))
-                    parsedLine.replace("%%VAT_EXEMPT%%", formatCurrency(transaction.vatExempt!!))
+                    parsedLine.replace("%%VAT_EXEMPT%%", formatCurrency(transaction.vatExempt))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%ZERO_RATED%%"))
-                    parsedLine.replace("%%ZERO_RATED%%", formatCurrency(transaction.zeroRated!!))
+                    parsedLine.replace("%%ZERO_RATED%%", formatCurrency(transaction.zeroRated))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DISCOUNT_NAME%%"))
-                    parsedLine.replace("%%DISCOUNT_NAME%%", transaction.discountName!! ?: "")
+                    parsedLine.replace("%%DISCOUNT_NAME%%", transaction.discountName ?: "")
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DISCOUNT_NO%%"))
-                    parsedLine.replace("%%DISCOUNT_NO%%", transaction.discountNo!! ?: "")
+                    parsedLine.replace("%%DISCOUNT_NO%%", transaction.discountNo ?: "")
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DISCOUNT_INFO%%"))
                     parsedLine.replace("%%DISCOUNT_INFO%%",
-                        "${transaction.discountName!! ?: ""} ${transaction.discountNo!! ?: ""}")
+                        "${transaction.discountName ?: ""} ${transaction.discountNo ?: ""}")
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%NAME%%"))
-                    parsedLine.replace("%%NAME%%", getNameAddress(transaction.notes!! ?: "", "Name"))
+                    parsedLine.replace("%%NAME%%", getNameAddress(transaction.notes, "Name"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%ADDRESS%%"))
-                    parsedLine.replace("%%ADDRESS%%", getNameAddress(transaction.notes!! ?: "", "Address"))
+                    parsedLine.replace("%%ADDRESS%%", getNameAddress(transaction.notes, "Address"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIN_NO%%"))
-                    parsedLine.replace("%%TIN_NO%%", getNameAddress(transaction.notes!! ?: "", "TinNo"))
+                    parsedLine.replace("%%TIN_NO%%", getNameAddress(transaction.notes, "TinNo"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%BUSINESS_STYLE%%"))
-                    parsedLine.replace("%%BUSINESS_STYLE%%", getNameAddress(transaction.notes!! ?: "", "BusinessStyle"))
+                    parsedLine.replace("%%BUSINESS_STYLE%%", getNameAddress(transaction.notes, "BusinessStyle"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%LOST_CARD%%"))
-                    parsedLine.replace("%%LOST_CARD%%", getLostCardDisplay(transaction.lostCard!! ?: false))
+                    parsedLine.replace("%%LOST_CARD%%", getLostCardDisplay(transaction.lostCard))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%OR_COPY%%"))
@@ -164,15 +162,13 @@ class PosReportService @Autowired constructor(
             parsedLines.add(parsedLine)
         }
 
+        val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
         // parse common templates before returning
-        return parseCommon(parsedLines, transaction)
+        return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
     }
 
-    private fun parseCommon(lines: List<String>, transaction: RetailTransaction): List<String> {
+    private fun parseCommon(lines: List<String>, terminal: Terminal): List<String> {
         val parsedLines: MutableList<String> = mutableListOf()
-
-        // return original lines if no valid terminal
-        val terminal = terminalService.getTerminal(transaction.terminal!!.id!!) ?: return lines
 
         for (line in lines) {
             var parsedLine = line
@@ -200,6 +196,46 @@ class PosReportService @Autowired constructor(
                 if (parsedLine.contains("%%VENDOR_NAME%%"))
                     parsedLine.replace("%%VENDOR_NAME%%", terminal.vendorName ?: "")
                 else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VENDOR_ADDRESS1%%"))
+                    parsedLine.replace("%%VENDOR_ADDRESS1%%", terminal.vendorAddress1 ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VENDOR_ADDRESS2%%"))
+                    parsedLine.replace("%%VENDOR_ADDRESS2%%", terminal.vendorAddress2 ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VENDOR_TIN%%"))
+                    parsedLine.replace("%%VENDOR_TIN%%", terminal.vendorTin ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%MACHINE_NO%%"))
+                    parsedLine.replace("%%MACHINE_NO%%", terminal.machineNo ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%SERIAL_NO%%"))
+                    parsedLine.replace("%%SERIAL_NO%%", terminal.serialNo ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ACC_NO%%"))
+                    parsedLine.replace("%%ACC_NO%%", terminal.accNo ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ACC_ISSUED%%"))
+                    parsedLine.replace("%%ACC_ISSUED%%", formatDate(terminal.accIssued))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PTU_NO%%"))
+                    parsedLine.replace("%%PTU_NO%%", terminal.ptuNo ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PTU_ISSUED%%"))
+                    parsedLine.replace("%%PTU_ISSUED%%", formatDate(terminal.ptuIssued))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%POS_NAME%%"))
+                    parsedLine.replace("%%POS_NAME%%", getPosName())
+                else parsedLine
 
             parsedLines.add(parsedLine)
         }
@@ -207,10 +243,67 @@ class PosReportService @Autowired constructor(
         return parsedLines
     }
 
-    private fun getLostCardDisplay(lostCard: Boolean): String {
+    private fun parseVoid(lines: List<String>, transaction: VoidTransaction): List<String> {
+        val parsedLines: MutableList<String> = mutableListOf()
+
+        for (line in lines) {
+            var parsedLine = line
+            parsedLine =
+                if (parsedLine.contains("%%VOID_NO%%"))
+                    parsedLine.replace("%%VOID_NO%%", transaction.voidNo!!.toString().padStart(10, '0'))
+                else parsedLine
+//            parsedLine =
+//                if (parsedLine.contains("%%CASHIER_NAME%%"))
+//                    parsedLine.replace("%%CASHIER_NAME%%",
+//                        userAccessService.getUserAccess(transaction.cashier!!.id!!)!!.username!!)
+//                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TERMINAL_NAME%%"))
+                    parsedLine.replace("%%TERMINAL_NAME%%",
+                        terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!!)
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOID_DATE%%"))
+                    parsedLine.replace("%%VOID_DATE%%", formatDate(transaction.voidDate))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOID_TIME%%"))
+                    parsedLine.replace("%%VOID_TIME%%", formatTime(transaction.voidDate))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TRANS_NO%%"))
+                    parsedLine.replace("%%TRANS_NO%%", transaction.transNo!!.toString().padStart(10, '0') ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOIDED_AMOUNT%%"))
+                    parsedLine.replace("%%VOIDED_AMOUNT%%", formatCurrency(transaction.voidedAmount))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOIDED_VAT%%"))
+                    parsedLine.replace("%%VOIDED_VAT%%", formatCurrency(transaction.voidedVat))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TOTAL_VOIDED%%"))
+                    parsedLine.replace("%%TOTAL_VOIDED%%", formatCurrency(
+                        (transaction.voidedAmount ?: BigDecimal.ZERO) + (transaction.voidedVat ?: BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP)))
+                else parsedLine
+
+            parsedLines.add(parsedLine)
+        }
+
+        val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
+        // parse common templates before returning
+        return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
+    }
+
+    private fun getPosName(): String {
+        return systemParameterService.getParameterValue("POS Name") ?: ""
+    }
+
+    private fun getLostCardDisplay(lostCard: Boolean?): String {
         var result = ""
 
-        if (lostCard) {
+        if (lostCard == true) {
             val value = systemParameterService.getParameterValue("Lost Card Display")
             if (value != null) {
                 result = value
@@ -219,7 +312,7 @@ class PosReportService @Autowired constructor(
         return result
     }
 
-    private fun getNameAddress(notes: String, field: String): String {
+    private fun getNameAddress(notes: String?, field: String): String {
         var result = ""
 
         val length = (systemParameterService.getParameterValue("Default Length of $field")!! ?: "10").toInt()
@@ -230,31 +323,39 @@ class PosReportService @Autowired constructor(
             "BusinessStyle" -> """\[4:(.*?)\]"""
             else -> "_".repeat(length)
         }
-        val match = Regex(pattern).find(notes)
+        val match = Regex(pattern).find(notes ?: "")
         if (match != null) {
             result = match.groupValues[1]
         }
         return result.ifBlank { "_".repeat(length) }
     }
 
-    private fun formatCurrency(amount: BigDecimal): String {
+     private fun formatDate(date: LocalDateTime?): String {
+         if (date == null) return ""
+
+         return DateTimeFormatter.ofPattern("MM/dd/yyyy").format(date)
+     }
+
+    private fun formatTime(date: LocalDateTime?): String {
+        if (date == null) return ""
+
+        return DateTimeFormatter.ofPattern("HH:mma").format(date)
+    }
+
+    private fun formatCurrency(amount: BigDecimal?): String {
         val symbols = DecimalFormatSymbols()
         val formatter = DecimalFormat("##,##0.00", symbols)
-        return formatter.format(amount)
+
+        return formatter.format(amount ?: BigDecimal.ZERO)
     }
 
     private fun formatDuration(duration: Int?): String {
-        var result = ""
-        if (duration == null) return result
+        if (duration == null) return ""
 
         val hours = duration / 60
         val minutes = duration % 60
-        if (hours > 0) {
-            result += "$hours hr. "
-        }
-        result += "$minutes min."
 
-        return  result
+        return if (hours > 0) "$hours hr. $minutes min." else "$minutes min."
     }
 
     private fun getTemplateFolder(): String {
