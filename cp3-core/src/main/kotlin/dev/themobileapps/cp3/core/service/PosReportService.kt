@@ -5,6 +5,10 @@ import dev.themobileapps.cp3.core.repository.DiscountTypeRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import java.io.File
+import java.math.BigDecimal
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.text.NumberFormat
 import java.time.format.DateTimeFormatter
 
 @Service
@@ -87,11 +91,37 @@ class PosReportService @Autowired constructor(
                 if (parsedLine.contains("%%DURATION%%"))
                     parsedLine.replace("%%DURATION%%", formatDuration(transaction.parkingDuration))
                 else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TRANS_NO%%"))
+                    parsedLine.replace("%%TRANS_NO%%", transaction.transNo!!.toString().padStart(10, '0') ?: "")
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%SUBTOTAL%%"))
+                    parsedLine.replace("%%SUBTOTAL%%", formatCurrency(transaction.subtotal!!))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DISCOUNT%%"))
+                    parsedLine.replace("%%DISCOUNT%%", formatCurrency(transaction.discount!!))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TOTAL_AMOUNT%%"))
+                    parsedLine.replace("%%TOTAL_AMOUNT%%", formatCurrency(transaction.totalAmount!!))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_SALES%%"))
+                    parsedLine.replace("%%VAT_SALES%%", formatCurrency(transaction.vatSales!!))
+                else parsedLine
 
             parsedLines.add(parsedLine)
         }
 
         return parsedLines
+    }
+
+    private fun formatCurrency(amount: BigDecimal): String {
+        val symbols = DecimalFormatSymbols()
+        val formatter = DecimalFormat("##,##0.00", symbols)
+        return formatter.format(amount)
     }
 
     private fun formatDuration(duration: Int?): String {
