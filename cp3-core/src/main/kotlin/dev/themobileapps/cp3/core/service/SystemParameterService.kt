@@ -11,6 +11,10 @@ class SystemParameterService @Autowired constructor(
     val repository: SystemParameterRepository
 ){
 
+    fun getParameterValue(key: String): String? {
+        return getParameterValue(key, null)
+    }
+
     fun getParameterValue(key: String, user: UserAccess?): String? {
         var result: String? = null
 
