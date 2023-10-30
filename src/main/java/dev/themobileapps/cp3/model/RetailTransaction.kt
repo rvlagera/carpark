@@ -89,7 +89,7 @@ class RetailTransaction {
 
     @Column(name = "vat_discount", nullable = false)
     @Stereotype("MONEY")
-    var varDiscount: BigDecimal? = null
+    var vatDiscount: BigDecimal? = null
 
     @Column(nullable = false)
     @Stereotype("MONEY")

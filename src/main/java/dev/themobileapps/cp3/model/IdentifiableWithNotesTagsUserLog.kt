@@ -16,7 +16,6 @@ open class IdentifiableWithNotesTagsUserLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Int? = null
 
-    @Column(columnDefinition = "text")
     var notes: String? = null
 
     var tags: String? = null

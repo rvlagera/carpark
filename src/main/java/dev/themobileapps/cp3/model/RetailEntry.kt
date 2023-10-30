@@ -19,6 +19,12 @@ class RetailEntry {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Int? = null
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "terminal_id")
+    @DescriptionsList(descriptionProperties = "code, description")
+    @ReadOnly
+    var terminal: Terminal? = null
+
     @Column(name = "time_of_entry", nullable = false)
     @ReadOnly
     var timeOfEntry: Date? = null
