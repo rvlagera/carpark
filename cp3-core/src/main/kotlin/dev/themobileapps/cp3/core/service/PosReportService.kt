@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.core.service
 
+import dev.themobileapps.cp3.core.dto.SalesSummaryLineDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.model.*
 import org.springframework.beans.factory.annotation.Autowired
@@ -7,10 +8,7 @@ import org.springframework.stereotype.Service
 import java.io.File
 import java.math.BigDecimal
 import java.math.RoundingMode
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 
 @Service
 class PosReportService @Autowired constructor(
@@ -26,25 +24,24 @@ class PosReportService @Autowired constructor(
     val utilityService: UtilityService
 ) {
 
-    fun printReceipt(transaction: RetailTransaction, reprint: Boolean) {
+    fun printReceipt(transaction: RetailTransaction, reprint: Boolean, terminal: Terminal, user: UserAccess) {
         val filename = getTemplateFilename(transaction, reprint)
         val templateFolder = getTemplateFolder()
         val (includeStart, includeEnd) = getIncludeLines(filename)
         val file = File(templateFolder, filename)
         val lines = file.readLines()
 
-        val parsedLines: List<String> = parseReceipt(lines, transaction)
+        val parsedLines: List<String> = parseReceipt(lines, transaction, terminal, user)
         if (parsedLines.isNotEmpty()) {
             printerService.printReport(parsedLines)
 
             // print 2 copies if SC or PWD
             if (!reprint && isScOrPwd(transaction)) {
-                val reprintLines = parseReceipt(lines, transaction, false)
+                val reprintLines = parseReceipt(lines, transaction, terminal, user, false)
                 printerService.printReport(reprintLines)
             }
-            val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
             eJournalService.saveReport(
-                terminal = terminal!!,
+                terminal = terminal,
                 lines = parsedLines,
                 filename = "official_receipt_${if (reprint) "_reprint" else ""}${transaction.orNo}.txt",
                 includeStart = includeStart,
@@ -55,14 +52,14 @@ class PosReportService @Autowired constructor(
 
     }
 
-    fun printVoid(transaction: VoidTransaction, reprint: Boolean) {
+    fun printVoid(transaction: VoidTransaction, reprint: Boolean, terminal: Terminal, user: UserAccess) {
         val filename = getVoidTemplateFilename(transaction, reprint)
         val templateFolder = getTemplateFolder()
         val (includeStart, includeEnd) = getIncludeLines(filename)
         val file = File(templateFolder, filename)
         val lines = file.readLines()
 
-        val parsedLines: List<String> = parseVoid(lines, transaction)
+        val parsedLines: List<String> = parseVoid(lines, transaction, terminal, user)
         if (parsedLines.isNotEmpty()) {
             printerService.printReport(parsedLines)
 
@@ -90,11 +87,11 @@ class PosReportService @Autowired constructor(
         return result
     }
 
-    private fun parseReceipt(lines: List<String>, transaction: RetailTransaction): List<String> {
-        return parseReceipt(lines, transaction, true)
+    private fun parseReceipt(lines: List<String>, transaction: RetailTransaction, terminal: Terminal, user: UserAccess): List<String> {
+        return parseReceipt(lines, transaction, terminal, user, true)
     }
 
-    private fun parseReceipt(lines: List<String>, transaction: RetailTransaction, customerCopy: Boolean): List<String> {
+    private fun parseReceipt(lines: List<String>, transaction: RetailTransaction, terminal: Terminal, user: UserAccess, customerCopy: Boolean): List<String> {
         val parsedLines: MutableList<String> = mutableListOf()
 
         for (line in lines) {
@@ -219,9 +216,8 @@ class PosReportService @Autowired constructor(
             parsedLines.add(parsedLine)
         }
 
-        val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
         // parse common templates before returning
-        return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
+        return parseCommon(parsedLines, terminal)
     }
 
     private fun parseCommon(lines: List<String>, terminal: Terminal): List<String> {
@@ -300,11 +296,11 @@ class PosReportService @Autowired constructor(
         return parsedLines
     }
 
-    private fun parseVoid(lines: List<String>, transaction: VoidTransaction): List<String> {
+    private fun parseVoid(lines: List<String>, transaction: VoidTransaction, terminal: Terminal, user: UserAccess): List<String> {
         val parsedLines: MutableList<String> = mutableListOf()
 
         val shift = transactionShiftService.getTransactionShift(transaction.transactionShift!!.id!!)
-        val userAccess = userAccessService.getUserAccess(shift!!.cashier!!.id!!)
+        val cashier = userAccessService.getUserAccess(shift!!.cashier!!.id!!)
 
         for (line in lines) {
             var parsedLine = line
@@ -314,7 +310,7 @@ class PosReportService @Autowired constructor(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%CASHIER_NAME%%"))
-                    parsedLine.replace("%%CASHIER_NAME%%", userAccess!!.username!!)
+                    parsedLine.replace("%%CASHIER_NAME%%", cashier!!.username!!)
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))
@@ -350,9 +346,8 @@ class PosReportService @Autowired constructor(
             parsedLines.add(parsedLine)
         }
 
-        val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
         // parse common templates before returning
-        return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
+        return parseCommon(parsedLines, terminal)
     }
 
     private fun getPosName(): String {
@@ -453,8 +448,7 @@ class PosReportService @Autowired constructor(
         return listOf(includeStart, includeEnd)
     }
 
-    fun printXReading(terminal: Terminal?, user: UserAccess) {
-        if (terminal == null) return
+    fun printXReading(terminal: Terminal, user: UserAccess) {
 
         // process if not DayClose
         if (terminal.status != TerminalStatus.DayClose) {
@@ -466,33 +460,34 @@ class PosReportService @Autowired constructor(
             }
             if (shift != null) {
                 val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
-                val filename = "x_reading.txt"
-                val templateFolder = getTemplateFolder()
-                val (includeStart, includeEnd) = getIncludeLines(filename)
-                val file = File(templateFolder, filename)
-                val lines = file.readLines()
+                if (day != null) {
+                    val filename = "x_reading.txt"
+                    val templateFolder = getTemplateFolder()
+                    val (includeStart, includeEnd) = getIncludeLines(filename)
+                    val file = File(templateFolder, filename)
+                    val lines = file.readLines()
 
-                val parsedLines: List<String> = parseXReading(lines, shift, day, user)
-                if (parsedLines.isNotEmpty()) {
-                    printerService.printReport(parsedLines)
+                    val parsedLines: List<String> = parseXReading(lines, shift, day, terminal, user)
+                    if (parsedLines.isNotEmpty()) {
+                        printerService.printReport(parsedLines)
 
-                    eJournalService.saveReport(
-                        terminal = terminal,
-                        lines = parsedLines,
-                        filename = "x_reading_${utilityService.formatDate(day!!.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
-                        includeStart = includeStart,
-                        includeEnd = includeEnd
-                    )
+                        eJournalService.saveReport(
+                            terminal = terminal,
+                            lines = parsedLines,
+                            filename = "x_reading_${utilityService.formatDate(day!!.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
+                            includeStart = includeStart,
+                            includeEnd = includeEnd
+                        )
 
+                    }
                 }
             }
         }
     }
 
-    private fun parseXReading(lines: List<String>, shift: TransactionShift, day: TransactionDay?, user: UserAccess): List<String> {
+    private fun parseXReading(lines: List<String>, shift: TransactionShift, day: TransactionDay, terminal: Terminal, user: UserAccess): List<String> {
         val parsedLines: MutableList<String> = mutableListOf()
 
-        val terminal = terminalService.getTerminal(shift.terminal!!.id!!)
         val cashier = userAccessService.getUserAccess(shift.cashier!!.id!!)
 
         for (line in lines) {
@@ -507,7 +502,7 @@ class PosReportService @Autowired constructor(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))
-                    parsedLine.replace("%%TERMINAL_NAME%%", terminal!!.code!!)
+                    parsedLine.replace("%%TERMINAL_NAME%%", terminal.code!!)
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%CASHIER_NAME%%"))
@@ -662,11 +657,10 @@ class PosReportService @Autowired constructor(
         }
 
         // parse common templates before returning
-        return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
+        return parseCommon(parsedLines, terminal)
     }
 
-    fun printZReading(terminal: Terminal?, user: UserAccess) {
-        if (terminal == null) return
+    fun printZReading(terminal: Terminal, user: UserAccess) {
 
         // process if not DayClose
         if (terminal.status == TerminalStatus.DayClose) {
@@ -683,7 +677,7 @@ class PosReportService @Autowired constructor(
                 val file = File(templateFolder, filename)
                 val lines = file.readLines()
 
-                val parsedLines: List<String> = parseZReading(lines, terminal, day, user)
+                val parsedLines: List<String> = parseZReading(lines, day, terminal, user)
                 if (parsedLines.isNotEmpty()) {
                     printerService.printReport(parsedLines)
 
@@ -700,7 +694,7 @@ class PosReportService @Autowired constructor(
         }
     }
 
-    private fun parseZReading(lines: List<String>, terminal: Terminal, day: TransactionDay, user: UserAccess): List<String> {
+    private fun parseZReading(lines: List<String>, day: TransactionDay, terminal: Terminal, user: UserAccess): List<String> {
         val parsedLines: MutableList<String> = mutableListOf()
 
         for (line in lines) {
@@ -715,11 +709,27 @@ class PosReportService @Autowired constructor(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))
-                    parsedLine.replace("%%TERMINAL_NAME%%", terminal!!.code!!)
+                    parsedLine.replace("%%TERMINAL_NAME%%", terminal.code!!)
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TRANSACTION_DATE%%"))
-                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day!!.openedAt))
+                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day.openedAt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%START_SALES_DATE%%"))
+                    parsedLine.replace("%%START_SALES_DATE%%", utilityService.formatDate(day.openedAt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%START_SALES_TIME%%"))
+                    parsedLine.replace("%%START_SALES_TIME%%", utilityService.formatTime(day.openedAt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%END_SALES_DATE%%"))
+                    parsedLine.replace("%%END_SALES_DATE%%", utilityService.formatDate(day.closedAt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%END_SALES_TIME%%"))
+                    parsedLine.replace("%%END_SALES_TIME%%", utilityService.formatTime(day.closedAt))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%BEG_TRANS_NO%%"))
@@ -736,6 +746,14 @@ class PosReportService @Autowired constructor(
             parsedLine =
                 if (parsedLine.contains("%%END_OR_NO%%"))
                     parsedLine.replace("%%END_OR_NO%%", utilityService.formatNumber(day.endOrNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%GRAND_SALES_BEG%%"))
+                    parsedLine.replace("%%GRAND_SALES_BEG%%", utilityService.formatCurrency(day.begGrandSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%GRAND_SALES_END%%"))
+                    parsedLine.replace("%%GRAND_SALES_END%%", utilityService.formatCurrency(day.endGrandSales))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%GROSS_SALES%%"))
@@ -858,6 +876,10 @@ class PosReportService @Autowired constructor(
                     parsedLine.replace("%%NET_SALES%%", utilityService.formatCurrency(day.netSales))
                 else parsedLine
             parsedLine =
+                if (parsedLine.contains("%%Z_COUNTER%%"))
+                    parsedLine.replace("%%Z_COUNTER%%", utilityService.formatNumber(day.zcounter, 5))
+                else parsedLine
+            parsedLine =
                 if (parsedLine.contains("%%PREPARED_BY%%"))
                     parsedLine.replace("%%PREPARED_BY%%", user.username ?: "")
                 else parsedLine
@@ -866,6 +888,227 @@ class PosReportService @Autowired constructor(
         }
 
         // parse common templates before returning
-        return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
+        return parseCommon(parsedLines, terminal)
+    }
+
+    fun printSalesSummary(terminal: Terminal, user: UserAccess) {
+
+        // process if not DayClose
+        if (terminal.status != TerminalStatus.DayClose) {
+            var shift: TransactionShift? = null
+            if (terminal.transactionShift != null) {
+                shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+            } else {
+                shift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
+            }
+            if (shift != null) {
+                val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
+                if (day != null) {
+                    val filename = "sales_summary.txt"
+                    val templateFolder = getTemplateFolder()
+                    val (includeStart, includeEnd) = getIncludeLines(filename)
+                    val file = File(templateFolder, filename)
+                    val lines = file.readLines()
+
+                    val parsedLines: List<String> = parseSalesSummary(lines, shift, day, terminal, user)
+                    if (parsedLines.isNotEmpty()) {
+                        printerService.printReport(parsedLines)
+
+                        eJournalService.saveReport(
+                            terminal = terminal,
+                            lines = parsedLines,
+                            filename = "x_reading_${utilityService.formatDate(day!!.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
+                            includeStart = includeStart,
+                            includeEnd = includeEnd
+                        )
+
+                    }
+                }
+            }
+        }
+    }
+
+    private fun parseSalesSummary(lines: List<String>, shift: TransactionShift, day: TransactionDay, terminal: Terminal, user: UserAccess): List<String> {
+        val parsedLines: MutableList<String> = mutableListOf()
+
+        val cashier = userAccessService.getUserAccess(shift.cashier!!.id!!)
+
+        for (line in lines) {
+            var parsedLine = line
+            parsedLine =
+                if (parsedLine.contains("%%PRINT_DATE%%"))
+                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(LocalDateTime.now()))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PRINT_TIME%%"))
+                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(LocalDateTime.now()))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TERMINAL_NAME%%"))
+                    parsedLine.replace("%%TERMINAL_NAME%%", terminal.code!!)
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%CASHIER_NAME%%"))
+                    parsedLine.replace("%%CASHIER_NAME%%", cashier!!.username!!)
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TRANSACTION_DATE%%"))
+                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day!!.openedAt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%BEG_TRANS_NO%%"))
+                    parsedLine.replace("%%BEG_TRANS_NO%%", utilityService.formatNumber(shift.begTransNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%END_TRANS_NO%%"))
+                    parsedLine.replace("%%END_TRANS_NO%%", utilityService.formatNumber(shift.endTransNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%BEG_OR_NO%%"))
+                    parsedLine.replace("%%BEG_OR_NO%%", utilityService.formatNumber(shift.begOrNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%END_OR_NO%%"))
+                    parsedLine.replace("%%END_OR_NO%%", utilityService.formatNumber(shift.endOrNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%GROSS_SALES%%"))
+                    parsedLine.replace("%%GROSS_SALES%%", utilityService.formatCurrency(shift.grossSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%GROSS_SALES_CNT%%"))
+                    parsedLine.replace("%%GROSS_SALES_CNT%%", utilityService.formatNumber(shift.grossSalesCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_SALES%%"))
+                    parsedLine.replace("%%VAT_SALES%%", utilityService.formatCurrency(shift.vatSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_SALES_CNT%%"))
+                    parsedLine.replace("%%VAT_SALES_CNT%%", utilityService.formatNumber(shift.vatSalesCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_GROSS%%"))
+                    parsedLine.replace("%%VAT_GROSS%%", utilityService.formatCurrency(shift.vat))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_GROSS_CNT%%"))
+                    parsedLine.replace("%%VAT_GROSS_CNT%%", utilityService.formatNumber(shift.vatCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_EXEMPT%%"))
+                    parsedLine.replace("%%VAT_EXEMPT%%", utilityService.formatCurrency(shift.vatExempt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_EXEMPT_CNT%%"))
+                    parsedLine.replace("%%VAT_EXEMPT_CNT%%", utilityService.formatNumber(shift.vatExemptCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_SENIOR%%"))
+                    parsedLine.replace("%%DEDUCT_SENIOR%%", utilityService.formatCurrency(shift.deductSenior))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_SENIOR_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_SENIOR_CNT%%", utilityService.formatNumber(shift.deductSeniorCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_PWD%%"))
+                    parsedLine.replace("%%DEDUCT_PWD%%", utilityService.formatCurrency(shift.deductPwd))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_PWD_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_PWD_CNT%%", utilityService.formatNumber(shift.deductPwdCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_OTHERS%%"))
+                    parsedLine.replace("%%DEDUCT_OTHERS%%", utilityService.formatCurrency(shift.deductOthers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_OTHERS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_PWD_CNT%%", utilityService.formatNumber(shift.deductOthersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_RETURNS%%"))
+                    parsedLine.replace("%%DEDUCT_RETURNS%%", utilityService.formatCurrency(shift.deductReturns))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_RETURNS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_RETURNS_CNT%%", utilityService.formatNumber(shift.deductReturnsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_VOIDS%%"))
+                    parsedLine.replace("%%DEDUCT_VOIDS%%", utilityService.formatCurrency(shift.deductVoids))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_VOIDS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_VOIDS_CNT%%", utilityService.formatNumber(shift.deductVoidsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DSENIOR%%"))
+                    parsedLine.replace("%%ADJVAT_DSENIOR%%", utilityService.formatCurrency(shift.adjvatDsenior))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DSENIOR_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DSENIOR_CNT%%", utilityService.formatNumber(shift.adjvatDseniorCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DPWD%%"))
+                    parsedLine.replace("%%ADJVAT_DPWD%%", utilityService.formatCurrency(shift.adjvatDpwd))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DPWD_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DPWD_CNT%%", utilityService.formatNumber(shift.adjvatDpwdCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DOTHERS%%"))
+                    parsedLine.replace("%%ADJVAT_DOTHERS%%", utilityService.formatCurrency(shift.adjvatDothers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DOTHERS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DOTHERS_CNT%%", utilityService.formatNumber(shift.adjvatDothersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_RETURNS%%"))
+                    parsedLine.replace("%%ADJVAT_RETURNS%%", utilityService.formatCurrency(shift.adjvatReturns))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_RETURNS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_RETURNS_CNT%%", utilityService.formatNumber(shift.adjvatReturnsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_OTHERS%%"))
+                    parsedLine.replace("%%ADJVAT_OTHERS%%", utilityService.formatCurrency(shift.adjvatOthers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_OTHERS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_OTHERS_CNT%%", utilityService.formatNumber(shift.adjvatOthersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_AMOUNT%%"))
+                    parsedLine.replace("%%VAT_AMOUNT%%", utilityService.formatCurrency(shift.vatPayable))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%NET_SALES%%"))
+                    parsedLine.replace("%%NET_SALES%%", utilityService.formatCurrency(shift.netSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PREPARED_BY%%"))
+                    parsedLine.replace("%%PREPARED_BY%%", user.username ?: "")
+                else parsedLine
+
+            // sales summary specific
+
+            parsedLines.add(parsedLine)
+        }
+
+        // parse common templates before returning
+        return parseCommon(parsedLines, terminal)
+    }
+
+    private fun getSalesSummaryLines(shift: TransactionShift): List<SalesSummaryLineDto> {
+        val result: List<SalesSummaryLineDto> = mutableListOf()
+
+
+        return result
     }
 }
