@@ -1,0 +1,57 @@
+package dev.themobileapps.cp3.core.service
+
+import dev.themobileapps.cp3.core.model.Terminal
+import org.springframework.stereotype.Service
+import java.io.File
+import java.io.FileOutputStream
+import java.time.LocalDateTime
+
+@Service
+class EJournalService(
+    val transactionDayService: TransactionDayService,
+    val systemParameterService: SystemParameterService,
+    val utilityService: UtilityService
+) {
+
+    fun saveReport(terminal: Terminal, lines: List<String>, filename: String, includeStart: Int, includeEnd: Int) {
+        var transactionDate: LocalDateTime? = null
+        val day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+        if (day != null) {
+            transactionDate = day.openedAt
+        }
+        if (transactionDate == null) return
+
+        val ejFilename = "ejournal${utilityService.formatDate(transactionDate, "yyyyMMdd")}.txt"
+
+        try {
+            val reportCopy = File(filename)
+            if (reportCopy.exists()) {
+                reportCopy.delete()
+            }
+            val fos = FileOutputStream(reportCopy)
+            val fosej = FileOutputStream(File(ejFilename))
+            var lineNo = 1
+            for (line in lines) {
+                val saveLine = "$line\n"
+                fos.write(line.toByteArray())
+                if (includeStart > 0 && includeEnd > 0) {
+                    if (lineNo >= includeStart && lineNo <= includeEnd) {
+                        fosej.write(line.toByteArray())
+                    }
+                } else {
+                    fosej.write(line.toByteArray())
+                }
+                lineNo++
+            }
+            fos.close()
+
+            val length = (systemParameterService.getParameterValue("Default Length of Separator")!! ?: "10").toInt()
+            fosej.write("\n${">".repeat(length)}\n".toByteArray())
+            fosej.close()
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+    }
+}

@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.model.DiscountType
 import dev.themobileapps.cp3.core.repository.DiscountTypeRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.dao.EmptyResultDataAccessException
+import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
@@ -24,6 +25,6 @@ class DiscountTypeService @Autowired constructor(
     fun getDiscountType(discountTypeId: Int?): DiscountType? {
         if (discountTypeId == null) return null
 
-        return repository.findById(discountTypeId).orElse(null)
+        return repository.findByIdOrNull(discountTypeId)
     }
 }

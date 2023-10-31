@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.model.ParkerType
 import dev.themobileapps.cp3.core.repository.ParkerTypeRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.dao.EmptyResultDataAccessException
+import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
@@ -24,6 +25,6 @@ class ParkerTypeService @Autowired constructor(
     fun getParkerType(parkerTypeId: Int?): ParkerType? {
         if (parkerTypeId == null) return null
 
-        return repository.findById(parkerTypeId).orElse(null)
+        return repository.findByIdOrNull(parkerTypeId)
     }
 }
