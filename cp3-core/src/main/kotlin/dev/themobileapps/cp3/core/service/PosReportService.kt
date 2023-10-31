@@ -1,10 +1,7 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.enums.TerminalStatus
-import dev.themobileapps.cp3.core.model.RetailTransaction
-import dev.themobileapps.cp3.core.model.Terminal
-import dev.themobileapps.cp3.core.model.TransactionShift
-import dev.themobileapps.cp3.core.model.VoidTransaction
+import dev.themobileapps.cp3.core.model.*
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import java.io.File
@@ -456,7 +453,7 @@ class PosReportService @Autowired constructor(
         return listOf(includeStart, includeEnd)
     }
 
-    fun printXReading(terminal: Terminal?) {
+    fun printXReading(terminal: Terminal?, user: UserAccess) {
         if (terminal == null) return
 
         // process if not DayClose
@@ -468,20 +465,33 @@ class PosReportService @Autowired constructor(
                 shift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
             }
             if (shift != null) {
+                val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
                 val filename = "x_reading.txt"
                 val templateFolder = getTemplateFolder()
                 val (includeStart, includeEnd) = getIncludeLines(filename)
                 val file = File(templateFolder, filename)
                 val lines = file.readLines()
 
+                val parsedLines: List<String> = parseXReading(lines, shift, day, user)
+                if (parsedLines.isNotEmpty()) {
+                    printerService.printReport(parsedLines)
+
+                    eJournalService.saveReport(
+                        terminal = terminal,
+                        lines = parsedLines,
+                        filename = "x_reading_${utilityService.formatDate(day!!.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
+                        includeStart = includeStart,
+                        includeEnd = includeEnd
+                    )
+
+                }
             }
         }
     }
 
-    private fun parseXReading(lines: List<String>, shift: TransactionShift): List<String> {
+    private fun parseXReading(lines: List<String>, shift: TransactionShift, day: TransactionDay?, user: UserAccess): List<String> {
         val parsedLines: MutableList<String> = mutableListOf()
 
-        val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
         val terminal = terminalService.getTerminal(shift.terminal!!.id!!)
         val cashier = userAccessService.getUserAccess(shift.cashier!!.id!!)
 
@@ -535,6 +545,118 @@ class PosReportService @Autowired constructor(
                 if (parsedLine.contains("%%VAT_SALES%%"))
                     parsedLine.replace("%%VAT_SALES%%", utilityService.formatCurrency(shift.vatSales))
                 else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_SALES_CNT%%"))
+                    parsedLine.replace("%%VAT_SALES_CNT%%", utilityService.formatNumber(shift.vatSalesCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_GROSS%%"))
+                    parsedLine.replace("%%VAT_GROSS%%", utilityService.formatCurrency(shift.vat))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_GROSS_CNT%%"))
+                    parsedLine.replace("%%VAT_GROSS_CNT%%", utilityService.formatNumber(shift.vatCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_EXEMPT%%"))
+                    parsedLine.replace("%%VAT_EXEMPT%%", utilityService.formatCurrency(shift.vatExempt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_EXEMPT_CNT%%"))
+                    parsedLine.replace("%%VAT_EXEMPT_CNT%%", utilityService.formatNumber(shift.vatExemptCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_SENIOR%%"))
+                    parsedLine.replace("%%DEDUCT_SENIOR%%", utilityService.formatCurrency(shift.deductSenior))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_SENIOR_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_SENIOR_CNT%%", utilityService.formatNumber(shift.deductSeniorCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_PWD%%"))
+                    parsedLine.replace("%%DEDUCT_PWD%%", utilityService.formatCurrency(shift.deductPwd))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_PWD_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_PWD_CNT%%", utilityService.formatNumber(shift.deductPwdCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_OTHERS%%"))
+                    parsedLine.replace("%%DEDUCT_OTHERS%%", utilityService.formatCurrency(shift.deductOthers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_OTHERS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_PWD_CNT%%", utilityService.formatNumber(shift.deductOthersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_RETURNS%%"))
+                    parsedLine.replace("%%DEDUCT_RETURNS%%", utilityService.formatCurrency(shift.deductReturns))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_RETURNS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_RETURNS_CNT%%", utilityService.formatNumber(shift.deductReturnsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_VOIDS%%"))
+                    parsedLine.replace("%%DEDUCT_VOIDS%%", utilityService.formatCurrency(shift.deductVoids))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_VOIDS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_VOIDS_CNT%%", utilityService.formatNumber(shift.deductVoidsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DSENIOR%%"))
+                    parsedLine.replace("%%ADJVAT_DSENIOR%%", utilityService.formatCurrency(shift.adjvatDsenior))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DSENIOR_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DSENIOR_CNT%%", utilityService.formatNumber(shift.adjvatDseniorCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DPWD%%"))
+                    parsedLine.replace("%%ADJVAT_DPWD%%", utilityService.formatCurrency(shift.adjvatDpwd))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DPWD_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DPWD_CNT%%", utilityService.formatNumber(shift.adjvatDpwdCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DOTHERS%%"))
+                    parsedLine.replace("%%ADJVAT_DOTHERS%%", utilityService.formatCurrency(shift.adjvatDothers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DOTHERS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DOTHERS_CNT%%", utilityService.formatNumber(shift.adjvatDothersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_RETURNS%%"))
+                    parsedLine.replace("%%ADJVAT_RETURNS%%", utilityService.formatCurrency(shift.adjvatReturns))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_RETURNS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_RETURNS_CNT%%", utilityService.formatNumber(shift.adjvatReturnsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_OTHERS%%"))
+                    parsedLine.replace("%%ADJVAT_OTHERS%%", utilityService.formatCurrency(shift.adjvatOthers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_OTHERS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_OTHERS_CNT%%", utilityService.formatNumber(shift.adjvatOthersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_AMOUNT%%"))
+                    parsedLine.replace("%%VAT_AMOUNT%%", utilityService.formatCurrency(shift.vatPayable))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%NET_SALES%%"))
+                    parsedLine.replace("%%NET_SALES%%", utilityService.formatCurrency(shift.netSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PREPARED_BY%%"))
+                    parsedLine.replace("%%PREPARED_BY%%", user.username ?: "")
+                else parsedLine
 
             parsedLines.add(parsedLine)
         }
@@ -543,4 +665,207 @@ class PosReportService @Autowired constructor(
         return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
     }
 
+    fun printZReading(terminal: Terminal?, user: UserAccess) {
+        if (terminal == null) return
+
+        // process if not DayClose
+        if (terminal.status == TerminalStatus.DayClose) {
+            var day: TransactionDay? = null
+            if (terminal.transactionDay != null) {
+                day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+            } else {
+                day = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
+            }
+            if (day != null) {
+                val filename = "z_reading.txt"
+                val templateFolder = getTemplateFolder()
+                val (includeStart, includeEnd) = getIncludeLines(filename)
+                val file = File(templateFolder, filename)
+                val lines = file.readLines()
+
+                val parsedLines: List<String> = parseZReading(lines, terminal, day, user)
+                if (parsedLines.isNotEmpty()) {
+                    printerService.printReport(parsedLines)
+
+                    eJournalService.saveReport(
+                        terminal = terminal,
+                        lines = parsedLines,
+                        filename = "z_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}.txt",
+                        includeStart = includeStart,
+                        includeEnd = includeEnd
+                    )
+
+                }
+            }
+        }
+    }
+
+    private fun parseZReading(lines: List<String>, terminal: Terminal, day: TransactionDay, user: UserAccess): List<String> {
+        val parsedLines: MutableList<String> = mutableListOf()
+
+        for (line in lines) {
+            var parsedLine = line
+            parsedLine =
+                if (parsedLine.contains("%%PRINT_DATE%%"))
+                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(LocalDateTime.now()))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PRINT_TIME%%"))
+                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(LocalDateTime.now()))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TERMINAL_NAME%%"))
+                    parsedLine.replace("%%TERMINAL_NAME%%", terminal!!.code!!)
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TRANSACTION_DATE%%"))
+                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day!!.openedAt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%BEG_TRANS_NO%%"))
+                    parsedLine.replace("%%BEG_TRANS_NO%%", utilityService.formatNumber(day.begTransNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%END_TRANS_NO%%"))
+                    parsedLine.replace("%%END_TRANS_NO%%", utilityService.formatNumber(day.endTransNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%BEG_OR_NO%%"))
+                    parsedLine.replace("%%BEG_OR_NO%%", utilityService.formatNumber(day.begOrNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%END_OR_NO%%"))
+                    parsedLine.replace("%%END_OR_NO%%", utilityService.formatNumber(day.endOrNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%GROSS_SALES%%"))
+                    parsedLine.replace("%%GROSS_SALES%%", utilityService.formatCurrency(day.grossSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%GROSS_SALES_CNT%%"))
+                    parsedLine.replace("%%GROSS_SALES_CNT%%", utilityService.formatNumber(day.grossSalesCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_SALES%%"))
+                    parsedLine.replace("%%VAT_SALES%%", utilityService.formatCurrency(day.vatSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_SALES_CNT%%"))
+                    parsedLine.replace("%%VAT_SALES_CNT%%", utilityService.formatNumber(day.vatSalesCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_GROSS%%"))
+                    parsedLine.replace("%%VAT_GROSS%%", utilityService.formatCurrency(day.vat))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_GROSS_CNT%%"))
+                    parsedLine.replace("%%VAT_GROSS_CNT%%", utilityService.formatNumber(day.vatCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_EXEMPT%%"))
+                    parsedLine.replace("%%VAT_EXEMPT%%", utilityService.formatCurrency(day.vatExempt))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_EXEMPT_CNT%%"))
+                    parsedLine.replace("%%VAT_EXEMPT_CNT%%", utilityService.formatNumber(day.vatExemptCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_SENIOR%%"))
+                    parsedLine.replace("%%DEDUCT_SENIOR%%", utilityService.formatCurrency(day.deductSenior))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_SENIOR_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_SENIOR_CNT%%", utilityService.formatNumber(day.deductSeniorCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_PWD%%"))
+                    parsedLine.replace("%%DEDUCT_PWD%%", utilityService.formatCurrency(day.deductPwd))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_PWD_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_PWD_CNT%%", utilityService.formatNumber(day.deductPwdCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_OTHERS%%"))
+                    parsedLine.replace("%%DEDUCT_OTHERS%%", utilityService.formatCurrency(day.deductOthers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_OTHERS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_PWD_CNT%%", utilityService.formatNumber(day.deductOthersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_RETURNS%%"))
+                    parsedLine.replace("%%DEDUCT_RETURNS%%", utilityService.formatCurrency(day.deductReturns))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_RETURNS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_RETURNS_CNT%%", utilityService.formatNumber(day.deductReturnsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_VOIDS%%"))
+                    parsedLine.replace("%%DEDUCT_VOIDS%%", utilityService.formatCurrency(day.deductVoids))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DEDUCT_VOIDS_CNT%%"))
+                    parsedLine.replace("%%DEDUCT_VOIDS_CNT%%", utilityService.formatNumber(day.deductVoidsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DSENIOR%%"))
+                    parsedLine.replace("%%ADJVAT_DSENIOR%%", utilityService.formatCurrency(day.adjvatDsenior))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DSENIOR_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DSENIOR_CNT%%", utilityService.formatNumber(day.adjvatDseniorCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DPWD%%"))
+                    parsedLine.replace("%%ADJVAT_DPWD%%", utilityService.formatCurrency(day.adjvatDpwd))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DPWD_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DPWD_CNT%%", utilityService.formatNumber(day.adjvatDpwdCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DOTHERS%%"))
+                    parsedLine.replace("%%ADJVAT_DOTHERS%%", utilityService.formatCurrency(day.adjvatDothers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_DOTHERS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_DOTHERS_CNT%%", utilityService.formatNumber(day.adjvatDothersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_RETURNS%%"))
+                    parsedLine.replace("%%ADJVAT_RETURNS%%", utilityService.formatCurrency(day.adjvatReturns))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_RETURNS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_RETURNS_CNT%%", utilityService.formatNumber(day.adjvatReturnsCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_OTHERS%%"))
+                    parsedLine.replace("%%ADJVAT_OTHERS%%", utilityService.formatCurrency(day.adjvatOthers))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%ADJVAT_OTHERS_CNT%%"))
+                    parsedLine.replace("%%ADJVAT_OTHERS_CNT%%", utilityService.formatNumber(day.adjvatOthersCnt, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_AMOUNT%%"))
+                    parsedLine.replace("%%VAT_AMOUNT%%", utilityService.formatCurrency(day.vatPayable))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%NET_SALES%%"))
+                    parsedLine.replace("%%NET_SALES%%", utilityService.formatCurrency(day.netSales))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%PREPARED_BY%%"))
+                    parsedLine.replace("%%PREPARED_BY%%", user.username ?: "")
+                else parsedLine
+
+            parsedLines.add(parsedLine)
+        }
+
+        // parse common templates before returning
+        return if (terminal != null) parseCommon(parsedLines, terminal) else parsedLines
+    }
 }
