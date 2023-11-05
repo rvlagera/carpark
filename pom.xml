@@ -12,5 +12,6 @@
     <modules>
         <module>cp3-core</module>
         <module>cp3-pos</module>
+        <module>cp3-dispenser</module>
     </modules>
 </project>
