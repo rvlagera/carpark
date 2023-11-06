@@ -23,9 +23,6 @@ fun main(args: Array<String>) {
 
     runApplication<Application>(*args)
 
-    SwingUtilities.invokeLater {
-        MainFrame()
-    }
 }
 
 @Component

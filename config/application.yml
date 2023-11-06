@@ -1,0 +1,17 @@
+core:
+  processDelay: 500
+
+dispenser-qr:
+  processDelay: 200
+  serialPortDelay: 200
+  processTimeout: 15_000
+  buttonPushDuration: '200-500'
+  terminal: 'Entry 1'
+  printerPort: ''
+
+  serialPort:
+    comPort: COM1
+    baudRate: 57600
+    dataBits: 8
+    stopBits: 1
+    parity: None
