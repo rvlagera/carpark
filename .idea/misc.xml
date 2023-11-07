@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/cp3-scanner/pom.xml" />
+        <option value="$PROJECT_DIR$/cp3-relay/pom.xml" />
       </list>
     </option>
   </component>

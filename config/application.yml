@@ -29,3 +29,14 @@ scanner:
     dataBits: 8
     stopBits: 1
     parity: None
+
+relay:
+  displayDelay: 5_000
+  requestFolder: './request'
+
+  serialPort:
+    comPort: COM1
+    baudRate: 9600
+    dataBits: 8
+    stopBits: 1
+    parity: None
