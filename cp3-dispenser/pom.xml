@@ -67,6 +67,12 @@
             <artifactId>jssc</artifactId>
             <version>2.9.5</version>
         </dependency>
+
+        <dependency>
+            <groupId>uk.co.caprica</groupId>
+            <artifactId>vlcj</artifactId>
+            <version>4.8.2</version>
+        </dependency>
     </dependencies>
 
     <build>

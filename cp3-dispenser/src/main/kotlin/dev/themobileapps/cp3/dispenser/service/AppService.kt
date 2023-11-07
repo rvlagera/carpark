@@ -14,7 +14,8 @@ import javax.swing.SwingUtilities
 
 @Service
 class AppService(
-    val properties: AppProperties
+    private val properties: AppProperties,
+    private val qrPrintService: QrPrintService
 ) {
 
     lateinit var mainFrame: MainFrame
@@ -24,7 +25,7 @@ class AppService(
 
     fun run() {
         println(properties.toString())
-        println("Starting PushButton...")
+        println("Starting QR Code Dispenser...")
 
         SwingUtilities.invokeLater {
             mainFrame = MainFrame()
@@ -69,6 +70,15 @@ class AppService(
             if (millis in pushButtonDuration) {
                 lastData = currentData
                 println("${LocalDateTime.now()} button pushed...")
+
+                // print QR
+                qrPrintService.process()
+
+                // play announcement
+
+                // snapshot
+
+                // barrier open request
 
                 TimeUnit.MILLISECONDS.sleep(properties.processTimeout.toLong())
 

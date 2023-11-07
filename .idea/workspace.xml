@@ -4,16 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2ca872fd-914c-41c9-869e-bdeb70c003f5" name="Changes" comment="cp3-dispenser added">
-      <change afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/SerialPort.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cp3-dispenser/stop-process.txt" afterDir="false" />
+    <list default="true" id="2ca872fd-914c-41c9-869e-bdeb70c003f5" name="Changes" comment="cp3-dispenser serial port">
+      <change afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/service/QrPrintService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-dispenser/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/Application.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/Application.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/service/AppService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/service/AppService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/view/MainFrame.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/view/MainFrame.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,6 +37,7 @@
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2Xk7wvkCKtsX8jdaunK0sXQbEcG" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -51,7 +52,8 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
     "git-widget-placeholder": "master",
-    "last_opened_file_path": "C:/temp/tutorial/cp3",
+    "jdk.selected.JAVA_MODULE": "corretto-17",
+    "last_opened_file_path": "C:/temp/tutorial/cp3/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -61,13 +63,17 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\temp\tutorial\cp3\cp3-scanner\src\main\kotlin\dev\themobileapps\cp3\scanner\config" />
       <recent name="C:\temp\tutorial\cp3" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\temp\tutorial\cp3" />
     </key>
+    <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
+      <recent name="dev.themobileapps.cp3.scanner.view" />
+    </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.Application Dispenser">
+  <component name="RunManager" selected="Spring Boot.Application Scanner">
     <configuration name="Application Core" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <module name="cp3-core" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.core.Application" />
@@ -89,7 +95,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="Application Scanner" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="cp3-scanner" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <list>
+      <item itemvalue="Spring Boot.Application Scanner" />
       <item itemvalue="Spring Boot.Application Dispenser" />
       <item itemvalue="Spring Boot.Application Core" />
       <item itemvalue="Spring Boot.Application POS" />
@@ -104,7 +118,11 @@
       <option name="presentableId" value="Default" />
       <updated>1699161466610</updated>
       <workItem from="1699161467654" duration="4041000" />
-      <workItem from="1699229429862" duration="9131000" />
+      <workItem from="1699229429862" duration="9356000" />
+      <workItem from="1699239196818" duration="6433000" />
+      <workItem from="1699269842842" duration="668000" />
+      <workItem from="1699318271179" duration="1397000" />
+      <workItem from="1699325733330" duration="1522000" />
     </task>
     <task id="LOCAL-00001" summary="cp3-dispenser added">
       <option name="closed" value="true" />
@@ -114,7 +132,15 @@
       <option name="project" value="LOCAL" />
       <updated>1699161853659</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="cp3-dispenser serial port">
+      <option name="closed" value="true" />
+      <created>1699239155236</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1699239155236</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -133,6 +159,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="cp3-dispenser added" />
-    <option name="LAST_COMMIT_MESSAGE" value="cp3-dispenser added" />
+    <MESSAGE value="cp3-dispenser serial port" />
+    <option name="LAST_COMMIT_MESSAGE" value="cp3-dispenser serial port" />
   </component>
 </project>

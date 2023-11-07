@@ -11,7 +11,21 @@ dispenser-qr:
 
   serialPort:
     comPort: COM1
-    baudRate: 57600
+    baudRate: 9600
+    dataBits: 8
+    stopBits: 1
+    parity: None
+
+scanner:
+  processDelay: 200
+  serialPortDelay: 200
+  processTimeout: 15_000
+  terminal: 'Exit 1'
+  printerPort: ''
+
+  serialPort:
+    comPort: COM2
+    baudRate: 9600
     dataBits: 8
     stopBits: 1
     parity: None

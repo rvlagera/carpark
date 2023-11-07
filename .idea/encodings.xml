@@ -4,5 +4,6 @@
     <file url="file://$PROJECT_DIR$/cp3-core/src/main/kotlin" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cp3-dispenser/src/main/kotlin" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cp3-pos/src/main/kotlin" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cp3-scanner/src/main/kotlin" charset="UTF-8" />
   </component>
 </project>
