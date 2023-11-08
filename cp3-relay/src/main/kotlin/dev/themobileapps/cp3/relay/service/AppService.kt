@@ -5,11 +5,21 @@ import org.springframework.stereotype.Service
 
 @Service
 class AppService(
-    val properties: AppProperties
+    val properties: AppProperties,
+    val serialPortService: SerialPortService
 ) {
 
     fun run() {
         println(properties.toString())
         println("Starting Barrier Relay...")
+        setup()
+    }
+
+    fun setup() {
+        println("Available COM Ports:")
+        serialPortService.listPorts()
+        println()
+        serialPortService.setup()
+        println()
     }
 }

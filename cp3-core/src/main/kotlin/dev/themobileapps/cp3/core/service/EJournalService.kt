@@ -45,7 +45,7 @@ class EJournalService(
             }
             fos.close()
 
-            val length = (systemParameterService.getParameterValue("Default Length of Separator")!! ?: "10").toInt()
+            val length = (systemParameterService.getParameterValue("Default Length of Report Separator") ?: "10").toInt()
             fosej.write("\n${">".repeat(length)}\n".toByteArray())
             fosej.close()
 

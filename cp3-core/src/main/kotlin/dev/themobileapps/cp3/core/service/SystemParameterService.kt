@@ -1,6 +1,5 @@
 package dev.themobileapps.cp3.core.service
 
-import dev.themobileapps.cp3.core.model.UserAccess
 import dev.themobileapps.cp3.core.repository.SystemParameterRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.dao.EmptyResultDataAccessException
@@ -15,12 +14,12 @@ class SystemParameterService @Autowired constructor(
         return getParameterValue(key, null)
     }
 
-    fun getParameterValue(key: String, user: UserAccess?): String? {
+    fun getParameterValue(key: String, applyTo: String?): String? {
         var result: String? = null
 
-        if (user != null) {
+        if (applyTo != null) {
             var systemParameter = try {
-                repository.findFirstByKeyAndAppliesTo(key, user.username!!)
+                repository.findFirstByKeyAndAppliesTo(key, applyTo)
             } catch (e: EmptyResultDataAccessException) {
                 null
             }

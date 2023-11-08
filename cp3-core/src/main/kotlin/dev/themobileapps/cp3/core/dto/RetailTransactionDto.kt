@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.core.dto
 
+import dev.themobileapps.cp3.core.model.RetailSnapshot
 import java.math.BigDecimal
 import java.time.LocalDateTime
 
@@ -9,6 +10,7 @@ data class RetailTransactionDto(
     var cardUid: String? = null,
     var timeOfEntry: LocalDateTime? = null,
     var timeOfExit: LocalDateTime? = null,
+    var timeOfPayment: LocalDateTime? = null,
     var parkingDuration: Int? = null,
     var plateNo: String? = null,
     var parkerType: String? = null,
@@ -31,5 +33,7 @@ data class RetailTransactionDto(
     var vatSales: BigDecimal? = null,
     var vat: BigDecimal? = null,
     var vatExempt: BigDecimal? = null,
-    var zeroRated: BigDecimal? = null
+    var zeroRated: BigDecimal? = null,
+    var previousTransactionId: Int? = null,
+    var retailSnapshotId: Int? = null
 )

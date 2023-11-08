@@ -1,5 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/car_park3
+    hikari:
+      maximum-pool-size: 2
+
 core:
   processDelay: 500
+
+pos:
+  processDelay: 500
+  terminal: 'Entry 1'
 
 dispenser-qr:
   processDelay: 200

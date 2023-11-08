@@ -1,6 +1,7 @@
 package dev.themobileapps.cp3.core.model
 
 import dev.themobileapps.cp3.core.enums.TerminalStatus
+import dev.themobileapps.cp3.core.enums.TerminalType
 import jakarta.persistence.*
 import java.time.LocalDateTime
 
@@ -16,6 +17,13 @@ class Terminal : IdentifiableWithNotesTagsUserLog() {
 
     @Column(nullable = false)
     var description: String? = null
+
+    @Column(name = "terminal_type", nullable = false)
+    @Enumerated(EnumType.STRING)
+    var terminalType: TerminalType? = null
+
+    @Column(name = "pos_operation", nullable = false)
+    var posOperation: Boolean? = null
 
     var location: String? = null
 

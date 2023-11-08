@@ -4,13 +4,35 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2ca872fd-914c-41c9-869e-bdeb70c003f5" name="Changes" comment="cp3-scanner initial">
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/dto/SnapshotRequestDto.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/enums/TerminalType.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/RetailSnapshot.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailSnapshotRepository.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/SnapshotService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/RetailSnapshotService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/SerialPortService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/utility/AppUtility.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/utility/Autonix.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jpa-buddy.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jpa-buddy.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/uiDesigner.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/dto/RetailTransactionDto.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/dto/RetailTransactionDto.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/RetailTransaction.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/RetailTransaction.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/Terminal.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/Terminal.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/EJournalService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/EJournalService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/RetailTransactionService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/RetailTransactionService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SystemParameterService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SystemParameterService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/config/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/UtilityService.kt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +42,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Kotlin Enum" />
         <option value="Kotlin Class" />
       </list>
     </option>
@@ -27,30 +50,26 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="JpbToolWindowState">
+    <option name="isToolWindowVisible" value="false" />
+  </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
-  <component name="ProjectId" id="2Xk7wvkCKtsX8jdaunK0sXQbEcG" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectId" id="2XqOr17JXwRRzaWxxt11SVdxY8i" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;corretto-17&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/temp/tutorial/cp3/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -59,125 +78,61 @@
   }
 }</component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\temp\tutorial\cp3\cp3-scanner\src\main\kotlin\dev\themobileapps\cp3\scanner\config" />
-      <recent name="C:\temp\tutorial\cp3" />
-    </key>
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\temp\tutorial\cp3" />
-    </key>
-    <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
-      <recent name="dev.themobileapps.cp3.relay.config" />
-      <recent name="dev.themobileapps.cp3.scanner.view" />
+    <key name="MoveKotlinTopLevelDeclarationsDialog.RECENTS_KEY">
+      <recent name="dev.themobileapps.cp3.relay.utility" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.Application Relay">
-    <configuration name="Application Core" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
-      <module name="cp3-core" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.core.Application" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Application Dispenser" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+  <component name="RunManager" selected="Spring Boot.Application">
+    <configuration name="Application (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-dispenser" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.dispenser.Application" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Application POS" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <configuration name="Application (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-pos" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.ApplicationKt" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.Application" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Application Relay" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <configuration name="Application (3)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-relay" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.relay.Application" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Application Scanner" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <configuration name="Application (4)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-scanner" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.ApplicationKt" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.Application" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <list>
-      <item itemvalue="Spring Boot.Application Relay" />
-      <item itemvalue="Spring Boot.Application Scanner" />
-      <item itemvalue="Spring Boot.Application Dispenser" />
-      <item itemvalue="Spring Boot.Application Core" />
-      <item itemvalue="Spring Boot.Application POS" />
-    </list>
+    <configuration name="Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-core" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.core.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="2ca872fd-914c-41c9-869e-bdeb70c003f5" name="Changes" comment="" />
-      <created>1699161466610</created>
+      <changelist id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="" />
+      <created>1699353338556</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1699161466610</updated>
-      <workItem from="1699161467654" duration="4041000" />
-      <workItem from="1699229429862" duration="9356000" />
-      <workItem from="1699239196818" duration="6433000" />
-      <workItem from="1699269842842" duration="668000" />
-      <workItem from="1699318271179" duration="1397000" />
-      <workItem from="1699325733330" duration="2913000" />
-      <workItem from="1699349671935" duration="993000" />
-      <workItem from="1699350718514" duration="1926000" />
-      <workItem from="1699352656882" duration="76000" />
+      <updated>1699353338556</updated>
+      <workItem from="1699353339623" duration="7166000" />
+      <workItem from="1699403748511" duration="11673000" />
     </task>
-    <task id="LOCAL-00001" summary="cp3-dispenser added">
-      <option name="closed" value="true" />
-      <created>1699161853659</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1699161853659</updated>
-    </task>
-    <task id="LOCAL-00002" summary="cp3-dispenser serial port">
-      <option name="closed" value="true" />
-      <created>1699239155236</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1699239155236</updated>
-    </task>
-    <task id="LOCAL-00003" summary="cp3-scanner initial">
-      <option name="closed" value="true" />
-      <created>1699327324552</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1699327324552</updated>
-    </task>
-    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="cp3-dispenser added" />
-    <MESSAGE value="cp3-dispenser serial port" />
-    <MESSAGE value="cp3-scanner initial" />
-    <option name="LAST_COMMIT_MESSAGE" value="cp3-scanner initial" />
   </component>
 </project>

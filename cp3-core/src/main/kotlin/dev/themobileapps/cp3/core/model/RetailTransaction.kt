@@ -5,7 +5,6 @@ import jakarta.persistence.*
 import java.math.BigDecimal
 import java.time.LocalDateTime
 
-
 @Entity
 @Table(name = "retail_transaction")
 class RetailTransaction {
@@ -29,6 +28,9 @@ class RetailTransaction {
 
     @Column(name = "time_of_exit")
     var timeOfExit: LocalDateTime? = null
+
+    @Column(name = "time_of_payment")
+    var timeOfPayment: LocalDateTime? = null
 
     @Column(name = "parking_duration", nullable = false)
     var parkingDuration: Int? = null
@@ -80,10 +82,10 @@ class RetailTransaction {
     @Column(name = "trans_no", nullable = false)
     var transNo: Int? = null
 
-    @Column(name = "or_date", nullable = false)
+    @Column(name = "or_date")
     var orDate: LocalDateTime? = null
 
-    @Column(name = "or_no", nullable = false)
+    @Column(name = "or_no")
     var orNo: Int? = null
 
     @Column(name = "reprint_no", nullable = false)
@@ -113,4 +115,11 @@ class RetailTransaction {
     @JoinColumn(name = "transaction_shift_id")
     var transactionShift: TransactionShift? = null
 
+    @OneToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "previous_transaction_id")
+    var previousTransaction: RetailTransaction? = null
+
+    @OneToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "snapshot_id")
+    var snapshot: RetailSnapshot? = null
 }

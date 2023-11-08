@@ -63,9 +63,8 @@ class PosReportService @Autowired constructor(
         if (parsedLines.isNotEmpty()) {
             printerService.printReport(parsedLines)
 
-            val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
             eJournalService.saveReport(
-                terminal = terminal!!,
+                terminal = terminal,
                 lines = parsedLines,
                 filename = "void_receipt_${transaction.voidNo}.txt",
                 includeStart = includeStart,
@@ -369,7 +368,7 @@ class PosReportService @Autowired constructor(
     private fun getNameAddress(notes: String?, field: String): String {
         var result = ""
 
-        val length = (systemParameterService.getParameterValue("Default Length of $field")!! ?: "10").toInt()
+        val length = (systemParameterService.getParameterValue("Default Length of $field") ?: "10").toInt()
         val pattern = when (field) {
             "Name" -> """\[1:(.*?)\]"""
             "Address" -> """\[2:(.*?)\]"""
@@ -384,7 +383,6 @@ class PosReportService @Autowired constructor(
         return result.ifBlank { "_".repeat(length) }
     }
 
-
     private fun formatDuration(duration: Int?): String {
         if (duration == null) return ""
 
@@ -396,8 +394,7 @@ class PosReportService @Autowired constructor(
 
     private fun getTemplateFolder(): String {
         var result = ""
-        val key = "Template Folder"
-        val value = systemParameterService.getParameterValue(key)
+        val value = systemParameterService.getParameterValue("Template Folder")
         if (value != null) {
             result = value
         }
@@ -474,7 +471,7 @@ class PosReportService @Autowired constructor(
                         eJournalService.saveReport(
                             terminal = terminal,
                             lines = parsedLines,
-                            filename = "x_reading_${utilityService.formatDate(day!!.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
+                            filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
                             includeStart = includeStart,
                             includeEnd = includeEnd
                         )
@@ -510,7 +507,7 @@ class PosReportService @Autowired constructor(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TRANSACTION_DATE%%"))
-                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day!!.openedAt))
+                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day.openedAt))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%BEG_TRANS_NO%%"))
@@ -917,7 +914,7 @@ class PosReportService @Autowired constructor(
                         eJournalService.saveReport(
                             terminal = terminal,
                             lines = parsedLines,
-                            filename = "x_reading_${utilityService.formatDate(day!!.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
+                            filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
                             includeStart = includeStart,
                             includeEnd = includeEnd
                         )
@@ -953,7 +950,7 @@ class PosReportService @Autowired constructor(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TRANSACTION_DATE%%"))
-                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day!!.openedAt))
+                    parsedLine.replace("%%TRANSACTION_DATE%%", utilityService.formatDate(day.openedAt))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%BEG_TRANS_NO%%"))
