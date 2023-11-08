@@ -30,7 +30,7 @@ import javax.persistence.*
         "vendorAddress1, vendorAddress2; vendorTin; " +
         "notes, tags; createdBy, dateCreated; updatedBy, dateUpdated; "
 )
-@Tab(properties = "code, active, description, location, terminalType, pos, status",
+@Tab(properties = "code, active, description, location, terminalType, posOperation, status",
     defaultOrder = "\${code}")
 class Terminal : IdentifiableWithNotesTagsUserLog() {
 
