@@ -20,7 +20,7 @@ class HolidayRateSubsequent : Identifiable() {
 
     @Column(name = "starts_at", nullable = false)
     @DefaultValueCalculator(value = IntegerCalculator::class,
-        properties = arrayOf(PropertyValue(name = "value", value = "1")))
+        properties = [PropertyValue(name = "value", value = "1")])
     var startsAt: Int? = null
 
     @Column(nullable = false)
@@ -30,7 +30,7 @@ class HolidayRateSubsequent : Identifiable() {
 
     @Column(nullable = false)
     @DefaultValueCalculator(value = IntegerCalculator::class,
-        properties = arrayOf(PropertyValue(name = "value", value = "60")))
+        properties = [PropertyValue(name = "value", value = "60")])
     var interval: Int? = null
 
     @Column(name = "ends_at", nullable = false)
@@ -39,7 +39,7 @@ class HolidayRateSubsequent : Identifiable() {
 
     @Column(name = "rate_code", length = 2, nullable = false)
     @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "string", value = "")))
+        properties = [PropertyValue(name = "string", value = "")])
     @OnChange(OnChangeRateCodeToUpperCase::class)
     var rateCode: String? = null
 

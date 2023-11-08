@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.model
 
+import dev.themobileapps.cp3.calculator.DefaultFieldValueCalculator
 import dev.themobileapps.cp3.enums.UserType
 import org.openxava.annotations.*
 import org.openxava.calculators.TrueCalculator
@@ -30,6 +31,8 @@ class UserAccess : IdentifiableWithNotesTagsUserLog() {
 
     @Column(name = "user_type", nullable = false)
     @Enumerated(EnumType.STRING)
+    @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
+        properties = [PropertyValue(name = "fieldName", value = "UserAccess.userType")])
     @Required
     var userType: UserType? = null
 

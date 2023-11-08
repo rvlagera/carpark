@@ -20,7 +20,7 @@ class SystemParameter : IdentifiableWithNotesTagsUserLog() {
 
     @Column(name = "applies_to", length = 50, nullable = false)
     @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "string", value = "*")))
+        properties = [PropertyValue(name = "string", value = "*")])
     @Required
     var appliesTo: String? = null
 

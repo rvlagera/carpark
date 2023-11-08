@@ -39,7 +39,7 @@ class AddonRate : IdentifiableWithNotesTagsUserLog() {
     @Column(name = "start_day", nullable = false)
     @Enumerated(EnumType.STRING)
     @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
-        properties = arrayOf(PropertyValue(name = "fieldName", value = "Rate.startDay")))
+        properties = [PropertyValue(name = "fieldName", value = "Rate.startDay")])
     @Required
     var startDay: DayOfWeek? = null
 
@@ -47,14 +47,14 @@ class AddonRate : IdentifiableWithNotesTagsUserLog() {
     @Required
     @Stereotype("TIME")
     @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "string", value = "00:00")))
+        properties = [PropertyValue(name = "string", value = "00:00")])
     var startTime: String? = null
 
     @Column(name = "end_day", nullable = false)
     @Required
     @Enumerated(EnumType.STRING)
     @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
-        properties = arrayOf(PropertyValue(name = "fieldName", value = "Rate.endDay")))
+        properties = [PropertyValue(name = "fieldName", value = "Rate.endDay")])
     @OnChange(OnChangeEndDayAction::class)
     var endDay: DayOfWeek? = null
 
@@ -62,7 +62,7 @@ class AddonRate : IdentifiableWithNotesTagsUserLog() {
     @Required
     @Stereotype("TIME")
     @DefaultValueCalculator(value = StringCalculator::class,
-        properties = arrayOf(PropertyValue(name = "string", value = "23:59")))
+        properties = [PropertyValue(name = "string", value = "23:59")])
     @OnChange(OnChangeEndTimeAction::class)
     var endTime: String? = null
 

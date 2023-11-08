@@ -13,13 +13,15 @@ import javax.persistence.*
 @Entity
 @Table(name = "retail_transaction")
 @View(name = "Standard", members = "#id; payUponEntry, cardUid; " +
-        "timeOfEntry, timeOfExit; parkingDuration, plateNo; parkerType, notes; " +
-        "status; gracePeriod, complimentary; lostCard; " +
+        "timeOfEntry, timeOfExit; timeOfPayment; parkingDuration, plateNo; " +
+        "parkerType, notes; status; gracePeriod, complimentary; lostCard; " +
         "discountType; discountName, discountNo; subtotal; vatDiscount, discount; " +
         "totalAmount; transNo, reprintNo; orDate, orNo; vatSales, vat; " +
-        "vatExempt, zeroRated; cashier; transactionDay, transactionShift;"
+        "vatExempt, zeroRated; cashier; transactionDay, transactionShift; " +
+        "previousTransaction; " +
+        "snapshot { snapshot; } "
 )
-@Tab(properties = "id; payUponEntry, cardUid; timeOfEntry, timeOfExit, plateNo, " +
+@Tab(properties = "id, payUponEntry, cardUid, timeOfEntry, timeOfExit, plateNo, " +
         "parkerType.code, notes, status, totalAmount, transNo, orDate, orNo",
     defaultOrder = "\${id} desc")
 class RetailTransaction {
@@ -45,6 +47,9 @@ class RetailTransaction {
 
     @Column(name = "time_of_exit")
     var timeOfExit: Date? = null
+
+    @Column(name = "time_of_payment")
+    var timeOfPayment: Date? = null
 
     @Column(name = "parking_duration", nullable = false)
     var parkingDuration: Int? = null
@@ -102,11 +107,11 @@ class RetailTransaction {
     @Column(name = "trans_no", nullable = false)
     var transNo: Int? = null
 
-    @Column(name = "or_date", nullable = false)
+    @Column(name = "or_date")
     @Stereotype("DATETIME")
     var orDate: Date? = null
 
-    @Column(name = "or_no", nullable = false)
+    @Column(name = "or_no")
     var orNo: Int? = null
 
     @Column(name = "reprint_no", nullable = false)
@@ -135,12 +140,20 @@ class RetailTransaction {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "transaction_day_id")
-    @DescriptionsList(descriptionProperties = "openedAt, closedAt")
+    @DescriptionsList(descriptionProperties = "openedBy.username, openedAt, closedAt")
     var transactionDay: TransactionDay? = null
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "transaction_shift_id")
-    @DescriptionsList(descriptionProperties = "openedAt, closedAt")
+    @DescriptionsList(descriptionProperties = "cashier.username, openedAt, closedAt")
     var transactionShift: TransactionShift? = null
 
+    @OneToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "previous_transaction_id")
+    @DescriptionsList(descriptionProperties = "timeOfEntry, timeOfPayment")
+    var previousTransaction: RetailTransaction? = null
+
+    @OneToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "snapshot_id")
+    var snapshot: RetailSnapshot? = null
 }
