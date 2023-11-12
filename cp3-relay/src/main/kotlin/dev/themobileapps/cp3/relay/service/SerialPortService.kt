@@ -16,6 +16,7 @@ class SerialPortService(
         println("----- Serial Port -----")
         println(properties.serialPort.toString())
 
+        port = SerialPort(properties.serialPort.comPort)
         port.openPort()
         port.setParams(
             properties.serialPort.baudRate,

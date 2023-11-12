@@ -13,17 +13,17 @@ import java.awt.Font
 import javax.swing.UIManager
 
 @SpringBootApplication()
-@ComponentScan(basePackages = arrayOf("dev.themobileapps.cp3"))
+@ComponentScan(basePackages = ["dev.themobileapps.cp3"])
 @EnableJpaRepositories("dev.themobileapps.cp3.core.repository")
 @EntityScan("dev.themobileapps.cp3.core.model")
-class Application
+class PosApplication
 
 fun main(args: Array<String>) {
     FlatRobotoFont.install()
     UIManager.put("defaultFont", Font(FlatRobotoFont.FAMILY, Font.PLAIN, 13))
     FlatMacDarkLaf.setup()
 
-    val context = runApplication<Application>(*args)
+    val context = runApplication<PosApplication>(*args)
     val loginFrame = context.getBean("loginFrame") as LoginFrame
     EventQueue.invokeLater {
         loginFrame.setVisible()

@@ -8,10 +8,13 @@ import org.springframework.context.annotation.Configuration
 class AppProperties {
     var displayDelay: Int = 0
     lateinit var requestFolder: String
+    var serialWriteDelay: Int = 0
+    var fileDeleteDelay: Int = 0
     lateinit var serialPort: SerialPort
 
     override fun toString(): String {
-        return "AppProperties(displayDelay=$displayDelay, requestFolder='$requestFolder', serialPort=$serialPort)"
+        return "AppProperties(displayDelay=$displayDelay, requestFolder='$requestFolder', serialWriteDelay=$serialWriteDelay, fileDeleteDelay=$fileDeleteDelay, serialPort=$serialPort)"
     }
+
 
 }

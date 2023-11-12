@@ -42,6 +42,8 @@ scanner:
 
 relay:
   displayDelay: 5_000
+  serialWriteDelay: 200
+  fileDeleteDelay: 1_000
   requestFolder: './request'
 
   serialPort:

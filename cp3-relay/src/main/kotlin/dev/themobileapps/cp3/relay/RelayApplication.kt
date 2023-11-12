@@ -7,10 +7,10 @@ import org.springframework.boot.runApplication
 import org.springframework.stereotype.Component
 
 @SpringBootApplication
-class Application
+class RelayApplication
 
 fun main(args: Array<String>) {
-    runApplication<Application>(*args)
+    runApplication<RelayApplication>(*args)
 }
 
 @Component

@@ -6,8 +6,4 @@ data class SerialPort(
     val dataBits: Int,
     val stopBits: Int,
     val parity: String
-) {
-    override fun toString(): String {
-        return "comPort: $comPort, baudRate: $baudRate, dataBits: $dataBits, stopBits: $stopBits, parity: $parity"
-    }
-}
+)

@@ -52,7 +52,7 @@ class SnapshotService {
 
     }
 
-    fun getCommand(curlCmd: String, snapshotFolder: String, requestId: Int, type: String, address: String, username: String, password: String): List<String> {
+    private fun getCommand(curlCmd: String, snapshotFolder: String, requestId: Int, type: String, address: String, username: String, password: String): List<String> {
         val cmd = mutableListOf<String>()
 
         if (type == "Samsung") {
@@ -78,7 +78,7 @@ class SnapshotService {
         return cmd
     }
 
-    fun issueCommand(cmd: List<String>): Boolean {
+    private fun issueCommand(cmd: List<String>): Boolean {
         var result = false
 
         val exitCode = ProcessBuilder(cmd)

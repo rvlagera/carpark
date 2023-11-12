@@ -1,28 +1,24 @@
-package dev.themobileapps.cp3.dispenser
+package dev.themobileapps.cp3.scanner
 
 import com.formdev.flatlaf.fonts.roboto.FlatRobotoFont
 import com.formdev.flatlaf.themes.FlatMacDarkLaf
-import dev.themobileapps.cp3.dispenser.service.AppService
-import dev.themobileapps.cp3.dispenser.view.MainFrame
-import org.springframework.beans.factory.annotation.Autowired
+import dev.themobileapps.cp3.scanner.service.AppService
 import org.springframework.boot.CommandLineRunner
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 import org.springframework.stereotype.Component
 import java.awt.Font
-import javax.swing.SwingUtilities
 import javax.swing.UIManager
 
 @SpringBootApplication
-class Application
+class ScannerApplication
 
 fun main(args: Array<String>) {
     FlatRobotoFont.install()
     UIManager.put("defaultFont", Font(FlatRobotoFont.FAMILY, Font.PLAIN, 13))
     FlatMacDarkLaf.setup()
 
-    runApplication<Application>(*args)
-
+    runApplication<ScannerApplication>(*args)
 }
 
 @Component
