@@ -74,6 +74,7 @@ class DispenserController(
                 qrPrintService.process()
 
                 // play announcement
+                mainWindow.playAudio()
 
                 // snapshot
 
@@ -95,6 +96,7 @@ class DispenserController(
     private suspend fun waitAndRead() {
         delay(properties.serialPortDelay.toLong() * 4)
         dataReceived = port.readString() ?: ""
+        println(dataReceived)
     }
 
 }

@@ -12,14 +12,16 @@ class AppProperties {
     lateinit var pushedTimeRange: String
     lateinit var terminal: String
     lateinit var printerPort: String
+    lateinit var mainVideo: String
+    lateinit var voicePrompt1: String
     lateinit var serialPort: SerialPort
 
     override fun toString(): String {
         return "AppProperties(processDelay=$processDelay, serialPortDelay=$serialPortDelay, " +
                 "processTimeout=$processTimeout, pushedTimeRange='$pushedTimeRange', terminal='$terminal', " +
-                "printerPort='$printerPort', serialPort=$serialPort)"
+                "printerPort='$printerPort', mainVideo='$mainVideo', voicePrompt1='$voicePrompt1', " +
+                "serialPort=$serialPort)"
     }
-
 
 }
 
