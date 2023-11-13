@@ -4,9 +4,6 @@ spring:
     hikari:
       maximum-pool-size: 2
 
-core:
-  processDelay: 500
-
 pos:
   processDelay: 500
   terminal: 'Entry 1'
@@ -17,7 +14,7 @@ dispenser-qr:
   processTimeout: 15_000
   buttonPushDuration: '200-500'
   terminal: 'Entry 1'
-  printerPort: ''
+  printerPort: '\\ZenbookS13\POSPrinter'
 
   serialPort:
     comPort: COM1

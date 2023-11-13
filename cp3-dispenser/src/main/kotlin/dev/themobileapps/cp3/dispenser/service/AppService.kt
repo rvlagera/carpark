@@ -1,7 +1,7 @@
 package dev.themobileapps.cp3.dispenser.service
 
 import dev.themobileapps.cp3.dispenser.config.AppProperties
-import dev.themobileapps.cp3.dispenser.view.MainFrame
+import dev.themobileapps.cp3.dispenser.view.MainWindow
 import jssc.SerialPort
 import jssc.SerialPortList
 import org.springframework.stereotype.Service
@@ -18,7 +18,7 @@ class AppService(
     private val qrPrintService: QrPrintService
 ) {
 
-    lateinit var mainFrame: MainFrame
+    lateinit var mainFrame: MainWindow
     lateinit var lastData: LocalDateTime
     lateinit var currentData: LocalDateTime
     lateinit var port: SerialPort
@@ -27,9 +27,9 @@ class AppService(
         println(properties.toString())
         println("Starting QR Code Dispenser...")
 
-        SwingUtilities.invokeLater {
-            mainFrame = MainFrame()
-        }
+
+        mainFrame = MainWindow()
+
 
         lastData = LocalDateTime.now()
         currentData = lastData

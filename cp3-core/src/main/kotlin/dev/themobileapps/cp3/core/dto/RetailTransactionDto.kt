@@ -34,6 +34,7 @@ data class RetailTransactionDto(
     var vat: BigDecimal? = null,
     var vatExempt: BigDecimal? = null,
     var zeroRated: BigDecimal? = null,
+    var cashierId: Int? = null,
     var previousTransactionId: Int? = null,
     var retailSnapshotId: Int? = null
 )

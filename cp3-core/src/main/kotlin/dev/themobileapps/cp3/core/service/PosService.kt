@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailSnapshot
 import dev.themobileapps.cp3.core.model.RetailTransaction
+import dev.themobileapps.cp3.core.model.UserAccess
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 
@@ -29,6 +30,10 @@ class PosService @Autowired constructor(
             val discountType = discountTypeService.getDiscountType(transactionReq.discountType)
 
             if (parkerType != null && discountType != null) {
+                var cashier: UserAccess? = null
+                if (transactionReq.cashierId != null) {
+                    cashier = userAccessService.getUserAccess(transactionReq.cashierId)
+                }
                 var previousTransaction: RetailTransaction? = null
                 if (transactionReq.previousTransactionId != null) {
                     previousTransaction = retailTransactionService.getRetailTransaction(transactionReq.previousTransactionId)
@@ -42,6 +47,7 @@ class PosService @Autowired constructor(
                 transaction.payUponEntry = transactionReq.payUponEntry
                 transaction.timeOfEntry = transactionReq.timeOfEntry
                 transaction.timeOfExit = transactionReq.timeOfExit
+                transaction.timeOfPayment = transactionReq.timeOfPayment
                 transaction.parkingDuration = transactionReq.parkingDuration
                 transaction.cardUid = transactionReq.cardUid
                 transaction.plateNo = transactionReq.plateNo
@@ -66,7 +72,7 @@ class PosService @Autowired constructor(
                 transaction.orNo = transactionReq.orNo
                 transaction.transNo = transactionReq.transNo
                 transaction.reprintNo = transactionReq.reprintNo
-                transaction.cashier = userAccess
+                transaction.cashier = cashier
                 transaction.transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
                 transaction.transactionShift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
                 transaction.previousTransaction = previousTransaction
@@ -92,6 +98,19 @@ class PosService @Autowired constructor(
             val parkerType = parkerTypeService.getParkerType(transactionReq.parkerType)
             val discountType = discountTypeService.getDiscountType(transactionReq.discountType)
             if (parkerType != null && discountType != null) {
+                var cashier: UserAccess? = null
+                if (transactionReq.cashierId != null) {
+                    cashier = userAccessService.getUserAccess(transactionReq.cashierId)
+                }
+                var previousTransaction: RetailTransaction? = null
+                if (transactionReq.previousTransactionId != null) {
+                    previousTransaction = retailTransactionService.getRetailTransaction(transactionReq.previousTransactionId)
+                }
+                var snapshot: RetailSnapshot? = null
+                if (transactionReq.retailSnapshotId != null) {
+                    snapshot = retailSnapshotService.getRetailSnapshot(transactionReq.retailSnapshotId)
+                }
+
                 val transNo = terminal.lastTransNo!! + 1
                 val orDate = if (transactionReq.payUponEntry!!) transactionReq.timeOfEntry else transactionReq.timeOfExit
                 val orNo = terminal.lastOrNo!! + 1
@@ -102,6 +121,7 @@ class PosService @Autowired constructor(
                 transaction.payUponEntry = transactionReq.payUponEntry
                 transaction.timeOfEntry = transactionReq.timeOfEntry
                 transaction.timeOfExit = transactionReq.timeOfExit
+                transaction.timeOfPayment = transactionReq.timeOfPayment
                 transaction.parkingDuration = transactionReq.parkingDuration
                 transaction.cardUid = transactionReq.cardUid
                 transaction.plateNo = transactionReq.plateNo
@@ -126,9 +146,11 @@ class PosService @Autowired constructor(
                 transaction.orNo = orNo
                 transaction.transNo = transNo
                 transaction.reprintNo = reprintNo
-                transaction.cashier = userAccess
+                transaction.cashier = cashier
                 transaction.transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
                 transaction.transactionShift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+                transaction.previousTransaction = previousTransaction
+                transaction.snapshot = snapshot
                 val newTransaction = retailTransactionService.save(transaction)
                 result = transactionReq.copy(
                     id = newTransaction.id,
