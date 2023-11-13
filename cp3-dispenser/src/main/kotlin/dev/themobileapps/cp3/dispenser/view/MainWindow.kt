@@ -34,14 +34,4 @@ class MainWindow {
 
     }
 
-//    suspend fun process() {
-//        println(Thread.currentThread().name)
-//        while (true) {
-//            delay(1000)
-//            println("[process] - running")
-//            withContext(Dispatchers.Swing) {
-//                frame.title += "."
-//            }
-//        }
-//    }
 }
