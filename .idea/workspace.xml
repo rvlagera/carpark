@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="QR code printing">
-      <change afterPath="$PROJECT_DIR$/media/free_footage1.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/media/seda_welcome.mp3" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="VLC video and audio">
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserReportService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/QrCode.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/template/dispenser.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/view/MainWindow.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/view/MainWindow.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,7 +51,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
     "git-widget-placeholder": "master",
-    "last_opened_file_path": "C:/temp/tutorial/cp3/media",
+    "last_opened_file_path": "C:/temp/tutorial/cp3/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -64,6 +62,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\temp\tutorial\cp3\cp3-core\src\main\kotlin\dev\themobileapps\cp3\core\service" />
       <recent name="C:\temp\tutorial\cp3\media" />
       <recent name="C:\temp\tutorial\cp3\cp3-dispenser\src\main\kotlin\dev\themobileapps\cp3\dispenser\service" />
     </key>
@@ -169,7 +168,8 @@
       <workItem from="1699837415316" duration="3228000" />
       <workItem from="1699841720746" duration="2202000" />
       <workItem from="1699844655637" duration="4890000" />
-      <workItem from="1699860549840" duration="8090000" />
+      <workItem from="1699860549840" duration="9770000" />
+      <workItem from="1699960958244" duration="3539000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -203,7 +203,15 @@
       <option name="project" value="LOCAL" />
       <updated>1699868119603</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="VLC video and audio">
+      <option name="closed" value="true" />
+      <created>1699875883932</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1699875883932</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -215,6 +223,7 @@
     <MESSAGE value="Relay completed" />
     <MESSAGE value="DispenserController, adjustment in cp3-core for additional fields and changes in fields&#10;&#10;- RetailTransaction&#10;  timeOfPayment&#10;  orDate (nullable)&#10;  orNo (nullable)&#10;  previousTransaction&#10;  snapshot&#10;  &#10;- Terminal&#10;  terminalType&#10;  posOperation&#10;  &#10;- RetailSnapshot (new)" />
     <MESSAGE value="QR code printing" />
-    <option name="LAST_COMMIT_MESSAGE" value="QR code printing" />
+    <MESSAGE value="VLC video and audio" />
+    <option name="LAST_COMMIT_MESSAGE" value="VLC video and audio" />
   </component>
 </project>
