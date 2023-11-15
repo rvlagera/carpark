@@ -31,19 +31,19 @@ class Terminal : IdentifiableWithNotesTagsUserLog() {
     @Enumerated(EnumType.STRING)
     var status: TerminalStatus? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "transaction_day_id")
     var transactionDay: TransactionDay? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "last_transaction_day_id")
     var lastTransactionDay: TransactionDay? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "transaction_shift_id")
     var transactionShift: TransactionShift? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "last_transaction_shift_id")
     var lastTransactionShift: TransactionShift? = null
 

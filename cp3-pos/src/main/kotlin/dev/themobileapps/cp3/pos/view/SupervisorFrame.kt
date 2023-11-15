@@ -1,14 +1,20 @@
 package dev.themobileapps.cp3.pos.view
 
 import com.formdev.flatlaf.FlatClientProperties
+import dev.themobileapps.cp3.core.service.SupervisorService
+import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.configuration.ApplicationContextProvider
 import net.miginfocom.swing.MigLayout
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Controller
+import java.math.BigDecimal
 import javax.swing.*
 
 @Controller
-class SupervisorFrame {
+class SupervisorFrame(
+    private val properties: AppProperties,
+    private val supervisorService: SupervisorService
+) {
 
     private val frame = JFrame("CarPark v3 - POS (Supervisor)")
     private val panel = JPanel()
@@ -94,10 +100,20 @@ class SupervisorFrame {
             FlatClientProperties.STYLE, "" +
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
+
+
         btnLogout.addActionListener {
             val loginFrame = ApplicationContextProvider.getBean("loginFrame") as LoginFrame
             loginFrame.setVisible()
             frame.dispose()
+        }
+
+        btnOpenDay.addActionListener {
+            supervisorService.openDay(properties.terminal, properties.user)
+        }
+
+        btnOpenShift.addActionListener {
+            supervisorService.openShift(properties.terminal, properties.user, "errol", BigDecimal(100))
         }
 
         panel.add(btnOpenDay, "gapy 10")

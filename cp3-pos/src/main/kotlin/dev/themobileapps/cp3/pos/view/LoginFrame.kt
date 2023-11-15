@@ -3,13 +3,15 @@ package dev.themobileapps.cp3.pos.view
 import com.formdev.flatlaf.FlatClientProperties
 import dev.themobileapps.cp3.core.enums.UserType
 import dev.themobileapps.cp3.core.service.LoginService
+import dev.themobileapps.cp3.pos.config.AppProperties
 import net.miginfocom.swing.MigLayout
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Controller
 import javax.swing.*
 
 @Controller
-class LoginFrame @Autowired constructor(
+class LoginFrame(
+    val properties: AppProperties,
     val loginService: LoginService,
     val supervisorFrame: SupervisorFrame,
     val cashierFrame: CashierFrame
@@ -53,6 +55,8 @@ class LoginFrame @Autowired constructor(
                 println("Username: ${userAccess.username}, " +
                         "Password: [${userAccess.password}], " +
                         "User Type: ${userAccess.userType}")
+                properties.user = userAccess.username ?: ""
+
                 when (userAccess.userType!!) {
                     UserType.Supervisor -> {
                         txtUsername.text = ""

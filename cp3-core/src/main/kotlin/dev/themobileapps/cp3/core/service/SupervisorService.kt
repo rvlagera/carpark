@@ -1,6 +1,7 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.enums.TerminalStatus
+import dev.themobileapps.cp3.core.enums.UserType
 import dev.themobileapps.cp3.core.model.TransactionDay
 import dev.themobileapps.cp3.core.model.TransactionShift
 import org.springframework.beans.factory.annotation.Autowired
@@ -11,7 +12,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 
 @Service
-class SupervisorService @Autowired constructor(
+class SupervisorService(
     val terminalService: TerminalService,
     val userAccessService: UserAccessService,
     val transactionDayService: TransactionDayService,
@@ -42,49 +43,51 @@ class SupervisorService @Autowired constructor(
                 }
 
                 // create TransactionDay
-                val transactionDay = TransactionDay()
-                transactionDay.terminal = terminal
-                transactionDay.openedBy = userAccess
-                transactionDay.openedAt = LocalDateTime.now()
-                transactionDay.begOrNo = 0
-                transactionDay.endOrNo = 0
-                transactionDay.begTransNo = 0
-                transactionDay.endTransNo = 0
-                transactionDay.begGrandSales = endGrandSales
-                transactionDay.endGrandSales = endGrandSales
-                transactionDay.grossSales = BigDecimal.ZERO
-                transactionDay.grossSalesCnt = 0
-                transactionDay.vatSales = BigDecimal.ZERO
-                transactionDay.vatSalesCnt = 0
-                transactionDay.vat = BigDecimal.ZERO
-                transactionDay.vatCnt = 0
-                transactionDay.vatExempt = BigDecimal.ZERO
-                transactionDay.vatExemptCnt = 0
-                transactionDay.zeroRated = BigDecimal.ZERO
-                transactionDay.zeroRatedCnt = 0
-                transactionDay.deductSenior = BigDecimal.ZERO
-                transactionDay.deductSeniorCnt = 0
-                transactionDay.deductPwd = BigDecimal.ZERO
-                transactionDay.deductPwdCnt = 0
-                transactionDay.deductOthers = BigDecimal.ZERO
-                transactionDay.deductOthersCnt = 0
-                transactionDay.deductReturns = BigDecimal.ZERO
-                transactionDay.deductReturnsCnt = 0
-                transactionDay.deductVoids = BigDecimal.ZERO
-                transactionDay.deductVoidsCnt = 0
-                transactionDay.adjvatDsenior = BigDecimal.ZERO
-                transactionDay.adjvatDseniorCnt = 0
-                transactionDay.adjvatDpwd = BigDecimal.ZERO
-                transactionDay.adjvatDpwdCnt = 0
-                transactionDay.adjvatDothers = BigDecimal.ZERO
-                transactionDay.adjvatDothersCnt = 0
-                transactionDay.adjvatReturns = BigDecimal.ZERO
-                transactionDay.adjvatReturnsCnt = 0
-                transactionDay.adjvatOthers = BigDecimal.ZERO
-                transactionDay.adjvatOthersCnt = 0
-                transactionDay.vatPayable = BigDecimal.ZERO
-                transactionDay.netSales = BigDecimal.ZERO
-                transactionDay.zcounter = zcounter
+                val transactionDay = TransactionDay().apply { 
+                    this.terminal = terminal
+                    openedBy = userAccess
+                    openedAt = LocalDateTime.now()
+                    begOrNo = 0
+                    endOrNo = 0
+                    begTransNo = 0
+                    endTransNo = 0
+                    this.begGrandSales = endGrandSales
+                    this.endGrandSales = endGrandSales
+                    grossSales = BigDecimal.ZERO
+                    grossSalesCnt = 0
+                    vatSales = BigDecimal.ZERO
+                    vatSalesCnt = 0
+                    vat = BigDecimal.ZERO
+                    vatCnt = 0
+                    vatExempt = BigDecimal.ZERO
+                    vatExemptCnt = 0
+                    zeroRated = BigDecimal.ZERO
+                    zeroRatedCnt = 0
+                    deductSenior = BigDecimal.ZERO
+                    deductSeniorCnt = 0
+                    deductPwd = BigDecimal.ZERO
+                    deductPwdCnt = 0
+                    deductOthers = BigDecimal.ZERO
+                    deductOthersCnt = 0
+                    deductReturns = BigDecimal.ZERO
+                    deductReturnsCnt = 0
+                    deductVoids = BigDecimal.ZERO
+                    deductVoidsCnt = 0
+                    adjvatDsenior = BigDecimal.ZERO
+                    adjvatDseniorCnt = 0
+                    adjvatDpwd = BigDecimal.ZERO
+                    adjvatDpwdCnt = 0
+                    adjvatDothers = BigDecimal.ZERO
+                    adjvatDothersCnt = 0
+                    adjvatReturns = BigDecimal.ZERO
+                    adjvatReturnsCnt = 0
+                    adjvatOthers = BigDecimal.ZERO
+                    adjvatOthersCnt = 0
+                    vatPayable = BigDecimal.ZERO
+                    netSales = BigDecimal.ZERO
+                    this.zcounter = zcounter
+                    
+                }
                 val newTransactionDay = transactionDayService.save(transactionDay)
 
                 // update Terminal Status
@@ -103,60 +106,61 @@ class SupervisorService @Autowired constructor(
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         val cashierUser = userAccessService.getUserAccess(cashier)
-        if (terminal != null && userAccess != null && cashierUser != null) {
+        if (terminal != null && userAccess != null && cashierUser != null && cashierUser.userType!! == UserType.Cashier) {
             println("OPENSHIFT")
 
             if (terminal.lastTransactionShift != null) {
-                val transactionShift = transactionShiftService.getTransactionShift(terminal.lastTransactionDay!!.id!!)
+                val transactionShift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
                 if (transactionShift != null) {
                     // do nothing
                 }
             }
 
             // create Transaction Shift
-            val transactionShift = TransactionShift()
-            transactionShift.terminal = terminal
-            transactionShift.transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
-            transactionShift.openedBy = userAccess
-            transactionShift.openedAt = LocalDateTime.now()
-            transactionShift.cashier = cashierUser
-            transactionShift.cashFund = cashFund
-            transactionShift.begOrNo = 0
-            transactionShift.endOrNo = 0
-            transactionShift.begTransNo = 0
-            transactionShift.endTransNo = 0
-            transactionShift.grossSales = BigDecimal.ZERO
-            transactionShift.grossSalesCnt = 0
-            transactionShift.vatSales = BigDecimal.ZERO
-            transactionShift.vatSalesCnt = 0
-            transactionShift.vat = BigDecimal.ZERO
-            transactionShift.vatCnt = 0
-            transactionShift.vatExempt = BigDecimal.ZERO
-            transactionShift.vatExemptCnt = 0
-            transactionShift.zeroRated = BigDecimal.ZERO
-            transactionShift.zeroRatedCnt = 0
-            transactionShift.deductSenior = BigDecimal.ZERO
-            transactionShift.deductSeniorCnt = 0
-            transactionShift.deductPwd = BigDecimal.ZERO
-            transactionShift.deductPwdCnt = 0
-            transactionShift.deductOthers = BigDecimal.ZERO
-            transactionShift.deductOthersCnt = 0
-            transactionShift.deductReturns = BigDecimal.ZERO
-            transactionShift.deductReturnsCnt = 0
-            transactionShift.deductVoids = BigDecimal.ZERO
-            transactionShift.deductVoidsCnt = 0
-            transactionShift.adjvatDsenior = BigDecimal.ZERO
-            transactionShift.adjvatDseniorCnt = 0
-            transactionShift.adjvatDpwd = BigDecimal.ZERO
-            transactionShift.adjvatDpwdCnt = 0
-            transactionShift.adjvatDothers = BigDecimal.ZERO
-            transactionShift.adjvatDothersCnt = 0
-            transactionShift.adjvatReturns = BigDecimal.ZERO
-            transactionShift.adjvatReturnsCnt = 0
-            transactionShift.adjvatOthers = BigDecimal.ZERO
-            transactionShift.adjvatOthersCnt = 0
-            transactionShift.vatPayable = BigDecimal.ZERO
-            transactionShift.netSales = BigDecimal.ZERO
+            val transactionShift = TransactionShift().apply {
+                this.terminal = terminal
+                transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+                openedBy = userAccess
+                openedAt = LocalDateTime.now()
+                this.cashier = cashierUser
+                this.cashFund = cashFund
+                begOrNo = 0
+                endOrNo = 0
+                begTransNo = 0
+                endTransNo = 0
+                grossSales = BigDecimal.ZERO
+                grossSalesCnt = 0
+                vatSales = BigDecimal.ZERO
+                vatSalesCnt = 0
+                vat = BigDecimal.ZERO
+                vatCnt = 0
+                vatExempt = BigDecimal.ZERO
+                vatExemptCnt = 0
+                zeroRated = BigDecimal.ZERO
+                zeroRatedCnt = 0
+                deductSenior = BigDecimal.ZERO
+                deductSeniorCnt = 0
+                deductPwd = BigDecimal.ZERO
+                deductPwdCnt = 0
+                deductOthers = BigDecimal.ZERO
+                deductOthersCnt = 0
+                deductReturns = BigDecimal.ZERO
+                deductReturnsCnt = 0
+                deductVoids = BigDecimal.ZERO
+                deductVoidsCnt = 0
+                adjvatDsenior = BigDecimal.ZERO
+                adjvatDseniorCnt = 0
+                adjvatDpwd = BigDecimal.ZERO
+                adjvatDpwdCnt = 0
+                adjvatDothers = BigDecimal.ZERO
+                adjvatDothersCnt = 0
+                adjvatReturns = BigDecimal.ZERO
+                adjvatReturnsCnt = 0
+                adjvatOthers = BigDecimal.ZERO
+                adjvatOthersCnt = 0
+                vatPayable = BigDecimal.ZERO
+                netSales = BigDecimal.ZERO
+            }
             val newTransactionShift = transactionShiftService.save(transactionShift)
 
             // update Terminal Status
@@ -170,10 +174,10 @@ class SupervisorService @Autowired constructor(
     }
 
     @Transactional
-    fun closeShift(terminalCode: String, username: String, cashier: String) {
+    fun closeShift(terminalCode: String, username: String) {
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
-        val cashierUser = userAccessService.getUserAccess(cashier)
+        val cashierUser = userAccessService.getUserAccess(terminal!!.transactionShift!!.cashier!!.id)
         if (terminal != null && userAccess != null && cashierUser != null) {
             println("CLOSESHIFT")
 
