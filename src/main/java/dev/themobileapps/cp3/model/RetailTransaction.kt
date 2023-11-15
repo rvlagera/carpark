@@ -133,7 +133,7 @@ class RetailTransaction {
     @Stereotype("MONEY")
     var zeroRated: BigDecimal? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "user_access_id")
     @DescriptionsList(descriptionProperties = "username, firstName, lastName")
     var cashier: UserAccess? = null

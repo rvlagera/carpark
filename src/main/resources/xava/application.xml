@@ -12,6 +12,12 @@
 		<controller name="TypicalNotResetOnSave"/>
 	</default-module>
 
+	<module name="DiscountType">
+		<model name="DiscountType"/>
+		<view name="Standard"/>
+		<controller name="TypicalNotResetOnSave"/>
+	</module>
+
 	<module name="RetailParkerType">
 		<model name="RetailParkerType"/>
 		<view name="Standard"/>
