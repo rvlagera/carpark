@@ -52,6 +52,14 @@
 		<controller name="Print"/>
 	</module>
 
+	<module name="TransactionShift">
+		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
+		<model name="TransactionShift"/>
+		<view name="Standard"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
 	<module name="UserAccess">
 		<model name="UserAccess"/>
 		<view name="Standard"/>
