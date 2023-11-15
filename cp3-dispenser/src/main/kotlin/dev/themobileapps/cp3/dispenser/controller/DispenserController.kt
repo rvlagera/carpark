@@ -1,5 +1,7 @@
 package dev.themobileapps.cp3.dispenser.controller
 
+import dev.themobileapps.cp3.core.dto.RetailTransactionDto
+import dev.themobileapps.cp3.core.service.DispenserService
 import dev.themobileapps.cp3.dispenser.config.AppProperties
 import dev.themobileapps.cp3.dispenser.service.QrPrintService
 import dev.themobileapps.cp3.dispenser.view.MainWindow
@@ -8,6 +10,7 @@ import jssc.SerialPortList
 import kotlinx.coroutines.*
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
+import java.math.BigDecimal
 import java.nio.file.Files
 import java.nio.file.Paths
 import java.time.LocalDateTime
@@ -17,13 +20,15 @@ import java.util.concurrent.TimeUnit
 @Controller
 class DispenserController(
     private val properties: AppProperties,
-    private val qrPrintService: QrPrintService
+    private val qrPrintService: QrPrintService,
+    private val dispenserService: DispenserService
 ) {
 
     private lateinit var lastData: LocalDateTime
     private lateinit var currentData: LocalDateTime
     private lateinit var port: SerialPort
     private var dataReceived = ""
+    private var lastReceived = LocalDateTime.now()
 
     suspend fun process(mainWindow: MainWindow) {
         println(Thread.currentThread().name)
@@ -52,7 +57,13 @@ class DispenserController(
         port.addEventListener() { event ->
             if (event.isRXCHAR) {
                 println("Event")
-                CoroutineScope(Dispatchers.Default).launch { waitAndRead() }
+                if (ChronoUnit.MILLIS.between(lastReceived, LocalDateTime.now()) <= properties.serialPortDelay + 100) {
+                    dataReceived += port.readString()
+                } else {
+                    dataReceived = ""
+                }
+//                CoroutineScope(Dispatchers.Default).launch { waitAndRead() }
+                lastReceived = LocalDateTime.now()
             }
         }
 
@@ -70,15 +81,18 @@ class DispenserController(
                 dataReceived = ""
                 println("${LocalDateTime.now()} Button Pushed...")
 
-                // print QR
-                qrPrintService.process()
+                // create retail transaction record
+                if (saveEntry()) {
+                    // print QR
+                    qrPrintService.process()
 
-                // play announcement
-                mainWindow.playAudio()
+                    // play announcement
+                    mainWindow.playAudio()
 
-                // snapshot
+                    // snapshot
 
-                // barrier open request
+                    // barrier open request
+                }
 
                 port.readString()
                 delay(properties.processTimeout.toLong())
@@ -97,6 +111,35 @@ class DispenserController(
         delay(properties.serialPortDelay.toLong() * 4)
         dataReceived = port.readString() ?: ""
         println(dataReceived)
+    }
+
+    private fun saveEntry(): Boolean {
+        var result = false
+        val transactionReq = RetailTransactionDto().apply {
+            payUponEntry = false
+            timeOfEntry = LocalDateTime.now()
+            cardUid = "" // replace with id after saving
+            parkingDuration = 0
+            status = "Parked"
+            complimentary = false
+            lostCard = false
+            subtotal = BigDecimal.ZERO
+            vatDiscount = BigDecimal.ZERO
+            discount = BigDecimal.ZERO
+            totalAmount = BigDecimal.ZERO
+            transNo = 0
+            reprintNo = 0
+            vatSales = BigDecimal.ZERO
+            vat = BigDecimal.ZERO
+            vatExempt = BigDecimal.ZERO
+            zeroRated = BigDecimal.ZERO
+        }
+        val transactionRes = dispenserService.saveEntry(properties.terminal, transactionReq)
+        if (transactionRes?.id != null) {
+            result = true
+        }
+
+        return result
     }
 
 }

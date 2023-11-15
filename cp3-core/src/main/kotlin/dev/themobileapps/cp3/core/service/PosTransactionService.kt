@@ -9,7 +9,7 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 @Service
-class PosTransactionService @Autowired constructor(
+class PosTransactionService(
     val terminalService: TerminalService,
     val transactionDayService: TransactionDayService,
     val transactionShiftService: TransactionShiftService,
@@ -43,7 +43,7 @@ class PosTransactionService @Autowired constructor(
                 val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
                 if (discountType != null) {
                     val key = "Default Discount Type"
-                    val defaultDiscountType = systemParameterService.getParameterValue(key, null)
+                    val defaultDiscountType = systemParameterService.getParameterValue(key)
                     if (defaultDiscountType != null && discountType.code == defaultDiscountType) {
                         // do nothing
                     } else {
@@ -104,7 +104,7 @@ class PosTransactionService @Autowired constructor(
                 val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
                 if (discountType != null) {
                     val key = "Default Discount Type"
-                    val defaultDiscountType = systemParameterService.getParameterValue(key, null)
+                    val defaultDiscountType = systemParameterService.getParameterValue(key)
                     if (defaultDiscountType != null && discountType.code == defaultDiscountType) {
                         // do nothing
                     } else {

@@ -30,7 +30,5 @@ class AppService(
         mainFrame = MainWindow()
 
 
-
-
     }
 }

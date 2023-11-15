@@ -103,7 +103,7 @@ class RetailTransaction {
     @Column(name = "zero_rated", nullable = false)
     var zeroRated: BigDecimal? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "user_access_id")
     var cashier: UserAccess? = null
 
