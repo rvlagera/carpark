@@ -1,17 +1,14 @@
 package dev.themobileapps.cp3.pos.view
 
 import com.formdev.flatlaf.FlatClientProperties
-import dev.themobileapps.cp3.pos.configuration.ApplicationContextProvider
 import net.miginfocom.swing.MigLayout
-import org.springframework.stereotype.Controller
 import javax.swing.JButton
 import javax.swing.JFrame
 import javax.swing.JPanel
 
-@Controller
-class CashierFrame {
+class CashierView {
 
-    private val frame = JFrame("CarPark v3 - POS (Cashier)")
+    val frame = JFrame("CarPark v3 - POS (Cashier)")
     private val panel = JPanel()
     private val btnIssueCard = JButton("Issue CArd")
     private val btnEntryPos = JButton("Entry POS")
@@ -61,8 +58,7 @@ class CashierFrame {
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
         btnLogout.addActionListener {
-            val loginFrame = ApplicationContextProvider.getBean("loginFrame") as LoginFrame
-            loginFrame.setVisible()
+            LoginView()
             frame.dispose()
         }
 
@@ -75,6 +71,8 @@ class CashierFrame {
         frame.add(panel)
         frame.pack()
         frame.setLocationRelativeTo(null)
+
+        frame.isVisible = true
 
     }
 

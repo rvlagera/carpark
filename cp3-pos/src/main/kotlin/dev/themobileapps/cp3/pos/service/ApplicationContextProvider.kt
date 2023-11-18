@@ -1,4 +1,4 @@
-package dev.themobileapps.cp3.pos.configuration
+package dev.themobileapps.cp3.pos.service
 
 import org.springframework.context.ApplicationContext
 import org.springframework.context.ApplicationContextAware

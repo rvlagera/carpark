@@ -14,7 +14,7 @@ import java.awt.Font
 import javax.swing.UIManager
 
 @SpringBootApplication
-@ComponentScan(basePackages = ["dev.themobileapps.cp3"])
+@ComponentScan(basePackages = ["dev.themobileapps.cp3.dispenser", "dev.themobileapps.cp3.core"])
 @EnableJpaRepositories("dev.themobileapps.cp3.core.repository")
 @EntityScan("dev.themobileapps.cp3.core.model")
 class DispenserApplication
@@ -25,7 +25,6 @@ fun main(args: Array<String>) {
     FlatMacDarkLaf.setup()
 
     runApplication<DispenserApplication>(*args)
-
 }
 
 @Component

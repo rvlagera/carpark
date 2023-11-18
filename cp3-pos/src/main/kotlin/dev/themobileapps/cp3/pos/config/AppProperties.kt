@@ -6,12 +6,14 @@ import org.springframework.context.annotation.Configuration
 @Configuration
 @ConfigurationProperties(prefix = "pos")
 class AppProperties {
+    lateinit var appTitle: String
     var processDelay: Int = 0
     lateinit var terminal: String
-    lateinit var user: String
+    var user: String = ""
 
     override fun toString(): String {
-        return "AppProperties(processDelay=$processDelay, terminal='$terminal', user='$user')"
+        return "AppProperties(appTitle='$appTitle', processDelay=$processDelay, terminal='$terminal', user='$user')"
     }
+
 
 }

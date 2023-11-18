@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration
 @Configuration
 @ConfigurationProperties(prefix = "dispenser-qr")
 class AppProperties {
+    lateinit var appTitle: String
     var processDelay: Int = 0
     var serialPortDelay: Int = 0
     var processTimeout: Int = 0
@@ -17,11 +18,9 @@ class AppProperties {
     lateinit var serialPort: SerialPort
 
     override fun toString(): String {
-        return "AppProperties(processDelay=$processDelay, serialPortDelay=$serialPortDelay, " +
-                "processTimeout=$processTimeout, pushedTimeRange='$pushedTimeRange', terminal='$terminal', " +
-                "printerPort='$printerPort', mainVideo='$mainVideo', voicePrompt1='$voicePrompt1', " +
-                "serialPort=$serialPort)"
+        return "AppProperties(appTitle='$appTitle', processDelay=$processDelay, serialPortDelay=$serialPortDelay, processTimeout=$processTimeout, pushedTimeRange='$pushedTimeRange', terminal='$terminal', printerPort='$printerPort', mainVideo='$mainVideo', voicePrompt1='$voicePrompt1', serialPort=$serialPort)"
     }
+
 
 }
 

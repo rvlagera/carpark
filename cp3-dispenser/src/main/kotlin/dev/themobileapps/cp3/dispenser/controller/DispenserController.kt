@@ -4,18 +4,16 @@ import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.service.DispenserService
 import dev.themobileapps.cp3.dispenser.config.AppProperties
 import dev.themobileapps.cp3.dispenser.service.QrPrintService
-import dev.themobileapps.cp3.dispenser.view.MainWindow
+import dev.themobileapps.cp3.dispenser.view.DispenserView
 import jssc.SerialPort
 import jssc.SerialPortList
 import kotlinx.coroutines.*
-import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.math.BigDecimal
 import java.nio.file.Files
 import java.nio.file.Paths
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
-import java.util.concurrent.TimeUnit
 
 @Controller
 class DispenserController(
@@ -23,18 +21,21 @@ class DispenserController(
     private val qrPrintService: QrPrintService,
     private val dispenserService: DispenserService
 ) {
-
-    private lateinit var lastData: LocalDateTime
-    private lateinit var currentData: LocalDateTime
+//    private lateinit var lastData: LocalDateTime
+//    private lateinit var currentData: LocalDateTime
     private lateinit var port: SerialPort
     private var dataReceived = ""
     private var lastReceived = LocalDateTime.now()
+    private var processing = false
 
-    suspend fun process(mainWindow: MainWindow) {
+    private lateinit var view: DispenserView
+
+    suspend fun process(dispenserView: DispenserView) {
+        view = dispenserView
         println(Thread.currentThread().name)
 
-        lastData = LocalDateTime.now()
-        currentData = lastData
+//        lastData = LocalDateTime.now()
+//        currentData = lastData
 
         for (port in SerialPortList.getPortNames()) {
             println(port)
@@ -56,14 +57,19 @@ class DispenserController(
         )
         port.addEventListener() { event ->
             if (event.isRXCHAR) {
-                println("Event")
-                if (ChronoUnit.MILLIS.between(lastReceived, LocalDateTime.now()) <= properties.serialPortDelay + 100) {
-                    dataReceived += port.readString()
+                // skip if processing
+                if (processing) {
+                    port.readString()
                 } else {
-                    dataReceived = ""
-                }
+                    println("Serial event...")
+                    if (ChronoUnit.MILLIS.between(lastReceived, LocalDateTime.now()) <= properties.serialPortDelay + 100) {
+                        dataReceived += port.readString()
+                    } else {
+                        dataReceived = ""
+                    }
 //                CoroutineScope(Dispatchers.Default).launch { waitAndRead() }
-                lastReceived = LocalDateTime.now()
+                    lastReceived = LocalDateTime.now()
+                }
             }
         }
 
@@ -78,24 +84,26 @@ class DispenserController(
 
         while(!Files.exists(stopProcessFile)) {
             if (dataReceived.length >= 3) {
+                processing = true
                 dataReceived = ""
                 println("${LocalDateTime.now()} Button Pushed...")
 
                 // create retail transaction record
-                if (saveEntry()) {
+                //if (saveEntry()) {
                     // print QR
-                    qrPrintService.process()
+                    //qrPrintService.process()
 
                     // play announcement
-                    mainWindow.playAudio()
+                    view.playAudio()
 
                     // snapshot
 
                     // barrier open request
-                }
+                //}
 
                 port.readString()
                 delay(properties.processTimeout.toLong())
+                processing = false
                 println("Waiting for Push Button event...")
 
             } else {
@@ -107,11 +115,11 @@ class DispenserController(
 
     }
 
-    private suspend fun waitAndRead() {
-        delay(properties.serialPortDelay.toLong() * 4)
-        dataReceived = port.readString() ?: ""
-        println(dataReceived)
-    }
+//    private suspend fun waitAndRead() {
+//        delay(properties.serialPortDelay.toLong() * 4)
+//        dataReceived = port.readString() ?: ""
+//        println(dataReceived)
+//    }
 
     private fun saveEntry(): Boolean {
         var result = false

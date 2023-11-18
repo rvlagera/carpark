@@ -1,35 +1,34 @@
 package dev.themobileapps.cp3.pos.view
 
 import com.formdev.flatlaf.FlatClientProperties
-import dev.themobileapps.cp3.core.service.SupervisorService
 import dev.themobileapps.cp3.pos.config.AppProperties
-import dev.themobileapps.cp3.pos.configuration.ApplicationContextProvider
+import dev.themobileapps.cp3.pos.controller.SupervisorController
+import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import net.miginfocom.swing.MigLayout
-import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.stereotype.Controller
-import java.math.BigDecimal
 import javax.swing.*
 
-@Controller
-class SupervisorFrame(
-    private val properties: AppProperties,
-    private val supervisorService: SupervisorService
-) {
 
-    private val frame = JFrame("CarPark v3 - POS (Supervisor)")
-    private val panel = JPanel()
-    private val btnOpenDay = JButton("Open Transaction Day")
-    private val btnOpenShift = JButton("Open Cashier Shift")
-    private val btnCloseShift = JButton("Close Cashier Shift")
-    private val btnCloseDay = JButton("Close Transaction Day")
-    private val btnReports = JButton("Reports")
-    private val btnReprintOr = JButton("Reprint O.R.")
-    private val btnVoidOr = JButton("Void O.R.")
-    private val btnReprintVoid = JButton("Reprint Void")
-    private val btnBackupDatabase = JButton("Backup Database")
-    private val btnLogout = JButton("Logout")
+class SupervisorView() {
+
+    val frame = JFrame("CarPark v3 - POS (Supervisor)")
+    val panel = JPanel()
+    val btnOpenDay = JButton("Open Transaction Day")
+    val btnOpenShift = JButton("Open Cashier Shift")
+    val btnCloseShift = JButton("Close Cashier Shift")
+    val btnCloseDay = JButton("Close Transaction Day")
+    val btnReports = JButton("Reports")
+    val btnReprintOr = JButton("Reprint O.R.")
+    val btnVoidOr = JButton("Void O.R.")
+    val btnReprintVoid = JButton("Reprint Void")
+    val btnBackupDatabase = JButton("Backup Database")
+    val btnLogout = JButton("Logout")
+
+    private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
+    private val controller = ApplicationContextProvider.getBean("supervisorController") as SupervisorController
+
 
     init {
+
         frame.defaultCloseOperation = JFrame.DISPOSE_ON_CLOSE
         frame.isResizable = false
 
@@ -100,20 +99,17 @@ class SupervisorFrame(
             FlatClientProperties.STYLE, "" +
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
-
-
         btnLogout.addActionListener {
-            val loginFrame = ApplicationContextProvider.getBean("loginFrame") as LoginFrame
-            loginFrame.setVisible()
+            LoginView()
             frame.dispose()
         }
 
         btnOpenDay.addActionListener {
-            supervisorService.openDay(properties.terminal, properties.user)
+            controller.openDay(this@SupervisorView)
         }
 
         btnOpenShift.addActionListener {
-            supervisorService.openShift(properties.terminal, properties.user, "errol", BigDecimal(100))
+            controller.openShift(this@SupervisorView)
         }
 
         panel.add(btnOpenDay, "gapy 10")
@@ -130,6 +126,7 @@ class SupervisorFrame(
         frame.add(panel)
         frame.pack()
         frame.setLocationRelativeTo(null)
+        frame.isVisible = true
 
     }
 

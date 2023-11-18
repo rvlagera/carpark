@@ -1,4 +1,4 @@
-package dev.themobileapps.cp3.dispenser.config
+package dev.themobileapps.cp3.dispenser.service
 
 import org.springframework.context.ApplicationContext
 import org.springframework.context.ApplicationContextAware
