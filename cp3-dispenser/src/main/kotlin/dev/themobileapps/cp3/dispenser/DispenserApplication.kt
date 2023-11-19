@@ -21,7 +21,7 @@ class DispenserApplication
 
 fun main(args: Array<String>) {
     FlatRobotoFont.install()
-    UIManager.put("defaultFont", Font(FlatRobotoFont.FAMILY, Font.PLAIN, 13))
+    UIManager.put("defaultFont", Font(FlatRobotoFont.FAMILY, Font.PLAIN, 14))
     FlatMacDarkLaf.setup()
 
     runApplication<DispenserApplication>(*args)

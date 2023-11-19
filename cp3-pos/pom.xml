@@ -64,12 +64,12 @@
         <dependency>
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf</artifactId>
-            <version>3.2.2</version>
+            <version>3.2.5</version>
         </dependency>
         <dependency>
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf-extras</artifactId>
-            <version>3.2.2</version>
+            <version>3.2.5</version>
         </dependency>
         <dependency>
             <groupId>com.formdev</groupId>
@@ -87,12 +87,18 @@
             <artifactId>kotlinx-coroutines-swing</artifactId>
             <version>1.7.3</version>
         </dependency>
+
         <dependency>
-            <groupId>dev.themobileapps</groupId>
-            <artifactId>cp3-dispenser</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
+            <groupId>io.github.java-native</groupId>
+            <artifactId>jssc</artifactId>
+            <version>2.9.5</version>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>dev.themobileapps</groupId>-->
+<!--            <artifactId>cp3-dispenser</artifactId>-->
+<!--            <version>0.0.1-SNAPSHOT</version>-->
+<!--            <scope>compile</scope>-->
+<!--        </dependency>-->
     </dependencies>
 
     <build>

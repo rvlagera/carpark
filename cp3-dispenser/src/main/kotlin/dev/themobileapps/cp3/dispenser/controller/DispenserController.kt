@@ -28,10 +28,10 @@ class DispenserController(
     private var lastReceived = LocalDateTime.now()
     private var processing = false
 
-    private lateinit var view: DispenserView
+//    private lateinit var view: DispenserView
 
-    suspend fun process(dispenserView: DispenserView) {
-        view = dispenserView
+    suspend fun process(view: DispenserView) {
+//        view = dispenserView
         println(Thread.currentThread().name)
 
 //        lastData = LocalDateTime.now()

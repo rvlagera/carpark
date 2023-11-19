@@ -1,9 +1,8 @@
 package dev.themobileapps.cp3.scanner.view
 
-import java.awt.Dimension
 import javax.swing.JFrame
 
-class MainFrame : JFrame() {
+class ScannerView : JFrame() {
 
     init {
         this.title = "CarPark v3 - Scanner"

@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Login, Supervisor and Cashier views">
-      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/dto/OpenShiftDto.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="OpenShift dialog">
+      <change afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/OpenShiftController.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/OpenShiftView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/OpenShiftView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/DispenserApplication.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/DispenserApplication.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/ScannerApplication.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/ScannerApplication.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/service/AppService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/service/AppService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/view/MainFrame.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/view/ScannerView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -179,7 +182,8 @@
       <workItem from="1700278285218" duration="5811000" />
       <workItem from="1700302300166" duration="2086000" />
       <workItem from="1700304400161" duration="2377000" />
-      <workItem from="1700306828603" duration="6074000" />
+      <workItem from="1700306828603" duration="6449000" />
+      <workItem from="1700392030160" duration="981000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -253,7 +257,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700309082463</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="OpenShift dialog">
+      <option name="closed" value="true" />
+      <created>1700317429769</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1700317429769</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -270,7 +282,8 @@
     <MESSAGE value="DispenserController checking" />
     <MESSAGE value="OpenDay and OpenShift testing" />
     <MESSAGE value="Login, Supervisor and Cashier views" />
-    <option name="LAST_COMMIT_MESSAGE" value="Login, Supervisor and Cashier views" />
+    <MESSAGE value="OpenShift dialog" />
+    <option name="LAST_COMMIT_MESSAGE" value="OpenShift dialog" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
