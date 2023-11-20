@@ -1,6 +1,5 @@
 package dev.themobileapps.cp3.core.dto
 
-import dev.themobileapps.cp3.core.model.RetailSnapshot
 import java.math.BigDecimal
 import java.time.LocalDateTime
 

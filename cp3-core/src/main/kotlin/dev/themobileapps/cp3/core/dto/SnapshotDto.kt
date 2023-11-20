@@ -1,6 +1,7 @@
 package dev.themobileapps.cp3.core.dto
 
-data class SnapshotRequestDto(
+data class SnapshotDto(
+    val curlCommand: String,
     val requestId: Int,
     val snapshotFolder: String,
     val ipCameraType1: String,

@@ -33,10 +33,11 @@ scanner:
   serialPortDelay: 200
   processTimeout: 15_000
   terminal: 'Exit 1'
-  printerPort: ''
+  mainVideo: './media/free_footage1.mp4'
+  voicePrompt1: './media/seda_welcome.mp3'
 
   serialPort:
-    comPort: COM2
+    comPort: COM1
     baudRate: 9600
     dataBits: 8
     stopBits: 1

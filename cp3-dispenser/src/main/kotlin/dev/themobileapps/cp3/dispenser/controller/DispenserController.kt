@@ -73,9 +73,9 @@ class DispenserController(
             }
         }
 
-        val pushedTimeRange: IntRange = properties.pushedTimeRange.split("-")
-                .let { (a, b) -> a.toInt()..b.toInt()}
-        println("Pushed Time Range: $pushedTimeRange")
+//        val pushedTimeRange: IntRange = properties.pushedTimeRange.split("-")
+//                .let { (a, b) -> a.toInt()..b.toInt()}
+//        println("Pushed Time Range: $pushedTimeRange")
 
         val stopProcessFile = Paths.get("./stop-process.txt")
         CoroutineScope(Dispatchers.Default).launch { Files.deleteIfExists(stopProcessFile) }
@@ -89,9 +89,9 @@ class DispenserController(
                 println("${LocalDateTime.now()} Button Pushed...")
 
                 // create retail transaction record
-                //if (saveEntry()) {
+                if (saveEntry()) {
                     // print QR
-                    //qrPrintService.process()
+                    qrPrintService.process()
 
                     // play announcement
                     view.playAudio()
@@ -99,7 +99,7 @@ class DispenserController(
                     // snapshot
 
                     // barrier open request
-                //}
+                }
 
                 port.readString()
                 delay(properties.processTimeout.toLong())

@@ -36,7 +36,7 @@ class DispenserService(
 //                if (transactionReq.retailSnapshotId != null) {
 //                    snapshot = retailSnapshotService.getRetailSnapshot(transactionReq.retailSnapshotId)
 //                }
-                val transaction = RetailTransaction(). apply {
+                val transaction = RetailTransaction().apply {
                     this.terminal = terminal
                     payUponEntry = transactionReq.payUponEntry
                     timeOfEntry = transactionReq.timeOfEntry

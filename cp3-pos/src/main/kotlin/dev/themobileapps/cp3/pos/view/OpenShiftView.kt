@@ -11,10 +11,9 @@ import javax.swing.text.NumberFormatter
 
 class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
 
-    var result = OpenShiftDto(openShift = false)
+    var result = OpenShiftDto()
 
     init {
-
         val panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,160:190"))
         panel.putClientProperty(
             FlatClientProperties.STYLE, "" +
@@ -22,7 +21,7 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
                     "[light]background:darken(@background,3%);" +
                     "[dark]background:lighten(@background,3%);")
 
-        val lblTitle = JLabel("Enter Shift Details")
+        val lblTitle = JLabel("Cashier Shift")
 
         val txtCashier = JTextField()
 
@@ -31,13 +30,13 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
         txtCashFund.horizontalAlignment = JTextField.RIGHT
         txtCashFund.value = 0.0
 
-        val btnOK = JButton("OK")
-        btnOK.putClientProperty(
+        val btnOk = JButton("Start Shift")
+        btnOk.putClientProperty(
             FlatClientProperties.STYLE, "" +
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
-        btnOK.addActionListener {
-            result.openShift = true
+        btnOk.addActionListener {
+            result.proceed = true
             result.cashier = txtCashier.text
             result.cashFund = BigDecimal((txtCashFund.value).toString())
             isVisible = false
@@ -50,7 +49,7 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
         btnCancel.addActionListener {
-            result.openShift = false
+            result.proceed = false
             isVisible = false
             dispose()
         }
@@ -63,13 +62,12 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
         panel.add(txtCashier)
         panel.add(JLabel("Cash Fund"), "gapy 8")
         panel.add(txtCashFund)
-        panel.add(btnOK, "split")
+        panel.add(btnOk, "split")
         panel.add(btnCancel, "gapy 25")
 
         add(panel)
         pack()
         setLocationRelativeTo(null)
-//        isVisible = true
 
     }
 

@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.core.service
 
+import dev.themobileapps.cp3.core.dto.DispenserReportDto
 import dev.themobileapps.cp3.core.model.Terminal
 import org.springframework.stereotype.Service
 import java.io.File
@@ -11,17 +12,16 @@ class DispenserReportService(
     val printerService: PrinterService
 ) {
 
-    fun printQrCode(terminalCode: String, transactionId: Int, dispenserTemplate: String, qrContent: String,
-                    printerPort: String) {
+    fun printQrCode(terminalCode: String, request: DispenserReportDto) {
         val terminal = terminalService.getTerminal(terminalCode)
-        val transaction = retailTransactionService.getRetailTransaction(transactionId)
+        val transaction = retailTransactionService.getRetailTransaction(request.transactionId)
         if (terminal != null && transaction != null) {
-            val file = File(dispenserTemplate)
+            val file = File(request.templateFile)
             val lines = file.readLines()
 
-            val parsedLines: List<String> = parseDispenserTemplate(lines, terminal, qrContent)
+            val parsedLines: List<String> = parseDispenserTemplate(lines, terminal, request.qrCodeContent)
             if (parsedLines.isNotEmpty()) {
-                printerService.printReport(parsedLines, printerPort)
+                printerService.printReport(parsedLines, request.printerPort)
             }
         }
     }

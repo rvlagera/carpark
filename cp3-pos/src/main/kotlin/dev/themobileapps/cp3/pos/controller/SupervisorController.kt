@@ -6,7 +6,7 @@ import dev.themobileapps.cp3.pos.view.OpenShiftView
 import dev.themobileapps.cp3.pos.view.SupervisorView
 import org.springframework.stereotype.Controller
 import java.awt.Dialog
-import java.math.BigDecimal
+import javax.swing.JOptionPane
 
 @Controller
 class SupervisorController(
@@ -15,16 +15,24 @@ class SupervisorController(
 ) {
 
     fun openDay(view: SupervisorView) {
-        supervisorService.openDay(properties.terminal, properties.user)
+        val confirm = JOptionPane.showConfirmDialog(view.frame, "Open Transaction Day?",
+            "Open Transaction Day", JOptionPane.YES_NO_OPTION)
+        if (confirm == JOptionPane.YES_OPTION) {
+            supervisorService.openDay(properties.terminal, properties.user)
+        }
     }
 
     fun openShift(view: SupervisorView) {
-        val openShiftView = OpenShiftView(view.frame, "${properties.appTitle} - Open Shift")
+        val openShiftView = OpenShiftView(view.frame, "${properties.appTitle} - Open Cashier Shift")
         openShiftView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
         val result = openShiftView.showDialog()
-        if (result.openShift) {
+        if (result.proceed) {
             println(result)
-//            supervisorService.openShift(properties.terminal, properties.user, result.cashier, result.cashFund)
+            val confirm = JOptionPane.showConfirmDialog(view.frame, "Open Cashier Shift (${result.cashier} - ${result.cashFund})?",
+                "Open Cashier Shift", JOptionPane.YES_NO_OPTION)
+            if (confirm == JOptionPane.YES_OPTION) {
+                supervisorService.openShift(properties.terminal, properties.user, result.cashier, result.cashFund)
+            }
         }
     }
 }

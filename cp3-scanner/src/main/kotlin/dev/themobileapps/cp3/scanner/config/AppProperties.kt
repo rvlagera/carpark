@@ -11,11 +11,12 @@ class AppProperties {
     var serialPortDelay: Int = 0
     var processTimeout: Int = 0
     lateinit var terminal: String
-    lateinit var printerPort: String
+    lateinit var mainVideo: String
+    lateinit var voicePrompt1: String
     lateinit var serialPort: SerialPort
 
     override fun toString(): String {
-        return "AppProperties(appTitle='$appTitle', processDelay=$processDelay, serialPortDelay=$serialPortDelay, processTimeout=$processTimeout, terminal='$terminal', printerPort='$printerPort', serialPort=$serialPort)"
+        return "AppProperties(appTitle='$appTitle', processDelay=$processDelay, serialPortDelay=$serialPortDelay, processTimeout=$processTimeout, terminal='$terminal', serialPort=$serialPort)"
     }
 
 

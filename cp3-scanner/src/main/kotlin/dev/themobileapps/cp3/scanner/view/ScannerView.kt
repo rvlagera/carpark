@@ -1,20 +1,112 @@
 package dev.themobileapps.cp3.scanner.view
 
+import com.formdev.flatlaf.FlatClientProperties
+import dev.themobileapps.cp3.scanner.config.AppProperties
+import dev.themobileapps.cp3.scanner.controller.ScannerController
+import dev.themobileapps.cp3.scanner.service.ApplicationContextProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
+import net.miginfocom.swing.MigLayout
+import uk.co.caprica.vlcj.player.base.MediaPlayer
+import uk.co.caprica.vlcj.player.base.MediaPlayerEventAdapter
+import uk.co.caprica.vlcj.player.component.EmbeddedMediaPlayerComponent
+import java.awt.BorderLayout
+import java.awt.event.WindowAdapter
+import java.awt.event.WindowEvent
 import javax.swing.JFrame
+import javax.swing.JLabel
+import javax.swing.JPanel
 
 class ScannerView : JFrame() {
 
+    lateinit var frame: JFrame
+    lateinit var framePanel: JPanel
+    lateinit var topPanel: JPanel
+    lateinit var centerPanel: JPanel
+    lateinit var bottomPanel: JPanel
+    lateinit var topLabel: JLabel
+    lateinit var bottomLabel: JLabel
+    lateinit var audioPlayer: EmbeddedMediaPlayerComponent
+    lateinit var videoPlayer: EmbeddedMediaPlayerComponent
+    var paused = false
+
+    private var properties: AppProperties = ApplicationContextProvider.getBean("appProperties") as AppProperties
+    private val controller = ApplicationContextProvider.getBean("dispenserController") as ScannerController
+
     init {
-        this.title = "CarPark v3 - Scanner"
-        this.defaultCloseOperation = EXIT_ON_CLOSE
-        this.isResizable = false
-//        frame.setSize(800, 600)
-//        frame.minimumSize = Dimension(800, 600)
-//        frame.maximumSize = Dimension(1920, 1080)
-        this.setSize(1366, 768)
-//        frame.extendedState = JFrame.MAXIMIZED_BOTH
-//        frame.isUndecorated = true
-        this.setLocationRelativeTo(null)
-        this.isVisible = true
+        CoroutineScope(Dispatchers.Swing).launch {
+            println(Thread.currentThread().name)
+            frame = JFrame()
+            frame.title = properties.appTitle
+            frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
+            frame.isResizable = false
+            frame.setSize(1366, 768)
+            frame.setLocationRelativeTo(null)
+
+            frame.addWindowListener(object : WindowAdapter() {
+                override fun windowClosing(e: WindowEvent) {
+                    audioPlayer.release()
+                    videoPlayer.release()
+                    frame.dispose()
+//                    exitProcess(0)
+                }
+            })
+
+            framePanel = JPanel()
+            frame.add(framePanel)
+//            frame.layout = BorderLayout(10, 10)
+
+            audioPlayer = EmbeddedMediaPlayerComponent()
+            audioPlayer.mediaPlayer().events().addMediaPlayerEventListener(object : MediaPlayerEventAdapter() {
+                override fun finished(mediaPlayer: MediaPlayer) {
+                    videoPlayer.mediaPlayer().controls().play()
+                    paused = false
+                }
+            })
+            videoPlayer = EmbeddedMediaPlayerComponent()
+
+            framePanel = JPanel(MigLayout("fill"))
+
+            topPanel = JPanel(MigLayout("fill"))
+            topLabel = JLabel()
+            topLabel.putClientProperty(FlatClientProperties.STYLE, "font:bold +10")
+            topLabel.text = "Push the button to enter!"
+            topPanel.add(topLabel, "span, align center")
+            topPanel.add(audioPlayer)
+
+            centerPanel = JPanel()
+            centerPanel.layout = BorderLayout()
+            centerPanel.add(videoPlayer)
+
+            bottomPanel = JPanel(MigLayout("fill"))
+            bottomLabel = JLabel()
+            bottomLabel.text = "Have a nice day."
+            bottomPanel.add(bottomLabel, "span, align center")
+
+            framePanel.add(topPanel, "dock north")
+            framePanel.add(centerPanel, "dock center")
+            framePanel.add(bottomPanel, "dock south")
+
+            frame.add(framePanel)
+            frame.isVisible = true
+
+            videoPlayer.mediaPlayer().controls().repeat = true
+            videoPlayer.mediaPlayer().media().play(properties.mainVideo)
+        }
+
+        CoroutineScope(Dispatchers.Default).launch {
+            controller.process(this@ScannerView)
+        }
+    }
+
+    fun playAudio() {
+        CoroutineScope(Dispatchers.Swing).launch {
+            videoPlayer.mediaPlayer().controls().pause()
+            audioPlayer.mediaPlayer().audio().setVolume(70 )
+            audioPlayer.mediaPlayer().media().play(properties.voicePrompt1)
+            paused = true
+        }
     }
 }
