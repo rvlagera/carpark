@@ -11,17 +11,17 @@ import java.math.RoundingMode
 import java.time.LocalDateTime
 
 @Service
-class PosReportService @Autowired constructor(
-    val discountTypeService: DiscountTypeService,
-    val systemParameterService: SystemParameterService,
-    val userAccessService: UserAccessService,
-    val terminalService: TerminalService,
-    val parkerTypeService: ParkerTypeService,
-    val transactionShiftService: TransactionShiftService,
-    val transactionDayService: TransactionDayService,
-    val printerService: PrinterService,
-    val eJournalService: EJournalService,
-    val utilityService: UtilityService
+class PosReportService(
+    private val discountTypeService: DiscountTypeService,
+    private val systemParameterService: SystemParameterService,
+    private val userAccessService: UserAccessService,
+    private val terminalService: TerminalService,
+    private val parkerTypeService: ParkerTypeService,
+    private val transactionShiftService: TransactionShiftService,
+    private val transactionDayService: TransactionDayService,
+    private val printerService: PrinterService,
+    private val eJournalService: EJournalService,
+    private val utilityService: UtilityService
 ) {
 
     fun printReceipt(transaction: RetailTransaction, reprint: Boolean, terminal: Terminal, user: UserAccess) {

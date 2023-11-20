@@ -10,14 +10,14 @@ import org.springframework.stereotype.Service
 
 @Service
 class PosService(
-    val terminalService: TerminalService,
-    val userAccessService: UserAccessService,
-    val parkerTypeService: ParkerTypeService,
-    val discountTypeService: DiscountTypeService,
-    val transactionDayService: TransactionDayService,
-    val transactionShiftService: TransactionShiftService,
-    val retailTransactionService: RetailTransactionService,
-    val retailSnapshotService: RetailSnapshotService
+    private val terminalService: TerminalService,
+    private val userAccessService: UserAccessService,
+    private val parkerTypeService: ParkerTypeService,
+    private val discountTypeService: DiscountTypeService,
+    private val transactionDayService: TransactionDayService,
+    private val transactionShiftService: TransactionShiftService,
+    private val retailTransactionService: RetailTransactionService,
+    private val retailSnapshotService: RetailSnapshotService
 ) {
 
 

@@ -8,13 +8,13 @@ import org.springframework.stereotype.Service
 
 @Service
 class DispenserService(
-    val terminalService: TerminalService,
-    val parkerTypeService: ParkerTypeService,
-    val discountTypeService: DiscountTypeService,
-    val transactionDayService: TransactionDayService,
-    val transactionShiftService: TransactionShiftService,
-    val retailTransactionService: RetailTransactionService,
-    val systemParameterService: SystemParameterService, private val retailTransactionRepository: RetailTransactionRepository
+    private val terminalService: TerminalService,
+    private val parkerTypeService: ParkerTypeService,
+    private val discountTypeService: DiscountTypeService,
+    private val transactionDayService: TransactionDayService,
+    private val transactionShiftService: TransactionShiftService,
+    private val retailTransactionService: RetailTransactionService,
+    private val systemParameterService: SystemParameterService
 ) {
 
     fun saveEntry(terminalCode: String, transactionReq: RetailTransactionDto): RetailTransactionDto {
@@ -76,7 +76,7 @@ class DispenserService(
 
                 // update card uid
                 newTransaction.cardUid = ("0".repeat(8) + newTransaction.id!!.toString(16)).takeLast(8)
-                retailTransactionRepository.save(newTransaction)
+                retailTransactionService.save(newTransaction)
                 result = transactionReq.copy(
                     id = newTransaction.id,
                     cardUid = newTransaction.cardUid

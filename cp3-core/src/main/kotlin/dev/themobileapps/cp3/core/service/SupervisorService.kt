@@ -13,10 +13,10 @@ import java.time.LocalDateTime
 
 @Service
 class SupervisorService(
-    val terminalService: TerminalService,
-    val userAccessService: UserAccessService,
-    val transactionDayService: TransactionDayService,
-    val transactionShiftService: TransactionShiftService
+    private val terminalService: TerminalService,
+    private val userAccessService: UserAccessService,
+    private val transactionDayService: TransactionDayService,
+    private val transactionShiftService: TransactionShiftService
 ) {
 
     @Transactional

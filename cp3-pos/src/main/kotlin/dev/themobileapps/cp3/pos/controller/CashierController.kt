@@ -5,7 +5,7 @@ import org.springframework.stereotype.Controller
 
 @Controller
 class CashierController(
-    val properties: AppProperties
+    private val properties: AppProperties
 ) {
 
 }
