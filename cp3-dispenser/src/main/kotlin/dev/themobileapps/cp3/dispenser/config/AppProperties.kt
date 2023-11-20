@@ -11,6 +11,8 @@ class AppProperties {
     var serialPortDelay: Int = 0
     var processTimeout: Int = 0
     lateinit var terminal: String
+    var validationCodeLen: Int = 0
+    lateinit var templateFile: String
     lateinit var printerPort: String
     lateinit var mainVideo: String
     lateinit var voicePrompt1: String

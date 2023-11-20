@@ -17,8 +17,8 @@ class DispenserService(
     val systemParameterService: SystemParameterService, private val retailTransactionRepository: RetailTransactionRepository
 ) {
 
-    fun saveEntry(terminalCode: String, transactionReq: RetailTransactionDto): RetailTransactionDto? {
-        var result: RetailTransactionDto? = null
+    fun saveEntry(terminalCode: String, transactionReq: RetailTransactionDto): RetailTransactionDto {
+        var result = RetailTransactionDto()
 
         val terminal = terminalService.getTerminal(terminalCode)
         if (terminal != null) {
@@ -75,7 +75,7 @@ class DispenserService(
                 val newTransaction = retailTransactionService.save(transaction)
 
                 // update card uid
-                newTransaction.cardUid = newTransaction.id.toString()
+                newTransaction.cardUid = ("0".repeat(8) + newTransaction.id!!.toString(16)).takeLast(8)
                 retailTransactionRepository.save(newTransaction)
                 result = transactionReq.copy(
                     id = newTransaction.id,
@@ -83,7 +83,6 @@ class DispenserService(
                 )
 
             }
-
         }
 
         return result

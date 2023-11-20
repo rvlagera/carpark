@@ -13,11 +13,11 @@ import java.math.BigDecimal
 import java.time.LocalDateTime
 
 @Service
-class AddonRateService @Autowired constructor(
-    val repository: AddonRateRepository,
-    val initialRepository: AddonRateInitialRepository,
-    val subsequentRepository: AddonRateSubsequentRepository,
-    val computationUtilityService: ComputationUtilityService
+class AddonRateService(
+    private val repository: AddonRateRepository,
+    private val initialRepository: AddonRateInitialRepository,
+    private val subsequentRepository: AddonRateSubsequentRepository,
+    private val computationUtilityService: ComputationUtilityService
 ) {
 
     fun computedAddonRate(

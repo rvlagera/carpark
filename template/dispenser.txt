@@ -1,26 +1,25 @@
-Seda Vertis North
+             Seda Vertis North
 
-Vertis North, Sola cornex Lux Drives,
-Diliman, 1105 Quezon City
-
-%%TERMINAL_NAME%%
+     Vertis North, Sola corner Lux Drives,
+           Diliman, 1105 Quezon City
 
 %%QR_CODE%%
+%%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_IN%% %%TIME_IN%%
 
 PARKING RATES
   * First 3 hours - Php 80
-  * Per succeeding hour or fraction
-    thereof - Php 30
-  * Overnight Parking from 2:00 Am
-    to 6:00 AM - Php 500
+  * Per succeeding hour or fraction thereof
+    - Php 30
+  * Overnight Parking from 2:00 Am to 6:00 AM
+    - Php 500
   * Lost Parking Ticket - Php 500
 
 PLEASE PAY AT THE LOBBY CONCIERGE
 
-All vehicles including their contents
-left in the hotel shall be at the sole
-risk of the owner. Under NO circumstances
-shall the Hotel be held accountable for
-any damages, loss, theft, injury, accident
-or death suffered by any person, howsoever
-caused, while in the hotel premises.
+All vehicles including their contents left in
+the hotel shall be at the sole risk of the
+owner. Under NO circumstances shall the Hotel
+be held accountable for any damages, loss,
+theft, injury, accident or death suffered by
+any person, howsoever caused, while in the
+hotel premises.

@@ -1,7 +1,10 @@
 package dev.themobileapps.cp3.dispenser.controller
 
+import dev.themobileapps.cp3.core.dto.DispenserReportDto
 import dev.themobileapps.cp3.core.dto.RetailTransactionDto
+import dev.themobileapps.cp3.core.service.DispenserReportService
 import dev.themobileapps.cp3.core.service.DispenserService
+import dev.themobileapps.cp3.core.service.UtilityService
 import dev.themobileapps.cp3.dispenser.config.AppProperties
 import dev.themobileapps.cp3.dispenser.service.QrPrintService
 import dev.themobileapps.cp3.dispenser.view.DispenserView
@@ -12,14 +15,16 @@ import org.springframework.stereotype.Controller
 import java.math.BigDecimal
 import java.nio.file.Files
 import java.nio.file.Paths
+import java.security.MessageDigest
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
 @Controller
 class DispenserController(
     private val properties: AppProperties,
-    private val qrPrintService: QrPrintService,
-    private val dispenserService: DispenserService
+    private val dispenserService: DispenserService,
+    private val dispenserReportService: DispenserReportService,
+    private val utilityService: UtilityService
 ) {
 //    private lateinit var lastData: LocalDateTime
 //    private lateinit var currentData: LocalDateTime
@@ -89,9 +94,22 @@ class DispenserController(
                 println("${LocalDateTime.now()} Button Pushed...")
 
                 // create retail transaction record
-                if (saveEntry()) {
-                    // print QR
-                    qrPrintService.process()
+                val transaction = saveEntry()
+                if (transaction.id != null && transaction.cardUid != null) {
+                    // compute qr code content
+                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                    qrCodeContent += "|" + getValidationCode(transaction.cardUid!!, qrCodeContent)
+
+                    // print qr
+                    dispenserReportService.printQrCode(properties.terminal,
+                        DispenserReportDto(
+                            transaction.id!!,
+                            properties.templateFile,
+                            qrCodeContent,
+                            properties.printerPort
+                        )
+                    )
 
                     // play announcement
                     view.playAudio()
@@ -121,8 +139,7 @@ class DispenserController(
 //        println(dataReceived)
 //    }
 
-    private fun saveEntry(): Boolean {
-        var result = false
+    private fun saveEntry(): RetailTransactionDto {
         val transactionReq = RetailTransactionDto().apply {
             payUponEntry = false
             timeOfEntry = LocalDateTime.now()
@@ -142,12 +159,26 @@ class DispenserController(
             vatExempt = BigDecimal.ZERO
             zeroRated = BigDecimal.ZERO
         }
-        val transactionRes = dispenserService.saveEntry(properties.terminal, transactionReq)
-        if (transactionRes?.id != null) {
-            result = true
-        }
-
-        return result
+        return dispenserService.saveEntry(properties.terminal, transactionReq)
     }
 
+    private fun getValidationCode(baseSeed: String, content: String?): String {
+        var result = ""
+        val initial: Byte = 0x02
+        if (content != null) {
+            // get parity
+            val parity = content.toByteArray().map { byte -> byte.toUByte().toInt() }
+                .fold(initial.toUByte().toInt()) { acc, element -> acc xor element }
+            // parity to base seed
+            val seed = baseSeed + ("00" + parity.toString(16).uppercase()).takeLast(2)
+            val md = MessageDigest.getInstance("MD5")
+            md.update(seed.toByteArray())
+            val digest = md.digest()
+            for (b in digest) {
+                result += String.format("%02X", b)
+            }
+            result = result.uppercase().takeLast(properties.validationCodeLen)
+        }
+        return result
+    }
 }

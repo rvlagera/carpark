@@ -9,21 +9,14 @@ import java.time.format.DateTimeFormatter
 
 @Service
 class UtilityService {
-    fun formatDate(date: LocalDateTime?): String {
-        return formatDate(date, "MM/dd/yyyy")
-    }
 
-    fun formatDate(date: LocalDateTime?, format: String): String {
+    fun formatDate(date: LocalDateTime?, format: String = "MM/dd/yyyy"): String {
         if (date == null) return ""
 
         return DateTimeFormatter.ofPattern(format).format(date)
     }
 
-    fun formatTime(date: LocalDateTime?): String {
-        return formatTime(date, "HH:mma")
-    }
-
-    fun formatTime(date: LocalDateTime?, format: String): String {
+    fun formatTime(date: LocalDateTime?, format: String = "HH:mma"): String {
         if (date == null) return ""
 
         return DateTimeFormatter.ofPattern(format).format(date)

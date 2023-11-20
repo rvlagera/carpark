@@ -16,6 +16,8 @@ dispenser-qr:
   processTimeout: 30_000
   pushedTimeRange: '400-600'
   terminal: 'Entry 1'
+  validationCodeLen: 8
+  templateFile: './template/dispenser.txt'
   printerPort: '\\ZenbookS13\POSPrinter'
   mainVideo: './media/free_footage1.mp4'
   voicePrompt1: './media/seda_welcome.mp3'
