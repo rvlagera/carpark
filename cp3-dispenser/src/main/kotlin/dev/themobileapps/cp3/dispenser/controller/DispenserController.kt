@@ -6,7 +6,6 @@ import dev.themobileapps.cp3.core.service.DispenserReportService
 import dev.themobileapps.cp3.core.service.DispenserService
 import dev.themobileapps.cp3.core.service.UtilityService
 import dev.themobileapps.cp3.dispenser.config.AppProperties
-import dev.themobileapps.cp3.dispenser.service.QrPrintService
 import dev.themobileapps.cp3.dispenser.view.DispenserView
 import jssc.SerialPort
 import jssc.SerialPortList
@@ -26,21 +25,13 @@ class DispenserController(
     private val dispenserReportService: DispenserReportService,
     private val utilityService: UtilityService
 ) {
-//    private lateinit var lastData: LocalDateTime
-//    private lateinit var currentData: LocalDateTime
     private lateinit var port: SerialPort
     private var dataReceived = ""
     private var lastReceived = LocalDateTime.now()
     private var processing = false
 
-//    private lateinit var view: DispenserView
-
     suspend fun process(view: DispenserView) {
-//        view = dispenserView
         println(Thread.currentThread().name)
-
-//        lastData = LocalDateTime.now()
-//        currentData = lastData
 
         for (port in SerialPortList.getPortNames()) {
             println(port)
@@ -77,10 +68,6 @@ class DispenserController(
                 }
             }
         }
-
-//        val pushedTimeRange: IntRange = properties.pushedTimeRange.split("-")
-//                .let { (a, b) -> a.toInt()..b.toInt()}
-//        println("Pushed Time Range: $pushedTimeRange")
 
         val stopProcessFile = Paths.get("./stop-process.txt")
         CoroutineScope(Dispatchers.Default).launch { Files.deleteIfExists(stopProcessFile) }
@@ -132,12 +119,6 @@ class DispenserController(
         }
 
     }
-
-//    private suspend fun waitAndRead() {
-//        delay(properties.serialPortDelay.toLong() * 4)
-//        dataReceived = port.readString() ?: ""
-//        println(dataReceived)
-//    }
 
     private fun saveEntry(): RetailTransactionDto {
         val transactionReq = RetailTransactionDto().apply {

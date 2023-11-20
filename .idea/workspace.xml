@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="POS views and Dispenser clean-up">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserReportService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/template/dispenser.txt" beforeDir="false" afterPath="$PROJECT_DIR$/template/dispenser.txt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Dispenser clean-up" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -183,7 +177,7 @@
       <workItem from="1700304400161" duration="2377000" />
       <workItem from="1700306828603" duration="6449000" />
       <workItem from="1700392030160" duration="2905000" />
-      <workItem from="1700441231666" duration="12998000" />
+      <workItem from="1700441231666" duration="16492000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -281,7 +275,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700470905018</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Dispenser clean-up">
+      <option name="closed" value="true" />
+      <created>1700485867763</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1700485867763</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -301,7 +303,8 @@
     <MESSAGE value="OpenShift dialog" />
     <MESSAGE value="Scanner setup and Dispenser clean-up" />
     <MESSAGE value="POS views and Dispenser clean-up" />
-    <option name="LAST_COMMIT_MESSAGE" value="POS views and Dispenser clean-up" />
+    <MESSAGE value="Dispenser clean-up" />
+    <option name="LAST_COMMIT_MESSAGE" value="Dispenser clean-up" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
