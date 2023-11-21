@@ -5,6 +5,7 @@ import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.repository.RetailTransactionRepository
 import org.springframework.stereotype.Service
+import java.security.MessageDigest
 
 @Service
 class DispenserService(
@@ -85,6 +86,25 @@ class DispenserService(
             }
         }
 
+        return result
+    }
+
+    fun getQrValidationCode(baseSeed: String, initial: Byte, content: String?): String {
+        var result = ""
+        if (content != null) {
+            // get parity
+            val parity = content.toByteArray().map { byte -> byte.toUByte().toInt() }
+                .fold(initial.toUByte().toInt()) { acc, element -> acc xor element }
+            // parity to base seed
+            val seed = baseSeed + ("00" + parity.toString(16).uppercase()).takeLast(2)
+            val md = MessageDigest.getInstance("MD5")
+            md.update(seed.toByteArray())
+            val digest = md.digest()
+            for (b in digest) {
+                result += String.format("%02X", b)
+            }
+            result = result.uppercase()
+        }
         return result
     }
 

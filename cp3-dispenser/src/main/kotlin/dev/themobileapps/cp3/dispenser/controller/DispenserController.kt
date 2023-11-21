@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.dispenser.controller
 
 import dev.themobileapps.cp3.core.dto.DispenserReportDto
 import dev.themobileapps.cp3.core.dto.RetailTransactionDto
+import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.DispenserReportService
 import dev.themobileapps.cp3.core.service.DispenserService
 import dev.themobileapps.cp3.core.service.UtilityService
@@ -86,7 +87,11 @@ class DispenserController(
                     // compute qr code content
                     var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
                             utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                    qrCodeContent += "|" + getValidationCode(transaction.cardUid!!, qrCodeContent)
+                    qrCodeContent += "|" + dispenserService.getQrValidationCode(
+                        baseSeed = transaction.cardUid!!,
+                        initial = 0x02,
+                        content = qrCodeContent
+                    ).takeLast(properties.validationCodeLen)
 
                     // print qr
                     dispenserReportService.printQrCode(properties.terminal,
@@ -124,9 +129,12 @@ class DispenserController(
         val transactionReq = RetailTransactionDto().apply {
             payUponEntry = false
             timeOfEntry = LocalDateTime.now()
-            cardUid = "" // replace with id after saving
+            // replace with id after saving
+            cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
+            timeOfEntry = LocalDateTime.now()
             parkingDuration = 0
-            status = "Parked"
+            status = (RetailTransactionStatus.Parked).toString()
+            gracePeriod = false
             complimentary = false
             lostCard = false
             subtotal = BigDecimal.ZERO
@@ -143,23 +151,4 @@ class DispenserController(
         return dispenserService.saveEntry(properties.terminal, transactionReq)
     }
 
-    private fun getValidationCode(baseSeed: String, content: String?): String {
-        var result = ""
-        val initial: Byte = 0x02
-        if (content != null) {
-            // get parity
-            val parity = content.toByteArray().map { byte -> byte.toUByte().toInt() }
-                .fold(initial.toUByte().toInt()) { acc, element -> acc xor element }
-            // parity to base seed
-            val seed = baseSeed + ("00" + parity.toString(16).uppercase()).takeLast(2)
-            val md = MessageDigest.getInstance("MD5")
-            md.update(seed.toByteArray())
-            val digest = md.digest()
-            for (b in digest) {
-                result += String.format("%02X", b)
-            }
-            result = result.uppercase().takeLast(properties.validationCodeLen)
-        }
-        return result
-    }
 }

@@ -29,14 +29,16 @@ class PrinterService {
                 // bold on
                 out.write(byteArrayOf(0x1b, 0x21, 0x08))
 
-                // center
-                out.write(byteArrayOf(0x1b, 0x61, 0x01))
-
                 lines.forEach { line ->
                     val match = Regex("<<qr:(.*)>>").find(line)
                     if (match != null) {
                         val content = match.groupValues[1]
+                        // center text
+                        out.write(byteArrayOf(0x1b, 0x61, 0x01))
                         out.write(toQrCode(content))
+                        // left justified text
+                        out.write(byteArrayOf(0x1b, 0x61, 0x010))
+
                     } else {
                         out.write((line + linefeed).toByteArray())
                     }

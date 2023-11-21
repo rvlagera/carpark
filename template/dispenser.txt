@@ -1,10 +1,11 @@
              Seda Vertis North
 
      Vertis North, Sola corner Lux Drives,
-           Diliman, 1105 Quezon City
+    Diliman, Quezon City, 1105 Metro Manila
 
 %%QR_CODE%%
-%%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_IN%% %%TIME_IN%%
+
+   %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_IN%% %%TIME_IN%%
 
 PARKING RATES
   * First 3 hours - Php 80
@@ -23,3 +24,6 @@ be held accountable for any damages, loss,
 theft, injury, accident or death suffered by
 any person, howsoever caused, while in the
 hotel premises.
+
+
+

@@ -42,11 +42,11 @@ class DispenserReportService(
                     parsedLine.replace("%%CARD_UID%%", transaction.cardUid!!)
                 else parsedLine
             parsedLine =
-                if (parsedLine.contains("%%TIME_OF_ENTRY%%"))
+                if (parsedLine.contains("%%DATE_IN%%"))
                     parsedLine.replace("%%DATE_IN%%", utilityService.formatDate(transaction.timeOfEntry))
                 else parsedLine
             parsedLine =
-                if (parsedLine.contains("%%TIME_OF_ENTRY%%"))
+                if (parsedLine.contains("%%TIME_IN%%"))
                     parsedLine.replace("%%TIME_IN%%", utilityService.formatTime(transaction.timeOfEntry))
                 else parsedLine
             parsedLine =
