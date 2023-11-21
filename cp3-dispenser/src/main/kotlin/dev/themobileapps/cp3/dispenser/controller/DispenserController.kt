@@ -1,11 +1,10 @@
 package dev.themobileapps.cp3.dispenser.controller
 
+import dev.themobileapps.cp3.core.dto.BarrierDto
 import dev.themobileapps.cp3.core.dto.DispenserReportDto
 import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
-import dev.themobileapps.cp3.core.service.DispenserReportService
-import dev.themobileapps.cp3.core.service.DispenserService
-import dev.themobileapps.cp3.core.service.UtilityService
+import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.dispenser.config.AppProperties
 import dev.themobileapps.cp3.dispenser.view.DispenserView
 import jssc.SerialPort
@@ -24,6 +23,8 @@ class DispenserController(
     private val properties: AppProperties,
     private val dispenserService: DispenserService,
     private val dispenserReportService: DispenserReportService,
+    private val barrierService: BarrierService,
+    private val snapshotService: RetailSnapshotService,
     private val utilityService: UtilityService
 ) {
     private lateinit var port: SerialPort
@@ -107,8 +108,20 @@ class DispenserController(
                     view.playAudio()
 
                     // snapshot
+                    if (properties.takeSnapshot) {
+                        println("Taking snapshot...")
+                    }
+
 
                     // barrier open request
+                    println("Opening barrier...")
+                    barrierService.openBarrier(
+                        BarrierDto(
+                            relayRequestFolder = properties.relayRequestFolder,
+                            relayNo = properties.relayNo,
+                            relayActiveDuration = properties.relayActiveDuration
+                        )
+                    )
                 }
 
                 port.readString()

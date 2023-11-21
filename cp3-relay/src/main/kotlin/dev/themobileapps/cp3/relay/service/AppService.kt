@@ -34,7 +34,7 @@ class AppService(
         var lastDisplay = LocalDateTime.now()
         println("Starting a background process for watching folder")
 
-        val directory = Path.of(properties.requestFolder)
+        val directory = Path.of(properties.relayRequestFolder)
         val watchService = FileSystems.getDefault().newWatchService()
 
         val watchKey = directory.register(watchService, StandardWatchEventKinds.ENTRY_CREATE)
@@ -78,7 +78,7 @@ class AppService(
 
             // delete file
             delay(properties.fileDeleteDelay.toLong())
-            val file = Paths.get(properties.requestFolder, filename).toFile()
+            val file = Paths.get(properties.relayRequestFolder, filename).toFile()
             println("Deleting file $file")
             file.delete()
         }

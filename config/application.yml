@@ -7,7 +7,10 @@ spring:
 pos:
   appTitle: 'CarPark v3 - POS'
   processDelay: 500
-  terminal: 'Entry 1'
+  terminal: 'Offsite'
+  validationCodeLen: 8
+  printerPort: '\\ZenbookS13\POSPrinter'
+  curlCommand: 'curl'
 
 dispenser-qr:
   appTitle: 'CarPark v3 - QR Code Dispenser'
@@ -21,6 +24,20 @@ dispenser-qr:
   printerPort: '\\ZenbookS13\POSPrinter'
   mainVideo: './media/free_footage1.mp4'
   voicePrompt1: './media/seda_welcome.mp3'
+  relayRequestFolder: './relay'
+  relayNo: 1
+  relayActiveDuration: 2
+  takeSnapshot: No
+  curlCommand: 'curl'
+  ipCameraType1: 'Samsung'
+  ipCameraAddress1: '192.168.254.120:5001'
+  ipCameraUsername1: 'admin'
+  ipCameraPassword1: 'montaj1213'
+  dualCamera: No
+  ipCameraType2: 'Samsung'
+  ipCameraAddress2: '192.168.254.120:5001'
+  ipCameraUsername2: 'admin'
+  ipCameraPassword2: 'montaj1213'
 
   serialPort:
     comPort: COM1
@@ -49,7 +66,7 @@ relay:
   displayDelay: 5_000
   serialWriteDelay: 200
   fileDeleteDelay: 1_000
-  requestFolder: './request'
+  relayRequestFolder: './relay'
 
   serialPort:
     comPort: COM1
