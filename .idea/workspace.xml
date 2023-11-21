@@ -4,15 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Dispenser testing/clean-up">
-      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/dto/BarrierDto.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/BarrierService.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="DispenserController and SnapshotService testing">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/AppProperties.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/utility/AppUtility.kt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +18,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Kotlin Enum" />
         <option value="Kotlin Class" />
+        <option value="Kotlin Enum" />
       </list>
     </option>
   </component>
@@ -44,30 +40,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/temp/tutorial/cp3/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/temp/tutorial/cp3/relay",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\temp\tutorial\cp3\relay" />
       <recent name="C:\temp\tutorial\cp3\cp3-core\src\main\kotlin\dev\themobileapps\cp3\core\service" />
       <recent name="C:\temp\tutorial\cp3\media" />
       <recent name="C:\temp\tutorial\cp3\cp3-dispenser\src\main\kotlin\dev\themobileapps\cp3\dispenser\service" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\temp\tutorial\cp3\temp" />
     </key>
     <key name="MoveKotlinTopLevelDeclarationsDialog.RECENTS_KEY">
       <recent name="dev.themobileapps.cp3.core.service" />
@@ -81,7 +81,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.RelayApplication">
+  <component name="RunManager" selected="Spring Boot.DispenserApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -187,7 +187,7 @@
       <workItem from="1700306828603" duration="6449000" />
       <workItem from="1700392030160" duration="2905000" />
       <workItem from="1700441231666" duration="17420000" />
-      <workItem from="1700528105955" duration="7231000" />
+      <workItem from="1700528105955" duration="22353000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -317,7 +317,31 @@
       <option name="project" value="LOCAL" />
       <updated>1700532811034</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="BarrierService testing/clean-up">
+      <option name="closed" value="true" />
+      <created>1700545367441</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1700545367441</updated>
+    </task>
+    <task id="LOCAL-00018" summary="SnapshotService clean-up">
+      <option name="closed" value="true" />
+      <created>1700548792303</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1700548792303</updated>
+    </task>
+    <task id="LOCAL-00019" summary="DispenserController and SnapshotService testing">
+      <option name="closed" value="true" />
+      <created>1700565193596</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1700565193596</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -341,31 +365,14 @@
     <MESSAGE value="remove QrCode.kt and QrPrintService.kt" />
     <MESSAGE value="DispenserService and PosService clean-up" />
     <MESSAGE value="Dispenser testing/clean-up" />
-    <option name="LAST_COMMIT_MESSAGE" value="Dispenser testing/clean-up" />
+    <MESSAGE value="BarrierService testing/clean-up" />
+    <MESSAGE value="SnapshotService clean-up" />
+    <MESSAGE value="DispenserController and SnapshotService testing" />
+    <option name="LAST_COMMIT_MESSAGE" value="DispenserController and SnapshotService testing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt</url>
-          <line>21</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt</url>
-          <line>25</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SystemParameterService.kt</url>
-          <line>14</line>
-          <option name="timeStamp" value="6" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt</url>
-          <line>75</line>
-          <option name="timeStamp" value="7" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt</url>
           <line>23</line>
@@ -397,27 +404,9 @@
           <option name="timeStamp" value="18" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt</url>
-          <line>80</line>
-          <option name="timeStamp" value="21" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt</url>
-          <line>39</line>
-          <properties>
-            <option name="lambda-ordinal" value="-1" />
-          </properties>
-          <option name="timeStamp" value="22" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserReportService.kt</url>
-          <line>17</line>
-          <option name="timeStamp" value="25" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt</url>
-          <line>17</line>
-          <option name="timeStamp" value="26" />
+          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt</url>
+          <line>139</line>
+          <option name="timeStamp" value="28" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

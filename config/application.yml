@@ -21,7 +21,7 @@ pos:
   ipCameraUsername1: 'admin'
   ipCameraPassword1: 'montaj1213'
   dualCamera: No
-  ipCameraType2: 'Samsung'
+  ipCameraType2: 'Rover'
   ipCameraAddress2: '192.168.254.120:5001'
   ipCameraUsername2: 'admin'
   ipCameraPassword2: 'montaj1213'
@@ -45,12 +45,12 @@ dispenser-qr:
   snapshotImageFolder: './snapshot'
   curlCommand: 'curl'
   ipCameraType1: 'Samsung'
-  ipCameraAddress1: '192.168.254.120:5001'
+  ipCameraAddress1: '192.168.68.118:5001'
   ipCameraUsername1: 'admin'
   ipCameraPassword1: 'montaj1213'
   dualCamera: Yes
   ipCameraType2: 'Rover'
-  ipCameraAddress2: '192.168.254.120:5001'
+  ipCameraAddress2: '192.168.68.118:5001'
   ipCameraUsername2: 'admin'
   ipCameraPassword2: 'montaj1213'
 

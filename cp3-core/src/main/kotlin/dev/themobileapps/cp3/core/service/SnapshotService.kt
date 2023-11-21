@@ -3,9 +3,10 @@ package dev.themobileapps.cp3.core.service
 import dev.themobileapps.cp3.core.dto.SnapshotDto
 import dev.themobileapps.cp3.core.enums.SnapshotType
 import dev.themobileapps.cp3.core.model.RetailSnapshot
-import dev.themobileapps.cp3.core.repository.RetailSnapshotRepository
+import dev.themobileapps.cp3.core.model.RetailTransaction
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Service
@@ -14,23 +15,46 @@ import java.io.File
 @Service
 class SnapshotService(
     private val retailTransactionService: RetailTransactionService,
-    private val retailSnapshotService: RetailSnapshotService, private val retailSnapshotRepository: RetailSnapshotRepository
+    private val retailSnapshotService: RetailSnapshotService
 ) {
 
-    fun takeSnapshotsAndSave(request: SnapshotDto) {
-        CoroutineScope(Dispatchers.Default).launch {
-            takeSnapshot1AndSave(request)
-        }
+    class SaveSnapshot(
+        val snapshotId: Int,
+        val snapshotType: SnapshotType,
+        val snapshotNo: Int,
+        val imageContent: ByteArray
+    )
 
-        if (request.dualCamera) {
-            CoroutineScope(Dispatchers.Default).launch {
-                takeSnapshot2AndSave(request)
+    val channel = Channel<SaveSnapshot>()
+
+    fun takeSnapshotsAndSave(request: SnapshotDto) {
+        val transaction = retailTransactionService.getRetailTransaction(request.requestId)
+        if (transaction != null) {
+            // create RetailSnapshot if not existing
+            if (transaction.snapshot == null) {
+                val retailSnapshot = retailSnapshotService.save(RetailSnapshot())
+                transaction.snapshot = retailSnapshot
+                retailTransactionService.save(transaction)
+            }
+
+            CoroutineScope(Dispatchers.IO).launch {
+                saveSnapshot()
+            }
+
+            CoroutineScope(Dispatchers.IO).launch {
+                takeSnapshot1AndSave(request, transaction)
+            }
+
+            if (request.dualCamera) {
+                CoroutineScope(Dispatchers.IO).launch {
+                    takeSnapshot2AndSave(request, transaction)
+                }
             }
         }
 
     }
 
-    private suspend fun takeSnapshot1AndSave(request: SnapshotDto) {
+    private suspend fun takeSnapshot1AndSave(request: SnapshotDto, transaction: RetailTransaction) {
         if (request.ipCameraType1.isNotBlank() &&
             request.ipCameraAddress1.isNotBlank() &&
             request.ipCameraUsername1.isNotBlank() &&
@@ -51,33 +75,24 @@ class SnapshotService(
 
             println("IP Camera 1 Command: ${cmd.joinToString(separator = " ")}")
             val result = issueCommand(cmd)
+            println("Snapshot result 1: $result")
             if (result) {
-                // wait a second before reading
+                // wait 2 sec. before reading
                 delay(1000)
-                val file = File("${request.snapshotImageFolder}/${request.requestId}1.jpg")
+                val file = File("${request.snapshotImageFolder}/${request.requestId}-1.jpg")
                 if (file.exists()) {
+                    println("Snapshot 1 file (${file}) found...")
                     val imageContent = file.readBytes()
 
-                    val transaction = retailTransactionService.getRetailTransaction(request.requestId)
-                    if (transaction != null) {
-                        // create RetailSnapshot if not existing
-                        if (transaction.snapshot == null) {
-                            val retailSnapshot = retailSnapshotService.save(RetailSnapshot())
-                            transaction.snapshot = retailSnapshot
-                            retailTransactionService.save(transaction)
-                        }
-                        // save image
-                        val retailSnapshot = retailSnapshotService.getRetailSnapshot(transaction.snapshot!!.id)
-                        if (retailSnapshot != null) {
-                            if (request.snapshotType == SnapshotType.Entry) {
-                                retailSnapshot.entryImage1 = imageContent
-                                retailSnapshotService.save(retailSnapshot)
-                            } else if (request.snapshotType == SnapshotType.Exit) {
-                                retailSnapshot.exitImage1 = imageContent
-                                retailSnapshotService.save(retailSnapshot)
-                            }
-                        }
-                    }
+                    // save image
+                    channel.send(
+                        SaveSnapshot(
+                            snapshotId = transaction.snapshot!!.id!!,
+                            snapshotType = request.snapshotType,
+                            snapshotNo = 1,
+                            imageContent = imageContent
+                        )
+                    )
                 }
 
             } else {
@@ -86,7 +101,7 @@ class SnapshotService(
         }
     }
 
-    private suspend fun takeSnapshot2AndSave(request: SnapshotDto) {
+    private suspend fun takeSnapshot2AndSave(request: SnapshotDto, transaction: RetailTransaction) {
         if (request.ipCameraType2.isNotBlank() &&
             request.ipCameraAddress2.isNotBlank() &&
             request.ipCameraUsername2.isNotBlank() &&
@@ -107,33 +122,24 @@ class SnapshotService(
 
             println("IP Camera 2 Command: ${cmd.joinToString(separator = " ")}")
             val result = issueCommand(cmd.toList())
+            println("Snapshot result 2: $result")
             if (result) {
-                // wait a second before reading
+                // wait 1 sec. before reading
                 delay(1000)
-                val file = File("${request.snapshotImageFolder}/${request.requestId}2.jpg")
+                val file = File("${request.snapshotImageFolder}/${request.requestId}-2.jpg")
                 if (file.exists()) {
+                    println("Snapshot 2 file (${file}) found...")
                     val imageContent = file.readBytes()
 
-                    val transaction = retailTransactionService.getRetailTransaction(request.requestId)
-                    if (transaction != null) {
-                        // create RetailSnapshot if not existing
-                        if (transaction.snapshot == null) {
-                            val retailSnapshot = retailSnapshotService.save(RetailSnapshot())
-                            transaction.snapshot = retailSnapshot
-                            retailTransactionService.save(transaction)
-                        }
-                        // save image
-                        val retailSnapshot = retailSnapshotService.getRetailSnapshot(transaction.snapshot!!.id)
-                        if (retailSnapshot != null) {
-                            if (request.snapshotType == SnapshotType.Entry) {
-                                retailSnapshot.entryImage2 = imageContent
-                                retailSnapshotService.save(retailSnapshot)
-                            } else if (request.snapshotType == SnapshotType.Exit) {
-                                retailSnapshot.exitImage2 = imageContent
-                                retailSnapshotService.save(retailSnapshot)
-                            }
-                        }
-                    }
+                    // save image
+                    channel.send(
+                        SaveSnapshot(
+                            snapshotId = transaction.snapshot!!.id!!,
+                            snapshotType = request.snapshotType,
+                            snapshotNo = 2,
+                            imageContent = imageContent
+                        )
+                    )
                 }
 
             } else {
@@ -152,7 +158,7 @@ class SnapshotService(
             cmd.add("${request.username}:${request.password}")
             cmd.add("http://${request.ipAddress}/cgi-bin/video.cgi?msubmenu=jpg")
             cmd.add("--output")
-            cmd.add("${request.snapshotImageFolder}/${request.requestId}${request.snapshotNo}.jpg")
+            cmd.add("${request.snapshotImageFolder}/${request.requestId}-${request.snapshotNo}.jpg")
 
         } else if (request.cameraType == "Rover") {
             cmd.add(request.curlCommand)
@@ -162,7 +168,7 @@ class SnapshotService(
                     "&user=${request.username}" +
                     "&password=${request.password}")
             cmd.add("--output")
-            cmd.add("${request.snapshotImageFolder}/${request.requestId}${request.snapshotNo}.jpg")
+            cmd.add("${request.snapshotImageFolder}/${request.requestId}-${request.snapshotNo}.jpg")
         }
 
         return cmd
@@ -181,6 +187,28 @@ class SnapshotService(
 
         return result
     }
+
+    suspend fun saveSnapshot() {
+        for (saveSnapshot in channel) {
+            val snapshot = retailSnapshotService.getRetailSnapshot(saveSnapshot.snapshotId)
+            if (snapshot != null) {
+                if (saveSnapshot.snapshotType == SnapshotType.Entry) {
+                    if (saveSnapshot.snapshotNo == 1) {
+                        snapshot.entryImage1 = saveSnapshot.imageContent
+                    } else if (saveSnapshot.snapshotNo == 2) {
+                        snapshot.entryImage2 = saveSnapshot.imageContent
+                    }
+                } else if (saveSnapshot.snapshotType == SnapshotType.Exit) {
+                    if (saveSnapshot.snapshotNo == 1) {
+                        snapshot.exitImage1 = saveSnapshot.imageContent
+                    } else if (saveSnapshot.snapshotNo == 2) {
+                        snapshot.exitImage2 = saveSnapshot.imageContent
+                    }
+                }
+                retailSnapshotService.save(snapshot)
+            }
+        }
+    }
 }
 
 private data class CommandRequest(
@@ -193,3 +221,4 @@ private data class CommandRequest(
     val username: String,
     val password: String
 )
+

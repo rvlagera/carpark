@@ -21,7 +21,6 @@ class AppService(
 
     val channel = Channel<String>()
 
-
     fun run() {
         println(properties.toString())
         println("Starting Barrier Relay...")

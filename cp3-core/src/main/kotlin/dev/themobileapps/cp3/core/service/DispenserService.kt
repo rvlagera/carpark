@@ -29,14 +29,6 @@ class DispenserService(
                 systemParameterService.getParameterValue("Default Discount Type"))
 
             if (parkerType != null && discountType != null) {
-//                var previousTransaction: RetailTransaction? = null
-//                if (transactionReq.previousTransactionId != null) {
-//                    previousTransaction = retailTransactionService.getRetailTransaction(transactionReq.previousTransactionId)
-//                }
-//                var snapshot: RetailSnapshot? = null
-//                if (transactionReq.retailSnapshotId != null) {
-//                    snapshot = retailSnapshotService.getRetailSnapshot(transactionReq.retailSnapshotId)
-//                }
                 val transaction = RetailTransaction().apply {
                     this.terminal = terminal
                     payUponEntry = transactionReq.payUponEntry
