@@ -10,7 +10,21 @@ pos:
   terminal: 'Offsite'
   validationCodeLen: 8
   printerPort: '\\ZenbookS13\POSPrinter'
+  relayRequestFolder: './relay'
+  relayNo: 1
+  relayActiveDuration: 2
+  takeSnapshot: No
+  snapshotImageFolder: './snapshot'
   curlCommand: 'curl'
+  ipCameraType1: 'Samsung'
+  ipCameraAddress1: '192.168.254.120:5001'
+  ipCameraUsername1: 'admin'
+  ipCameraPassword1: 'montaj1213'
+  dualCamera: No
+  ipCameraType2: 'Samsung'
+  ipCameraAddress2: '192.168.254.120:5001'
+  ipCameraUsername2: 'admin'
+  ipCameraPassword2: 'montaj1213'
 
 dispenser-qr:
   appTitle: 'CarPark v3 - QR Code Dispenser'
@@ -28,6 +42,7 @@ dispenser-qr:
   relayNo: 1
   relayActiveDuration: 2
   takeSnapshot: No
+  snapshotImageFolder: './snapshot'
   curlCommand: 'curl'
   ipCameraType1: 'Samsung'
   ipCameraAddress1: '192.168.254.120:5001'
