@@ -7,8 +7,8 @@ import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
-class RetailTransactionService @Autowired constructor(
-    val repository: RetailTransactionRepository
+class RetailTransactionService(
+    private val repository: RetailTransactionRepository,
 ) {
 
     fun getRetailTransaction(retailTransactionId: Int?): RetailTransaction? {

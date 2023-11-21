@@ -9,15 +9,15 @@ import jakarta.persistence.Table
 class RetailSnapshot : Identifiable() {
 
     @Column(name = "entry_image1")
-    val entryImage1: ByteArray? = null
+    var entryImage1: ByteArray? = null
 
     @Column(name = "entry_image2")
-    val entryImage2: ByteArray? = null
+    var entryImage2: ByteArray? = null
 
     @Column(name = "exit_image1")
-    val exitImage1: ByteArray? = null
+    var exitImage1: ByteArray? = null
 
     @Column(name = "exit_image2")
-    val exitImage2: ByteArray? = null
+    var exitImage2: ByteArray? = null
 
 }

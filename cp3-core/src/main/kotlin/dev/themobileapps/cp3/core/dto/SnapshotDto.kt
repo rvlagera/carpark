@@ -1,5 +1,7 @@
 package dev.themobileapps.cp3.core.dto
 
+import dev.themobileapps.cp3.core.enums.SnapshotType
+
 data class SnapshotDto(
     val requestId: Int,
     val snapshotType: SnapshotType,
@@ -9,16 +11,9 @@ data class SnapshotDto(
     val ipCameraAddress1: String,
     val ipCameraUsername1: String,
     val ipCameraPassword1: String,
-    val snapshot1Taken: Boolean = false,
     val dualCamera: Boolean = false,
     val ipCameraType2: String = "",
     val ipCameraAddress2: String = "",
     val ipCameraUsername2: String = "",
-    val ipCameraPassword2: String = "",
-    val snapshot2Taken: Boolean = false
+    val ipCameraPassword2: String = ""
 )
-
-enum class SnapshotType {
-    Entry,
-    Exit
-}

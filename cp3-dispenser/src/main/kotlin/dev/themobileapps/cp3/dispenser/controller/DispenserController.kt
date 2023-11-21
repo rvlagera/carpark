@@ -1,9 +1,8 @@
 package dev.themobileapps.cp3.dispenser.controller
 
-import dev.themobileapps.cp3.core.dto.BarrierDto
-import dev.themobileapps.cp3.core.dto.DispenserReportDto
-import dev.themobileapps.cp3.core.dto.RetailTransactionDto
+import dev.themobileapps.cp3.core.dto.*
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
+import dev.themobileapps.cp3.core.enums.SnapshotType
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.dispenser.config.AppProperties
 import dev.themobileapps.cp3.dispenser.view.DispenserView
@@ -24,7 +23,7 @@ class DispenserController(
     private val dispenserService: DispenserService,
     private val dispenserReportService: DispenserReportService,
     private val barrierService: BarrierService,
-    private val snapshotService: RetailSnapshotService,
+    private val snapshotService: SnapshotService,
     private val utilityService: UtilityService
 ) {
     private lateinit var port: SerialPort
@@ -95,6 +94,7 @@ class DispenserController(
                     ).takeLast(properties.validationCodeLen)
 
                     // print qr
+                    println("Printing QR Code...")
                     dispenserReportService.printQrCode(properties.terminal,
                         DispenserReportDto(
                             transaction.id!!,
@@ -110,8 +110,24 @@ class DispenserController(
                     // snapshot
                     if (properties.takeSnapshot) {
                         println("Taking snapshot...")
+                        snapshotService.takeSnapshotsAndSave(
+                            SnapshotDto(
+                                requestId = transaction.id!!,
+                                snapshotType = SnapshotType.Entry,
+                                curlCommand = properties.curlCommand,
+                                snapshotImageFolder = properties.snapshotImageFolder,
+                                ipCameraType1 = properties.ipCameraType1,
+                                ipCameraAddress1 = properties.ipCameraAddress1,
+                                ipCameraUsername1 = properties.ipCameraUsername1,
+                                ipCameraPassword1 = properties.ipCameraPassword1,
+                                dualCamera = properties.dualCamera,
+                                ipCameraType2 = properties.ipCameraType2,
+                                ipCameraAddress2 = properties.ipCameraAddress2,
+                                ipCameraUsername2 = properties.ipCameraUsername2,
+                                ipCameraPassword2 = properties.ipCameraPassword2
+                            )
+                        )
                     }
-
 
                     // barrier open request
                     println("Opening barrier...")

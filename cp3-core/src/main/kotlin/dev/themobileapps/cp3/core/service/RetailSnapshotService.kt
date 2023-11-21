@@ -8,12 +8,16 @@ import org.springframework.stereotype.Service
 
 @Service
 class RetailSnapshotService(
-    val repository: RetailSnapshotRepository
+    private val repository: RetailSnapshotRepository
 ) {
 
     fun getRetailSnapshot(retailSnapshotId: Int?): RetailSnapshot? {
         if (retailSnapshotId == null) return null
 
         return repository.findByIdOrNull(retailSnapshotId)
+    }
+
+    fun save(retailSnapshot: RetailSnapshot): RetailSnapshot {
+        return repository.save(retailSnapshot)
     }
 }
