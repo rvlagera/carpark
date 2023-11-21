@@ -57,7 +57,7 @@ class TransactionDay : Identifiable() {
     var closedBy: UserAccess? = null
 
     @OneToMany(mappedBy = "transactionDay", cascade = arrayOf(CascadeType.ALL))
-    @ListProperties("openedAt, openedBy.username, closedAt, closedBy.username")
+    @ListProperties("cashier.username, openedAt, openedBy.username, closedAt, closedBy.username")
     @OrderBy("openedAt DESC")
     var shifts: List<TransactionShift>? = null
 

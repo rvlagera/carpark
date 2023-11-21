@@ -10,7 +10,7 @@ import javax.persistence.*
 @Entity
 @Table(name = "transaction_shift")
 @View(members = "#cashier; openedAt; openedBy; closedAt; closedBy; ")
-@View(name = "Standard", members = "#terminal, transactionDay; openedAt, openedBy; " +
+@View(name = "Standard", members = "#terminal; transactionDay; openedAt, openedBy; " +
         "closedAt, closedBy; cashier, cashFund; " +
         "begOrNo, endOrNo; begTransNo, endTransNo; " +
         "grossSales, grossSalesCnt; vatSales, vatSalesCnt; " +
@@ -32,6 +32,7 @@ class TransactionShift : Identifiable() {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "transaction_day_id")
+    @DescriptionsList(descriptionProperties = "openedBy.username, openedAt, closedAt")
     var transactionDay: TransactionDay? = null
 
     @Column(name = "opened_at", nullable = false)
