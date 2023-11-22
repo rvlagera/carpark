@@ -28,7 +28,6 @@ class LoginView() {
 
             frame = JFrame()
             frame.title = properties.appTitle
-//        frame.size = Dimension(350, 350)
             frame.defaultCloseOperation = JFrame.EXIT_ON_CLOSE
             frame.isResizable = false
 
@@ -36,32 +35,29 @@ class LoginView() {
             panel.layout = MigLayout("wrap,fillx,insets 25 45 40 45", "fill,250:280")
 
             panel.putClientProperty(
-                FlatClientProperties.STYLE, "" +
+                FlatClientProperties.STYLE,
                         "arc:20;" +
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
             val lblTitle = JLabel("Welcome back!")
+            lblTitle.putClientProperty(FlatClientProperties.STYLE, "font:bold +10")
+
             val description = JLabel("Please sign in to access your account")
-            lblTitle.putClientProperty(
-                FlatClientProperties.STYLE, "" +
-                        "font:bold +10")
 
             txtUsername = JTextField()
 
             txtPassword = JPasswordField()
-            txtPassword.putClientProperty(
-                FlatClientProperties.STYLE, "" +
-                        "showRevealButton:true")
+            txtPassword.putClientProperty(FlatClientProperties.STYLE, "showRevealButton:true")
 
             btnLogin = JButton("Login")
-            btnLogin.putClientProperty(
-                FlatClientProperties.STYLE, "" +
+            btnLogin.putClientProperty(FlatClientProperties.STYLE,
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnLogin.addActionListener {
-                controller.process(this@LoginView)
-
+                CoroutineScope(Dispatchers.Default).launch {
+                    controller.process(this@LoginView)
+                }
             }
 
             txtUsername.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter your username or email")
@@ -88,11 +84,4 @@ class LoginView() {
 
     }
 
-    fun setVisible() {
-        frame.isVisible = true
-    }
-
-    fun dispose() {
-        frame.dispose()
-    }
 }

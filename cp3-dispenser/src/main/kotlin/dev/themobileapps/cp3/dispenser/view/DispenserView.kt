@@ -32,12 +32,13 @@ class DispenserView {
     lateinit var videoPlayer: EmbeddedMediaPlayerComponent
     var paused = false
 
-    private var properties: AppProperties = ApplicationContextProvider.getBean("appProperties") as AppProperties
-    val dispenserController = ApplicationContextProvider.getBean("dispenserController") as DispenserController
+    private val properties: AppProperties = ApplicationContextProvider.getBean("appProperties") as AppProperties
+    private val controller = ApplicationContextProvider.getBean("dispenserController") as DispenserController
 
     init {
         CoroutineScope(Dispatchers.Swing).launch {
             println(Thread.currentThread().name)
+
             frame = JFrame()
             frame.title = properties.appTitle
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
@@ -50,7 +51,6 @@ class DispenserView {
                     audioPlayer.release()
                     videoPlayer.release()
                     frame.dispose()
-//                    exitProcess(0)
                 }
             })
 
@@ -97,7 +97,7 @@ class DispenserView {
         }
 
         CoroutineScope(Dispatchers.Default).launch {
-            dispenserController.process(this@DispenserView)
+            controller.process(this@DispenserView)
         }
 
     }

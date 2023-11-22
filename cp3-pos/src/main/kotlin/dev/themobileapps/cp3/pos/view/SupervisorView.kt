@@ -4,137 +4,152 @@ import com.formdev.flatlaf.FlatClientProperties
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.controller.SupervisorController
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
+import java.awt.event.WindowAdapter
+import java.awt.event.WindowEvent
 import javax.swing.*
 
 
 class SupervisorView() {
 
-    val frame = JFrame("CarPark v3 - POS (Supervisor)")
-    val panel = JPanel()
-    val btnOpenDay = JButton("Open Transaction Day")
-    val btnOpenShift = JButton("Open Cashier Shift")
-    val btnCloseShift = JButton("Close Cashier Shift")
-    val btnCloseDay = JButton("Close Transaction Day")
-    val btnReports = JButton("Reports")
-    val btnReprintOr = JButton("Reprint O.R.")
-    val btnVoidOr = JButton("Void O.R.")
-    val btnReprintVoid = JButton("Reprint Void")
-    val btnBackupDatabase = JButton("Backup Database")
-    val btnLogout = JButton("Logout")
+    lateinit var frame: JFrame
+    lateinit var panel: JPanel
+    lateinit var btnOpenDay: JButton
+    lateinit var btnOpenShift: JButton
+    lateinit var btnCloseShift: JButton
+    lateinit var btnCloseDay: JButton
+    lateinit var btnReports: JButton
+    lateinit var btnReprintOr: JButton
+    lateinit var btnVoidOr: JButton
+    lateinit var btnReprintVoid: JButton
+    lateinit var btnBackupDatabase: JButton
+    lateinit var btnLogout: JButton
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("supervisorController") as SupervisorController
 
-
     init {
+        CoroutineScope(Dispatchers.Swing).launch {
+            frame = JFrame()
+            frame.title = "$properties.appTitle (Supervisor)"
+            frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
+            frame.isResizable = false
 
-        frame.defaultCloseOperation = JFrame.DISPOSE_ON_CLOSE
-        frame.isResizable = false
+            frame.addWindowListener(object : WindowAdapter() {
+                override fun windowClosing(e: WindowEvent) {
+                    LoginView()
+                    frame.dispose()
+                }
+            })
 
-        panel.layout = MigLayout("wrap,fillx,insets 25 45 40 45",
-            "fill,350:380")
+            panel = JPanel()
+            panel.layout = MigLayout("wrap,fillx,insets 25 45 40 45",
+                "fill,350:380")
+            panel.putClientProperty(FlatClientProperties.STYLE,
+                "arc:20;" +
+                        "[light]background:darken(@background,3%);" +
+                        "[dark]background:lighten(@background,3%);")
 
-        panel.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "arc:20;" +
-                    "[light]background:darken(@background,3%);" +
-                    "[dark]background:lighten(@background,3%);")
+            btnOpenDay = JButton("Open Transaction Day")
+            btnOpenDay.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnOpenDay.addActionListener {
+                CoroutineScope(Dispatchers.Default).launch {
+                    controller.openDay(this@SupervisorView)
+                }
+            }
 
-        btnOpenDay.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnOpenDay.addActionListener {
-        }
-        btnOpenShift.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnOpenShift.addActionListener {
-        }
-        btnCloseShift.putClientProperty(
+            btnOpenShift = JButton("Open Cashier Shift")
+            btnOpenShift.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnOpenShift.addActionListener {
+                CoroutineScope(Dispatchers.Default).launch {
+                    controller.openShift(this@SupervisorView)
+                }
+            }
+
+            btnCloseShift = JButton("Close Cashier Shift")
+            btnCloseShift.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnCloseShift.addActionListener {
+            }
+
+            btnCloseDay = JButton("Close Transaction Day")
+            btnCloseDay.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnCloseDay.addActionListener {
+            }
+
+            btnReports = JButton("Reports")
+            btnReports.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnReports.addActionListener {
+            }
+
+            btnReprintOr = JButton("Reprint O.R.")
+            btnReprintOr.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnReprintOr.addActionListener {
+            }
+
+            btnVoidOr = JButton("Void O.R.")
+            btnVoidOr.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnVoidOr.addActionListener {
+            }
+
+            btnReprintVoid = JButton("Reprint Void")
+            btnReprintVoid.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnReprintVoid.addActionListener {
+            }
+
+            btnBackupDatabase = JButton("Backup Database")
+            btnBackupDatabase.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnBackupDatabase.addActionListener {
+            }
+
+            btnLogout = JButton("Logout")
+            btnLogout.putClientProperty(
                 FlatClientProperties.STYLE, "" +
-        "[light]background:darken(@background,10%);" +
-                "[dark]background:lighten(@background,10%);")
-        btnCloseShift.addActionListener {
-        }
-        btnCloseDay.putClientProperty(
-                FlatClientProperties.STYLE, "" +
-        "[light]background:darken(@background,10%);" +
-                "[dark]background:lighten(@background,10%);")
-        btnCloseDay.addActionListener {
-        }
-        btnReports.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnReports.addActionListener {
-        }
-        btnReprintOr.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnReprintOr.addActionListener {
-        }
-        btnVoidOr.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnVoidOr.addActionListener {
-        }
-        btnReprintVoid.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnReprintVoid.addActionListener {
-        }
-        btnBackupDatabase.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnBackupDatabase.addActionListener {
-        }
-        btnLogout.putClientProperty(
-            FlatClientProperties.STYLE, "" +
-                    "[light]background:darken(@background,10%);" +
-                    "[dark]background:lighten(@background,10%);")
-        btnLogout.addActionListener {
-            LoginView()
-            frame.dispose()
-        }
+                        "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnLogout.addActionListener {
+                LoginView()
+                frame.dispose()
+            }
 
-        btnOpenDay.addActionListener {
-            controller.openDay(this@SupervisorView)
+            panel.add(btnOpenDay, "gapy 10")
+            panel.add(btnOpenShift, "gapy 10")
+            panel.add(btnCloseShift, "gapy 10")
+            panel.add(btnCloseDay, "gapy 10")
+            panel.add(btnReports, "gapy 10")
+            panel.add(btnReprintOr, "gapy 10")
+            panel.add(btnVoidOr, "gapy 10")
+            panel.add(btnReprintVoid, "gapy 10")
+            panel.add(btnBackupDatabase, "gapy 10")
+            panel.add(btnLogout, "gapy 10")
+
+            frame.add(panel)
+            frame.pack()
+            frame.setLocationRelativeTo(null)
+            frame.isVisible = true
         }
-
-        btnOpenShift.addActionListener {
-            controller.openShift(this@SupervisorView)
-        }
-
-        panel.add(btnOpenDay, "gapy 10")
-        panel.add(btnOpenShift, "gapy 10")
-        panel.add(btnCloseShift, "gapy 10")
-        panel.add(btnCloseDay, "gapy 10")
-        panel.add(btnReports, "gapy 10")
-        panel.add(btnReprintOr, "gapy 10")
-        panel.add(btnVoidOr, "gapy 10")
-        panel.add(btnReprintVoid, "gapy 10")
-        panel.add(btnBackupDatabase, "gapy 10")
-        panel.add(btnLogout, "gapy 10")
-
-        frame.add(panel)
-        frame.pack()
-        frame.setLocationRelativeTo(null)
-        frame.isVisible = true
 
     }
 
-    fun setVisible() {
-        frame.isVisible = true
-    }
-
-    fun dispose() {
-        frame.dispose()
-    }
 }

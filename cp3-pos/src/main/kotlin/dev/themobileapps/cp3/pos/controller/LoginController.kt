@@ -6,6 +6,10 @@ import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.CashierView
 import dev.themobileapps.cp3.pos.view.LoginView
 import dev.themobileapps.cp3.pos.view.SupervisorView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 
 @Controller
@@ -19,22 +23,25 @@ class LoginController(
             String(view.txtPassword.password))
         if (userAccess != null) {
             println("Username: ${userAccess.username}, " +
-//                    "Password: [${userAccess.password}], " +
                     "User Type: ${userAccess.userType}")
             properties.user = userAccess.username ?: ""
 
             when (userAccess.userType!!) {
                 UserType.Supervisor -> {
-                    view.txtUsername.text = ""
-                    view.txtPassword.text = ""
-                    SupervisorView()
-                    view.frame.dispose()
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        view.txtUsername.text = ""
+                        view.txtPassword.text = ""
+                        SupervisorView()
+                        view.frame.dispose()
+                    }
                 }
                 UserType.Cashier -> {
-                    view.txtUsername.text = ""
-                    view.txtPassword.text = ""
-                    CashierView()
-                    view.frame.dispose()
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        view.txtUsername.text = ""
+                        view.txtPassword.text = ""
+                        CashierView()
+                        view.frame.dispose()
+                    }
                 }
             }
 
