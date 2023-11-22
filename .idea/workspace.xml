@@ -4,15 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SupervisorView cleanup">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SupervisorView and CashierView cleanup">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/CashierController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/CashierController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CashierView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CashierView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/OpenShiftView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/OpenShiftView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ReprintOrView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ReprintOrView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ReprintVoidView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ReprintVoidView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SupervisorView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SupervisorView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-dispenser/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -192,7 +186,7 @@
       <workItem from="1700392030160" duration="2905000" />
       <workItem from="1700441231666" duration="17420000" />
       <workItem from="1700528105955" duration="23090000" />
-      <workItem from="1700613144886" duration="16193000" />
+      <workItem from="1700613144886" duration="17885000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -386,7 +380,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700657212668</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="SupervisorView and CashierView cleanup">
+      <option name="closed" value="true" />
+      <created>1700659583607</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1700659583607</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -418,7 +420,8 @@
     <MESSAGE value="Dispenser and POS cleanup" />
     <MESSAGE value="LoginView and SupervisorView" />
     <MESSAGE value="SupervisorView cleanup" />
-    <option name="LAST_COMMIT_MESSAGE" value="SupervisorView cleanup" />
+    <MESSAGE value="SupervisorView and CashierView cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="SupervisorView and CashierView cleanup" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
