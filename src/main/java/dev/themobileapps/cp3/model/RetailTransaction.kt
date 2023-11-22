@@ -138,12 +138,12 @@ class RetailTransaction {
     @DescriptionsList(descriptionProperties = "username, firstName, lastName")
     var cashier: UserAccess? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "transaction_day_id")
     @DescriptionsList(descriptionProperties = "openedBy.username, openedAt, closedAt")
     var transactionDay: TransactionDay? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "transaction_shift_id")
     @DescriptionsList(descriptionProperties = "cashier.username, openedAt, closedAt")
     var transactionShift: TransactionShift? = null
