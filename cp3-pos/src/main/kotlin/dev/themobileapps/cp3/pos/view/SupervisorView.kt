@@ -13,7 +13,6 @@ import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
 
-
 class SupervisorView() {
 
     lateinit var frame: JFrame
@@ -35,12 +34,13 @@ class SupervisorView() {
     init {
         CoroutineScope(Dispatchers.Swing).launch {
             frame = JFrame()
-            frame.title = "$properties.appTitle (Supervisor)"
+            frame.title = "${properties.appTitle} (Supervisor)"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
+                    properties.user = ""
                     LoginView()
                     frame.dispose()
                 }
@@ -129,6 +129,7 @@ class SupervisorView() {
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnLogout.addActionListener {
+                properties.user = ""
                 LoginView()
                 frame.dispose()
             }
