@@ -59,9 +59,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnOpenDay.addActionListener {
-                CoroutineScope(Dispatchers.Default).launch {
-                    controller.openDay(this@SupervisorView)
-                }
+                controller.openDay(this@SupervisorView)
             }
 
             btnOpenShift = JButton("Open Cashier Shift")
@@ -69,9 +67,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnOpenShift.addActionListener {
-                CoroutineScope(Dispatchers.Default).launch {
-                    controller.openShift(this@SupervisorView)
-                }
+                controller.openShift(this@SupervisorView)
             }
 
             btnCloseShift = JButton("Close Cashier Shift")

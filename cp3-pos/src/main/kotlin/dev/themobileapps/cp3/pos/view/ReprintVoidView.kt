@@ -10,7 +10,6 @@ class ReprintVoidView(frame: JFrame, title: String) : JDialog(frame, title) {
     var result = ReprintVoidDto()
 
     init {
-
         val panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,160:190"))
         panel.putClientProperty(
             FlatClientProperties.STYLE, "" +
@@ -18,10 +17,8 @@ class ReprintVoidView(frame: JFrame, title: String) : JDialog(frame, title) {
                     "[light]background:darken(@background,3%);" +
                     "[dark]background:lighten(@background,3%);")
 
-        val lblTitle = JLabel("Reprint Void")
-
         val txtOrNo = JTextField()
-        txtOrNo.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter O.R. Number")
+        txtOrNo.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Void O.R. Number")
 
         val btnOk = JButton("Reprint Void")
         btnOk.putClientProperty(
@@ -46,8 +43,7 @@ class ReprintVoidView(frame: JFrame, title: String) : JDialog(frame, title) {
             dispose()
         }
 
-        panel.add(lblTitle)
-        panel.add(JLabel("O.R. No."), "gapy 8")
+        panel.add(JLabel("Void O.R. No."), "gapy 8")
         panel.add(txtOrNo)
         panel.add(btnOk, "split")
         panel.add(btnCancel, "gapy 25")

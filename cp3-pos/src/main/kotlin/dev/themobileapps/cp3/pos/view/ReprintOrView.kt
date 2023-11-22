@@ -10,15 +10,12 @@ class ReprintOrView(frame: JFrame, title: String) : JDialog(frame, title) {
     var result = ReprintOrDto()
 
     init {
-
         val panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,160:190"))
         panel.putClientProperty(
             FlatClientProperties.STYLE, "" +
                     "arc:20;" +
                     "[light]background:darken(@background,3%);" +
                     "[dark]background:lighten(@background,3%);")
-
-        val lblTitle = JLabel("Reprint O.R.")
 
         val txtOrNo = JTextField()
         txtOrNo.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter O.R. Number")
@@ -46,7 +43,6 @@ class ReprintOrView(frame: JFrame, title: String) : JDialog(frame, title) {
             dispose()
         }
 
-        panel.add(lblTitle)
         panel.add(JLabel("O.R. No."), "gapy 8")
         panel.add(txtOrNo)
         panel.add(btnOk, "split")

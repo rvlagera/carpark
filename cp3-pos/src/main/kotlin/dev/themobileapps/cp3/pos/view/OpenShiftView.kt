@@ -21,8 +21,6 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
                     "[light]background:darken(@background,3%);" +
                     "[dark]background:lighten(@background,3%);")
 
-        val lblTitle = JLabel("Cashier Shift")
-
         val txtCashier = JTextField()
 
         val txtCashFund = JFormattedTextField()
@@ -57,7 +55,6 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
         txtCashier.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Cashier")
         txtCashFund.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Cash Fund")
 
-        panel.add(lblTitle)
         panel.add(JLabel("Cashier"), "gapy 8")
         panel.add(txtCashier)
         panel.add(JLabel("Cash Fund"), "gapy 8")
