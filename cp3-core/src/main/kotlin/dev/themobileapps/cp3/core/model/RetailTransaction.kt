@@ -107,11 +107,11 @@ class RetailTransaction {
     @JoinColumn(name = "user_access_id")
     var cashier: UserAccess? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "transaction_day_id")
     var transactionDay: TransactionDay? = null
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "transaction_shift_id")
     var transactionShift: TransactionShift? = null
 

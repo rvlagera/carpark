@@ -21,9 +21,11 @@ class SupervisorService(
 
     @Transactional
     fun openDay(terminalCode: String, username: String) {
+        println("$terminalCode - $username")
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         if (terminal != null && userAccess != null) {
+            println("---")
             val lastTransactionDay = transactionDayService.getLastTransactionDay(terminal)
             // prevent opening transaction day if same as last
             if (lastTransactionDay == null || lastTransactionDay.openedAt!!.toLocalDate() != LocalDate.now()) {

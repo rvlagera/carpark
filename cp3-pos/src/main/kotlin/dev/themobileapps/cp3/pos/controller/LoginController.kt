@@ -19,7 +19,7 @@ class LoginController(
             String(view.txtPassword.password))
         if (userAccess != null) {
             println("Username: ${userAccess.username}, " +
-                    "Password: [${userAccess.password}], " +
+//                    "Password: [${userAccess.password}], " +
                     "User Type: ${userAccess.userType}")
             properties.user = userAccess.username ?: ""
 
