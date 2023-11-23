@@ -1,6 +1,6 @@
 package dev.themobileapps.cp3.core.service
 
-import dev.themobileapps.cp3.core.model.ComputedAmount
+import dev.themobileapps.cp3.core.dto.ComputedAmountDto
 import dev.themobileapps.cp3.core.model.ComputedRate
 import dev.themobileapps.cp3.core.model.HolidayRate
 import dev.themobileapps.cp3.core.model.ParkerType
@@ -51,7 +51,7 @@ class HolidayRateService @Autowired constructor(
             }
 
             // check if same as last period, use period duration
-            var computedAmount: ComputedAmount? = null
+            var computedAmount: ComputedAmountDto? = null
             var computed = false
             if (lastPeriod != null && lastPeriod is HolidayRate) {
                 if (lastPeriod.id == rate.id) {
@@ -114,9 +114,13 @@ class HolidayRateService @Autowired constructor(
 
     fun computeAmount(
         rate: HolidayRate, referenceTime: LocalDateTime, periodDuration: Int, initialPeriod: Boolean
-    ): ComputedAmount {
-        val result = ComputedAmount(
-            computed = false, referenceTime = referenceTime, amount = BigDecimal.ZERO, rateCode = "", periodDuration = 0
+    ): ComputedAmountDto {
+        val result = ComputedAmountDto(
+            computed = false,
+            referenceTime = referenceTime,
+            amount = BigDecimal.ZERO,
+            rateCode = "",
+            periodDuration = 0
         )
 
         if (initialPeriod) {

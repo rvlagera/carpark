@@ -1,5 +1,7 @@
 package dev.themobileapps.cp3.pos.controller
 
+import dev.themobileapps.cp3.core.service.DispenserService
+import dev.themobileapps.cp3.core.service.RetailTransactionService
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.TestPosView
 import jssc.SerialPort
@@ -12,10 +14,13 @@ import org.springframework.stereotype.Controller
 @Controller
 class TestPosController(
     private val properties: AppProperties,
-
+    private val dispenserService: DispenserService,
+    private val retailTransactionService: RetailTransactionService
 ) {
 
     var processing = false
+    val initialDispenser: Byte = 0x02
+    val initialPos: Byte = 0x03
 
     fun newTransaction(view: TestPosView) {
         if (processing) return
@@ -55,11 +60,23 @@ class TestPosController(
             println("Closing Serial Port...")
 
             // get last position of |, remove validation, verify
+            if (dispenserService.isValidQrCode(initialDispenser, qrCodeData)) {
+                // retrieve transaction record
+                val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
+                val transaction = retailTransactionService.getRetailTransaction(transactionId)
+                if (transaction != null) {
+                    // compute amount due
 
-            // retrieve transaction record
-            // compute amount due
-            // update display
-            // enable btnSavePrint, btnViewSnapshot
+                    // update display
+                    // enable btnSavePrint, btnViewSnapshot
+                } else {
+                    println("RetailTransaction record (${transactionId}) not found...")
+                }
+
+            } else {
+                println("Invalid QR Code...")
+            }
+
 
             view.btnNewTrans.isEnabled = true
             view.btnNewTrans.requestFocus()

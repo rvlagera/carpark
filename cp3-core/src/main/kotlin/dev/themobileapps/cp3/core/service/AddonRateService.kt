@@ -1,13 +1,12 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.model.AddonRate
-import dev.themobileapps.cp3.core.model.ComputedAmount
+import dev.themobileapps.cp3.core.dto.ComputedAmountDto
 import dev.themobileapps.cp3.core.model.ComputedRate
 import dev.themobileapps.cp3.core.model.ParkerType
 import dev.themobileapps.cp3.core.repository.AddonRateInitialRepository
 import dev.themobileapps.cp3.core.repository.AddonRateRepository
 import dev.themobileapps.cp3.core.repository.AddonRateSubsequentRepository
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import java.math.BigDecimal
 import java.time.LocalDateTime
@@ -53,7 +52,7 @@ class AddonRateService(
             }
 
             // check if same as last period, use period duration
-            var computedAmount: ComputedAmount? = null
+            var computedAmount: ComputedAmountDto? = null
             var computed = false
             if (lastPeriod != null && lastPeriod is AddonRate) {
                 if (lastPeriod.id == rate.id) {
@@ -120,9 +119,13 @@ class AddonRateService(
 
     fun computeAmount(
         rate: AddonRate, referenceTime: LocalDateTime, periodDuration: Int, initialPeriod: Boolean
-    ): ComputedAmount {
-        val result = ComputedAmount(
-            computed = false, referenceTime = referenceTime, amount = BigDecimal.ZERO, rateCode = "", periodDuration = 0
+    ): ComputedAmountDto {
+        val result = ComputedAmountDto(
+            computed = false,
+            referenceTime = referenceTime,
+            amount = BigDecimal.ZERO,
+            rateCode = "",
+            periodDuration = 0
         )
 
         if (initialPeriod) {

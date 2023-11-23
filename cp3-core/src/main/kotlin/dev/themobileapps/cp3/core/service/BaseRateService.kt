@@ -1,7 +1,7 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.model.BaseRate
-import dev.themobileapps.cp3.core.model.ComputedAmount
+import dev.themobileapps.cp3.core.dto.ComputedAmountDto
 import dev.themobileapps.cp3.core.model.ComputedRate
 import dev.themobileapps.cp3.core.model.ParkerType
 import dev.themobileapps.cp3.core.repository.BaseRateInitialRepository
@@ -54,7 +54,7 @@ class BaseRateService @Autowired constructor(
             }
 
             // check if same as last period, use period duration
-            var computedAmount: ComputedAmount? = null
+            var computedAmount: ComputedAmountDto? = null
             var computed = false
             if (lastPeriod != null && lastPeriod is BaseRate) {
                 if (lastPeriod.id == rate.id) {
@@ -122,8 +122,8 @@ class BaseRateService @Autowired constructor(
         return result
     }
 
-    fun computeAmount(rate: BaseRate, referenceTime: LocalDateTime, periodDuration: Int, initialPeriod: Boolean): ComputedAmount {
-        val result = ComputedAmount(
+    fun computeAmount(rate: BaseRate, referenceTime: LocalDateTime, periodDuration: Int, initialPeriod: Boolean): ComputedAmountDto {
+        val result = ComputedAmountDto(
             computed = false,
             referenceTime = referenceTime,
             amount = BigDecimal.ZERO,
