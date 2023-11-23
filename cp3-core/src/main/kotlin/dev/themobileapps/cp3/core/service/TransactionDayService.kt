@@ -8,8 +8,8 @@ import org.springframework.dao.EmptyResultDataAccessException
 import org.springframework.stereotype.Service
 
 @Service
-class TransactionDayService @Autowired constructor(
-    val repository: TransactionDayRepository
+class TransactionDayService(
+    private val repository: TransactionDayRepository
 ) {
 
     fun getLastTransactionDay(terminal: Terminal): TransactionDay? {

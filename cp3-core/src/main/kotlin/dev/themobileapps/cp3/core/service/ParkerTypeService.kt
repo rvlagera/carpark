@@ -8,8 +8,8 @@ import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
-class ParkerTypeService @Autowired constructor(
-    val repository: ParkerTypeRepository
+class ParkerTypeService(
+    private val repository: ParkerTypeRepository
 ){
 
     fun getParkerType(code: String?): ParkerType? {

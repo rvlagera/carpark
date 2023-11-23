@@ -8,8 +8,8 @@ import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
-class UserAccessService @Autowired constructor(
-    val repository: UserAccessRepository
+class UserAccessService(
+    private val repository: UserAccessRepository
 ) {
 
     fun getUserAccess(username: String?): UserAccess? {

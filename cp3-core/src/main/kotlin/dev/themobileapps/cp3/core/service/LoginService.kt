@@ -5,8 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 
 @Service
-class LoginService @Autowired constructor(
-    val userAccessService: UserAccessService
+class LoginService(
+    private val userAccessService: UserAccessService
 ) {
 
     fun validate(username: String?, password: String?): UserAccess? {

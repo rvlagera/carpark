@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class SystemParameterService (
-    val repository: SystemParameterRepository
+    private val repository: SystemParameterRepository
 ){
 
 

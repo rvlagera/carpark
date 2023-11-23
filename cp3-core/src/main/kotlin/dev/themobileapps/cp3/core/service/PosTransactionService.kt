@@ -10,11 +10,11 @@ import java.math.RoundingMode
 
 @Service
 class PosTransactionService(
-    val terminalService: TerminalService,
-    val transactionDayService: TransactionDayService,
-    val transactionShiftService: TransactionShiftService,
-    val discountTypeService: DiscountTypeService,
-    val systemParameterService: SystemParameterService
+    private val terminalService: TerminalService,
+    private val transactionDayService: TransactionDayService,
+    private val transactionShiftService: TransactionShiftService,
+    private val discountTypeService: DiscountTypeService,
+    private val systemParameterService: SystemParameterService
 ) {
 
     fun updateCounters(transaction: RetailTransaction) {

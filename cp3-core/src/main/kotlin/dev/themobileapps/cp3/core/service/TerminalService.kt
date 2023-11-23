@@ -8,8 +8,8 @@ import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
-class TerminalService @Autowired constructor(
-    val repository: TerminalRepository
+class TerminalService(
+    private val repository: TerminalRepository
 ){
 
     fun getTerminal(code: String?): Terminal? {

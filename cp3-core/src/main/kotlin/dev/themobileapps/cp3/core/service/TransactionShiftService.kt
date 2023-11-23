@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 
 @Service
-class TransactionShiftService @Autowired constructor(
-    val repository: TransactionShiftRepository
+class TransactionShiftService(
+    private val repository: TransactionShiftRepository
 ) {
 
     fun getTransactionShift(transactionShiftId: Int): TransactionShift? {
