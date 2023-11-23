@@ -27,7 +27,7 @@ class PrinterService {
                 // font a
                 out.write(byteArrayOf(0x1b, 0x21, 0x00))
                 // bold on
-                out.write(byteArrayOf(0x1b, 0x21, 0x08))
+//                out.write(byteArrayOf(0x1b, 0x21, 0x08))
 
                 lines.forEach { line ->
                     val match = Regex("<<qr:(.*)>>").find(line)
