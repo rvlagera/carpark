@@ -13,7 +13,7 @@ import java.math.BigDecimal
 import java.time.LocalDateTime
 
 @Service
-class BaseRateService @Autowired constructor(
+class BaseRateService(
     val repository: BaseRateRepository,
     val initialRepository: BaseRateInitialRepository,
     val subsequentRepository: BaseRateSubsequentRepository,
