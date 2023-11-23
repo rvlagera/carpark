@@ -67,6 +67,18 @@ class RetailTransaction {
     @Column(name = "discount_no", length = 50)
     var discountNo: String? = null
 
+    @Column(name = "customer_name", length = 50)
+    var customerName: String? = null
+
+    @Column(name = "customer_address", length = 50)
+    var customerAddress: String? = null
+
+    @Column(name = "customer_tin", length = 50)
+    var customerTin: String? = null
+
+    @Column(name = "customer_business", length = 50)
+    var customerBusiness: String? = null
+
     @Column(nullable = false)
     var subtotal: BigDecimal? = null
 

@@ -4,9 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SupervisorView and CashierView cleanup">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="cp3-pos and cp3-dispenser with lib folder">
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/SerialPort.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/RetailTransaction.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/RetailTransaction.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CashierView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CashierView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/NameAddressView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CustomerInfoView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,8 +23,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Kotlin Class" />
         <option value="Kotlin Enum" />
+        <option value="Kotlin Class" />
       </list>
     </option>
   </component>
@@ -74,8 +81,8 @@
       <recent name="dev.themobileapps.cp3.relay.utility" />
     </key>
     <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
-      <recent name="dev.themobileapps.cp3.scanner.service" />
       <recent name="dev.themobileapps.cp3.pos.config" />
+      <recent name="dev.themobileapps.cp3.scanner.service" />
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
@@ -186,7 +193,8 @@
       <workItem from="1700392030160" duration="2905000" />
       <workItem from="1700441231666" duration="17420000" />
       <workItem from="1700528105955" duration="23090000" />
-      <workItem from="1700613144886" duration="17885000" />
+      <workItem from="1700613144886" duration="18271000" />
+      <workItem from="1700709959482" duration="9263000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -388,7 +396,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700659583607</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="cp3-pos and cp3-dispenser with lib folder">
+      <option name="closed" value="true" />
+      <created>1700661416231</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1700661416231</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -396,7 +412,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Relay and Snapshot" />
     <MESSAGE value="Relay completed" />
     <MESSAGE value="DispenserController, adjustment in cp3-core for additional fields and changes in fields&#10;&#10;- RetailTransaction&#10;  timeOfPayment&#10;  orDate (nullable)&#10;  orNo (nullable)&#10;  previousTransaction&#10;  snapshot&#10;  &#10;- Terminal&#10;  terminalType&#10;  posOperation&#10;  &#10;- RetailSnapshot (new)" />
     <MESSAGE value="QR code printing" />
@@ -421,7 +436,8 @@
     <MESSAGE value="LoginView and SupervisorView" />
     <MESSAGE value="SupervisorView cleanup" />
     <MESSAGE value="SupervisorView and CashierView cleanup" />
-    <option name="LAST_COMMIT_MESSAGE" value="SupervisorView and CashierView cleanup" />
+    <MESSAGE value="cp3-pos and cp3-dispenser with lib folder" />
+    <option name="LAST_COMMIT_MESSAGE" value="cp3-pos and cp3-dispenser with lib folder" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

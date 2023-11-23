@@ -24,6 +24,7 @@ class CashierView {
     lateinit var btnExitPos: JButton
     lateinit var btnReprintOr: JButton
     lateinit var btnReprintVoid: JButton
+    lateinit var btnTestPos: JButton
     lateinit var btnLogout: JButton
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
@@ -89,6 +90,15 @@ class CashierView {
                 controller.reprintVoid(this@CashierView)
             }
 
+            btnTestPos = JButton("Test POS")
+            btnTestPos.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnTestPos.addActionListener {
+                TestPosView()
+                frame.dispose()
+            }
+
             btnLogout = JButton("Logout")
             btnLogout.putClientProperty(FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
@@ -104,6 +114,7 @@ class CashierView {
             panel.add(btnExitPos, "gapy 10")
             panel.add(btnReprintOr, "gapy 10")
             panel.add(btnReprintVoid, "gapy 10")
+            panel.add(btnTestPos, "gapy 10")
             panel.add(btnLogout, "gapy 10")
 
             frame.add(panel)

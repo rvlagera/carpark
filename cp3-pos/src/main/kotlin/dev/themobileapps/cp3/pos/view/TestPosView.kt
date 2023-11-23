@@ -1,0 +1,135 @@
+package dev.themobileapps.cp3.pos.view
+
+import com.formdev.flatlaf.FlatClientProperties
+import dev.themobileapps.cp3.core.model.RetailTransaction
+import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.controller.TestPosController
+import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
+import net.miginfocom.swing.MigLayout
+import java.text.DecimalFormat
+import javax.swing.*
+import javax.swing.text.DefaultFormatterFactory
+import javax.swing.text.NumberFormatter
+
+class TestPosView {
+
+    lateinit var frame: JFrame
+    lateinit var panel: JPanel
+    lateinit var txtTimeOfEntry: JTextField
+    lateinit var txtAmountDue: JFormattedTextField
+    lateinit var txtTenderedAmount: JFormattedTextField
+    lateinit var txtChangeDue: JFormattedTextField
+    lateinit var btnNewTrans: JButton
+    lateinit var btnSavePrint: JButton
+    lateinit var btnViewSnapshot: JButton
+    lateinit var btnClose: JButton
+
+
+    private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
+    private val controller = ApplicationContextProvider.getBean("testPosController") as TestPosController
+
+    var transaction: RetailTransaction? = null
+
+    init {
+        CoroutineScope(Dispatchers.Swing).launch {
+            frame = JFrame("${properties.appTitle} - Test POS")
+            panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,300:330"))
+            panel.putClientProperty(
+                FlatClientProperties.STYLE, "" +
+                        "arc:20;" +
+                        "[light]background:darken(@background,3%);" +
+                        "[dark]background:lighten(@background,3%);")
+
+
+            txtTimeOfEntry = JTextField()
+            txtTimeOfEntry.horizontalAlignment = JTextField.RIGHT
+
+            txtAmountDue = JFormattedTextField()
+            txtAmountDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtAmountDue.horizontalAlignment = JTextField.RIGHT
+            txtAmountDue.value = 0.0
+
+            txtTenderedAmount = JFormattedTextField()
+            txtTenderedAmount.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtTenderedAmount.horizontalAlignment = JTextField.RIGHT
+            txtTenderedAmount.value = 0.0
+
+            txtChangeDue = JFormattedTextField()
+            txtChangeDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtChangeDue.horizontalAlignment = JTextField.RIGHT
+            txtChangeDue.value = 0.0
+
+            btnNewTrans = JButton("New Transaction")
+            btnNewTrans.putClientProperty(
+                FlatClientProperties.STYLE, "" +
+                        "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnNewTrans.addActionListener {
+                btnNewTrans.isEnabled = false
+                controller.newTransaction(this@TestPosView)
+            }
+
+            btnClose = JButton("Close")
+            btnClose.putClientProperty(
+                FlatClientProperties.STYLE, "" +
+                        "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnClose.addActionListener {
+                CashierView()
+                frame.isVisible = false
+                frame.dispose()
+            }
+
+            btnSavePrint = JButton("Save/Print")
+            btnSavePrint.putClientProperty(
+                FlatClientProperties.STYLE, "" +
+                        "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnSavePrint.addActionListener {
+                controller.saveAndPrint(this@TestPosView)
+            }
+
+            btnViewSnapshot = JButton("View Snapshot")
+            btnViewSnapshot.putClientProperty(
+                FlatClientProperties.STYLE, "" +
+                        "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnViewSnapshot.addActionListener {
+                controller.viewSnapshot(this@TestPosView)
+            }
+
+            panel.add(JLabel("Time of Entry"), "gapy 8")
+            panel.add(txtTimeOfEntry)
+            panel.add(JLabel("Amount Due"), "gapy 8")
+            panel.add(txtAmountDue)
+            panel.add(JLabel("Tendered Amount"), "gapy 8")
+            panel.add(txtTenderedAmount)
+            panel.add(JLabel("Change Due"), "gapy 8")
+            panel.add(txtChangeDue)
+
+            panel.add(btnNewTrans, "gaptop 12, w 48%, split")
+            panel.add(btnClose, "w 48%, wrap")
+            panel.add(btnSavePrint, "w 48%, split")
+            panel.add(btnViewSnapshot, "w 48%, wrap")
+
+            frame.add(panel)
+            frame.pack()
+            frame.setLocationRelativeTo(null)
+            frame.isVisible = true
+
+            // initial component status
+            txtTimeOfEntry.isEnabled = false
+            txtAmountDue.isEnabled = false
+            txtChangeDue.isEnabled = false
+            btnSavePrint.isEnabled = false
+            btnViewSnapshot.isEnabled = false
+            btnNewTrans.requestFocus()
+        }
+
+    }
+
+}

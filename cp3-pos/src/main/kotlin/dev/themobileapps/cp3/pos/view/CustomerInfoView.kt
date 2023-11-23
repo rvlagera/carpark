@@ -5,7 +5,7 @@ import dev.themobileapps.cp3.pos.dto.NameAddressDto
 import net.miginfocom.swing.MigLayout
 import javax.swing.*
 
-class NameAddressView(frame: JFrame, title: String, request: NameAddressDto) : JDialog(frame, title) {
+class CustomerInfoView(frame: JFrame, title: String, request: NameAddressDto) : JDialog(frame, title) {
 
     var result = NameAddressDto()
 
@@ -18,22 +18,20 @@ class NameAddressView(frame: JFrame, title: String, request: NameAddressDto) : J
                     "[light]background:darken(@background,3%);" +
                     "[dark]background:lighten(@background,3%);")
 
-        val lblTitle = JLabel("Name / Address")
-
         val txtName = JTextField()
         txtName.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Name")
         if (request.name.isNotBlank()) txtName.text = request.name
 
         val txtAddress = JTextField()
-        txtName.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Address")
+        txtAddress.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Address")
         if (request.address.isNotBlank()) txtAddress.text = request.address
 
         val txtTinNo = JTextField()
-        txtName.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter TIN")
+        txtTinNo.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter TIN")
         if (request.tinNo.isNotBlank()) txtTinNo.text = request.tinNo
 
         val txtBusinessStyle = JTextField()
-        txtName.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Business Style")
+        txtBusinessStyle.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Business Style")
         if (request.businessStyle.isNotBlank()) txtBusinessStyle.text = request.businessStyle
 
         val btnOk = JButton("Update")
@@ -62,7 +60,6 @@ class NameAddressView(frame: JFrame, title: String, request: NameAddressDto) : J
             dispose()
         }
 
-        panel.add(lblTitle)
         panel.add(JLabel("Name"), "gapy 8")
         panel.add(txtName)
         panel.add(JLabel("Address"), "gapy 8")

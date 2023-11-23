@@ -26,6 +26,13 @@ pos:
   ipCameraUsername2: 'admin'
   ipCameraPassword2: 'montaj1213'
 
+  serialPort:
+    comPort: COM3
+    baudRate: 9600
+    dataBits: 8
+    stopBits: 1
+    parity: None
+
 dispenser-qr:
   appTitle: 'CarPark v3 - QR Code Dispenser'
   processDelay: 200
