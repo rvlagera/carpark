@@ -14,10 +14,10 @@ import java.time.LocalDateTime
 
 @Service
 class BaseRateService(
-    val repository: BaseRateRepository,
-    val initialRepository: BaseRateInitialRepository,
-    val subsequentRepository: BaseRateSubsequentRepository,
-    val computationUtilityService: ComputationUtilityService
+    private val repository: BaseRateRepository,
+    private val initialRepository: BaseRateInitialRepository,
+    private val subsequentRepository: BaseRateSubsequentRepository,
+    private val computationUtilityService: ComputationUtilityService
 ) {
 
     fun computedBaseRate(parkerType: ParkerType,

@@ -6,10 +6,10 @@ import org.springframework.stereotype.Service
 import java.time.LocalDateTime
 
 @Service
-class IssueCardService @Autowired constructor(
-    val terminalService: TerminalService,
-    val userAccessService: UserAccessService,
-    val retailEntryService: RetailEntryService
+class IssueCardService(
+    private val terminalService: TerminalService,
+    private val userAccessService: UserAccessService,
+    private val retailEntryService: RetailEntryService
 ) {
 
     fun issueCard(terminalCode: String, username: String, cardUid: String, plateNo: String) {

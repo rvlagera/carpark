@@ -13,10 +13,10 @@ import java.math.BigDecimal
 import java.time.LocalDateTime
 
 @Service
-class HolidayRateService @Autowired constructor(
-    val repository: HolidayRateRepository,
-    val initialRepository: HolidayRateInitialRepository,
-    val subsequentRepository: HolidayRateSubsequentRepository
+class HolidayRateService(
+    private val repository: HolidayRateRepository,
+    private val initialRepository: HolidayRateInitialRepository,
+    private val subsequentRepository: HolidayRateSubsequentRepository
 ) {
 
     fun computedHolidayRate(

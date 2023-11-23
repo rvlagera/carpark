@@ -12,9 +12,9 @@ import java.time.temporal.ChronoUnit
 
 @Service
 class ComputationService(
-    val holidayRateService: HolidayRateService,
-    val baseRateService: BaseRateService,
-    val addonRateService: AddonRateService
+    private val holidayRateService: HolidayRateService,
+    private val baseRateService: BaseRateService,
+    private val addonRateService: AddonRateService
 ) {
 
     fun computeParkingFee(
