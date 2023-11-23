@@ -18,4 +18,6 @@ class ParkerType : IdentifiableWithNotesMemoTagsUserLog() {
     @Column(nullable = false)
     var description: String? = null
 
+    @Column(name = "grace_period", nullable = false)
+    var gracePeriod: Int? = null
 }

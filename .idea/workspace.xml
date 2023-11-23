@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="core Services cleanup cont.">
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/ComputedParkingFee.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/dto/ComputedParkingFeeDto.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationService.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ComputedParkingFeeDto, ComputationService">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -189,7 +188,7 @@
       <workItem from="1700528105955" duration="23090000" />
       <workItem from="1700613144886" duration="18271000" />
       <workItem from="1700709959482" duration="10168000" />
-      <workItem from="1700744550707" duration="3365000" />
+      <workItem from="1700744550707" duration="5666000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -455,7 +454,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700747166046</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="ComputedParkingFeeDto, ComputationService">
+      <option name="closed" value="true" />
+      <created>1700748139581</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1700748139581</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -463,7 +470,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Login, Supervisor and Cashier views" />
     <MESSAGE value="OpenShift dialog" />
     <MESSAGE value="Scanner setup and Dispenser clean-up" />
     <MESSAGE value="POS views and Dispenser clean-up" />
@@ -488,7 +494,8 @@
     <MESSAGE value="DiscountTypeService cleanup" />
     <MESSAGE value="core Services cleanup" />
     <MESSAGE value="core Services cleanup cont." />
-    <option name="LAST_COMMIT_MESSAGE" value="core Services cleanup cont." />
+    <MESSAGE value="ComputedParkingFeeDto, ComputationService" />
+    <option name="LAST_COMMIT_MESSAGE" value="ComputedParkingFeeDto, ComputationService" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
