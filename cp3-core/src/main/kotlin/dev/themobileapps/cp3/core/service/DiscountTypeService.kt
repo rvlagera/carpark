@@ -8,8 +8,8 @@ import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
-class DiscountTypeService @Autowired constructor(
-    val repository: DiscountTypeRepository
+class DiscountTypeService(
+    private val repository: DiscountTypeRepository
 ) {
 
     fun getDiscountType(code: String?): DiscountType? {
