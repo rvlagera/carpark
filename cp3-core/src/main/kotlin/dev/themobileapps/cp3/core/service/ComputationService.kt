@@ -11,7 +11,7 @@ import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
 @Service
-class ComputationService @Autowired constructor(
+class ComputationService(
     val holidayRateService: HolidayRateService,
     val baseRateService: BaseRateService,
     val addonRateService: AddonRateService
