@@ -1,8 +1,8 @@
-package dev.themobileapps.cp3.core.model
+package dev.themobileapps.cp3.core.dto
 
 import java.math.BigDecimal
 
-class ComputedParkingFee(
+class ComputedParkingFeeDto(
     var amount: BigDecimal,
     var actualDuration: BigDecimal,
     var chargedDuration: BigDecimal,

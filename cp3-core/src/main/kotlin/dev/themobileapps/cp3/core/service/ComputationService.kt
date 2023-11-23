@@ -1,9 +1,8 @@
 package dev.themobileapps.cp3.core.service
 
-import dev.themobileapps.cp3.core.model.ComputedParkingFee
+import dev.themobileapps.cp3.core.dto.ComputedParkingFeeDto
 import dev.themobileapps.cp3.core.model.ComputedRate
 import dev.themobileapps.cp3.core.model.ParkerType
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -21,8 +20,8 @@ class ComputationService(
         parkerType: ParkerType,
         timeOfEntry: LocalDateTime,
         timeOfExit: LocalDateTime
-    ): ComputedParkingFee {
-        val result = ComputedParkingFee(
+    ): ComputedParkingFeeDto {
+        val result = ComputedParkingFeeDto(
             amount = BigDecimal.ZERO,
             actualDuration = BigDecimal.ZERO,
             chargedDuration = BigDecimal.ZERO,
@@ -159,6 +158,9 @@ class ComputationService(
 
         result.amount = amount
         result.rateCodes = rateCodes
+        if (result.amount == BigDecimal.ZERO && result.rateCodes == "GP") {
+            result.gracePeriod = true
+        }
         return result
     }
 }
