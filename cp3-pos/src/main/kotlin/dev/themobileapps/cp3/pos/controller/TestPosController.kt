@@ -1,6 +1,8 @@
 package dev.themobileapps.cp3.pos.controller
 
+import dev.themobileapps.cp3.core.service.ComputationService
 import dev.themobileapps.cp3.core.service.DispenserService
+import dev.themobileapps.cp3.core.service.ParkerTypeService
 import dev.themobileapps.cp3.core.service.RetailTransactionService
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.TestPosView
@@ -10,12 +12,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
+import java.time.LocalDateTime
 
 @Controller
 class TestPosController(
     private val properties: AppProperties,
     private val dispenserService: DispenserService,
-    private val retailTransactionService: RetailTransactionService
+    private val retailTransactionService: RetailTransactionService,
+    private val parkerTypeService: ParkerTypeService,
+    private val computationService: ComputationService
 ) {
 
     var processing = false
@@ -65,10 +70,29 @@ class TestPosController(
                 val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
                 val transaction = retailTransactionService.getRetailTransaction(transactionId)
                 if (transaction != null) {
-                    // compute amount due
+                    // get parker type
+                    val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                    if (parkerType != null) {
+                        // compute amount due
+                        val parkingFee = computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, LocalDateTime.now())
+                        if (!parkingFee.gracePeriod) {
+                            // update display
+                            // enable btnSavePrint, btnViewSnapshot
 
-                    // update display
-                    // enable btnSavePrint, btnViewSnapshot
+                            // update transaction fields
+                            transaction.totalAmount = parkingFee.amount
+//                            transaction.parkingDuration = parkingFee.chargedDuration
+
+                            // update display
+                            view.transaction = transaction
+                            view.txtAmountDue.value = parkingFee.amount
+                        } else {
+                            println("Within Grace Period of ${parkerType.code}...")
+                        }
+                    } else {
+                        println("ParkerType record (${transaction.parkerType!!.id!!}) not found...")
+                    }
+
                 } else {
                     println("RetailTransaction record (${transactionId}) not found...")
                 }

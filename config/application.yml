@@ -7,7 +7,7 @@ spring:
 pos:
   appTitle: 'CarPark v3 - POS'
   processDelay: 500
-  terminal: 'Offsite'
+  terminal: 'Offsite 1'
   validationCodeLen: 8
   printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'

@@ -21,7 +21,6 @@ class SupervisorController(
         val confirm = JOptionPane.showConfirmDialog(view.frame, "Open Transaction Day?",
             "Open Transaction Day", JOptionPane.YES_NO_OPTION)
         if (confirm == JOptionPane.YES_OPTION) {
-            println("Opening Transaction Day...")
             CoroutineScope(Dispatchers.Default).launch {
                 supervisorService.openDay(properties.terminal, properties.user)
             }

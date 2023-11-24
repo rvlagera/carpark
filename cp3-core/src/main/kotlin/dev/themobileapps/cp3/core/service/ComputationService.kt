@@ -23,8 +23,8 @@ class ComputationService(
     ): ComputedParkingFeeDto {
         val result = ComputedParkingFeeDto(
             amount = BigDecimal.ZERO,
-            actualDuration = BigDecimal.ZERO,
-            chargedDuration = BigDecimal.ZERO,
+            actualDuration = 0,
+            chargedDuration = 0,
             gracePeriod = false,
             rateCodes = ""
         )
@@ -113,12 +113,10 @@ class ComputationService(
         }
 
         // update result
-        var actualDuration = BigDecimal(ChronoUnit.MINUTES.between(timeOfEntry, timeOfExit) / 60.0)
-        actualDuration = actualDuration.setScale(2, RoundingMode.HALF_UP)
-        result.chargedDuration = actualDuration
-        var chargedDuration = BigDecimal(ChronoUnit.MINUTES.between(timeOfEntry, referenceTime) / 60.0)
-        chargedDuration = chargedDuration.setScale(2, RoundingMode.HALF_UP)
-        result.chargedDuration = chargedDuration
+        var actualDuration = ChronoUnit.MINUTES.between(timeOfEntry, timeOfExit)
+        result.actualDuration = actualDuration.toInt()
+        var chargedDuration = ChronoUnit.MINUTES.between(timeOfEntry, referenceTime)
+        result.chargedDuration = chargedDuration.toInt()
 
         // add-on rate
         atEntry = true

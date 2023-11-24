@@ -21,15 +21,13 @@ class SupervisorService(
 
     @Transactional
     fun openDay(terminalCode: String, username: String) {
-        println("$terminalCode - $username")
+        println("Opening Transaction Day...")
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         if (terminal != null && userAccess != null) {
-            println("---")
             val lastTransactionDay = transactionDayService.getLastTransactionDay(terminal)
             // prevent opening transaction day if same as last
             if (lastTransactionDay == null || lastTransactionDay.openedAt!!.toLocalDate() != LocalDate.now()) {
-                println("OPENDAY")
 
                 // run inside transaction
                 var zcounter = 1
@@ -96,6 +94,7 @@ class SupervisorService(
                 terminal.status = TerminalStatus.DayOpen
                 terminal.transactionDay = newTransactionDay
                 terminalService.save(terminal)
+                println("Transaction Day opened...")
 
                 // update header, display and button status
 
@@ -105,11 +104,11 @@ class SupervisorService(
 
     @Transactional
     fun openShift(terminalCode: String, username: String, cashier: String, cashFund: BigDecimal) {
+        println("Opening Transaction Shift...")
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         val cashierUser = userAccessService.getUserAccess(cashier)
         if (terminal != null && userAccess != null && cashierUser != null && cashierUser.userType!! == UserType.Cashier) {
-            println("OPENSHIFT")
 
             if (terminal.lastTransactionShift != null) {
                 val transactionShift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
@@ -169,6 +168,7 @@ class SupervisorService(
             terminal.status = TerminalStatus.ShiftOpen
             terminal.transactionShift = newTransactionShift
             terminalService.save(terminal)
+            println("Transaction Shift opened...")
 
             // update header, display and button status
         }
