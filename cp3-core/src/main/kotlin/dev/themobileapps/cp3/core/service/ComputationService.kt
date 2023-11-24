@@ -29,6 +29,13 @@ class ComputationService(
             rateCodes = ""
         )
 
+        // check if within grace period
+        if (parkerType.gracePeriod!! >= ChronoUnit.MINUTES.between(timeOfEntry, timeOfExit)) {
+            result.gracePeriod = true
+            result.rateCodes = "GP"
+            return result
+        }
+
         var amount = BigDecimal.ZERO
 
         // base rate and holiday rate
@@ -158,9 +165,6 @@ class ComputationService(
 
         result.amount = amount
         result.rateCodes = rateCodes
-        if (result.amount == BigDecimal.ZERO && result.rateCodes == "GP") {
-            result.gracePeriod = true
-        }
         return result
     }
 }
