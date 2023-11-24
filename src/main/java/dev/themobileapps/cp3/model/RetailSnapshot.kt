@@ -10,7 +10,7 @@ import javax.persistence.Table
 
 @Entity
 @Table(name = "retail_snapshot")
-@View(members = "entryImage1; entryImage2; exitImage1; exitImage2; ")
+@View(members = "Entry [entryImage1, entryImage2;];, Exit [exitImage1, exitImage2;]; ")
 class RetailSnapshot : Identifiable() {
 
     @Column(name = "entry_image1")
