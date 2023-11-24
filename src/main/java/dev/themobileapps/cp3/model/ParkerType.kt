@@ -12,10 +12,10 @@ import javax.persistence.Table
 @Entity
 @Table(name = "parker_type")
 @View(members = "#code; active; description; ")
-@View(name = "Standard", members = "#code; active; description; " +
+@View(name = "Standard", members = "#code; active; description; gracePeriod; " +
         "tags; createdBy, dateCreated; updatedBy, dateUpdated; " +
         "notes { notes }; ")
-@Tab(properties = "code, active, description, tags",
+@Tab(properties = "code, active, description, gracePeriod, tags",
     defaultOrder = "\${code}")
 class ParkerType : IdentifiableWithNotesMemoTagsUserLog() {
 
@@ -29,5 +29,8 @@ class ParkerType : IdentifiableWithNotesMemoTagsUserLog() {
 
     @Column(nullable = false)
     var description: String? = null
+
+    @Column(name = "grace_period", nullable = false)
+    var gracePeriod: Int? = null
 
 }
