@@ -3,17 +3,13 @@ package dev.themobileapps.cp3.core.service
 import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
-import dev.themobileapps.cp3.core.repository.RetailTransactionRepository
 import org.springframework.stereotype.Service
-import java.security.MessageDigest
 
 @Service
 class DispenserService(
     private val terminalService: TerminalService,
     private val parkerTypeService: ParkerTypeService,
     private val discountTypeService: DiscountTypeService,
-    private val transactionDayService: TransactionDayService,
-    private val transactionShiftService: TransactionShiftService,
     private val retailTransactionService: RetailTransactionService,
     private val systemParameterService: SystemParameterService
 ) {
