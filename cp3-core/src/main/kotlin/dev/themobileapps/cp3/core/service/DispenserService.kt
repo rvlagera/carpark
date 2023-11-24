@@ -30,7 +30,7 @@ class DispenserService(
 
             if (parkerType != null && discountType != null) {
                 val transaction = RetailTransaction().apply {
-                    this.terminal = terminal
+                    entryTerminal = terminal
                     payUponEntry = transactionReq.payUponEntry
                     timeOfEntry = transactionReq.timeOfEntry
                     timeOfExit = transactionReq.timeOfExit
@@ -51,6 +51,8 @@ class DispenserService(
                     vatDiscount = transactionReq.vatDiscount
                     discount = transactionReq.discount
                     totalAmount = transactionReq.totalAmount
+                    amountTendered = transactionReq.amountTendered
+                    changeDue = transactionReq.changeDue
                     vatSales = transactionReq.vatSales
                     vat = transactionReq.vat
                     vatExempt = transactionReq.vatExempt

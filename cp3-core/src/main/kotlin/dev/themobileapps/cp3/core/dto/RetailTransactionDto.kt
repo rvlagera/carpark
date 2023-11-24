@@ -1,10 +1,14 @@
 package dev.themobileapps.cp3.core.dto
 
+import dev.themobileapps.cp3.core.model.Terminal
 import java.math.BigDecimal
 import java.time.LocalDateTime
 
 data class RetailTransactionDto(
     var id: Int? = null,
+    val entryTerminal: Terminal? = null,
+    val paymentTerminal: Terminal? = null,
+    val exitTerminal: Terminal? = null,
     var payUponEntry: Boolean? = null,
     var cardUid: String? = null,
     var timeOfEntry: LocalDateTime? = null,
@@ -25,6 +29,8 @@ data class RetailTransactionDto(
     var vatDiscount: BigDecimal? = null,
     var discount: BigDecimal? = null,
     var totalAmount: BigDecimal? = null,
+    var amountTendered: BigDecimal? = null,
+    var changeDue: BigDecimal? = null,
     var transNo: Int? = null,
     var orDate: LocalDateTime? = null,
     var orNo: Int? = null,

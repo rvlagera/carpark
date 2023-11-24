@@ -18,7 +18,7 @@ class PosTransactionService(
 ) {
 
     fun updateCounters(transaction: RetailTransaction) {
-        val terminal = terminalService.getTerminal(transaction.terminal!!.id!!)
+        val terminal = terminalService.getTerminal(transaction.paymentTerminal!!.id!!)
         if (terminal != null) {
             val day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
             if (day != null) {

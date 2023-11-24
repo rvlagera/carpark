@@ -21,7 +21,7 @@ class TestPosView {
     lateinit var panel: JPanel
     lateinit var txtTimeOfEntry: JTextField
     lateinit var txtAmountDue: JFormattedTextField
-    lateinit var txtTenderedAmount: JFormattedTextField
+    lateinit var txtAmountTendered: JFormattedTextField
     lateinit var txtChangeDue: JFormattedTextField
     lateinit var btnNewTrans: JButton
     lateinit var btnSavePrint: JButton
@@ -53,10 +53,10 @@ class TestPosView {
             txtAmountDue.horizontalAlignment = JTextField.RIGHT
             txtAmountDue.value = 0.0
 
-            txtTenderedAmount = JFormattedTextField()
-            txtTenderedAmount.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
-            txtTenderedAmount.horizontalAlignment = JTextField.RIGHT
-            txtTenderedAmount.value = 0.0
+            txtAmountTendered = JFormattedTextField()
+            txtAmountTendered.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtAmountTendered.horizontalAlignment = JTextField.RIGHT
+            txtAmountTendered.value = 0.0
 
             txtChangeDue = JFormattedTextField()
             txtChangeDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
@@ -107,7 +107,7 @@ class TestPosView {
             panel.add(JLabel("Amount Due"), "gapy 8")
             panel.add(txtAmountDue)
             panel.add(JLabel("Tendered Amount"), "gapy 8")
-            panel.add(txtTenderedAmount)
+            panel.add(txtAmountTendered)
             panel.add(JLabel("Change Due"), "gapy 8")
             panel.add(txtChangeDue)
 

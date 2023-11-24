@@ -20,7 +20,6 @@ class PosService(
     private val retailSnapshotService: RetailSnapshotService
 ) {
 
-
     fun saveAndPrint(terminalCode: String, username: String, transactionReq: RetailTransactionDto): RetailTransactionDto? {
         var result: RetailTransactionDto? = null
 
@@ -49,7 +48,9 @@ class PosService(
                 val reprintNo = 0
 
                 val transaction = RetailTransaction()
-                transaction.terminal = terminal
+                transaction.entryTerminal = transactionReq.entryTerminal
+                transaction.paymentTerminal = terminal
+                transaction.exitTerminal = transactionReq.exitTerminal
                 transaction.payUponEntry = transactionReq.payUponEntry
                 transaction.timeOfEntry = transactionReq.timeOfEntry
                 transaction.timeOfExit = transactionReq.timeOfExit
@@ -97,6 +98,33 @@ class PosService(
                 
                 // print receipt
             }
+        }
+
+        return result
+    }
+
+    fun updateAndPrint(terminalCode: String, username: String, transaction: RetailTransaction): RetailTransaction? {
+        var result: RetailTransaction? = null
+
+        val terminal = terminalService.getTerminal(terminalCode)
+        val userAccess = userAccessService.getUserAccess(username)
+        if (terminal != null && userAccess != null) {
+            val transNo = terminal.lastTransNo!! + 1
+            val orDate = if (transaction.payUponEntry!!) transaction.timeOfEntry else transaction.timeOfExit
+            val orNo = terminal.lastOrNo!! + 1
+            val reprintNo = 0
+
+            transaction.orDate = orDate
+            transaction.orNo = orNo
+            transaction.transNo = transNo
+            transaction.reprintNo = reprintNo
+
+            val newTransaction = retailTransactionService.save(transaction)
+            result = newTransaction
+
+            // update counters
+            updateCounters(newTransaction)
+
         }
 
         return result

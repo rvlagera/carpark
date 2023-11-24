@@ -111,7 +111,7 @@ class PosReportService(
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))
                     parsedLine.replace("%%TERMINAL_NAME%%",
-                        terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!!)
+                        terminalService.getTerminal(transaction.paymentTerminal!!.id!!)!!.code!!)
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%PLATE_NO%%"))
@@ -157,6 +157,14 @@ class PosReportService(
             parsedLine =
                 if (parsedLine.contains("%%TOTAL_AMOUNT%%"))
                     parsedLine.replace("%%TOTAL_AMOUNT%%", utilityService.formatCurrency(transaction.totalAmount))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%AMOUNT_TENDERED%%"))
+                    parsedLine.replace("%%AMOUNT_TENDERED%%", utilityService.formatCurrency(transaction.amountTendered))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%CHANGE_DUE%%"))
+                    parsedLine.replace("%%CHANGE_DUE%%", utilityService.formatCurrency(transaction.changeDue))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%VAT_SALES%%"))

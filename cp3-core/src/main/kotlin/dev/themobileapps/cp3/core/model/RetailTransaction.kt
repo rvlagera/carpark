@@ -14,8 +14,16 @@ class RetailTransaction {
     var id: Int? = null
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "terminal_id")
-    var terminal: Terminal? = null
+    @JoinColumn(name = "entry_terminal_id")
+    var entryTerminal: Terminal? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "payment_terminal_id")
+    var paymentTerminal: Terminal? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "exit_terminal_id")
+    var exitTerminal: Terminal? = null
 
     @Column(name = "pay_upon_entry", nullable = false)
     var payUponEntry: Boolean? = null
@@ -90,6 +98,12 @@ class RetailTransaction {
 
     @Column(name = "total_amount", nullable = false)
     var totalAmount: BigDecimal? = null
+
+    @Column(name = "amount_tendered", nullable = false)
+    var amountTendered: BigDecimal? = null
+
+    @Column(name = "change_due", nullable = false)
+    var changeDue: BigDecimal? = null
 
     @Column(name = "trans_no", nullable = false)
     var transNo: Int? = null

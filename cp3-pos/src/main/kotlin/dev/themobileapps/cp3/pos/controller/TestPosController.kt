@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
+import java.math.BigDecimal
 import java.time.LocalDateTime
 
 @Controller
@@ -30,6 +31,7 @@ class TestPosController(
     fun newTransaction(view: TestPosView) {
         if (processing) return
         processing = true
+        view.transaction = null
 
         CoroutineScope(Dispatchers.IO).launch {
             println("Opening Serial Port...")
@@ -74,11 +76,13 @@ class TestPosController(
                     val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                     if (parkerType != null) {
                         // compute amount due
-                        val parkingFee = computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, LocalDateTime.now())
+                        val timeOfPayment = LocalDateTime.now()
+                        val parkingFee = computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
                         if (!parkingFee.gracePeriod) {
-                            // update transaction fields
+                            // update record
+                            transaction.timeOfPayment = timeOfPayment
                             transaction.totalAmount = parkingFee.amount
-                            transaction.parkingDuration = parkingFee.chargedDuration
+                            transaction.parkingDuration = parkingFee.actualDuration
 
                             // update display
                             view.transaction = transaction
@@ -110,9 +114,15 @@ class TestPosController(
     fun saveAndPrint(view: TestPosView) {
         CoroutineScope(Dispatchers.Default).launch {
             // retrieve transaction record
-            // update values
-            // print receipt
-            // clear display
+            val transaction = view.transaction
+            if (transaction != null) {
+                // update values
+                transaction.amountTendered = BigDecimal(view.txtAmountTendered.value.toString())
+
+                // print receipt
+                // clear display
+            }
+
         }
     }
 

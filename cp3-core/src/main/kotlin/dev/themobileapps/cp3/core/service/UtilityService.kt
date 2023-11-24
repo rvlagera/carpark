@@ -16,7 +16,7 @@ class UtilityService {
         return DateTimeFormatter.ofPattern(format).format(date)
     }
 
-    fun formatTime(date: LocalDateTime?, format: String = "HH:mma"): String {
+    fun formatTime(date: LocalDateTime?, format: String = "HH:mm"): String {
         if (date == null) return ""
 
         return DateTimeFormatter.ofPattern(format).format(date)

@@ -76,7 +76,7 @@ class DispenserController(
         println("Waiting for Push Button event...")
 
         while(!Files.exists(stopProcessFile)) {
-            if (dataReceived.length >= 3) {
+            if (dataReceived.length >= 2) {
                 processing = true
                 dataReceived = ""
                 println("${LocalDateTime.now()} Button Pushed...")
@@ -170,6 +170,8 @@ class DispenserController(
             vatDiscount = BigDecimal.ZERO
             discount = BigDecimal.ZERO
             totalAmount = BigDecimal.ZERO
+            amountTendered = BigDecimal.ZERO
+            changeDue = BigDecimal.ZERO
             transNo = 0
             reprintNo = 0
             vatSales = BigDecimal.ZERO
