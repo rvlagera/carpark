@@ -168,5 +168,6 @@ class RetailTransaction {
 
     @OneToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "snapshot_id")
+    @ReadOnly
     var snapshot: RetailSnapshot? = null
 }

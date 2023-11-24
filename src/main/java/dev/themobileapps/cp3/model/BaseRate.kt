@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.model
 
 import dev.themobileapps.cp3.action.OnChangeEndDayAction
 import dev.themobileapps.cp3.action.OnChangeEndTimeAction
+import dev.themobileapps.cp3.calculator.DefaultFieldValueCalculator
 import dev.themobileapps.cp3.enums.DayOfWeek
 import org.openxava.annotations.*
 import org.openxava.calculators.FalseCalculator
@@ -38,7 +39,7 @@ class BaseRate : IdentifiableWithNotesTagsUserLog() {
     @Column(name = "start_day", nullable = false)
     @Required
     @Enumerated(EnumType.STRING)
-    @DefaultValueCalculator(value = DefaultValueCalculator::class,
+    @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
         properties = [PropertyValue(name = "fieldName", value = "Rate.startDay")])
     var startDay: DayOfWeek? = null
 
@@ -52,7 +53,7 @@ class BaseRate : IdentifiableWithNotesTagsUserLog() {
     @Column(name = "end_day", nullable = false)
     @Required
     @Enumerated(EnumType.STRING)
-    @DefaultValueCalculator(value = DefaultValueCalculator::class,
+    @DefaultValueCalculator(value = DefaultFieldValueCalculator::class,
         properties = [PropertyValue(name = "fieldName", value = "Rate.endDay")])
     @OnChange(OnChangeEndDayAction::class)
     var endDay: DayOfWeek? = null
