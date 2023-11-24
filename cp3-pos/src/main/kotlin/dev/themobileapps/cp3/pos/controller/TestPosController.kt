@@ -87,6 +87,8 @@ class TestPosController(
                             // update display
                             view.transaction = transaction
                             view.txtAmountDue.value = parkingFee.amount
+                            view.txtPlateNo.isEnabled = true
+                            view.txtAmountTendered.isEnabled = true
                             view.btnSavePrint.isEnabled = true
                             view.btnViewSnapshot.isEnabled = true
                         } else {

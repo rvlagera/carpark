@@ -20,6 +20,7 @@ class TestPosView {
     lateinit var frame: JFrame
     lateinit var panel: JPanel
     lateinit var txtTimeOfEntry: JTextField
+    lateinit var txtPlateNo: JTextField
     lateinit var txtAmountDue: JFormattedTextField
     lateinit var txtAmountTendered: JFormattedTextField
     lateinit var txtChangeDue: JFormattedTextField
@@ -47,6 +48,9 @@ class TestPosView {
 
             txtTimeOfEntry = JTextField()
             txtTimeOfEntry.horizontalAlignment = JTextField.RIGHT
+
+            txtPlateNo = JTextField()
+            txtPlateNo.horizontalAlignment = JTextField.RIGHT
 
             txtAmountDue = JFormattedTextField()
             txtAmountDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
@@ -104,6 +108,8 @@ class TestPosView {
 
             panel.add(JLabel("Time of Entry"), "gapy 8")
             panel.add(txtTimeOfEntry)
+            panel.add(JLabel("Plate No."), "gapy 8")
+            panel.add(txtPlateNo)
             panel.add(JLabel("Amount Due"), "gapy 8")
             panel.add(txtAmountDue)
             panel.add(JLabel("Tendered Amount"), "gapy 8")
@@ -123,6 +129,7 @@ class TestPosView {
 
             // initial component status
             txtTimeOfEntry.isEnabled = false
+            txtPlateNo.isEnabled = false
             txtAmountDue.isEnabled = false
             txtChangeDue.isEnabled = false
             btnSavePrint.isEnabled = false
