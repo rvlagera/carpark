@@ -53,7 +53,7 @@ class RetailTransaction {
     var timeOfPayment: Date? = null
 
     @Column(name = "parking_duration", nullable = false)
-    var parkingDuration: Int? = null
+    var parkingDuration: BigDecimal? = null
 
     @Column(name = "plate_no", length = 20)
     var plateNo: String? = null
