@@ -4,8 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="RetailTransaction entryTerminal, paymentTerminal, exitTerminal, amountTendered, changeDue">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="TestPosView txtPlateNo">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/AddonRateService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/AddonRateService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/BaseRateService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/BaseRateService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationUtilityService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationUtilityService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/HolidayRateService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/HolidayRateService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,7 +88,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.DispenserApplication">
+  <component name="RunManager" selected="Spring Boot.PosApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -189,7 +198,7 @@
       <workItem from="1700613144886" duration="18271000" />
       <workItem from="1700709959482" duration="10168000" />
       <workItem from="1700744550707" duration="6137000" />
-      <workItem from="1700786230941" duration="11862000" />
+      <workItem from="1700786230941" duration="20671000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -511,7 +520,23 @@
       <option name="project" value="LOCAL" />
       <updated>1700808005681</updated>
     </task>
-    <option name="localTasksCounter" value="41" />
+    <task id="LOCAL-00041" summary="RetailTransaction entryTerminal, paymentTerminal, exitTerminal (nullable)">
+      <option name="closed" value="true" />
+      <created>1700808653255</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1700808653255</updated>
+    </task>
+    <task id="LOCAL-00042" summary="TestPosView txtPlateNo">
+      <option name="closed" value="true" />
+      <created>1700809023365</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1700809023365</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -530,8 +555,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Dispenser testing/clean-up" />
-    <MESSAGE value="BarrierService testing/clean-up" />
     <MESSAGE value="SnapshotService clean-up" />
     <MESSAGE value="DispenserController and SnapshotService testing" />
     <MESSAGE value="SnapshotService testing" />
@@ -555,45 +578,65 @@
     <MESSAGE value="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int" />
     <MESSAGE value="TestPosController newTransaction" />
     <MESSAGE value="RetailTransaction entryTerminal, paymentTerminal, exitTerminal, amountTendered, changeDue" />
-    <option name="LAST_COMMIT_MESSAGE" value="RetailTransaction entryTerminal, paymentTerminal, exitTerminal, amountTendered, changeDue" />
+    <MESSAGE value="RetailTransaction entryTerminal, paymentTerminal, exitTerminal (nullable)" />
+    <MESSAGE value="TestPosView txtPlateNo" />
+    <option name="LAST_COMMIT_MESSAGE" value="TestPosView txtPlateNo" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt</url>
-          <line>24</line>
-          <option name="timeStamp" value="8" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt</url>
-          <line>107</line>
-          <option name="timeStamp" value="9" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt</url>
-          <line>90</line>
-          <option name="timeStamp" value="13" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt</url>
-          <line>164</line>
-          <option name="timeStamp" value="14" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt</url>
-          <line>36</line>
-          <option name="timeStamp" value="17" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt</url>
-          <line>22</line>
-          <option name="timeStamp" value="18" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt</url>
           <line>128</line>
           <option name="timeStamp" value="28" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
+          <line>145</line>
+          <option name="timeStamp" value="29" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
+          <line>64</line>
+          <option name="timeStamp" value="31" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
+          <line>80</line>
+          <option name="timeStamp" value="34" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationService.kt</url>
+          <line>32</line>
+          <option name="timeStamp" value="35" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/BaseRateService.kt</url>
+          <line>28</line>
+          <option name="timeStamp" value="36" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/BaseRateService.kt</url>
+          <line>103</line>
+          <option name="timeStamp" value="37" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
+          <line>128</line>
+          <option name="timeStamp" value="38" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
+          <line>81</line>
+          <option name="timeStamp" value="40" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
+          <line>117</line>
+          <properties>
+            <option name="lambda-ordinal" value="-1" />
+          </properties>
+          <option name="timeStamp" value="41" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

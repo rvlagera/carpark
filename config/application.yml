@@ -9,6 +9,7 @@ pos:
   processDelay: 500
   terminal: 'Offsite 1'
   validationCodeLen: 8
+  templateFolder: './template'
   printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'
   relayNo: 1

@@ -9,6 +9,24 @@ class AppProperties {
     lateinit var appTitle: String
     var processDelay: Int = 0
     lateinit var terminal: String
+    var validationCodeLen: Int = 0
+    lateinit var printerPort: String
+    lateinit var relayRequestFolder: String
+    var relayNo: Int = 0
+    var relayActiveDuration: Int = 0
+    var takeSnapshot: Boolean = false
+    lateinit var snapshotImageFolder: String
+    lateinit var curlCommand: String
+    lateinit var ipCameraType1: String
+    lateinit var ipCameraAddress1: String
+    lateinit var ipCameraUsername1: String
+    lateinit var ipCameraPassword1: String
+    var dualCamera: Boolean = false
+    lateinit var ipCameraType2: String
+    lateinit var ipCameraAddress2: String
+    lateinit var ipCameraUsername2: String
+    lateinit var ipCameraPassword2: String
+    lateinit var templateFolder: String
     var user: String = ""
     lateinit var serialPort: SerialPort
 

@@ -39,7 +39,7 @@ class ComputationUtilityService {
         }
 
         for (period in miniPeriods) {
-            val (startDayTime, endDayTime) = period.split("""\s+""", limit = 2)
+            val (startDayTime, endDayTime) = period.split("""\s+""".toRegex(), limit = 2)
             if (startDayTime <= searchKey && endDayTime >= searchKey) {
                 result = true
                 break
@@ -93,7 +93,7 @@ class ComputationUtilityService {
 
         var periodFound = false
         for (period in miniPeriods) {
-            val (startDayTime, endDayTime) = period.split("""\s+""", limit = 2)
+            val (startDayTime, endDayTime) = period.split("""\s+""".toRegex(), limit = 2)
             if (startDayTime <= searchKey && endDayTime >= searchKey) {
                 if (!periodFound) {
                     totalMinutes += computeDuration(startDayTime, endDayTime)
@@ -109,7 +109,7 @@ class ComputationUtilityService {
         if (!periodFound && wrappedDays) {
             searchKey = "${dayOfWeek(dateTime) + 7}-${dateTime.format(timeFormat)}"
             for (period in miniPeriods) {
-                var (startDayTime, endDayTime) = period.split("""\s+""", limit = 2)
+                var (startDayTime, endDayTime) = period.split("""\s+""".toRegex(), limit = 2)
                 if (startDayTime <= searchKey && endDayTime >= searchKey) {
                     if (!periodFound) {
                         totalMinutes += computeDuration(startDayTime, endDayTime)

@@ -101,12 +101,30 @@ class HolidayRateService(
         var result: HolidayRate? = null
 
         val rates =
-            repository.findAllByParkerTypeAndStartDateGreaterThanEqualAndEndDateLessThanEqualAndAtEntryOrderByStartDate(
-                    parkerType = parkerType, startDate = dateTime, endDate = dateTime, atEntry = atEntry
+            repository
+                .findAllByParkerTypeAndStartDateGreaterThanEqualAndEndDateLessThanEqualAndAtEntryOrderByStartDate(
+                    parkerType = parkerType,
+                    startDate = dateTime,
+                    endDate = dateTime,
+                    atEntry = atEntry
                 )
         for (rate in rates) {
             result = rate
             break;
+        }
+        if (result == null && atEntry) {
+            val ratesNotAtEntry =
+                repository
+                    .findAllByParkerTypeAndStartDateGreaterThanEqualAndEndDateLessThanEqualAndAtEntryOrderByStartDate(
+                        parkerType = parkerType,
+                        startDate = dateTime,
+                        endDate = dateTime,
+                        atEntry = false
+                    )
+            for (rate in ratesNotAtEntry) {
+                result = rate
+                break;
+            }
         }
 
         return result
@@ -152,6 +170,7 @@ class HolidayRateService(
                     break
                 }
             }
+
         } else {
             val subsequentRates = subsequentRepository.findAllByHolidayRateOrderByStartsAt(rate)
             for (subsequent in subsequentRates) {

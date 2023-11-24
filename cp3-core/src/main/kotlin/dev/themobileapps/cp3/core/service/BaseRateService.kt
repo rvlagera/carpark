@@ -118,6 +118,25 @@ class BaseRateService(
                 break
             }
         }
+        if (result == null && atEntry) {
+            val ratesNotAtEntry = repository
+                .findAllByParkerTypeAndAtEntryOrderByStartDayAscStartTimeAsc(
+                    parkerType = parkerType,
+                    atEntry = false
+                )
+            for (rate in ratesNotAtEntry) {
+                if (computationUtilityService.isWithinPeriod(
+                        dateTime = dateTime,
+                        startDay = rate.startDay!!,
+                        startTime = rate.startTime!!,
+                        endDay = rate.endDay!!,
+                        endTime = rate.endTime!!
+                    )) {
+                    result = rate
+                    break
+                }
+            }
+        }
 
         return result
     }
@@ -169,8 +188,8 @@ class BaseRateService(
                     break
                 }
             }
-        }
-        else {
+
+        } else {
             val subsequentRates = subsequentRepository.findAllByBaseRateOrderByStartsAt(rate)
             for (subsequent in subsequentRates) {
                 if (subsequent.startsAt!! <= periodDuration + 1 &&

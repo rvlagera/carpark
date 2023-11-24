@@ -22,6 +22,7 @@ class DispenserController(
     private val properties: AppProperties,
     private val dispenserService: DispenserService,
     private val dispenserReportService: DispenserReportService,
+    private val qrCodeService: QrCodeService,
     private val barrierService: BarrierService,
     private val snapshotService: SnapshotService,
     private val utilityService: UtilityService
@@ -87,7 +88,7 @@ class DispenserController(
                     // compute qr code content
                     var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
                             utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                    qrCodeContent += "|" + dispenserService.getQrValidationCode(
+                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
                         baseSeed = transaction.cardUid!!,
                         initial = 0x02,
                         content = qrCodeContent

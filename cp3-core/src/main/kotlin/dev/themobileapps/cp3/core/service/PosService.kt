@@ -20,7 +20,7 @@ class PosService(
     private val retailSnapshotService: RetailSnapshotService
 ) {
 
-    fun saveAndPrint(terminalCode: String, username: String, transactionReq: RetailTransactionDto): RetailTransactionDto? {
+    fun savePayment(terminalCode: String, username: String, transactionReq: RetailTransactionDto): RetailTransactionDto? {
         var result: RetailTransactionDto? = null
 
         val terminal = terminalService.getTerminal(terminalCode)
@@ -103,7 +103,7 @@ class PosService(
         return result
     }
 
-    fun updateAndPrint(terminalCode: String, username: String, transaction: RetailTransaction): RetailTransaction? {
+    fun updatePayment(terminalCode: String, username: String, transaction: RetailTransaction): RetailTransaction? {
         var result: RetailTransaction? = null
 
         val terminal = terminalService.getTerminal(terminalCode)
@@ -114,6 +114,7 @@ class PosService(
             val orNo = terminal.lastOrNo!! + 1
             val reprintNo = 0
 
+            transaction.paymentTerminal = terminal
             transaction.orDate = orDate
             transaction.orNo = orNo
             transaction.transNo = transNo

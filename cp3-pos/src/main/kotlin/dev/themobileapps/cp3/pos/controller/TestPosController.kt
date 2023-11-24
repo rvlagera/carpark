@@ -1,9 +1,9 @@
 package dev.themobileapps.cp3.pos.controller
 
-import dev.themobileapps.cp3.core.service.ComputationService
-import dev.themobileapps.cp3.core.service.DispenserService
-import dev.themobileapps.cp3.core.service.ParkerTypeService
-import dev.themobileapps.cp3.core.service.RetailTransactionService
+import dev.themobileapps.cp3.core.dto.DispenserReportDto
+import dev.themobileapps.cp3.core.dto.PosReportDto
+import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
+import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.TestPosView
 import jssc.SerialPort
@@ -18,10 +18,15 @@ import java.time.LocalDateTime
 @Controller
 class TestPosController(
     private val properties: AppProperties,
-    private val dispenserService: DispenserService,
+    private val qrCodeService: QrCodeService,
     private val retailTransactionService: RetailTransactionService,
     private val parkerTypeService: ParkerTypeService,
-    private val computationService: ComputationService
+    private val computationService: ComputationService,
+    private val terminalService: TerminalService,
+    private val userAccessService: UserAccessService,
+    private val posService: PosService,
+    private val posReportService: PosReportService,
+    private val utilityService: UtilityService
 ) {
 
     var processing = false
@@ -60,14 +65,14 @@ class TestPosController(
                 delay(500)
             }
 
-            val qrCodeData = port.readString()
+            val qrCodeData = port.readString().lines().first()
             println(qrCodeData)
 
             port.closePort()
             println("Closing Serial Port...")
 
             // get last position of |, remove validation, verify
-            if (dispenserService.isValidQrCode(initialDispenser, qrCodeData)) {
+            if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
                 // retrieve transaction record
                 val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
                 val transaction = retailTransactionService.getRetailTransaction(transactionId)
@@ -118,17 +123,61 @@ class TestPosController(
             // retrieve transaction record
             val transaction = view.transaction
             if (transaction != null) {
+                val cashier = userAccessService.getUserAccess(properties.user)
                 // update values
+                transaction.plateNo = view.txtPlateNo.text
                 transaction.amountTendered = BigDecimal(view.txtAmountTendered.value.toString())
+                transaction.changeDue = BigDecimal(view.txtChangeDue.value.toString())
+                transaction.status = RetailTransactionStatus.Paid
+                transaction.cashier = cashier
+                val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
 
                 // print receipt
+                // compute qr code content
+                var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                        utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                    baseSeed = transaction.cardUid!!,
+                    initial = initialPos,
+                    content = qrCodeContent
+                ).takeLast(properties.validationCodeLen)
+                qrCodeContent = ">>>$qrCodeContent"
+
+                // print qr
+                println("Printing QR Code...")
+                posReportService.printReceipt(
+                    terminalCode = properties.terminal,
+                    username = properties.user,
+                    request = PosReportDto(
+                        transactionId = transaction.id!!,
+                        templateFolder = properties.templateFolder,
+                        qrContent = qrCodeContent,
+                        printerPort = properties.printerPort,
+                        reprint = false
+                    )
+                )
+
                 // clear display
+                view.transaction = null
+                view.txtTimeOfEntry.text = ""
+                view.txtPlateNo.text = ""
+                view.txtAmountDue.value = BigDecimal.ZERO
+                view.txtAmountTendered.value = BigDecimal.ZERO
+                view.txtChangeDue.value = BigDecimal.ZERO
             }
 
         }
     }
 
     fun viewSnapshot(view: TestPosView) {
+
+    }
+
+    fun recomputeChangeDue(view: TestPosView) {
+        println(BigDecimal(view.txtAmountDue.value.toString()))
+        println(BigDecimal(view.txtAmountTendered.value.toString()))
+        view.txtChangeDue.value = BigDecimal(view.txtAmountTendered.value.toString()) -
+                BigDecimal(view.txtAmountDue.value.toString())
 
     }
 

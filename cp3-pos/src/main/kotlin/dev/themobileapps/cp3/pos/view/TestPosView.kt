@@ -10,6 +10,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
+import java.awt.event.FocusAdapter
+import java.awt.event.FocusEvent
+import java.awt.event.FocusListener
 import java.text.DecimalFormat
 import javax.swing.*
 import javax.swing.text.DefaultFormatterFactory
@@ -61,6 +64,13 @@ class TestPosView {
             txtAmountTendered.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
             txtAmountTendered.horizontalAlignment = JTextField.RIGHT
             txtAmountTendered.value = 0.0
+            txtAmountTendered.addFocusListener(object : FocusAdapter() {
+                override fun focusLost(e: FocusEvent?) {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        controller.recomputeChangeDue(this@TestPosView)
+                    }
+                }
+            })
 
             txtChangeDue = JFormattedTextField()
             txtChangeDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))

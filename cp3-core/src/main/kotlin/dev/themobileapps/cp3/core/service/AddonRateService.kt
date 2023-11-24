@@ -97,9 +97,11 @@ class AddonRateService(
     fun findRate(parkerType: ParkerType, dateTime: LocalDateTime, atEntry: Boolean): AddonRate? {
         var result: AddonRate? = null
 
-        val rates = repository.findAllByParkerTypeAndAtEntryOrderByStartDayAscStartTimeAsc(
-            parkerType = parkerType, atEntry = atEntry
-        )
+        val rates = repository
+            .findAllByParkerTypeAndAtEntryOrderByStartDayAscStartTimeAsc(
+                parkerType = parkerType,
+                atEntry = atEntry
+            )
         for (rate in rates) {
             if (computationUtilityService.isWithinPeriod(
                     dateTime = dateTime,
@@ -111,6 +113,26 @@ class AddonRateService(
             ) {
                 result = rate
                 break
+            }
+        }
+        if (result == null && atEntry) {
+            val ratesNotAtEntry = repository
+                .findAllByParkerTypeAndAtEntryOrderByStartDayAscStartTimeAsc(
+                    parkerType = parkerType,
+                    atEntry = false
+                )
+            for (rate in ratesNotAtEntry) {
+                if (computationUtilityService.isWithinPeriod(
+                        dateTime = dateTime,
+                        startDay = rate.startDay!!,
+                        startTime = rate.startTime!!,
+                        endDay = rate.endDay!!,
+                        endTime = rate.endTime!!
+                    )
+                ) {
+                    result = rate
+                    break
+                }
             }
         }
 
@@ -164,6 +186,7 @@ class AddonRateService(
                     break
                 }
             }
+
         } else {
             val subsequentRates = subsequentRepository.findAllByAddonRateOrderByStartsAt(rate)
             for (subsequent in subsequentRates) {
