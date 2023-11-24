@@ -1,0 +1,25 @@
+%%COMPANY_NAME%%
+%%FACILITY_NAME%%
+%%FACILITY_ADDRESS1%%
+%%FACILITY_ADDRESS2%%
+VAT REG TIN: %%COMPANY_TIN%%
+   MIN: %%MACHINE_NO%%
+    S/N: %%SERIAL_NO%%
+
+     VOID TRANSACTION
+
+VOID NO.      : %%VOID_NO%%
+REF OR NO.    : %%REF_OR_NO%%
+CASHIER       : %%CASHIER_NAME%%
+TERMINAL      : %%TERMINAL_NAME%%
+VOID DATE     : %%VOID_DATE%%
+VOID TIME     : %%VOID_TIME%%
+TRANS. NO.    : %%TRANS_NO%%
+
+ ===========================
+ VOIDED AMOUNT: P-%%VOIDED_AMOUNT%%
+ VOIDED VAT   : P-%%VOIDED_VAT%% 
+ TOTAL VOIDED : P-%%TOTAL_VOIDED%% 
+ ===========================
+
+

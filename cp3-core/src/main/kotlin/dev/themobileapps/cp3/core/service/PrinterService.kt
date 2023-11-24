@@ -51,7 +51,6 @@ class PrinterService {
                 out.writeByte(0x00)
             }
 
-
         } catch (e: IOException) {
             throw RuntimeException(e)
         }
