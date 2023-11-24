@@ -12,13 +12,14 @@ import javax.persistence.*
 
 @Entity
 @Table(name = "retail_transaction")
-@View(name = "Standard", members = "#id; payUponEntry, cardUid; " +
+@View(name = "Standard", members = "#id, entryTerminal; paymentTerminal, exitTerminal; " +
+        "payUponEntry, cardUid; " +
         "timeOfEntry, timeOfExit; timeOfPayment; parkingDuration, plateNo; " +
         "parkerType, notes; status; gracePeriod, complimentary; lostCard; " +
         "discountType; discountName, discountNo; customer_name, customer_address; " +
         "customer_tin, customer_business; subtotal; vatDiscount, discount; " +
-        "totalAmount; transNo, reprintNo; orDate, orNo; vatSales, vat; " +
-        "vatExempt, zeroRated; cashier; transactionDay, transactionShift; " +
+        "totalAmount; amountTendered, changeDue; transNo, reprintNo; orDate, orNo; " +
+        "vatSales, vat; vatExempt, zeroRated; cashier; transactionDay, transactionShift; " +
         "previousTransaction; " +
         "snapshot { snapshot; } "
 )
@@ -33,9 +34,19 @@ class RetailTransaction {
     var id: Int? = null
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "terminal_id")
+    @JoinColumn(name = "entry_terminal_id")
     @DescriptionsList(descriptionProperties = "code, description")
-    var terminal: Terminal? = null
+    var entryTerminal: Terminal? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "payment_terminal_id")
+    @DescriptionsList(descriptionProperties = "code, description")
+    var paymentTerminal: Terminal? = null
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "exit_terminal_id")
+    @DescriptionsList(descriptionProperties = "code, description")
+    var exitTerminal: Terminal? = null
 
     @Column(name = "pay_upon_entry", nullable = false)
     var payUponEntry: Boolean? = null
@@ -116,6 +127,14 @@ class RetailTransaction {
     @Column(name = "total_amount", nullable = false)
     @Stereotype("MONEY")
     var totalAmount: BigDecimal? = null
+
+    @Column(name = "amount_tendered", nullable = false)
+    @Stereotype("MONEY")
+    var amountTendered: BigDecimal? = null
+
+    @Column(name = "change_due", nullable = false)
+    @Stereotype("MONEY")
+    var changeDue: BigDecimal? = null
 
     @Column(name = "trans_no", nullable = false)
     var transNo: Int? = null
