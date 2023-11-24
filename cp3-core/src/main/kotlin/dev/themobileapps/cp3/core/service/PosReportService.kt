@@ -119,6 +119,10 @@ class PosReportService(
                     parsedLine.replace("%%REPRINT_NO%%", transaction.reprintNo!!.toString())
                 else parsedLine
             parsedLine =
+                if (parsedLine.contains("%%CARD_UID%%"))
+                    parsedLine.replace("%%CARD_UID%%", transaction.cardUid!!)
+                else parsedLine
+            parsedLine =
                 if (parsedLine.contains("%%OR_NO%%"))
                     parsedLine.replace("%%OR_NO%%", transaction.orNo!!.toString().padStart(10, '0'))
                 else parsedLine
@@ -156,6 +160,14 @@ class PosReportService(
             parsedLine =
                 if (parsedLine.contains("%%TIME_OUT%%"))
                     parsedLine.replace("%%TIME_OUT%%", utilityService.formatTime(transaction.timeOfExit))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%DATE_PAY%%"))
+                    parsedLine.replace("%%DATE_PAY%%", utilityService.formatDate(transaction.timeOfPayment))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TIME_PAY%%"))
+                    parsedLine.replace("%%TIME_PAY%%", utilityService.formatTime(transaction.timeOfPayment))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DURATION%%"))
