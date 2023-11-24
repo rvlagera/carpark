@@ -4,15 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ComputationService Grace Period">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/dto/ComputedParkingFeeDto.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/dto/ComputedParkingFeeDto.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -195,7 +187,7 @@
       <workItem from="1700613144886" duration="18271000" />
       <workItem from="1700709959482" duration="10168000" />
       <workItem from="1700744550707" duration="6137000" />
-      <workItem from="1700786230941" duration="6260000" />
+      <workItem from="1700786230941" duration="6621000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -493,7 +485,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700792886945</updated>
     </task>
-    <option name="localTasksCounter" value="38" />
+    <task id="LOCAL-00038" summary="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int">
+      <option name="closed" value="true" />
+      <created>1700795732109</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1700795732109</updated>
+    </task>
+    <option name="localTasksCounter" value="39" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -501,7 +501,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Dispenser clean-up" />
     <MESSAGE value="remove QrCode.kt and QrPrintService.kt" />
     <MESSAGE value="DispenserService and PosService clean-up" />
     <MESSAGE value="Dispenser testing/clean-up" />
@@ -526,7 +525,8 @@
     <MESSAGE value="gracePeriod in ParkerType" />
     <MESSAGE value="remove bold escpos in PrinterService" />
     <MESSAGE value="ComputationService Grace Period" />
-    <option name="LAST_COMMIT_MESSAGE" value="ComputationService Grace Period" />
+    <MESSAGE value="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int" />
+    <option name="LAST_COMMIT_MESSAGE" value="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

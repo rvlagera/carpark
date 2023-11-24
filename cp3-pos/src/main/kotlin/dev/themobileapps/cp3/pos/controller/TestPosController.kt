@@ -76,18 +76,17 @@ class TestPosController(
                         // compute amount due
                         val parkingFee = computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, LocalDateTime.now())
                         if (!parkingFee.gracePeriod) {
-                            // update display
-                            // enable btnSavePrint, btnViewSnapshot
-
                             // update transaction fields
                             transaction.totalAmount = parkingFee.amount
-//                            transaction.parkingDuration = parkingFee.chargedDuration
+                            transaction.parkingDuration = parkingFee.chargedDuration
 
                             // update display
                             view.transaction = transaction
                             view.txtAmountDue.value = parkingFee.amount
+                            view.btnSavePrint.isEnabled = true
+                            view.btnViewSnapshot.isEnabled = true
                         } else {
-                            println("Within Grace Period of ${parkerType.code}...")
+                            println("Within Grace Period of Parker Type ${parkerType.code}...")
                         }
                     } else {
                         println("ParkerType record (${transaction.parkerType!!.id!!}) not found...")
@@ -100,7 +99,6 @@ class TestPosController(
             } else {
                 println("Invalid QR Code...")
             }
-
 
             view.btnNewTrans.isEnabled = true
             view.btnNewTrans.requestFocus()
