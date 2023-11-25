@@ -26,7 +26,7 @@ class DispenserController(
     private val snapshotService: SnapshotService,
     private val utilityService: UtilityService
 ) {
-    private lateinit var port: SerialPort
+//    private lateinit var port: SerialPort
     private var dataReceived = ""
     private var lastReceived = LocalDateTime.now()
     private var processing = false
@@ -34,11 +34,8 @@ class DispenserController(
     suspend fun process(view: DispenserView) {
         println(Thread.currentThread().name)
 
-        for (port in SerialPortList.getPortNames()) {
-            println(port)
-        }
-
-        port = SerialPort(properties.serialPort.comPort)
+        println("Opening Serial Port ${properties.serialPort.comPort}...")
+        val port = SerialPort(properties.serialPort.comPort)
         port.openPort()
         port.setParams(
             properties.serialPort.baudRate,
@@ -73,13 +70,13 @@ class DispenserController(
         val stopProcessFile = Paths.get("./stop-process.txt")
         CoroutineScope(Dispatchers.Default).launch { Files.deleteIfExists(stopProcessFile) }
         delay(1000)
-        println("Waiting for Push Button event...")
+        println("Waiting for push button event...")
 
         while(!Files.exists(stopProcessFile)) {
             if (dataReceived.length >= 2) {
                 processing = true
                 dataReceived = ""
-                println("${LocalDateTime.now()} Button Pushed...")
+                println("${LocalDateTime.now()} Button pushed...")
 
                 // create retail transaction record
                 val transaction = saveEntry()

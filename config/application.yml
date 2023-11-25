@@ -77,9 +77,25 @@ scanner:
   terminal: 'Exit 1'
   mainVideo: './media/free_footage1.mp4'
   voicePrompt1: './media/seda_welcome.mp3'
+  paymentGracePeriod: 15
+  relayRequestFolder: './relay'
+  relayNo: 2
+  relayActiveDuration: 2
+  takeSnapshot: Yes
+  snapshotImageFolder: './snapshot'
+  curlCommand: 'curl'
+  ipCameraType1: 'Samsung'
+  ipCameraAddress1: '192.168.254.120:5001'
+  ipCameraUsername1: 'admin'
+  ipCameraPassword1: 'montaj1213'
+  dualCamera: Yes
+  ipCameraType2: 'Rover'
+  ipCameraAddress2: '192.168.254.120:5001'
+  ipCameraUsername2: 'admin'
+  ipCameraPassword2: 'montaj1213'
 
   serialPort:
-    comPort: COM1
+    comPort: COM3
     baudRate: 9600
     dataBits: 8
     stopBits: 1

@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="OR template adjustments" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ScannerApplication cleanup">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config/AppProperties.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -77,7 +84,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.PosApplication">
+  <component name="RunManager" selected="Spring Boot.DispenserApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -188,6 +195,7 @@
       <workItem from="1700709959482" duration="10168000" />
       <workItem from="1700744550707" duration="6137000" />
       <workItem from="1700786230941" duration="24616000" />
+      <workItem from="1700874269214" duration="5403000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -557,7 +565,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700836697765</updated>
     </task>
-    <option name="localTasksCounter" value="47" />
+    <task id="LOCAL-00047" summary="ScannerApplication cleanup">
+      <option name="closed" value="true" />
+      <created>1700875230276</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1700875230276</updated>
+    </task>
+    <option name="localTasksCounter" value="48" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -576,7 +592,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Dispenser and POS cleanup" />
     <MESSAGE value="LoginView and SupervisorView" />
     <MESSAGE value="SupervisorView cleanup" />
     <MESSAGE value="SupervisorView and CashierView cleanup" />
@@ -601,7 +616,8 @@
     <MESSAGE value="DispenserService cleanup" />
     <MESSAGE value="POS templates" />
     <MESSAGE value="OR template adjustments" />
-    <option name="LAST_COMMIT_MESSAGE" value="OR template adjustments" />
+    <MESSAGE value="ScannerApplication cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="ScannerApplication cleanup" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -613,17 +629,17 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
-          <line>178</line>
+          <line>179</line>
           <option name="timeStamp" value="29" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
-          <line>68</line>
+          <line>69</line>
           <option name="timeStamp" value="31" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
-          <line>84</line>
+          <line>85</line>
           <option name="timeStamp" value="34" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
@@ -643,17 +659,17 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
-          <line>132</line>
+          <line>133</line>
           <option name="timeStamp" value="38" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
-          <line>85</line>
+          <line>86</line>
           <option name="timeStamp" value="40" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt</url>
-          <line>121</line>
+          <line>122</line>
           <properties>
             <option name="lambda-ordinal" value="-1" />
           </properties>

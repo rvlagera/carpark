@@ -1,5 +1,11 @@
 package dev.themobileapps.cp3.scanner.controller
 
+import dev.themobileapps.cp3.core.dto.BarrierDto
+import dev.themobileapps.cp3.core.dto.SnapshotDto
+import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
+import dev.themobileapps.cp3.core.enums.SnapshotType
+import dev.themobileapps.cp3.core.model.RetailTransaction
+import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.scanner.config.AppProperties
 import dev.themobileapps.cp3.scanner.view.ScannerView
 import jssc.SerialPort
@@ -12,28 +18,29 @@ import org.springframework.stereotype.Controller
 import java.nio.file.Files
 import java.nio.file.Paths
 import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
 
 @Controller
 class ScannerController(
-    private val properties: AppProperties
+    private val properties: AppProperties,
+    private val qrCodeService: QrCodeService,
+    private val retailTransactionService: RetailTransactionService,
+    private val terminalService: TerminalService,
+    private val parkerTypeService: ParkerTypeService,
+    private val computationService: ComputationService,
+    private val barrierService: BarrierService,
+    private val snapshotService: SnapshotService,
+    private val utilityService: UtilityService
 ) {
-    private lateinit var port: SerialPort
 
-    private var dataReceived = ""
-    private var processing = false
+    val initialDispenser: Byte = 0x02
+    val initialPos: Byte = 0x03
 
     suspend fun process(view: ScannerView) {
-//        view = dispenserView
         println(Thread.currentThread().name)
 
-//        lastData = LocalDateTime.now()
-//        currentData = lastData
-
-        for (port in SerialPortList.getPortNames()) {
-            println(port)
-        }
-
-        port = SerialPort(properties.serialPort.comPort)
+        println("Opening Serial Port ${properties.serialPort.comPort}...")
+        val port = SerialPort(properties.serialPort.comPort)
         port.openPort()
         port.setParams(
             properties.serialPort.baudRate,
@@ -47,14 +54,12 @@ class ScannerController(
                 else -> SerialPort.PARITY_NONE
             }
         )
+        var processing = false
+        var dataAvailable = false
         port.addEventListener() { event ->
             if (event.isRXCHAR) {
-                // skip if processing
-                if (processing) {
-                    port.readString()
-                } else {
-                    println("Serial event...")
-                    dataReceived = port.readString()
+                if (!processing) {
+                    dataAvailable = true
                 }
             }
         }
@@ -62,38 +67,150 @@ class ScannerController(
         val stopProcessFile = Paths.get("./stop-process.txt")
         CoroutineScope(Dispatchers.Default).launch { Files.deleteIfExists(stopProcessFile) }
         delay(1000)
-        println("Waiting for Push Button event...")
+        println("Waiting for QR code scan event...")
 
         while(!Files.exists(stopProcessFile)) {
-            if (dataReceived.length >= 3) {
-                processing = true
-                dataReceived = ""
-                println("${LocalDateTime.now()} Button Pushed...")
+            while (!dataAvailable) {
+                delay(300)
+            }
+            processing = true
+            delay(200)
+            var qrCodeData = port.readString().lines().first()
 
-                // create retail transaction record
-                //if (saveEntry()) {
-                // print QR
-                //qrPrintService.process()
+            println("${LocalDateTime.now()} QR code scanned...")
+            println(qrCodeData)
 
-                // play announcement
-                view.playAudio()
+            // pos qr code
+            if (qrCodeData.startsWith(">>>")) {
+                // validate pos qr code
+                qrCodeData = qrCodeData.substring(3)
+                if (qrCodeService.isValidQrCode(initialPos, qrCodeData)) {
+                    // retrieve transaction record
+                    val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
+                    val transaction = retailTransactionService.getRetailTransaction(transactionId)
+                    if (transaction != null) {
+                        val terminal = terminalService.getTerminal(properties.terminal)
+                        if (terminal != null) {
+                            // get parker type
+                            val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                            if (parkerType != null) {
+                                // compute amount due
+                                val timeOfExit = LocalDateTime.now()
+                                val timeOfPayment = transaction.timeOfPayment
+                                if (properties.paymentGracePeriod >= ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)) {
+                                    // update record
+                                    transaction.timeOfExit = timeOfExit
+                                    transaction.status = RetailTransactionStatus.Exited
+                                    transaction.exitTerminal = terminal
+                                    val updatedTransaction = retailTransactionService.save(transaction)
 
-                // snapshot
+                                    takeSnapshotAndOpenBarrier(updatedTransaction)
 
-                // barrier open request
-                //}
+                                } else {
+                                    println("Exceeds Payment Grace Period (${properties.paymentGracePeriod} min. <" +
+                                            "${ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)})...")
+                                }
+                            } else {
+                                println("ParkerType record (${transaction.parkerType!!.code}) not found...")
+                            }
 
-                port.readString()
-                delay(properties.processTimeout.toLong())
-                processing = false
-                println("Waiting for Push Button event...")
+                        } else {
+                            println("Terminal record (${properties.terminal}) not found...")
+                        }
 
+                    } else {
+                        println("RetailTransaction record (${transactionId}) not found...")
+                    }
+                }
+
+            // dispenser qr code
             } else {
-                port.writeString("*")
-                delay(properties.serialPortDelay.toLong())
+                // validate pos qr code
+                if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
+                    // retrieve transaction record
+                    val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
+                    val transaction = retailTransactionService.getRetailTransaction(transactionId)
+                    if (transaction != null) {
+                        val terminal = terminalService.getTerminal(properties.terminal)
+                        if (terminal != null) {
+                            // get parker type
+                            val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                            if (parkerType != null) {
+                                // compute amount due
+                                val timeOfExit = LocalDateTime.now()
+                                val parkingFee = computationService.computeParkingFee(
+                                    parkerType,
+                                    transaction.timeOfEntry!!,
+                                    timeOfExit
+                                )
+                                if (parkingFee.gracePeriod) {
+                                    // update record
+                                    transaction.timeOfExit = timeOfExit
+                                    transaction.status = RetailTransactionStatus.Exited
+                                    transaction.exitTerminal = terminal
+                                    val updatedTransaction = retailTransactionService.save(transaction)
+
+                                    takeSnapshotAndOpenBarrier(updatedTransaction)
+
+                                } else {
+                                    println("Exceeds Grace Period of Parker Type ${parkerType.code}...")
+                                }
+                            } else {
+                                println("ParkerType record (${transaction.parkerType!!.code}) not found...")
+                            }
+
+                        } else {
+                            println("Terminal record (${properties.terminal}) not found...")
+                        }
+
+                    } else {
+                        println("RetailTransaction record (${transactionId}) not found...")
+                    }
+                }
             }
 
+            delay(properties.processTimeout.toLong())
+            processing = false
+            dataAvailable = false
         }
 
+    }
+
+    private fun takeSnapshotAndOpenBarrier(transaction: RetailTransaction) {
+        // snapshot
+        if (properties.takeSnapshot) {
+            CoroutineScope(Dispatchers.IO).launch {
+                println("Taking snapshot...")
+                snapshotService.takeSnapshotsAndSave(
+                    SnapshotDto(
+                        requestId = transaction.id!!,
+                        snapshotType = SnapshotType.Entry,
+                        curlCommand = properties.curlCommand,
+                        snapshotImageFolder = properties.snapshotImageFolder,
+                        ipCameraType1 = properties.ipCameraType1,
+                        ipCameraAddress1 = properties.ipCameraAddress1,
+                        ipCameraUsername1 = properties.ipCameraUsername1,
+                        ipCameraPassword1 = properties.ipCameraPassword1,
+                        dualCamera = properties.dualCamera,
+                        ipCameraType2 = properties.ipCameraType2,
+                        ipCameraAddress2 = properties.ipCameraAddress2,
+                        ipCameraUsername2 = properties.ipCameraUsername2,
+                        ipCameraPassword2 = properties.ipCameraPassword2
+                    )
+                )
+            }
+        }
+
+        // barrier open request
+        CoroutineScope(Dispatchers.IO).launch {
+            println("Opening barrier...")
+            barrierService.openBarrier(
+                BarrierDto(
+                    relayRequestFolder = properties.relayRequestFolder,
+                    relayNo = properties.relayNo,
+                    relayActiveDuration = properties.relayActiveDuration
+                )
+            )
+        }
     }
 }

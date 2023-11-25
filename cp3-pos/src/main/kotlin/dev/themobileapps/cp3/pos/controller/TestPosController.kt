@@ -39,7 +39,7 @@ class TestPosController(
         view.transaction = null
 
         CoroutineScope(Dispatchers.IO).launch {
-            println("Opening Serial Port...")
+            println("Opening Serial Port ${properties.serialPort.comPort}...")
             val port = SerialPort(properties.serialPort.comPort)
             port.openPort()
             port.setParams(
@@ -62,7 +62,7 @@ class TestPosController(
             }
 
             while (!dataAvailable) {
-                delay(500)
+                delay(300)
             }
 
             delay(200)
@@ -72,7 +72,7 @@ class TestPosController(
             port.closePort()
             println("Closing Serial Port...")
 
-            // get last position of |, remove validation, verify
+            // validate qr code
             if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
                 // retrieve transaction record
                 val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
@@ -101,7 +101,7 @@ class TestPosController(
                             println("Within Grace Period of Parker Type ${parkerType.code}...")
                         }
                     } else {
-                        println("ParkerType record (${transaction.parkerType!!.id!!}) not found...")
+                        println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
                     }
 
                 } else {
