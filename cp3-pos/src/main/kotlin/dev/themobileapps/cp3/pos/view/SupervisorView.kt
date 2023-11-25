@@ -17,6 +17,7 @@ class SupervisorView() {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
+    lateinit var lblHeader: JLabel
     lateinit var btnOpenDay: JButton
     lateinit var btnOpenShift: JButton
     lateinit var btnCloseShift: JButton
@@ -54,6 +55,8 @@ class SupervisorView() {
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
+            lblHeader = JLabel()
+
             btnOpenDay = JButton("Open Transaction Day")
             btnOpenDay.putClientProperty(FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
@@ -75,6 +78,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCloseShift.addActionListener {
+                controller.closeShift(this@SupervisorView)
             }
 
             btnCloseDay = JButton("Close Transaction Day")
@@ -82,6 +86,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCloseDay.addActionListener {
+                controller.closeDay(this@SupervisorView)
             }
 
             btnReports = JButton("Reports")
@@ -89,6 +94,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnReports.addActionListener {
+                controller.reports(this@SupervisorView)
             }
 
             btnReprintOr = JButton("Reprint O.R.")
@@ -96,6 +102,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnReprintOr.addActionListener {
+                controller.reprintOr(this@SupervisorView)
             }
 
             btnVoidOr = JButton("Void O.R.")
@@ -103,6 +110,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnVoidOr.addActionListener {
+                controller.voidOr(this@SupervisorView)
             }
 
             btnReprintVoid = JButton("Reprint Void")
@@ -110,6 +118,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnReprintVoid.addActionListener {
+                controller.reprintVoid(this@SupervisorView)
             }
 
             btnBackupDatabase = JButton("Backup Database")
@@ -117,6 +126,7 @@ class SupervisorView() {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnBackupDatabase.addActionListener {
+                controller.backupDatabase(this@SupervisorView)
             }
 
             btnLogout = JButton("Logout")
@@ -130,6 +140,7 @@ class SupervisorView() {
                 frame.dispose()
             }
 
+            panel.add(lblHeader, "gaptop 5")
             panel.add(btnOpenDay, "gapy 10")
             panel.add(btnOpenShift, "gapy 10")
             panel.add(btnCloseShift, "gapy 10")
@@ -146,6 +157,8 @@ class SupervisorView() {
             frame.setLocationRelativeTo(null)
             frame.isVisible = true
         }
+
+        controller.setHeaderDisplayAndButtonStatus(this@SupervisorView)
 
     }
 
