@@ -14,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -98,6 +99,11 @@ class ScannerController(
                                 val timeOfExit = LocalDateTime.now()
                                 val timeOfPayment = transaction.timeOfPayment
                                 if (properties.paymentGracePeriod >= ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)) {
+                                    CoroutineScope(Dispatchers.Swing).launch {
+                                        // play announcement
+                                        view.playAudio()
+                                    }
+
                                     // update record
                                     transaction.timeOfExit = timeOfExit
                                     transaction.status = RetailTransactionStatus.Exited
@@ -144,6 +150,11 @@ class ScannerController(
                                     timeOfExit
                                 )
                                 if (parkingFee.gracePeriod) {
+                                    CoroutineScope(Dispatchers.Swing).launch {
+                                        // play announcement
+                                        view.playAudio()
+                                    }
+
                                     // update record
                                     transaction.timeOfExit = timeOfExit
                                     transaction.status = RetailTransactionStatus.Exited
@@ -184,7 +195,7 @@ class ScannerController(
                 snapshotService.takeSnapshotsAndSave(
                     SnapshotDto(
                         requestId = transaction.id!!,
-                        snapshotType = SnapshotType.Entry,
+                        snapshotType = SnapshotType.Exit,
                         curlCommand = properties.curlCommand,
                         snapshotImageFolder = properties.snapshotImageFolder,
                         ipCameraType1 = properties.ipCameraType1,

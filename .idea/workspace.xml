@@ -8,9 +8,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config/AppProperties.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/view/ScannerView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/view/ScannerView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,7 +84,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.DispenserApplication">
+  <component name="RunManager" selected="Spring Boot.ScannerApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -195,7 +195,7 @@
       <workItem from="1700709959482" duration="10168000" />
       <workItem from="1700744550707" duration="6137000" />
       <workItem from="1700786230941" duration="24616000" />
-      <workItem from="1700874269214" duration="5403000" />
+      <workItem from="1700874269214" duration="6767000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -573,7 +573,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700875230276</updated>
     </task>
-    <option name="localTasksCounter" value="48" />
+    <task id="LOCAL-00048" summary="ScannerApplication cleanup">
+      <option name="closed" value="true" />
+      <created>1700879703884</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1700879703884</updated>
+    </task>
+    <option name="localTasksCounter" value="49" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -674,6 +682,11 @@
             <option name="lambda-ordinal" value="-1" />
           </properties>
           <option name="timeStamp" value="41" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt</url>
+          <line>78</line>
+          <option name="timeStamp" value="43" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

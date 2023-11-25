@@ -9,6 +9,7 @@ import dev.themobileapps.cp3.dispenser.view.DispenserView
 import jssc.SerialPort
 import jssc.SerialPortList
 import kotlinx.coroutines.*
+import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.math.BigDecimal
 import java.nio.file.Files
@@ -81,6 +82,11 @@ class DispenserController(
                 // create retail transaction record
                 val transaction = saveEntry()
                 if (transaction.id != null && transaction.cardUid != null) {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        // play announcement
+                        view.playAudio()
+                    }
+
                     // compute qr code content
                     var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
                             utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
@@ -100,9 +106,6 @@ class DispenserController(
                             properties.printerPort
                         )
                     )
-
-                    // play announcement
-                    view.playAudio()
 
                     // snapshot
                     if (properties.takeSnapshot) {

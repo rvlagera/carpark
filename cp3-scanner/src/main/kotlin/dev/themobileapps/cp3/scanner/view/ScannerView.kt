@@ -33,7 +33,7 @@ class ScannerView {
     var paused = false
 
     private val properties: AppProperties = ApplicationContextProvider.getBean("appProperties") as AppProperties
-    private val controller = ApplicationContextProvider.getBean("dispenserController") as ScannerController
+    private val controller = ApplicationContextProvider.getBean("scannerController") as ScannerController
 
     init {
         CoroutineScope(Dispatchers.Swing).launch {
@@ -72,7 +72,7 @@ class ScannerView {
             topPanel = JPanel(MigLayout("fill"))
             topLabel = JLabel()
             topLabel.putClientProperty(FlatClientProperties.STYLE, "font:bold +10")
-            topLabel.text = "Push the QR Code in your receipt!"
+            topLabel.text = "Scan the QR Code in your receipt!"
             topPanel.add(topLabel, "span, align center")
             topPanel.add(audioPlayer)
 
