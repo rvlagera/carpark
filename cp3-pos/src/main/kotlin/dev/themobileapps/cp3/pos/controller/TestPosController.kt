@@ -65,6 +65,7 @@ class TestPosController(
                 delay(500)
             }
 
+            delay(200)
             val qrCodeData = port.readString().lines().first()
             println(qrCodeData)
 

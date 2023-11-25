@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="POS templates">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/template/official_receipt.txt" beforeDir="false" afterPath="$PROJECT_DIR$/template/official_receipt.txt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="OR template adjustments" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -190,7 +187,7 @@
       <workItem from="1700613144886" duration="18271000" />
       <workItem from="1700709959482" duration="10168000" />
       <workItem from="1700744550707" duration="6137000" />
-      <workItem from="1700786230941" duration="24152000" />
+      <workItem from="1700786230941" duration="24616000" />
     </task>
     <task id="LOCAL-00001" summary="Relay and Snapshot">
       <option name="closed" value="true" />
@@ -552,7 +549,15 @@
       <option name="project" value="LOCAL" />
       <updated>1700835622752</updated>
     </task>
-    <option name="localTasksCounter" value="46" />
+    <task id="LOCAL-00046" summary="OR template adjustments">
+      <option name="closed" value="true" />
+      <created>1700836697765</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1700836697765</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -571,7 +576,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="update .gitignore" />
     <MESSAGE value="Dispenser and POS cleanup" />
     <MESSAGE value="LoginView and SupervisorView" />
     <MESSAGE value="SupervisorView cleanup" />
@@ -596,7 +600,8 @@
     <MESSAGE value="PosReportService, QrCodeService" />
     <MESSAGE value="DispenserService cleanup" />
     <MESSAGE value="POS templates" />
-    <option name="LAST_COMMIT_MESSAGE" value="POS templates" />
+    <MESSAGE value="OR template adjustments" />
+    <option name="LAST_COMMIT_MESSAGE" value="OR template adjustments" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

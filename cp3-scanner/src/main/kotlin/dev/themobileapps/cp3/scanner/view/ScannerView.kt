@@ -19,7 +19,7 @@ import javax.swing.JFrame
 import javax.swing.JLabel
 import javax.swing.JPanel
 
-class ScannerView : JFrame() {
+class ScannerView {
 
     lateinit var frame: JFrame
     lateinit var framePanel: JPanel
@@ -32,12 +32,13 @@ class ScannerView : JFrame() {
     lateinit var videoPlayer: EmbeddedMediaPlayerComponent
     var paused = false
 
-    private var properties: AppProperties = ApplicationContextProvider.getBean("appProperties") as AppProperties
+    private val properties: AppProperties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("dispenserController") as ScannerController
 
     init {
         CoroutineScope(Dispatchers.Swing).launch {
             println(Thread.currentThread().name)
+
             frame = JFrame()
             frame.title = properties.appTitle
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
@@ -50,7 +51,6 @@ class ScannerView : JFrame() {
                     audioPlayer.release()
                     videoPlayer.release()
                     frame.dispose()
-//                    exitProcess(0)
                 }
             })
 
@@ -72,7 +72,7 @@ class ScannerView : JFrame() {
             topPanel = JPanel(MigLayout("fill"))
             topLabel = JLabel()
             topLabel.putClientProperty(FlatClientProperties.STYLE, "font:bold +10")
-            topLabel.text = "Push the button to enter!"
+            topLabel.text = "Push the QR Code in your receipt!"
             topPanel.add(topLabel, "span, align center")
             topPanel.add(audioPlayer)
 
