@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SupervisorView and SupervisorController cleanup">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Scanner remove processDelay properties" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -194,23 +190,7 @@
       <workItem from="1700786230941" duration="24616000" />
       <workItem from="1700874269214" duration="7517000" />
       <workItem from="1700891639610" duration="3461000" />
-      <workItem from="1701008202692" duration="546000" />
-    </task>
-    <task id="LOCAL-00002" summary="Relay completed">
-      <option name="closed" value="true" />
-      <created>1699772570641</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1699772570641</updated>
-    </task>
-    <task id="LOCAL-00003" summary="DispenserController, adjustment in cp3-core for additional fields and changes in fields&#10;&#10;- RetailTransaction&#10;  timeOfPayment&#10;  orDate (nullable)&#10;  orNo (nullable)&#10;  previousTransaction&#10;  snapshot&#10;  &#10;- Terminal&#10;  terminalType&#10;  posOperation&#10;  &#10;- RetailSnapshot (new)">
-      <option name="closed" value="true" />
-      <created>1699846626875</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1699846626875</updated>
+      <workItem from="1701008202692" duration="1115000" />
     </task>
     <task id="LOCAL-00004" summary="QR code printing">
       <option name="closed" value="true" />
@@ -588,7 +568,23 @@
       <option name="project" value="LOCAL" />
       <updated>1700922182834</updated>
     </task>
-    <option name="localTasksCounter" value="51" />
+    <task id="LOCAL-00051" summary="Dispenser remove processDelay properties">
+      <option name="closed" value="true" />
+      <created>1701008996541</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1701008996542</updated>
+    </task>
+    <task id="LOCAL-00052" summary="Scanner remove processDelay properties">
+      <option name="closed" value="true" />
+      <created>1701009229920</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1701009229920</updated>
+    </task>
+    <option name="localTasksCounter" value="53" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -607,8 +603,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="SupervisorView cleanup" />
-    <MESSAGE value="SupervisorView and CashierView cleanup" />
     <MESSAGE value="cp3-pos and cp3-dispenser with lib folder" />
     <MESSAGE value="TestPosView, add customer info columns in RetailTransaction" />
     <MESSAGE value="ComputedAmount to ComputedAmountDto" />
@@ -632,7 +626,9 @@
     <MESSAGE value="OR template adjustments" />
     <MESSAGE value="ScannerApplication cleanup" />
     <MESSAGE value="SupervisorView and SupervisorController cleanup" />
-    <option name="LAST_COMMIT_MESSAGE" value="SupervisorView and SupervisorController cleanup" />
+    <MESSAGE value="Dispenser remove processDelay properties" />
+    <MESSAGE value="Scanner remove processDelay properties" />
+    <option name="LAST_COMMIT_MESSAGE" value="Scanner remove processDelay properties" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
