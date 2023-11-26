@@ -36,9 +36,8 @@ pos:
 
 dispenser-qr:
   appTitle: 'CarPark v3 - QR Code Dispenser'
-  processDelay: 200
   serialPortDelay: 200
-  processTimeout: 30_000
+  processTimeout: 15_000
   pushedTimeRange: '400-600'
   terminal: 'Entry 1'
   validationCodeLen: 8
