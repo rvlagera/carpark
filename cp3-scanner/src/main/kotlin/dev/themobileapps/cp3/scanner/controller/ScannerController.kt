@@ -75,7 +75,7 @@ class ScannerController(
                 delay(300)
             }
             processing = true
-            delay(200)
+            delay(properties.serialPortDelay.toLong())
             var qrCodeData = port.readString().lines().first()
 
             println("${LocalDateTime.now()} QR code scanned...")

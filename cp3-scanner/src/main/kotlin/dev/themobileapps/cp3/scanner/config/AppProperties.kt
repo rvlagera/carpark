@@ -7,7 +7,6 @@ import org.springframework.context.annotation.Configuration
 @ConfigurationProperties(prefix = "scanner")
 class AppProperties {
     lateinit var appTitle: String
-    var processDelay: Int = 0
     var serialPortDelay: Int = 0
     var processTimeout: Int = 0
     lateinit var terminal: String
@@ -32,7 +31,7 @@ class AppProperties {
     lateinit var serialPort: SerialPort
 
     override fun toString(): String {
-        return "AppProperties(appTitle='$appTitle', processDelay=$processDelay, serialPortDelay=$serialPortDelay, processTimeout=$processTimeout, terminal='$terminal', mainVideo='$mainVideo', voicePrompt1='$voicePrompt1', relayRequestFolder='$relayRequestFolder', relayNo=$relayNo, relayActiveDuration=$relayActiveDuration, takeSnapshot=$takeSnapshot, snapshotImageFolder='$snapshotImageFolder', curlCommand='$curlCommand', ipCameraType1='$ipCameraType1', ipCameraAddress1='$ipCameraAddress1', ipCameraUsername1='$ipCameraUsername1', ipCameraPassword1='$ipCameraPassword1', dualCamera=$dualCamera, ipCameraType2='$ipCameraType2', ipCameraAddress2='$ipCameraAddress2', ipCameraUsername2='$ipCameraUsername2', ipCameraPassword2='$ipCameraPassword2', serialPort=$serialPort)"
+        return "AppProperties(appTitle='$appTitle', serialPortDelay=$serialPortDelay, processTimeout=$processTimeout, terminal='$terminal', mainVideo='$mainVideo', voicePrompt1='$voicePrompt1', relayRequestFolder='$relayRequestFolder', relayNo=$relayNo, relayActiveDuration=$relayActiveDuration, takeSnapshot=$takeSnapshot, snapshotImageFolder='$snapshotImageFolder', curlCommand='$curlCommand', ipCameraType1='$ipCameraType1', ipCameraAddress1='$ipCameraAddress1', ipCameraUsername1='$ipCameraUsername1', ipCameraPassword1='$ipCameraPassword1', dualCamera=$dualCamera, ipCameraType2='$ipCameraType2', ipCameraAddress2='$ipCameraAddress2', ipCameraUsername2='$ipCameraUsername2', ipCameraPassword2='$ipCameraPassword2', serialPort=$serialPort)"
     }
 
 
