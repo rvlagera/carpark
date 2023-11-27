@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Scanner remove processDelay properties" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SupervisorReport view and controller">
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ScanTicketView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -190,15 +194,9 @@
       <workItem from="1700786230941" duration="24616000" />
       <workItem from="1700874269214" duration="7517000" />
       <workItem from="1700891639610" duration="3461000" />
-      <workItem from="1701008202692" duration="1115000" />
-    </task>
-    <task id="LOCAL-00004" summary="QR code printing">
-      <option name="closed" value="true" />
-      <created>1699868119603</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1699868119603</updated>
+      <workItem from="1701008202692" duration="2670000" />
+      <workItem from="1701046925583" duration="684000" />
+      <workItem from="1701090954933" duration="1197000" />
     </task>
     <task id="LOCAL-00005" summary="VLC video and audio">
       <option name="closed" value="true" />
@@ -584,7 +582,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701009229920</updated>
     </task>
-    <option name="localTasksCounter" value="53" />
+    <task id="LOCAL-00053" summary="SupervisorReport view and controller">
+      <option name="closed" value="true" />
+      <created>1701010854009</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1701010854009</updated>
+    </task>
+    <option name="localTasksCounter" value="54" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -603,7 +609,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="cp3-pos and cp3-dispenser with lib folder" />
     <MESSAGE value="TestPosView, add customer info columns in RetailTransaction" />
     <MESSAGE value="ComputedAmount to ComputedAmountDto" />
     <MESSAGE value="ComputationService cleanup" />
@@ -628,7 +633,8 @@
     <MESSAGE value="SupervisorView and SupervisorController cleanup" />
     <MESSAGE value="Dispenser remove processDelay properties" />
     <MESSAGE value="Scanner remove processDelay properties" />
-    <option name="LAST_COMMIT_MESSAGE" value="Scanner remove processDelay properties" />
+    <MESSAGE value="SupervisorReport view and controller" />
+    <option name="LAST_COMMIT_MESSAGE" value="SupervisorReport view and controller" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

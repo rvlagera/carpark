@@ -4,6 +4,7 @@ import com.formdev.flatlaf.FlatClientProperties
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.controller.TestPosController
+import dev.themobileapps.cp3.pos.dto.PosInfoDto
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +33,8 @@ class TestPosView {
     lateinit var btnViewSnapshot: JButton
     lateinit var btnClose: JButton
 
+    lateinit var posInfo: PosInfoDto
+
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("testPosController") as TestPosController
@@ -40,6 +43,8 @@ class TestPosView {
 
     init {
         CoroutineScope(Dispatchers.Swing).launch {
+            posInfo = PosInfoDto()
+
             frame = JFrame("${properties.appTitle} - Test POS")
             panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,300:330"))
             panel.putClientProperty(
