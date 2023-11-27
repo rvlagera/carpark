@@ -1,0 +1,87 @@
+package dev.themobileapps.cp3.pos.view
+
+import com.formdev.flatlaf.FlatClientProperties
+import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.controller.PaymentController
+import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
+import net.miginfocom.swing.MigLayout
+import java.awt.event.WindowAdapter
+import java.awt.event.WindowEvent
+import javax.swing.*
+
+class PaymentView(view: TestPosView) {
+
+    lateinit var frame: JFrame
+    lateinit var panel: JPanel
+    lateinit var txtCardUid: JTextField
+    lateinit var btnSaveAndPrint: JButton
+    lateinit var btnCancel: JButton
+    lateinit var parentView: TestPosView
+
+    private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
+    private val controller = ApplicationContextProvider.getBean("scanTicketController") as PaymentController
+
+    init {
+        CoroutineScope(Dispatchers.Swing).launch {
+            parentView = view
+            parentView.frame.isEnabled = false
+
+            frame = JFrame()
+            frame.title = "${properties.appTitle} - Scan Ticket"
+            frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
+            frame.isResizable = false
+
+            frame.addWindowListener(object : WindowAdapter() {
+                override fun windowClosing(e: WindowEvent) {
+                    view.frame.isEnabled = true
+                    frame.dispose()
+                }
+            })
+
+            panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,300:330"))
+            panel.putClientProperty(
+                FlatClientProperties.STYLE,
+                "arc:20;" +
+                        "[light]background:darken(@background,3%);" +
+                        "[dark]background:lighten(@background,3%);")
+
+            txtCardUid = JTextField()
+
+            btnSaveAndPrint = JButton("Next")
+            btnSaveAndPrint.putClientProperty(
+                FlatClientProperties.STYLE, "" +
+                    "[light]background:darken(@background,10%);" +
+                    "[dark]background:lighten(@background,10%);")
+            btnSaveAndPrint.addActionListener {
+                controller.saveAndPrint(this@PaymentView)
+            }
+
+            btnCancel = JButton("Back to Supervisor")
+            btnCancel.putClientProperty(
+                FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnCancel.addActionListener {
+                parentView.frame.isEnabled = true
+                frame.dispose()
+            }
+
+            panel.add(JLabel("Scan ticket or entry Card UID"))
+            panel.add(JLabel("Card UID"), "gapy 8")
+            panel.add(txtCardUid)
+
+            panel.add(btnSaveAndPrint, "gaptop 12, w 48%, split")
+            panel.add(btnCancel, "w 48%, wrap")
+
+            frame.add(panel)
+            frame.pack()
+            frame.setLocationRelativeTo(null)
+            frame.isVisible = true
+        }
+
+    }
+}
