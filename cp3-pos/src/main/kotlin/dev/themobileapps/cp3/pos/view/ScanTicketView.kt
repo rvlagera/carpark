@@ -29,6 +29,7 @@ class ScanTicketView(view: TestPosView) {
         CoroutineScope(Dispatchers.Swing).launch {
             parentView = view
             parentView.frame.isEnabled = false
+
             frame = JFrame()
             frame.title = "${properties.appTitle} - Scan Ticket"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
