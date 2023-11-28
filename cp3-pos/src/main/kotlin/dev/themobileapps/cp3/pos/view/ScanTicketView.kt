@@ -40,6 +40,7 @@ class ScanTicketView(view: TestPosView) {
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
                     controller.closeSerialPort()
+                    parentView.posInfo.transaction = null
                     view.frame.isEnabled = true
                     frame.dispose()
                 }
@@ -67,6 +68,7 @@ class ScanTicketView(view: TestPosView) {
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
                 controller.closeSerialPort()
+                parentView.posInfo.transaction = null
                 parentView.frame.isEnabled = true
                 frame.dispose()
             }

@@ -92,6 +92,7 @@ class ScanTicketController(
                                 parentView.posInfo.transaction = transaction
 
                                 // go to next stage
+                                closeSerialPort()
                                 parentView.frame.isEnabled = true
                                 SnapshotView(parentView)
                                 view.frame.dispose()
@@ -138,6 +139,7 @@ class ScanTicketController(
                         parentView.posInfo.transaction = transaction
 
                         // go to next stage
+                        closeSerialPort()
                         parentView.frame.isEnabled = true
                         SnapshotView(parentView)
                         view.frame.dispose()

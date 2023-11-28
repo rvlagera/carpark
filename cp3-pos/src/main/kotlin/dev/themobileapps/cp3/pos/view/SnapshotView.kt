@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
+import java.awt.Image
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
@@ -17,7 +18,10 @@ class SnapshotView(view: TestPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
-    lateinit var txtCardUid: JTextField
+    lateinit var lblEntry1: JLabel
+    lateinit var lblEntry2: JLabel
+    lateinit var lblExit1: JLabel
+    lateinit var lblExit2: JLabel
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
     lateinit var parentView: TestPosView
@@ -26,17 +30,19 @@ class SnapshotView(view: TestPosView) {
     private val controller = ApplicationContextProvider.getBean("snapshotController") as SnapshotController
 
     init {
+        parentView = view
+
         CoroutineScope(Dispatchers.Swing).launch {
-            parentView = view
             parentView.frame.isEnabled = false
 
             frame = JFrame()
-            frame.title = "${properties.appTitle} - Scan Ticket"
+            frame.title = "${properties.appTitle} - Verify Snapshot"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
+                    parentView.posInfo.transaction = null
                     view.frame.isEnabled = true
                     frame.dispose()
                 }
@@ -49,30 +55,66 @@ class SnapshotView(view: TestPosView) {
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
-            txtCardUid = JTextField()
-
             btnNext = JButton("Next")
             btnNext.putClientProperty(
                 FlatClientProperties.STYLE, "" +
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
             btnNext.addActionListener {
-                controller.nextStage(this@SnapshotView)
+                controller.nextStage(this@SnapshotView, parentView)
             }
 
-            btnCancel = JButton("Back to Supervisor")
+            btnCancel = JButton("Cancel")
             btnCancel.putClientProperty(
                 FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
+                parentView.posInfo.transaction = null
                 parentView.frame.isEnabled = true
                 frame.dispose()
             }
 
-            panel.add(JLabel("Scan ticket or entry Card UID"))
-            panel.add(JLabel("Card UID"), "gapy 8")
-            panel.add(txtCardUid)
+            lblEntry1 = JLabel("Entry 1")
+
+            lblEntry2 = JLabel("Entry 2")
+
+            lblExit1 = JLabel("Exit 1")
+
+            lblExit2 = JLabel("Exit 2")
+
+            val transaction = parentView.posInfo.transaction
+            val snapshot = controller.getRetailSnapshot(transaction!!.snapshot!!.id!!)
+            if (snapshot != null) {
+                if (snapshot.entryImage1 != null) {
+                    lblEntry1.icon = ImageIcon(ImageIcon(snapshot.entryImage1).image
+                        .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
+                    lblEntry1.verticalTextPosition = JLabel.TOP
+                    lblEntry1.horizontalTextPosition = JLabel.CENTER
+                    panel.add(lblEntry1, "grow, align center")
+                }
+                if (snapshot.entryImage2 != null) {
+                    lblEntry2.icon = ImageIcon(ImageIcon(snapshot.entryImage2).image
+                        .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
+                    lblEntry2.verticalTextPosition = JLabel.TOP
+                    lblEntry2.horizontalTextPosition = JLabel.CENTER
+                    panel.add(lblEntry2, "grow, align center")
+                }
+                if (snapshot.exitImage1 != null) {
+                    lblExit1.icon = ImageIcon(ImageIcon(snapshot.exitImage1).image
+                        .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
+                    lblExit1.verticalTextPosition = JLabel.TOP
+                    lblExit1.horizontalTextPosition = JLabel.CENTER
+                    panel.add(lblExit1, "grow, align center")
+                }
+                if (snapshot.exitImage2 != null) {
+                    lblExit2.icon = ImageIcon(ImageIcon(snapshot.exitImage2).image
+                        .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
+                    lblExit2.verticalTextPosition = JLabel.TOP
+                    lblExit2.horizontalTextPosition = JLabel.CENTER
+                    panel.add(lblExit2, "grow, align center")
+                }
+            }
 
             panel.add(btnNext, "gaptop 12, w 48%, split")
             panel.add(btnCancel, "w 48%, wrap")
