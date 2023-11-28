@@ -22,7 +22,6 @@ class TestPosController(
     private val retailTransactionService: RetailTransactionService,
     private val parkerTypeService: ParkerTypeService,
     private val computationService: ComputationService,
-    private val terminalService: TerminalService,
     private val userAccessService: UserAccessService,
     private val posService: PosService,
     private val posReportService: PosReportService,
