@@ -6,6 +6,7 @@ import dev.themobileapps.cp3.pos.controller.ScanTicketController
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
@@ -20,7 +21,7 @@ class ScanTicketView(view: TestPosView) {
     lateinit var txtCardUid: JTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
-    lateinit var parentView: TestPosView
+    val parentView: TestPosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("scanTicketController") as ScanTicketController
@@ -38,6 +39,7 @@ class ScanTicketView(view: TestPosView) {
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
+                    controller.closeSerialPort()
                     view.frame.isEnabled = true
                     frame.dispose()
                 }
@@ -64,6 +66,7 @@ class ScanTicketView(view: TestPosView) {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
+                controller.closeSerialPort()
                 parentView.frame.isEnabled = true
                 frame.dispose()
             }

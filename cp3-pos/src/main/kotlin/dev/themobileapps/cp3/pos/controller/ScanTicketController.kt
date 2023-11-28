@@ -26,6 +26,7 @@ class ScanTicketController(
 
     var processing = false
     val initialDispenser: Byte = 0x02
+    var port: SerialPort? = null
 
     fun waitForScan(view: ScanTicketView, parentView: TestPosView) {
         parentView.transaction = null
@@ -33,9 +34,9 @@ class ScanTicketController(
 
         CoroutineScope(Dispatchers.IO).launch {
             println("Opening Serial Port ${properties.serialPort.comPort}...")
-            val port = SerialPort(properties.serialPort.comPort)
-            port.openPort()
-            port.setParams(
+            port = SerialPort(properties.serialPort.comPort)
+            port!!.openPort()
+            port!!.setParams(
                 properties.serialPort.baudRate,
                 properties.serialPort.dataBits,
                 properties.serialPort.stopBits,
@@ -48,7 +49,7 @@ class ScanTicketController(
                 }
             )
             var dataAvailable = false
-            port.addEventListener() { event ->
+            port!!.addEventListener() { event ->
                 if (event.isRXCHAR) {
                     if (!processing) {
                         processing = true
@@ -64,7 +65,7 @@ class ScanTicketController(
 
                 processing = true
                 delay(properties.serialPortDelay.toLong())
-                val qrCodeData = port.readString().lines().first()
+                val qrCodeData = port!!.readString().lines().first()
 
 //            port.closePort()
 //            println("Closing Serial Port...")
@@ -114,7 +115,6 @@ class ScanTicketController(
                 processing = false
                 dataAvailable = false
             }
-
         }
     }
 
@@ -157,6 +157,13 @@ class ScanTicketController(
             processing = false
         }
 
+    }
+
+    fun closeSerialPort() {
+        if (port != null) {
+            println("Closing Serial Port ${properties.serialPort.comPort}...")
+            port!!.closePort()
+        }
     }
 
 }

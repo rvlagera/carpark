@@ -22,7 +22,7 @@ pos:
   ipCameraAddress1: '192.168.254.120:5001'
   ipCameraUsername1: 'admin'
   ipCameraPassword1: 'montaj1213'
-  dualCamera: No
+  dualCamera: Yes
   ipCameraType2: 'Rover'
   ipCameraAddress2: '192.168.254.120:5001'
   ipCameraUsername2: 'admin'

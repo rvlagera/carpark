@@ -88,7 +88,7 @@ class TestPosView {
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnNewTrans.addActionListener {
-                btnNewTrans.isEnabled = false
+                //btnNewTrans.isEnabled = false
                 controller.newTransaction(this@TestPosView)
             }
 
