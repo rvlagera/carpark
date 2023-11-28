@@ -26,8 +26,9 @@ class ScanTicketView(view: TestPosView) {
     private val controller = ApplicationContextProvider.getBean("scanTicketController") as ScanTicketController
 
     init {
+        parentView = view
+
         CoroutineScope(Dispatchers.Swing).launch {
-            parentView = view
             parentView.frame.isEnabled = false
 
             frame = JFrame()
@@ -55,10 +56,10 @@ class ScanTicketView(view: TestPosView) {
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
             btnNext.addActionListener {
-                controller.nextStage(this@ScanTicketView)
+                controller.nextStage(this@ScanTicketView, parentView)
             }
 
-            btnCancel = JButton("Back to Supervisor")
+            btnCancel = JButton("Cancel")
             btnCancel.putClientProperty(FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
@@ -78,6 +79,10 @@ class ScanTicketView(view: TestPosView) {
             frame.pack()
             frame.setLocationRelativeTo(null)
             frame.isVisible = true
+        }
+
+        CoroutineScope(Dispatchers.Default).launch {
+            controller.waitForScan(this@ScanTicketView, parentView)
         }
     }
 }

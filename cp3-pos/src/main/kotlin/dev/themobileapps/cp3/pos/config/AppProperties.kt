@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration
 @ConfigurationProperties(prefix = "pos")
 class AppProperties {
     lateinit var appTitle: String
+    var serialPortDelay: Int = 0
     var processDelay: Int = 0
     lateinit var terminal: String
     var validationCodeLen: Int = 0

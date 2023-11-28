@@ -22,19 +22,14 @@ class ScanTicketController(
     private val retailTransactionService: RetailTransactionService,
     private val parkerTypeService: ParkerTypeService,
     private val computationService: ComputationService,
-    private val userAccessService: UserAccessService,
-    private val posService: PosService,
-    private val posReportService: PosReportService,
-    private val utilityService: UtilityService
 ) {
 
     var processing = false
     val initialDispenser: Byte = 0x02
 
     fun waitForScan(view: ScanTicketView, parentView: TestPosView) {
-        if (processing) return
-        processing = true
         parentView.transaction = null
+        processing = false
 
         CoroutineScope(Dispatchers.IO).launch {
             println("Opening Serial Port ${properties.serialPort.comPort}...")
@@ -55,64 +50,112 @@ class ScanTicketController(
             var dataAvailable = false
             port.addEventListener() { event ->
                 if (event.isRXCHAR) {
-                    dataAvailable = true
+                    if (!processing) {
+                        processing = true
+                        dataAvailable = true
+                    }
                 }
             }
 
-            while (!dataAvailable) {
-                delay(300)
-            }
+            while (true) {
+                while (!dataAvailable) {
+                    delay(properties.serialPortDelay.toLong())
+                }
 
-            delay(200)
-            val qrCodeData = port.readString().lines().first()
-            println(qrCodeData)
+                processing = true
+                delay(properties.serialPortDelay.toLong())
+                val qrCodeData = port.readString().lines().first()
 
-            port.closePort()
-            println("Closing Serial Port...")
+//            port.closePort()
+//            println("Closing Serial Port...")
 
-            // validate qr code
-            if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
-                // retrieve transaction record
-                val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
-                val transaction = retailTransactionService.getRetailTransaction(transactionId)
-                if (transaction != null) {
-                    // get parker type
-                    val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
-                    if (parkerType != null) {
-                        // compute amount due
-                        val timeOfPayment = LocalDateTime.now()
-                        val parkingFee =
-                            computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
-                        if (!parkingFee.gracePeriod) {
-                            // update record
-                            parentView.posInfo.transaction = transaction
+                // validate qr code
+                if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
+                    // retrieve transaction record
+                    val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
+                    val transaction = retailTransactionService.getRetailTransaction(transactionId)
+                    if (transaction != null) {
+                        // get parker type
+                        val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                        if (parkerType != null) {
+                            // compute amount due
+                            val timeOfPayment = LocalDateTime.now()
+                            val parkingFee =
+                                computationService.computeParkingFee(
+                                    parkerType,
+                                    transaction.timeOfEntry!!,
+                                    timeOfPayment
+                                )
+                            if (!parkingFee.gracePeriod) {
+                                // update record
+                                parentView.posInfo.transaction = transaction
 
-                            // go to next stage
-                            parentView.frame.isEnabled = true
-                            SnapshotView(parentView)
-                            view.frame.dispose()
+                                // go to next stage
+                                parentView.frame.isEnabled = true
+                                SnapshotView(parentView)
+                                view.frame.dispose()
 
+                            } else {
+                                println("Within Grace Period of Parker Type ${parkerType.code}...")
+                            }
                         } else {
-                            println("Within Grace Period of Parker Type ${parkerType.code}...")
+                            println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
                         }
+
                     } else {
-                        println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
+                        println("RetailTransaction record (${transactionId}) not found...")
                     }
 
                 } else {
-                    println("RetailTransaction record (${transactionId}) not found...")
+                    println("Invalid QR Code...")
+                }
+
+                view.txtCardUid.text = ""
+                processing = false
+                dataAvailable = false
+            }
+
+        }
+    }
+
+    fun nextStage(view: ScanTicketView, parentView: TestPosView) {
+        parentView.transaction = null
+        processing = true
+
+        CoroutineScope(Dispatchers.Default).launch {
+            val transactionId = ("0".repeat(8) + view.txtCardUid.text).takeLast(8).toInt(16)
+            val transaction = retailTransactionService.getRetailTransaction(transactionId)
+            if (transaction != null) {
+                // get parker type
+                val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                if (parkerType != null) {
+                    // compute amount due
+                    val timeOfPayment = LocalDateTime.now()
+                    val parkingFee =
+                        computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
+                    if (!parkingFee.gracePeriod) {
+                        // update record
+                        parentView.posInfo.transaction = transaction
+
+                        // go to next stage
+                        parentView.frame.isEnabled = true
+                        SnapshotView(parentView)
+                        view.frame.dispose()
+
+                    } else {
+                        println("Within Grace Period of Parker Type ${parkerType.code}...")
+                    }
+                } else {
+                    println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
                 }
 
             } else {
-                println("Invalid QR Code...")
+                println("RetailTransaction record (${transactionId}) not found...")
             }
 
+            view.txtCardUid.text = ""
             processing = false
         }
-
-    }
-
-    fun nextStage(view: ScanTicketView) {
 
     }
 

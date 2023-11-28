@@ -5,6 +5,7 @@ import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.view.ScanTicketView
 import dev.themobileapps.cp3.pos.view.TestPosView
 import jssc.SerialPort
 import kotlinx.coroutines.CoroutineScope
@@ -32,7 +33,12 @@ class TestPosController(
     val initialDispenser: Byte = 0x02
     val initialPos: Byte = 0x03
 
+
     fun newTransaction(view: TestPosView) {
+        ScanTicketView(view)
+    }
+
+    fun newTransaction2(view: TestPosView) {
         if (processing) return
         processing = true
         view.transaction = null

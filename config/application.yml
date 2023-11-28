@@ -6,6 +6,7 @@ spring:
 
 pos:
   appTitle: 'CarPark v3 - POS'
+  serialPortDelay: 200
   processDelay: 500
   terminal: 'Offsite 1'
   validationCodeLen: 8
