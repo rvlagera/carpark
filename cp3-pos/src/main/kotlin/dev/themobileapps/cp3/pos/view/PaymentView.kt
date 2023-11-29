@@ -26,17 +26,19 @@ class PaymentView(view: TestPosView) {
     private val controller = ApplicationContextProvider.getBean("scanTicketController") as PaymentController
 
     init {
+        parentView = view
+
         CoroutineScope(Dispatchers.Swing).launch {
-            parentView = view
             parentView.frame.isEnabled = false
 
             frame = JFrame()
-            frame.title = "${properties.appTitle} - Scan Ticket"
+            frame.title = "${properties.appTitle} - Payment"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
+                    parentView.posInfo.transaction = null
                     view.frame.isEnabled = true
                     frame.dispose()
                 }
@@ -66,7 +68,8 @@ class PaymentView(view: TestPosView) {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
-                parentView.frame.isEnabled = true
+                parentView.posInfo.transaction = null
+                view.frame.isEnabled = true
                 frame.dispose()
             }
 
