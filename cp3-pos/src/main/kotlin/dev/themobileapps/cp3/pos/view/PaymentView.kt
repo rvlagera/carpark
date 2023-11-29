@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
+import java.awt.event.KeyEvent
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
@@ -53,6 +54,32 @@ class PaymentView(view: TestPosView) {
                     frame.dispose()
                 }
             })
+
+            val menubar = JMenuBar()
+            val mnuAction = JMenu("Action")
+            val mniHelp = JMenuItem("Help")
+            mniHelp.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F1, 0)
+            val mniCar = JMenuItem("Car")
+            mniCar.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F2, 0)
+            val mniMotorcycle = JMenuItem("Motorcycle")
+            mniMotorcycle.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F3, 0)
+            val mniDelivery = JMenuItem("Delivery")
+            mniDelivery.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F4, 0)
+            val mniReserved = JMenuItem("<Reserved>")
+            mniDelivery.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0)
+            val mniLostCard = JMenuItem("Lost Card")
+            mniLostCard.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F6, 0)
+            val mniDiscountInfo = JMenuItem("Discount Info")
+            mniDiscountInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F7, 0)
+            val mniCustomerInfo = JMenuItem("Discount Info")
+            mniCustomerInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F8, 0)
+
+            mnuAction.add(mniHelp)
+            mnuAction.add(mniCar)
+            mnuAction.add(mniMotorcycle)
+            mnuAction.add(mniDelivery)
+            menubar.add(mnuAction)
+            mnuAction.add(mniLostCard)
 
             panel = JPanel(MigLayout("wrap,fillx,insets 15 35 15 35", "fill,300:330"))
             panel.putClientProperty(
@@ -118,6 +145,7 @@ class PaymentView(view: TestPosView) {
             panel.add(btnSaveAndPrint, "gaptop 12, w 48%, split")
             panel.add(btnCancel, "w 48%, wrap")
 
+            frame.jMenuBar = menubar
             frame.add(panel)
             frame.pack()
             frame.setLocationRelativeTo(null)

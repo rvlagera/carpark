@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView testing">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView, SnapshotView, and ScanTicketView testing">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ScanTicketView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ScanTicketView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -200,15 +197,7 @@
       <workItem from="1701046925583" duration="684000" />
       <workItem from="1701090954933" duration="4038000" />
       <workItem from="1701133533565" duration="14628000" />
-      <workItem from="1701221739765" duration="3351000" />
-    </task>
-    <task id="LOCAL-00013" summary="Dispenser clean-up">
-      <option name="closed" value="true" />
-      <created>1700485867763</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1700485867763</updated>
+      <workItem from="1701221739765" duration="4125000" />
     </task>
     <task id="LOCAL-00014" summary="remove QrCode.kt and QrPrintService.kt">
       <option name="closed" value="true" />
@@ -594,7 +583,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701223601234</updated>
     </task>
-    <option name="localTasksCounter" value="62" />
+    <task id="LOCAL-00062" summary="PaymentView, SnapshotView, and ScanTicketView testing">
+      <option name="closed" value="true" />
+      <created>1701226413594</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1701226413594</updated>
+    </task>
+    <option name="localTasksCounter" value="63" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -613,7 +610,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="ComputedParkingFeeDto, ComputationService" />
     <MESSAGE value="gracePeriod in ParkerType" />
     <MESSAGE value="remove bold escpos in PrinterService" />
     <MESSAGE value="ComputationService Grace Period" />
@@ -638,7 +634,8 @@
     <MESSAGE value="ScanTicketController testing" />
     <MESSAGE value="ScanTicketView and SnapshotView testing" />
     <MESSAGE value="PaymentView testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="PaymentView testing" />
+    <MESSAGE value="PaymentView, SnapshotView, and ScanTicketView testing" />
+    <option name="LAST_COMMIT_MESSAGE" value="PaymentView, SnapshotView, and ScanTicketView testing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -698,7 +695,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt</url>
-          <line>125</line>
+          <line>128</line>
           <option name="timeStamp" value="50" />
         </line-breakpoint>
       </breakpoints>
