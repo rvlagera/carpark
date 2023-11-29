@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.pos.controller
 
+import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.service.ComputationService
 import dev.themobileapps.cp3.core.service.ParkerTypeService
 import dev.themobileapps.cp3.core.service.UtilityService
@@ -69,16 +70,36 @@ class PaymentController(
         val transaction = parentView.posInfo.transaction!!
         view.txtTimeOfEntry.text = utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
         view.txtParkingDuration.text = utilityService.formatDuration(transaction.parkingDuration)
-        view.txtPlateNo.text = ""
+        if (view.txtPlateNo.text.isBlank()) {
+            view.txtPlateNo.text = transaction.plateNo
+        }
+        view.txtParkerType.text = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code ?: ""
+        view.txtLostCard.text = if (transaction.lostCard!!) "Yes" else "No"
+        view.txtDiscountInfo.text = getDiscountInfo(transaction)
+        view.txtCustomerInfo.text = getCustomerInfo(transaction)
         view.txtTotalAmount.value = transaction.totalAmount
         recomputeChangeDue(view)
     }
 
+    fun getDiscountInfo(transaction: RetailTransaction): String {
+        var result = ""
+
+        return result
+    }
+
+    fun getCustomerInfo(transaction: RetailTransaction): String {
+        var result = ""
+
+        return result
+    }
+
     fun recomputeChangeDue(view: PaymentView) {
-        println(BigDecimal(view.txtTotalAmount.value.toString()))
         println(BigDecimal(view.txtAmountTendered.value.toString()))
-        view.txtChangeDue.value = BigDecimal(view.txtAmountTendered.value.toString()) -
-                BigDecimal(view.txtTotalAmount.value.toString())
+        println(BigDecimal.ZERO)
+        if (BigDecimal(view.txtAmountTendered.value.toString()) > BigDecimal.ZERO) {
+            view.txtChangeDue.value = BigDecimal(view.txtAmountTendered.value.toString()) -
+                    BigDecimal(view.txtTotalAmount.value.toString())
+        }
     }
 
     fun btnHelpAction(view: PaymentView) {

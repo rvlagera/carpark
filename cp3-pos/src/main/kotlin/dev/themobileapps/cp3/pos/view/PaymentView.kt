@@ -9,9 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
-import java.awt.event.KeyEvent
-import java.awt.event.WindowAdapter
-import java.awt.event.WindowEvent
+import java.awt.event.*
 import java.text.DecimalFormat
 import javax.swing.*
 import javax.swing.JToolBar.Separator
@@ -151,20 +149,24 @@ class PaymentView(view: TestPosView) {
             txtCustomerInfo.isEnabled = false
 
             txtTotalAmount = JFormattedTextField()
-            txtTotalAmount.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtTotalAmount.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("##,##0.00")))
             txtTotalAmount.horizontalAlignment = JTextField.RIGHT
-            txtTotalAmount.value = 0.0
             txtTotalAmount.isEnabled = false
 
             txtAmountTendered = JFormattedTextField()
-            txtAmountTendered.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtAmountTendered.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("##,##0.00")))
             txtAmountTendered.horizontalAlignment = JTextField.RIGHT
-            txtAmountTendered.value = 0.0
+            txtAmountTendered.addFocusListener(object : FocusAdapter() {
+                override fun focusLost(e: FocusEvent?) {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        controller.recomputeChangeDue(this@PaymentView)
+                    }
+                }
+            })
 
             txtChangeDue = JFormattedTextField()
-            txtChangeDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtChangeDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("##,##0.00")))
             txtChangeDue.horizontalAlignment = JTextField.RIGHT
-            txtChangeDue.value = 0.0
             txtChangeDue.isEnabled = false
 
             btnSaveAndPrint = JButton("Save and Print")
@@ -218,12 +220,13 @@ class PaymentView(view: TestPosView) {
             frame.pack()
             frame.setLocationRelativeTo(null)
             frame.isVisible = true
+
+            CoroutineScope(Dispatchers.Default).launch {
+                controller.clearDisplay(this@PaymentView)
+                controller.computeParkingFee(this@PaymentView, parentView)
+                controller.updateDisplay(this@PaymentView, parentView)
+            }
         }
 
-        CoroutineScope(Dispatchers.Default).launch {
-            controller.clearDisplay(this@PaymentView)
-            controller.computeParkingFee(this@PaymentView, parentView)
-            controller.updateDisplay(this@PaymentView, parentView)
-        }
     }
 }
