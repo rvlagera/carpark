@@ -17,13 +17,23 @@ class PaymentView(view: TestPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
-    lateinit var txtCardUid: JTextField
+    lateinit var txtTimeOfEntry: JTextField
+    lateinit var txtDuration: JTextField
+    lateinit var txtPlateNo: JTextField
+    lateinit var txtParkerType: JTextField
+    lateinit var txtLostCard: JTextField
+    lateinit var txtDiscountInfo: JTextField
+    lateinit var txtCustomerInfo: JTextField
+    lateinit var txtTotalAmount: JTextField
+    lateinit var txtAmountTendered: JTextField
+    lateinit var txtChangeDue: JTextField
+
     lateinit var btnSaveAndPrint: JButton
     lateinit var btnCancel: JButton
-    lateinit var parentView: TestPosView
+    var parentView: TestPosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
-    private val controller = ApplicationContextProvider.getBean("scanTicketController") as PaymentController
+    private val controller = ApplicationContextProvider.getBean("paymentController") as PaymentController
 
     init {
         parentView = view
@@ -44,16 +54,25 @@ class PaymentView(view: TestPosView) {
                 }
             })
 
-            panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,300:330"))
+            panel = JPanel(MigLayout("wrap,fillx,insets 15 35 15 35", "fill,300:330"))
             panel.putClientProperty(
                 FlatClientProperties.STYLE,
                 "arc:20;" +
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
-            txtCardUid = JTextField()
+            txtTimeOfEntry = JTextField()
+            txtDuration = JTextField()
+            txtPlateNo = JTextField()
+            txtParkerType = JTextField()
+            txtLostCard = JTextField()
+            txtDiscountInfo = JTextField()
+            txtCustomerInfo = JTextField()
+            txtTotalAmount = JTextField()
+            txtAmountTendered= JTextField()
+            txtChangeDue = JTextField()
 
-            btnSaveAndPrint = JButton("Next")
+            btnSaveAndPrint = JButton("Save and Print")
             btnSaveAndPrint.putClientProperty(
                 FlatClientProperties.STYLE, "" +
                     "[light]background:darken(@background,10%);" +
@@ -62,7 +81,7 @@ class PaymentView(view: TestPosView) {
                 controller.saveAndPrint(this@PaymentView)
             }
 
-            btnCancel = JButton("Back to Supervisor")
+            btnCancel = JButton("Cancel")
             btnCancel.putClientProperty(
                 FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
@@ -73,10 +92,29 @@ class PaymentView(view: TestPosView) {
                 frame.dispose()
             }
 
-            panel.add(JLabel("Scan ticket or entry Card UID"))
-            panel.add(JLabel("Card UID"), "gapy 8")
-            panel.add(txtCardUid)
-
+//            val lblHeader = JLabel("Press F1 for Actions available")
+//            lblHeader.horizontalAlignment
+            panel.add(JLabel("Press F1 for Actions available", SwingConstants.CENTER), "span, align center")
+            panel.add(JLabel("Time of Entry"), "gapy 3")
+            panel.add(txtTimeOfEntry)
+            panel.add(JLabel("Duration"), "gapy 3")
+            panel.add(txtDuration)
+            panel.add(JLabel("Plate No."), "gapy 3")
+            panel.add(txtPlateNo)
+            panel.add(JLabel("Parker Type"), "gapy 3")
+            panel.add(txtParkerType)
+            panel.add(JLabel("Lost Card"), "gapy 3")
+            panel.add(txtLostCard)
+            panel.add(JLabel("Discount Info"), "gapy 3")
+            panel.add(txtDiscountInfo)
+            panel.add(JLabel("Customer Info"), "gapy 3")
+            panel.add(txtCustomerInfo)
+            panel.add(JLabel("Total Amount"), "gapy 3")
+            panel.add(txtTotalAmount)
+            panel.add(JLabel("Tendered Amount"), "gapy 3")
+            panel.add(txtAmountTendered)
+            panel.add(JLabel("Change Due"), "gapy 3")
+            panel.add(txtChangeDue)
             panel.add(btnSaveAndPrint, "gaptop 12, w 48%, split")
             panel.add(btnCancel, "w 48%, wrap")
 

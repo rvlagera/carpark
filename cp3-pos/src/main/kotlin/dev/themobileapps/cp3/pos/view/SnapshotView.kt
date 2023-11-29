@@ -91,6 +91,7 @@ class SnapshotView(view: TestPosView) {
                         .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
                     lblEntry1.verticalTextPosition = JLabel.TOP
                     lblEntry1.horizontalTextPosition = JLabel.CENTER
+                    lblEntry1.horizontalAlignment = JLabel.CENTER
                     panel.add(lblEntry1, "grow, align center")
                 }
                 if (snapshot.entryImage2 != null) {
@@ -98,6 +99,7 @@ class SnapshotView(view: TestPosView) {
                         .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
                     lblEntry2.verticalTextPosition = JLabel.TOP
                     lblEntry2.horizontalTextPosition = JLabel.CENTER
+                    lblEntry2.horizontalAlignment = JLabel.CENTER
                     panel.add(lblEntry2, "grow, align center")
                 }
                 if (snapshot.exitImage1 != null) {
@@ -105,6 +107,7 @@ class SnapshotView(view: TestPosView) {
                         .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
                     lblExit1.verticalTextPosition = JLabel.TOP
                     lblExit1.horizontalTextPosition = JLabel.CENTER
+                    lblExit1.horizontalAlignment = JLabel.CENTER
                     panel.add(lblExit1, "grow, align center")
                 }
                 if (snapshot.exitImage2 != null) {
@@ -112,6 +115,7 @@ class SnapshotView(view: TestPosView) {
                         .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
                     lblExit2.verticalTextPosition = JLabel.TOP
                     lblExit2.horizontalTextPosition = JLabel.CENTER
+                    lblExit1.horizontalAlignment = JLabel.CENTER
                     panel.add(lblExit2, "grow, align center")
                 }
             }

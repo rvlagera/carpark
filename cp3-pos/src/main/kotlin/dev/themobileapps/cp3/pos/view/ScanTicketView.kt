@@ -18,6 +18,7 @@ class ScanTicketView(view: TestPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
+    lateinit var lblHeader: JLabel
     lateinit var txtCardUid: JTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
@@ -73,7 +74,8 @@ class ScanTicketView(view: TestPosView) {
                 frame.dispose()
             }
 
-            panel.add(JLabel("Scan ticket or entry Card UID"))
+            lblHeader = JLabel("Scan ticket or entry Card UID", SwingConstants.CENTER)
+            panel.add(lblHeader)
             panel.add(JLabel("Card UID"), "gapy 8")
             panel.add(txtCardUid)
 

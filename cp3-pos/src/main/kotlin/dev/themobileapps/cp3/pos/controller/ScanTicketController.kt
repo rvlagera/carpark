@@ -93,8 +93,10 @@ class ScanTicketController(
 
                                 // go to next stage
                                 closeSerialPort()
-                                parentView.frame.isEnabled = true
+                                view.frame.isEnabled = false
+                                view.lblHeader.text = "Please wait, retrieving snapshot..."
                                 SnapshotView(parentView)
+                                parentView.frame.isEnabled = true
                                 view.frame.dispose()
 
                             } else {
@@ -140,8 +142,10 @@ class ScanTicketController(
 
                         // go to next stage
                         closeSerialPort()
-                        parentView.frame.isEnabled = true
+                        view.frame.isEnabled = false
+                        view.lblHeader.text = "Please wait, retrieving snapshot..."
                         SnapshotView(parentView)
+                        parentView.frame.isEnabled = true
                         view.frame.dispose()
 
                     } else {
