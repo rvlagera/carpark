@@ -12,7 +12,11 @@ import net.miginfocom.swing.MigLayout
 import java.awt.event.KeyEvent
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
+import java.text.DecimalFormat
 import javax.swing.*
+import javax.swing.JToolBar.Separator
+import javax.swing.text.DefaultFormatterFactory
+import javax.swing.text.NumberFormatter
 
 class PaymentView(view: TestPosView) {
 
@@ -25,9 +29,9 @@ class PaymentView(view: TestPosView) {
     lateinit var txtLostCard: JTextField
     lateinit var txtDiscountInfo: JTextField
     lateinit var txtCustomerInfo: JTextField
-    lateinit var txtTotalAmount: JTextField
-    lateinit var txtAmountTendered: JTextField
-    lateinit var txtChangeDue: JTextField
+    lateinit var txtTotalAmount: JFormattedTextField
+    lateinit var txtAmountTendered: JFormattedTextField
+    lateinit var txtChangeDue: JFormattedTextField
 
     lateinit var btnSaveAndPrint: JButton
     lateinit var btnCancel: JButton
@@ -57,29 +61,67 @@ class PaymentView(view: TestPosView) {
 
             val menubar = JMenuBar()
             val mnuAction = JMenu("Action")
+
             val mniHelp = JMenuItem("Help")
             mniHelp.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F1, 0)
+            mniHelp.addActionListener {
+                controller.btnHelpAction(this@PaymentView)
+            }
+
             val mniCar = JMenuItem("Car")
             mniCar.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F2, 0)
+            mniCar.addActionListener {
+                controller.btnCarAction(this@PaymentView, parentView)
+            }
+
             val mniMotorcycle = JMenuItem("Motorcycle")
             mniMotorcycle.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F3, 0)
+            mniMotorcycle.addActionListener {
+                controller.btnMotorcycleAction(this@PaymentView, parentView)
+            }
+
             val mniDelivery = JMenuItem("Delivery")
             mniDelivery.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F4, 0)
+            mniDelivery.addActionListener {
+                controller.btnDeliveryAction(this@PaymentView, parentView)
+            }
+
             val mniReserved = JMenuItem("<Reserved>")
-            mniDelivery.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0)
+            mniReserved.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0)
+            mniReserved.addActionListener {
+                controller.btnReservedAction(this@PaymentView, parentView)
+            }
+
             val mniLostCard = JMenuItem("Lost Card")
             mniLostCard.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F6, 0)
+            mniLostCard.addActionListener {
+                controller.btnLostCardAction(this@PaymentView, parentView)
+            }
+
             val mniDiscountInfo = JMenuItem("Discount Info")
             mniDiscountInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F7, 0)
-            val mniCustomerInfo = JMenuItem("Discount Info")
+            mniDiscountInfo.addActionListener {
+                controller.btnDiscountInfoAction(this@PaymentView, parentView)
+            }
+
+            val mniCustomerInfo = JMenuItem("Customer Info")
             mniCustomerInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F8, 0)
+            mniCustomerInfo.addActionListener {
+                controller.btnCustomerInfoAction(this@PaymentView, parentView)
+            }
 
             mnuAction.add(mniHelp)
+            mnuAction.add(Separator())
             mnuAction.add(mniCar)
             mnuAction.add(mniMotorcycle)
             mnuAction.add(mniDelivery)
-            menubar.add(mnuAction)
+            mnuAction.add(mniReserved)
+            mnuAction.add(Separator())
             mnuAction.add(mniLostCard)
+            mnuAction.add(mniDiscountInfo)
+            mnuAction.add(mniCustomerInfo)
+
+            menubar.add(mnuAction)
 
             panel = JPanel(MigLayout("wrap,fillx,insets 15 35 15 35", "fill,300:330"))
             panel.putClientProperty(
@@ -89,15 +131,41 @@ class PaymentView(view: TestPosView) {
                         "[dark]background:lighten(@background,3%);")
 
             txtTimeOfEntry = JTextField()
+            txtTimeOfEntry.isEnabled = false
+
             txtDuration = JTextField()
+            txtDuration.isEnabled = false
+
             txtPlateNo = JTextField()
+
             txtParkerType = JTextField()
+            txtParkerType.isEnabled = false
+
             txtLostCard = JTextField()
+            txtLostCard.isEnabled = false
+
             txtDiscountInfo = JTextField()
+            txtDiscountInfo.isEnabled = false
+
             txtCustomerInfo = JTextField()
-            txtTotalAmount = JTextField()
-            txtAmountTendered= JTextField()
-            txtChangeDue = JTextField()
+            txtCustomerInfo.isEnabled = false
+
+            txtTotalAmount = JFormattedTextField()
+            txtTotalAmount.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtTotalAmount.horizontalAlignment = JTextField.RIGHT
+            txtTotalAmount.value = 0.0
+            txtTotalAmount.isEnabled = false
+
+            txtAmountTendered = JFormattedTextField()
+            txtAmountTendered.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtAmountTendered.horizontalAlignment = JTextField.RIGHT
+            txtAmountTendered.value = 0.0
+
+            txtChangeDue = JFormattedTextField()
+            txtChangeDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtChangeDue.horizontalAlignment = JTextField.RIGHT
+            txtChangeDue.value = 0.0
+            txtChangeDue.isEnabled = false
 
             btnSaveAndPrint = JButton("Save and Print")
             btnSaveAndPrint.putClientProperty(
@@ -151,6 +219,8 @@ class PaymentView(view: TestPosView) {
             frame.setLocationRelativeTo(null)
             frame.isVisible = true
         }
+
+
 
     }
 }
