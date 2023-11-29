@@ -35,4 +35,13 @@ class UtilityService {
 
         return (result + number.toString()).takeLast(length)
     }
+
+    fun formatDuration(duration: Int?): String {
+        if (duration == null) return ""
+
+        val hours = duration / 60
+        val minutes = duration % 60
+
+        return if (hours > 0) "$hours hr. $minutes min." else "$minutes min."
+    }
 }

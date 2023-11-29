@@ -171,7 +171,7 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DURATION%%"))
-                    parsedLine.replace("%%DURATION%%", formatDuration(transaction.parkingDuration))
+                    parsedLine.replace("%%DURATION%%", utilityService.formatDuration(transaction.parkingDuration))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TRANS_NO%%"))
@@ -425,15 +425,6 @@ class PosReportService(
             result = match.groupValues[1]
         }
         return result.ifBlank { "_".repeat(length) }
-    }
-
-    private fun formatDuration(duration: Int?): String {
-        if (duration == null) return ""
-
-        val hours = duration / 60
-        val minutes = duration % 60
-
-        return if (hours > 0) "$hours hr. $minutes min." else "$minutes min."
     }
 
     private fun getTemplateFolder(): String {

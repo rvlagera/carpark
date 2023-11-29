@@ -23,7 +23,7 @@ class PaymentView(view: TestPosView) {
     lateinit var frame: JFrame
     lateinit var panel: JPanel
     lateinit var txtTimeOfEntry: JTextField
-    lateinit var txtDuration: JTextField
+    lateinit var txtParkingDuration: JTextField
     lateinit var txtPlateNo: JTextField
     lateinit var txtParkerType: JTextField
     lateinit var txtLostCard: JTextField
@@ -133,8 +133,8 @@ class PaymentView(view: TestPosView) {
             txtTimeOfEntry = JTextField()
             txtTimeOfEntry.isEnabled = false
 
-            txtDuration = JTextField()
-            txtDuration.isEnabled = false
+            txtParkingDuration = JTextField()
+            txtParkingDuration.isEnabled = false
 
             txtPlateNo = JTextField()
 
@@ -193,7 +193,7 @@ class PaymentView(view: TestPosView) {
             panel.add(JLabel("Time of Entry"), "gapy 3")
             panel.add(txtTimeOfEntry)
             panel.add(JLabel("Duration"), "gapy 3")
-            panel.add(txtDuration)
+            panel.add(txtParkingDuration)
             panel.add(JLabel("Plate No."), "gapy 3")
             panel.add(txtPlateNo)
             panel.add(JLabel("Parker Type"), "gapy 3")
@@ -220,7 +220,10 @@ class PaymentView(view: TestPosView) {
             frame.isVisible = true
         }
 
-
-
+        CoroutineScope(Dispatchers.Default).launch {
+            controller.clearDisplay(this@PaymentView)
+            controller.computeParkingFee(this@PaymentView, parentView)
+            controller.updateDisplay(this@PaymentView, parentView)
+        }
     }
 }
