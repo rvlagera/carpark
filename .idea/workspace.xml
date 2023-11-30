@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView F2, F3, F4">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="lostCard to lostTicket">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/ParkerType.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/ParkerType.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -81,7 +79,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.PosApplication">
+  <component name="RunManager" selected="Spring Boot.DispenserApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -200,23 +198,7 @@
       <workItem from="1701133533565" duration="14628000" />
       <workItem from="1701221739765" duration="8439000" />
       <workItem from="1701262255170" duration="5811000" />
-      <workItem from="1701305967752" duration="3951000" />
-    </task>
-    <task id="LOCAL-00019" summary="DispenserController and SnapshotService testing">
-      <option name="closed" value="true" />
-      <created>1700565193596</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1700565193596</updated>
-    </task>
-    <task id="LOCAL-00020" summary="SnapshotService testing">
-      <option name="closed" value="true" />
-      <created>1700575015090</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1700575015090</updated>
+      <workItem from="1701305967752" duration="6615000" />
     </task>
     <task id="LOCAL-00021" summary="update .gitignore">
       <option name="closed" value="true" />
@@ -594,7 +576,23 @@
       <option name="project" value="LOCAL" />
       <updated>1701307750661</updated>
     </task>
-    <option name="localTasksCounter" value="68" />
+    <task id="LOCAL-00068" summary="ParkerType add lostTicketFee column">
+      <option name="closed" value="true" />
+      <created>1701310272108</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1701310272108</updated>
+    </task>
+    <task id="LOCAL-00069" summary="lostCard to lostTicket">
+      <option name="closed" value="true" />
+      <created>1701311469434</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1701311469434</updated>
+    </task>
+    <option name="localTasksCounter" value="70" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -613,8 +611,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="ComputationService Grace Period" />
-    <MESSAGE value="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int" />
     <MESSAGE value="TestPosController newTransaction" />
     <MESSAGE value="RetailTransaction entryTerminal, paymentTerminal, exitTerminal, amountTendered, changeDue" />
     <MESSAGE value="RetailTransaction entryTerminal, paymentTerminal, exitTerminal (nullable)" />
@@ -638,7 +634,9 @@
     <MESSAGE value="PaymentView testing, UtilityService update" />
     <MESSAGE value="PaymentView testing" />
     <MESSAGE value="PaymentView F2, F3, F4" />
-    <option name="LAST_COMMIT_MESSAGE" value="PaymentView F2, F3, F4" />
+    <MESSAGE value="ParkerType add lostTicketFee column" />
+    <MESSAGE value="lostCard to lostTicket" />
+    <option name="LAST_COMMIT_MESSAGE" value="lostCard to lostTicket" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

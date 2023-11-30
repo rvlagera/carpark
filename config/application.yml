@@ -46,6 +46,7 @@ dispenser-qr:
   printerPort: '\\ZenbookS13\POSPrinter'
   mainVideo: './media/free_footage1.mp4'
   voicePrompt1: './media/seda_welcome.mp3'
+  voicePromptVolume: 70
   relayRequestFolder: './relay'
   relayNo: 1
   relayActiveDuration: 2
