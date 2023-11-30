@@ -18,8 +18,8 @@
 		<controller name="TypicalNotResetOnSave"/>
 	</module>
 
-	<module name="RetailParkerType">
-		<model name="RetailParkerType"/>
+	<module name="ParkerType">
+		<model name="ParkerType"/>
 		<view name="Standard"/>
 		<controller name="TypicalNotResetOnSave"/>
 	</module>
