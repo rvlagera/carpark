@@ -182,7 +182,7 @@ class PaymentView(view: TestPosView) {
                     "[light]background:darken(@background,10%);" +
                     "[dark]background:lighten(@background,10%);")
             btnSaveAndPrint.addActionListener {
-                controller.saveAndPrint(this@PaymentView)
+                controller.saveAndPrint(this@PaymentView, parentView)
             }
 
             btnCancel = JButton("Cancel")

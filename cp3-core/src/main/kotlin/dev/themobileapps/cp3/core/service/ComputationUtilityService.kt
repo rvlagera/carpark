@@ -123,6 +123,7 @@ class ComputationUtilityService {
             }
         }
 
+        result = result.plusMinutes(totalMinutes.toLong())
         return result
     }
 
@@ -134,4 +135,5 @@ class ComputationUtilityService {
 
         return endMinutes - startMinutes
     }
+
 }
