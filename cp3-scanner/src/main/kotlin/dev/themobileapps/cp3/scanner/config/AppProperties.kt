@@ -12,6 +12,7 @@ class AppProperties {
     lateinit var terminal: String
     lateinit var mainVideo: String
     lateinit var voicePrompt1: String
+    var voicePromptVolume: Int = 0
     var paymentGracePeriod: Int = 0
     lateinit var relayRequestFolder: String
     var relayNo: Int = 0

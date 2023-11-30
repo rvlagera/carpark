@@ -94,17 +94,18 @@ class ScannerView {
 
             videoPlayer.mediaPlayer().controls().repeat = true
             videoPlayer.mediaPlayer().media().play(properties.mainVideo)
+
+            CoroutineScope(Dispatchers.Default).launch {
+                controller.process(this@ScannerView)
+            }
         }
 
-        CoroutineScope(Dispatchers.Default).launch {
-            controller.process(this@ScannerView)
-        }
     }
 
     fun playAudio() {
         CoroutineScope(Dispatchers.Swing).launch {
             videoPlayer.mediaPlayer().controls().pause()
-            audioPlayer.mediaPlayer().audio().setVolume(70 )
+            audioPlayer.mediaPlayer().audio().setVolume(properties.voicePromptVolume)
             audioPlayer.mediaPlayer().media().play(properties.voicePrompt1)
             paused = true
         }
