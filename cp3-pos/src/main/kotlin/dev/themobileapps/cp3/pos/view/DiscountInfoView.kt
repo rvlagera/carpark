@@ -18,18 +18,20 @@ class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) :
                     "[light]background:darken(@background,3%);" +
                     "[dark]background:lighten(@background,3%);")
 
-        val lblTitle = JLabel("Name / Address")
+//        val txtDiscountType = JTextField()
+//        txtDiscountType.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Discount Info")
+//        if (request.discountType.isNotBlank()) txtDiscountType.text = request.discountType
 
-        val txtDiscountType = JTextField()
-        txtDiscountType.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Discount Type")
-        if (request.discountType.isNotBlank()) txtDiscountType.text = request.discountType
+        val discountTypes = arrayOf("--", "SC", "PWD")
+        val cbDiscountType = JComboBox(discountTypes)
+        cbDiscountType.selectedIndex = discountTypes.indexOf(request.discountType)
 
         val txtDiscountName = JTextField()
-        txtDiscountType.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Discount Name")
+        txtDiscountName.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Discount Name")
         if (request.discountName.isNotBlank()) txtDiscountName.text = request.discountName
 
         val txtDiscountNo = JTextField()
-        txtDiscountType.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Discount No.")
+        txtDiscountNo.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Discount No.")
         if (request.discountNo.isNotBlank()) txtDiscountNo.text = request.discountNo
 
         val btnOk = JButton("Update")
@@ -39,9 +41,16 @@ class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) :
                     "[dark]background:lighten(@background,10%);")
         btnOk.addActionListener {
             result.proceed = true
-            result.discountType = txtDiscountType.text
-            result.discountName = txtDiscountName.text
-            result.discountNo = txtDiscountNo.text
+            if (cbDiscountType.selectedItem != null) {
+                result.discountType = cbDiscountType.selectedItem.toString()
+            }
+            if (result.discountType == "--") {
+                result.discountName =  ""
+                result.discountNo = ""
+            } else {
+                result.discountName = txtDiscountName.text
+                result.discountNo = txtDiscountNo.text
+            }
             isVisible = false
             dispose()
         }
@@ -57,9 +66,8 @@ class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) :
             dispose()
         }
 
-        panel.add(lblTitle)
         panel.add(JLabel("Discount Type"), "gapy 8")
-        panel.add(txtDiscountType)
+        panel.add(cbDiscountType)
         panel.add(JLabel("Discount Name"), "gapy 8")
         panel.add(txtDiscountName)
         panel.add(JLabel("Discount No."), "gapy 8")

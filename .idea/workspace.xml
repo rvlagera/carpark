@@ -4,13 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Scanner voicePromptVolume">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView/Controller CustomerInfo and DiscountInfo">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/dto/NameAddressDto.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/dto/CustomerInfoDto.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CustomerInfoView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CustomerInfoView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/DiscountInfoView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/DiscountInfoView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -203,15 +200,7 @@
       <workItem from="1701133533565" duration="14628000" />
       <workItem from="1701221739765" duration="8439000" />
       <workItem from="1701262255170" duration="5811000" />
-      <workItem from="1701305967752" duration="11846000" />
-    </task>
-    <task id="LOCAL-00023" summary="LoginView and SupervisorView">
-      <option name="closed" value="true" />
-      <created>1700657019910</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1700657019910</updated>
+      <workItem from="1701305967752" duration="14423000" />
     </task>
     <task id="LOCAL-00024" summary="SupervisorView cleanup">
       <option name="closed" value="true" />
@@ -597,7 +586,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701324477390</updated>
     </task>
-    <option name="localTasksCounter" value="72" />
+    <task id="LOCAL-00072" summary="PaymentView/Controller CustomerInfo and DiscountInfo">
+      <option name="closed" value="true" />
+      <created>1701330336042</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1701330336042</updated>
+    </task>
+    <option name="localTasksCounter" value="73" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -616,7 +613,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="RetailTransaction entryTerminal, paymentTerminal, exitTerminal (nullable)" />
     <MESSAGE value="TestPosView txtPlateNo" />
     <MESSAGE value="PosReportService, QrCodeService" />
     <MESSAGE value="DispenserService cleanup" />
@@ -641,7 +637,8 @@
     <MESSAGE value="lostCard to lostTicket" />
     <MESSAGE value="Dispenser voicePromptVolume" />
     <MESSAGE value="Scanner voicePromptVolume" />
-    <option name="LAST_COMMIT_MESSAGE" value="Scanner voicePromptVolume" />
+    <MESSAGE value="PaymentView/Controller CustomerInfo and DiscountInfo" />
+    <option name="LAST_COMMIT_MESSAGE" value="PaymentView/Controller CustomerInfo and DiscountInfo" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

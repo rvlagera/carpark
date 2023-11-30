@@ -1,10 +1,9 @@
 package dev.themobileapps.cp3.pos.controller
 
+import dev.themobileapps.cp3.core.dto.PosReportDto
+import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
-import dev.themobileapps.cp3.core.service.ComputationService
-import dev.themobileapps.cp3.core.service.DiscountTypeService
-import dev.themobileapps.cp3.core.service.ParkerTypeService
-import dev.themobileapps.cp3.core.service.UtilityService
+import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.dto.CustomerInfoDto
 import dev.themobileapps.cp3.pos.dto.DiscountInfoDto
@@ -24,8 +23,14 @@ class PaymentController(
     private val parkerTypeService: ParkerTypeService,
     private val discountTypeService: DiscountTypeService,
     private val computationService: ComputationService,
+    private val userAccessService: UserAccessService,
+    private val posService: PosService,
+    private val posReportService: PosReportService,
+    private val qrCodeService: QrCodeService,
     private val utilityService: UtilityService
 ) {
+
+    val initialPos: Byte = 0x03
 
     fun computeParkingFee(view: PaymentView, parentView: TestPosView) {
         val transaction = parentView.posInfo.transaction
@@ -89,7 +94,7 @@ class PaymentController(
         view.txtDiscountInfo.text = getDiscountInfo(transaction)
         view.txtCustomerInfo.text = getCustomerInfo(transaction)
         view.txtTotalAmount.value = transaction.totalAmount
-        recomputeChangeDue(view)
+        recomputeChangeDue(view, parentView)
     }
 
     fun getDiscountInfo(transaction: RetailTransaction): String {
@@ -112,11 +117,27 @@ class PaymentController(
                 " / ${transaction.customerTin ?: "<TIN>"} / ${transaction.customerBusiness ?: "<Business Style>"}"
     }
 
-    fun recomputeChangeDue(view: PaymentView) {
+    fun recomputeChangeDue(view: PaymentView, parentView: TestPosView) {
+        var changeDue = BigDecimal.ZERO
         if (BigDecimal(view.txtAmountTendered.value.toString()) > BigDecimal.ZERO) {
-            view.txtChangeDue.value = BigDecimal(view.txtAmountTendered.value.toString()) -
+            changeDue = BigDecimal(view.txtAmountTendered.value.toString()) -
                     BigDecimal(view.txtTotalAmount.value.toString())
+            view.txtChangeDue.value = changeDue
         }
+        val transaction = parentView.posInfo.transaction
+        if (transaction != null) {
+            transaction.amountTendered = BigDecimal(view.txtAmountTendered.value.toString())
+            transaction.changeDue = changeDue
+        }
+    }
+
+    fun updatePlateNo(view : PaymentView, parentView: TestPosView) {
+        val transaction = parentView.posInfo.transaction
+        if (transaction != null) {
+            transaction.plateNo = view.txtPlateNo.text
+            parentView.posInfo.transaction = transaction
+        }
+
     }
 
     fun btnHelpAction(view: PaymentView) {
@@ -192,11 +213,16 @@ class PaymentController(
             discountInfoView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
             val result = discountInfoView.showDialog()
             if (result.proceed) {
-                if (result.discountType == "--") {
-                    transaction.discountName = null
-                    transaction.discountNo = null
-                } else {
-
+                val discountType = discountTypeService.getDiscountType(result.discountType)
+                if (discountType != null) {
+                    transaction.discountType = discountType
+                    if (discountType.code == "--") {
+                        transaction.discountName = null
+                        transaction.discountNo = null
+                    } else {
+                        transaction.discountName = result.discountName
+                        transaction.discountNo = result.discountNo
+                    }
                 }
                 parentView.posInfo.transaction = transaction
 
@@ -245,7 +271,48 @@ class PaymentController(
         }
     }
 
-    fun saveAndPrint(view: PaymentView) {
+    fun saveAndPrint(view: PaymentView, parentView: TestPosView) {
+        CoroutineScope(Dispatchers.Default).launch {
+            // retrieve transaction record
+            val transaction = parentView.posInfo.transaction
+            if (transaction != null) {
+                val cashier = userAccessService.getUserAccess(properties.user)
+                // update values
+                transaction.plateNo = view.txtPlateNo.text
+                transaction.amountTendered = BigDecimal(view.txtAmountTendered.value.toString())
+                transaction.changeDue = BigDecimal(view.txtChangeDue.value.toString())
+                transaction.status = RetailTransactionStatus.Paid
+                transaction.cashier = cashier
+                val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
 
+                // print receipt
+                // compute qr code content
+                var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                        utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                    baseSeed = transaction.cardUid!!,
+                    initial = initialPos,
+                    content = qrCodeContent
+                ).takeLast(properties.validationCodeLen)
+                qrCodeContent = ">>>$qrCodeContent"
+
+                // print qr
+                println("Printing QR Code...")
+                posReportService.printReceipt(
+                    terminalCode = properties.terminal,
+                    username = properties.user,
+                    request = PosReportDto(
+                        transactionId = transaction.id!!,
+                        templateFolder = properties.templateFolder,
+                        qrContent = qrCodeContent,
+                        printerPort = properties.printerPort,
+                        reprint = false
+                    )
+                )
+
+                parentView.posInfo.transaction = updatedTransaction
+            }
+
+        }
     }
 }

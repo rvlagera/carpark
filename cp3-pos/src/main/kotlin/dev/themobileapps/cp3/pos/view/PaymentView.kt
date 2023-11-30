@@ -135,6 +135,13 @@ class PaymentView(view: TestPosView) {
             txtParkingDuration.isEnabled = false
 
             txtPlateNo = JTextField()
+            txtPlateNo.addFocusListener(object : FocusAdapter() {
+                override fun focusLost(e: FocusEvent?) {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        controller.updatePlateNo(this@PaymentView, parentView)
+                    }
+                }
+            })
 
             txtParkerType = JTextField()
             txtParkerType.isEnabled = false
@@ -159,7 +166,7 @@ class PaymentView(view: TestPosView) {
             txtAmountTendered.addFocusListener(object : FocusAdapter() {
                 override fun focusLost(e: FocusEvent?) {
                     CoroutineScope(Dispatchers.Swing).launch {
-                        controller.recomputeChangeDue(this@PaymentView)
+                        controller.recomputeChangeDue(this@PaymentView, parentView)
                     }
                 }
             })
