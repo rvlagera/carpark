@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView testing">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView F2, F3, F4">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/ParkerType.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/ParkerType.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -199,15 +200,7 @@
       <workItem from="1701133533565" duration="14628000" />
       <workItem from="1701221739765" duration="8439000" />
       <workItem from="1701262255170" duration="5811000" />
-      <workItem from="1701305967752" duration="1690000" />
-    </task>
-    <task id="LOCAL-00018" summary="SnapshotService clean-up">
-      <option name="closed" value="true" />
-      <created>1700548792303</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1700548792303</updated>
+      <workItem from="1701305967752" duration="3951000" />
     </task>
     <task id="LOCAL-00019" summary="DispenserController and SnapshotService testing">
       <option name="closed" value="true" />
@@ -593,7 +586,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701267934996</updated>
     </task>
-    <option name="localTasksCounter" value="67" />
+    <task id="LOCAL-00067" summary="PaymentView F2, F3, F4">
+      <option name="closed" value="true" />
+      <created>1701307750661</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1701307750661</updated>
+    </task>
+    <option name="localTasksCounter" value="68" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -612,7 +613,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="remove bold escpos in PrinterService" />
     <MESSAGE value="ComputationService Grace Period" />
     <MESSAGE value="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int" />
     <MESSAGE value="TestPosController newTransaction" />
@@ -637,7 +637,8 @@
     <MESSAGE value="PaymentView, SnapshotView, and ScanTicketView testing" />
     <MESSAGE value="PaymentView testing, UtilityService update" />
     <MESSAGE value="PaymentView testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="PaymentView testing" />
+    <MESSAGE value="PaymentView F2, F3, F4" />
+    <option name="LAST_COMMIT_MESSAGE" value="PaymentView F2, F3, F4" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

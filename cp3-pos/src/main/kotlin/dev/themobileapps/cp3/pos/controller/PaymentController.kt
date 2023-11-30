@@ -43,6 +43,9 @@ class PaymentController(
                     transaction.timeOfPayment = timeOfPayment
                     transaction.totalAmount = parkingFee.amount
                     transaction.parkingDuration = parkingFee.actualDuration
+                    if (transaction.lostCard!!) {
+                        transaction.totalAmount = transaction.totalAmount!! + parkerType.lostTicketFee!!
+                    }
                     parentView.posInfo.transaction = transaction
 
                 } else {
@@ -157,7 +160,9 @@ class PaymentController(
     }
 
     fun btnLostCardAction(view: PaymentView, parentView: TestPosView) {
-
+        parentView.posInfo.transaction!!.lostCard = !parentView.posInfo.transaction!!.lostCard!!
+        computeParkingFee(view, parentView)
+        updateDisplay(view, parentView)
     }
 
     fun btnDiscountInfoAction(view: PaymentView, parentView: TestPosView) {
