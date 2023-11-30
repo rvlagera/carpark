@@ -1,13 +1,13 @@
 package dev.themobileapps.cp3.pos.view
 
 import com.formdev.flatlaf.FlatClientProperties
-import dev.themobileapps.cp3.pos.dto.SeniorPwdDto
+import dev.themobileapps.cp3.pos.dto.DiscountInfoDto
 import net.miginfocom.swing.MigLayout
 import javax.swing.*
 
-class SeniorPwdView(frame: JFrame, title: String, request: SeniorPwdDto) : JDialog(frame, title) {
+class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) : JDialog(frame, title) {
 
-    var result = SeniorPwdDto()
+    var result = DiscountInfoDto()
 
     init {
 
@@ -73,7 +73,7 @@ class SeniorPwdView(frame: JFrame, title: String, request: SeniorPwdDto) : JDial
 
     }
 
-    fun showDialog(): SeniorPwdDto {
+    fun showDialog(): DiscountInfoDto {
         isVisible = true
         return result;
     }

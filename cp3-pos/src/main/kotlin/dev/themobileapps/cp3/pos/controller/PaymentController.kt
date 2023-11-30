@@ -2,15 +2,18 @@ package dev.themobileapps.cp3.pos.controller
 
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.service.ComputationService
+import dev.themobileapps.cp3.core.service.DiscountTypeService
 import dev.themobileapps.cp3.core.service.ParkerTypeService
 import dev.themobileapps.cp3.core.service.UtilityService
 import dev.themobileapps.cp3.pos.config.AppProperties
-import dev.themobileapps.cp3.pos.view.PaymentView
-import dev.themobileapps.cp3.pos.view.TestPosView
+import dev.themobileapps.cp3.pos.dto.CustomerInfoDto
+import dev.themobileapps.cp3.pos.dto.DiscountInfoDto
+import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
+import java.awt.Dialog
 import java.math.BigDecimal
 import java.time.LocalDateTime
 import javax.swing.JOptionPane
@@ -19,6 +22,7 @@ import javax.swing.JOptionPane
 class PaymentController(
     private val properties: AppProperties,
     private val parkerTypeService: ParkerTypeService,
+    private val discountTypeService: DiscountTypeService,
     private val computationService: ComputationService,
     private val utilityService: UtilityService
 ) {
@@ -90,14 +94,22 @@ class PaymentController(
 
     fun getDiscountInfo(transaction: RetailTransaction): String {
         var result = ""
+        val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
+        if (discountType != null) {
+            if (discountType.code == "--") {
+                result = "${discountType.description}"
+            } else {
+                result = "${discountType.description} / ${transaction.discountName ?: "<Name>"}" +
+                        " / ${transaction.discountNo ?: "<Discount No.>"}"
+            }
+        }
 
         return result
     }
 
     fun getCustomerInfo(transaction: RetailTransaction): String {
-        var result = ""
-
-        return result
+        return "${transaction.customerName ?: "<Name>"} / ${transaction.customerAddress ?: "<Address>"}" +
+                " / ${transaction.customerTin ?: "<TIN>"} / ${transaction.customerBusiness ?: "<Business Style>"}"
     }
 
     fun recomputeChangeDue(view: PaymentView) {
@@ -118,8 +130,8 @@ class PaymentController(
             F7 - Update Discount Info
             F8 - Update Customer Info
         """.trimIndent()
-        val confirm = JOptionPane.showConfirmDialog(view.frame, message,
-            "Open Cashier Shift", JOptionPane.DEFAULT_OPTION)
+        JOptionPane.showConfirmDialog(view.frame, message,
+            "Payment", JOptionPane.DEFAULT_OPTION)
     }
 
     fun btnCarAction(view: PaymentView, parentView: TestPosView) {
@@ -166,14 +178,72 @@ class PaymentController(
     }
 
     fun btnDiscountInfoAction(view: PaymentView, parentView: TestPosView) {
+        val transaction = parentView.posInfo.transaction
+        val discountType = discountTypeService.getDiscountType(transaction!!.discountType!!.id!!)
+        if (discountType != null) {
+            val discountInfoView = DiscountInfoView(
+                view.frame, "${properties.appTitle} - Open Cashier Shift",
+                DiscountInfoDto(
+                    discountType = discountType.code ?: "",
+                    discountName = transaction!!.discountName ?: "",
+                    discountNo = transaction!!.discountNo ?: ""
+                )
+            )
+            discountInfoView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+            val result = discountInfoView.showDialog()
+            if (result.proceed) {
+                if (result.discountType == "--") {
+                    transaction.discountName = null
+                    transaction.discountNo = null
+                } else {
+
+                }
+                parentView.posInfo.transaction = transaction
+
+                updateDisplay(view, parentView)
+            }
+        }
 
     }
 
     fun btnCustomerInfoAction(view: PaymentView, parentView: TestPosView) {
+        val transaction = parentView.posInfo.transaction
+        val customerInfoView = CustomerInfoView(view.frame, "${properties.appTitle} - Open Cashier Shift",
+            CustomerInfoDto(
+                name = transaction!!.customerName ?: "",
+                address = transaction!!.customerAddress ?: "",
+                tinNo = transaction!!.customerTin ?: "",
+                businessStyle = transaction!!.customerBusiness ?: ""
+            )
+        )
+        customerInfoView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+        val result = customerInfoView.showDialog()
+        if (result.proceed) {
+            if (result.name.isNotBlank()) {
+                transaction.customerName = result.name
+            } else if (transaction.customerName != null) {
+                transaction.customerName = null
+            }
+            if (result.address.isNotBlank()) {
+                transaction.customerAddress = result.address
+            } else if (transaction.customerAddress != null) {
+                transaction.customerAddress = null
+            }
+            if (result.tinNo.isNotBlank()) {
+                transaction.customerTin = result.tinNo
+            } else if (transaction.customerTin != null) {
+                transaction.customerTin = null
+            }
+            if (result.businessStyle.isNotBlank()) {
+                transaction.customerBusiness = result.businessStyle
+            } else if (transaction.customerBusiness != null) {
+                transaction.customerBusiness = null
+            }
+            parentView.posInfo.transaction = transaction
 
+            updateDisplay(view, parentView)
+        }
     }
-
-
 
     fun saveAndPrint(view: PaymentView) {
 

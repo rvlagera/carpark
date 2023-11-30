@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import org.springframework.stereotype.Service
 import java.time.LocalDateTime
 import javax.swing.JFrame
+import javax.swing.JOptionPane
 import javax.swing.JPanel
 
 @Service
@@ -101,6 +102,8 @@ class ScanTicketController(
 
                             } else {
                                 println("Within Grace Period of Parker Type ${parkerType.code}...")
+                                JOptionPane.showConfirmDialog(view.frame, "Within Grace Period, no charges yet.",
+                                    "POS", JOptionPane.DEFAULT_OPTION)
                             }
                         } else {
                             println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
@@ -150,6 +153,8 @@ class ScanTicketController(
 
                     } else {
                         println("Within Grace Period of Parker Type ${parkerType.code}...")
+                        JOptionPane.showConfirmDialog(view.frame, "Within Grace Period, no charges yet.",
+                            "POS", JOptionPane.DEFAULT_OPTION)
                     }
                 } else {
                     println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")

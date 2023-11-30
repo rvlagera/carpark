@@ -1,6 +1,6 @@
 package dev.themobileapps.cp3.pos.dto
 
-data class SeniorPwdDto(
+data class DiscountInfoDto(
     var proceed: Boolean = false,
     var discountType: String = "",
     var discountName: String = "",

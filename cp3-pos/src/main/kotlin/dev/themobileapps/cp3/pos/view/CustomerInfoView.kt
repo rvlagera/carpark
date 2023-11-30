@@ -1,13 +1,13 @@
 package dev.themobileapps.cp3.pos.view
 
 import com.formdev.flatlaf.FlatClientProperties
-import dev.themobileapps.cp3.pos.dto.NameAddressDto
+import dev.themobileapps.cp3.pos.dto.CustomerInfoDto
 import net.miginfocom.swing.MigLayout
 import javax.swing.*
 
-class CustomerInfoView(frame: JFrame, title: String, request: NameAddressDto) : JDialog(frame, title) {
+class CustomerInfoView(frame: JFrame, title: String, request: CustomerInfoDto) : JDialog(frame, title) {
 
-    var result = NameAddressDto()
+    var result = CustomerInfoDto()
 
     init {
 
@@ -77,7 +77,7 @@ class CustomerInfoView(frame: JFrame, title: String, request: NameAddressDto) : 
 
     }
 
-    fun showDialog(): NameAddressDto {
+    fun showDialog(): CustomerInfoDto {
         isVisible = true
         return result;
     }

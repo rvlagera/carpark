@@ -1,8 +1,6 @@
 package dev.themobileapps.cp3.pos.dto
 
-import java.math.BigDecimal
-
-data class NameAddressDto(
+data class CustomerInfoDto(
     var proceed: Boolean = false,
     var name: String = "",
     var address: String = "",
