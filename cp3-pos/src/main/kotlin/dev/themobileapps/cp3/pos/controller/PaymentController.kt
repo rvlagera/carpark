@@ -7,9 +7,13 @@ import dev.themobileapps.cp3.core.service.UtilityService
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.PaymentView
 import dev.themobileapps.cp3.pos.view.TestPosView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
 import java.math.BigDecimal
 import java.time.LocalDateTime
+import javax.swing.JOptionPane
 
 @Controller
 class PaymentController(
@@ -94,8 +98,6 @@ class PaymentController(
     }
 
     fun recomputeChangeDue(view: PaymentView) {
-        println(BigDecimal(view.txtAmountTendered.value.toString()))
-        println(BigDecimal.ZERO)
         if (BigDecimal(view.txtAmountTendered.value.toString()) > BigDecimal.ZERO) {
             view.txtChangeDue.value = BigDecimal(view.txtAmountTendered.value.toString()) -
                     BigDecimal(view.txtTotalAmount.value.toString())
@@ -103,19 +105,51 @@ class PaymentController(
     }
 
     fun btnHelpAction(view: PaymentView) {
-
+        val message = """
+            F1 - Help
+            F2 - Car
+            F3 - Motorcycle
+            F4 - Delivery
+            F5 - <Reserved>
+            F6 - Lost Card
+            F7 - Discount Info
+            F8 - Customer Info
+        """.trimIndent()
+        val confirm = JOptionPane.showConfirmDialog(view.frame, message,
+            "Open Cashier Shift", JOptionPane.DEFAULT_OPTION)
     }
 
     fun btnCarAction(view: PaymentView, parentView: TestPosView) {
-
+        CoroutineScope(Dispatchers.Default).launch {
+            val parkerType = parkerTypeService.getParkerType("CAR")
+            if (parkerType != null && parentView.posInfo.transaction != null) {
+                parentView.posInfo.transaction!!.parkerType = parkerType
+                computeParkingFee(view, parentView)
+                updateDisplay(view, parentView)
+            }
+        }
     }
 
     fun btnMotorcycleAction(view: PaymentView, parentView: TestPosView) {
-
+        CoroutineScope(Dispatchers.Default).launch {
+            val parkerType = parkerTypeService.getParkerType("MOTORCYCLE")
+            if (parkerType != null && parentView.posInfo.transaction != null) {
+                parentView.posInfo.transaction!!.parkerType = parkerType
+                computeParkingFee(view, parentView)
+                updateDisplay(view, parentView)
+            }
+        }
     }
 
     fun btnDeliveryAction(view: PaymentView, parentView: TestPosView) {
-
+        CoroutineScope(Dispatchers.Default).launch {
+            val parkerType = parkerTypeService.getParkerType("DELIVERY")
+            if (parkerType != null && parentView.posInfo.transaction != null) {
+                parentView.posInfo.transaction!!.parkerType = parkerType
+                computeParkingFee(view, parentView)
+                updateDisplay(view, parentView)
+            }
+        }
     }
 
     fun btnReservedAction(view: PaymentView, parentView: TestPosView) {

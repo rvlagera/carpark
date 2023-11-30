@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView testing, UtilityService update">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView testing">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -199,15 +198,8 @@
       <workItem from="1701090954933" duration="4038000" />
       <workItem from="1701133533565" duration="14628000" />
       <workItem from="1701221739765" duration="8439000" />
-      <workItem from="1701262255170" duration="5584000" />
-    </task>
-    <task id="LOCAL-00017" summary="BarrierService testing/clean-up">
-      <option name="closed" value="true" />
-      <created>1700545367441</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1700545367441</updated>
+      <workItem from="1701262255170" duration="5811000" />
+      <workItem from="1701305967752" duration="1690000" />
     </task>
     <task id="LOCAL-00018" summary="SnapshotService clean-up">
       <option name="closed" value="true" />
@@ -593,7 +585,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701265029338</updated>
     </task>
-    <option name="localTasksCounter" value="66" />
+    <task id="LOCAL-00066" summary="PaymentView testing">
+      <option name="closed" value="true" />
+      <created>1701267934996</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1701267934996</updated>
+    </task>
+    <option name="localTasksCounter" value="67" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -635,9 +635,9 @@
     <MESSAGE value="ScanTicketController testing" />
     <MESSAGE value="ScanTicketView and SnapshotView testing" />
     <MESSAGE value="PaymentView, SnapshotView, and ScanTicketView testing" />
-    <MESSAGE value="PaymentView testing" />
     <MESSAGE value="PaymentView testing, UtilityService update" />
-    <option name="LAST_COMMIT_MESSAGE" value="PaymentView testing, UtilityService update" />
+    <MESSAGE value="PaymentView testing" />
+    <option name="LAST_COMMIT_MESSAGE" value="PaymentView testing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -684,11 +684,6 @@
           <url>file://$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt</url>
           <line>78</line>
           <option name="timeStamp" value="43" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>98</line>
-          <option name="timeStamp" value="51" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
