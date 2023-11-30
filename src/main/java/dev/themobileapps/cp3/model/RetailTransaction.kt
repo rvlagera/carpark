@@ -15,7 +15,7 @@ import javax.persistence.*
 @View(name = "Standard", members = "#id, entryTerminal; paymentTerminal, exitTerminal; " +
         "payUponEntry, cardUid; " +
         "timeOfEntry, timeOfExit; timeOfPayment; parkingDuration, plateNo; " +
-        "parkerType, notes; status; gracePeriod, complimentary; lostCard; " +
+        "parkerType, notes; status; gracePeriod, complimentary; lostTicket; " +
         "discountType; discountName, discountNo; customer_name, customer_address; " +
         "customer_tin, customer_business; subtotal; vatDiscount, discount; " +
         "totalAmount; amountTendered, changeDue; transNo, reprintNo; orDate, orNo; " +
@@ -86,8 +86,8 @@ class RetailTransaction {
     @Column(nullable = false)
     var complimentary: Boolean? = null
 
-    @Column(name = "lost_card", nullable = false)
-    var lostCard: Boolean? = null
+    @Column(name = "lost_ticket", nullable = false)
+    var lostTicket: Boolean? = null
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "discount_type_id")
