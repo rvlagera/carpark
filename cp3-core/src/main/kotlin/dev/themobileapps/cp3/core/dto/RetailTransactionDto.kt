@@ -21,7 +21,7 @@ data class RetailTransactionDto(
     var status: String? = null,
     var gracePeriod: Boolean? = null,
     var complimentary: Boolean? = null,
-    var lostCard: Boolean? = null,
+    var lostTicket: Boolean? = null,
     var discountType: String? = null,
     var discountName: String? = null,
     var discountNo: String? = null,

@@ -24,7 +24,7 @@ class PaymentView(view: TestPosView) {
     lateinit var txtParkingDuration: JTextField
     lateinit var txtPlateNo: JTextField
     lateinit var txtParkerType: JTextField
-    lateinit var txtLostCard: JTextField
+    lateinit var txtLostTicket: JTextField
     lateinit var txtDiscountInfo: JTextField
     lateinit var txtCustomerInfo: JTextField
     lateinit var txtTotalAmount: JFormattedTextField
@@ -90,10 +90,10 @@ class PaymentView(view: TestPosView) {
                 controller.btnReservedAction(this@PaymentView, parentView)
             }
 
-            val mniLostCard = JMenuItem("Lost Card")
-            mniLostCard.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F6, 0)
-            mniLostCard.addActionListener {
-                controller.btnLostCardAction(this@PaymentView, parentView)
+            val mniLostTicket = JMenuItem("Lost Ticket")
+            mniLostTicket.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F6, 0)
+            mniLostTicket.addActionListener {
+                controller.btnLostTicketAction(this@PaymentView, parentView)
             }
 
             val mniDiscountInfo = JMenuItem("Discount Info")
@@ -115,7 +115,7 @@ class PaymentView(view: TestPosView) {
             mnuAction.add(mniDelivery)
             mnuAction.add(mniReserved)
             mnuAction.add(Separator())
-            mnuAction.add(mniLostCard)
+            mnuAction.add(mniLostTicket)
             mnuAction.add(mniDiscountInfo)
             mnuAction.add(mniCustomerInfo)
 
@@ -139,8 +139,8 @@ class PaymentView(view: TestPosView) {
             txtParkerType = JTextField()
             txtParkerType.isEnabled = false
 
-            txtLostCard = JTextField()
-            txtLostCard.isEnabled = false
+            txtLostTicket = JTextField()
+            txtLostTicket.isEnabled = false
 
             txtDiscountInfo = JTextField()
             txtDiscountInfo.isEnabled = false
@@ -200,8 +200,8 @@ class PaymentView(view: TestPosView) {
             panel.add(txtPlateNo)
             panel.add(JLabel("Parker Type"), "gapy 3")
             panel.add(txtParkerType)
-            panel.add(JLabel("Lost Card"), "gapy 3")
-            panel.add(txtLostCard)
+            panel.add(JLabel("Lost Ticket"), "gapy 3")
+            panel.add(txtLostTicket)
             panel.add(JLabel("Discount Info"), "gapy 3")
             panel.add(txtDiscountInfo)
             panel.add(JLabel("Customer Info"), "gapy 3")

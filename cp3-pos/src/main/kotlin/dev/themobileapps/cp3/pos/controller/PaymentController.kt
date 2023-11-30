@@ -43,7 +43,7 @@ class PaymentController(
                     transaction.timeOfPayment = timeOfPayment
                     transaction.totalAmount = parkingFee.amount
                     transaction.parkingDuration = parkingFee.actualDuration
-                    if (transaction.lostCard!!) {
+                    if (transaction.lostTicket!!) {
                         transaction.totalAmount = transaction.totalAmount!! + parkerType.lostTicketFee!!
                     }
                     parentView.posInfo.transaction = transaction
@@ -65,7 +65,7 @@ class PaymentController(
         view.txtParkingDuration.text = ""
         view.txtPlateNo.text = ""
         view.txtParkerType.text = ""
-        view.txtLostCard.text = ""
+        view.txtLostTicket.text = ""
         view.txtDiscountInfo.text = ""
         view.txtCustomerInfo.text = ""
         view.txtTotalAmount.value = 0.0
@@ -81,7 +81,7 @@ class PaymentController(
             view.txtPlateNo.text = transaction.plateNo
         }
         view.txtParkerType.text = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code ?: ""
-        view.txtLostCard.text = if (transaction.lostCard!!) "Yes" else "No"
+        view.txtLostTicket.text = if (transaction.lostTicket!!) "Yes" else "No"
         view.txtDiscountInfo.text = getDiscountInfo(transaction)
         view.txtCustomerInfo.text = getCustomerInfo(transaction)
         view.txtTotalAmount.value = transaction.totalAmount
@@ -114,9 +114,9 @@ class PaymentController(
             F3 - Motorcycle
             F4 - Delivery
             F5 - <Reserved>
-            F6 - Lost Card
-            F7 - Discount Info
-            F8 - Customer Info
+            F6 - Toggle Lost Ticket
+            F7 - Update Discount Info
+            F8 - Update Customer Info
         """.trimIndent()
         val confirm = JOptionPane.showConfirmDialog(view.frame, message,
             "Open Cashier Shift", JOptionPane.DEFAULT_OPTION)
@@ -159,8 +159,8 @@ class PaymentController(
 
     }
 
-    fun btnLostCardAction(view: PaymentView, parentView: TestPosView) {
-        parentView.posInfo.transaction!!.lostCard = !parentView.posInfo.transaction!!.lostCard!!
+    fun btnLostTicketAction(view: PaymentView, parentView: TestPosView) {
+        parentView.posInfo.transaction!!.lostTicket = !parentView.posInfo.transaction!!.lostTicket!!
         computeParkingFee(view, parentView)
         updateDisplay(view, parentView)
     }

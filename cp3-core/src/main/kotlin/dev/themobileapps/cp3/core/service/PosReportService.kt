@@ -6,8 +6,6 @@ import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.model.*
 import org.springframework.stereotype.Service
 import java.io.File
-import java.math.BigDecimal
-import java.math.RoundingMode
 import java.time.LocalDateTime
 
 @Service
@@ -243,8 +241,8 @@ class PosReportService(
                     parsedLine.replace("%%BUSINESS_STYLE%%", getNameAddress(transaction.notes, "BusinessStyle"))
                 else parsedLine
             parsedLine =
-                if (parsedLine.contains("%%LOST_CARD%%"))
-                    parsedLine.replace("%%LOST_CARD%%", getLostCardDisplay(transaction.lostCard))
+                if (parsedLine.contains("%%LOST_TICKET%%"))
+                    parsedLine.replace("%%LOST_TICKET%%", getLostTicketDisplay(transaction.lostTicket))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%OR_COPY%%"))
@@ -397,11 +395,11 @@ class PosReportService(
         return systemParameterService.getParameterValue("POS Name") ?: ""
     }
 
-    private fun getLostCardDisplay(lostCard: Boolean?): String {
+    private fun getLostTicketDisplay(lostTicket: Boolean?): String {
         var result = ""
 
-        if (lostCard == true) {
-            val value = systemParameterService.getParameterValue("Lost Card Display")
+        if (lostTicket == true) {
+            val value = systemParameterService.getParameterValue("Lost Ticket Display")
             if (value != null) {
                 result = value
             }

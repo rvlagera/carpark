@@ -42,7 +42,7 @@ class DispenserService(
                     status = RetailTransactionStatus.valueOf(transactionReq.status ?: "")
                     gracePeriod = transactionReq.gracePeriod
                     complimentary = transactionReq.complimentary
-                    lostCard = transactionReq.lostCard
+                    lostTicket = transactionReq.lostTicket
                     subtotal = transactionReq.subtotal
                     vatDiscount = transactionReq.vatDiscount
                     discount = transactionReq.discount

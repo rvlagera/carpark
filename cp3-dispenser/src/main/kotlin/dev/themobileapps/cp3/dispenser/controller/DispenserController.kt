@@ -165,7 +165,7 @@ class DispenserController(
             status = (RetailTransactionStatus.Parked).toString()
             gracePeriod = false
             complimentary = false
-            lostCard = false
+            lostTicket = false
             subtotal = BigDecimal.ZERO
             vatDiscount = BigDecimal.ZERO
             discount = BigDecimal.ZERO

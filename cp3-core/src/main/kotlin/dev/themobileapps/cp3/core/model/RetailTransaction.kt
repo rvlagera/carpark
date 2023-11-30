@@ -62,8 +62,8 @@ class RetailTransaction {
     @Column(nullable = false)
     var complimentary: Boolean? = null
 
-    @Column(name = "lost_card", nullable = false)
-    var lostCard: Boolean? = null
+    @Column(name = "lost_ticket", nullable = false)
+    var lostTicket: Boolean? = null
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "discount_type_id")

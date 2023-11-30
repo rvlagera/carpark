@@ -5,7 +5,6 @@ import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailSnapshot
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.model.UserAccess
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 
 @Service
@@ -66,7 +65,7 @@ class PosService(
                 transaction.status = RetailTransactionStatus.Exited
                 transaction.gracePeriod = transactionReq.gracePeriod
                 transaction.complimentary = transactionReq.complimentary
-                transaction.lostCard = transactionReq.lostCard
+                transaction.lostTicket = transactionReq.lostTicket
                 transaction.subtotal = transactionReq.subtotal
                 transaction.vatDiscount = transactionReq.vatDiscount
                 transaction.discount = transactionReq.discount
