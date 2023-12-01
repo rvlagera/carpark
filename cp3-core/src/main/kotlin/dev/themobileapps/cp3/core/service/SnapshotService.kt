@@ -79,7 +79,7 @@ class SnapshotService(
             if (result) {
                 // wait 2 sec. before reading
                 delay(1000)
-                val file = File("${request.snapshotImageFolder}/${request.requestId}-1.jpg")
+                val file = File("${request.snapshotImageFolder}/${request.requestId}-1-${request.snapshotType}.jpg")
                 if (file.exists()) {
                     println("Snapshot 1 file (${file}) found...")
                     val imageContent = file.readBytes()
@@ -126,7 +126,7 @@ class SnapshotService(
             if (result) {
                 // wait 1 sec. before reading
                 delay(1000)
-                val file = File("${request.snapshotImageFolder}/${request.requestId}-2.jpg")
+                val file = File("${request.snapshotImageFolder}/${request.requestId}-2-${request.snapshotType}.jpg")
                 if (file.exists()) {
                     println("Snapshot 2 file (${file}) found...")
                     val imageContent = file.readBytes()

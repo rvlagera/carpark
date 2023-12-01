@@ -90,38 +90,43 @@ class ScannerController(
                     val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
                     val transaction = retailTransactionService.getRetailTransaction(transactionId)
                     if (transaction != null) {
-                        val terminal = terminalService.getTerminal(properties.terminal)
-                        if (terminal != null) {
-                            // get parker type
-                            val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
-                            if (parkerType != null) {
-                                // compute amount due
-                                val timeOfExit = LocalDateTime.now()
-                                val timeOfPayment = transaction.timeOfPayment
-                                if (properties.paymentGracePeriod >= ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)) {
-                                    CoroutineScope(Dispatchers.Swing).launch {
-                                        // play announcement
-                                        view.playAudio()
+                        if (transaction.status == RetailTransactionStatus.Paid) {
+                            val terminal = terminalService.getTerminal(properties.terminal)
+                            if (terminal != null) {
+                                // get parker type
+                                val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                                if (parkerType != null) {
+                                    // compute amount due
+                                    val timeOfExit = LocalDateTime.now()
+                                    val timeOfPayment = transaction.timeOfPayment
+                                    if (properties.paymentGracePeriod >= ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)) {
+                                        CoroutineScope(Dispatchers.Swing).launch {
+                                            // play announcement
+                                            view.playAudio()
+                                        }
+
+                                        // update record
+                                        transaction.timeOfExit = timeOfExit
+                                        transaction.status = RetailTransactionStatus.Exited
+                                        transaction.exitTerminal = terminal
+                                        val updatedTransaction = retailTransactionService.save(transaction)
+
+                                        takeSnapshotAndOpenBarrier(updatedTransaction)
+
+                                    } else {
+                                        println("Exceeds Payment Grace Period (${properties.paymentGracePeriod} min. <" +
+                                                "${ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)})...")
                                     }
-
-                                    // update record
-                                    transaction.timeOfExit = timeOfExit
-                                    transaction.status = RetailTransactionStatus.Exited
-                                    transaction.exitTerminal = terminal
-                                    val updatedTransaction = retailTransactionService.save(transaction)
-
-                                    takeSnapshotAndOpenBarrier(updatedTransaction)
-
                                 } else {
-                                    println("Exceeds Payment Grace Period (${properties.paymentGracePeriod} min. <" +
-                                            "${ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)})...")
+                                    println("ParkerType record (Card UID: ${transaction.parkerType!!.code}) not found...")
                                 }
+
                             } else {
-                                println("ParkerType record (${transaction.parkerType!!.code}) not found...")
+                                println("Terminal record (${properties.terminal}) not found...")
                             }
 
                         } else {
-                            println("Terminal record (${properties.terminal}) not found...")
+                            println("Status of transaction (${transaction.cardUid}) is not Paid...")
                         }
 
                     } else {
@@ -137,41 +142,46 @@ class ScannerController(
                     val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
                     val transaction = retailTransactionService.getRetailTransaction(transactionId)
                     if (transaction != null) {
-                        val terminal = terminalService.getTerminal(properties.terminal)
-                        if (terminal != null) {
-                            // get parker type
-                            val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
-                            if (parkerType != null) {
-                                // compute amount due
-                                val timeOfExit = LocalDateTime.now()
-                                val parkingFee = computationService.computeParkingFee(
-                                    parkerType,
-                                    transaction.timeOfEntry!!,
-                                    timeOfExit
-                                )
-                                if (parkingFee.gracePeriod) {
-                                    CoroutineScope(Dispatchers.Swing).launch {
-                                        // play announcement
-                                        view.playAudio()
+                        if (transaction.status == RetailTransactionStatus.Parked) {
+                            val terminal = terminalService.getTerminal(properties.terminal)
+                            if (terminal != null) {
+                                // get parker type
+                                val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                                if (parkerType != null) {
+                                    // compute amount due
+                                    val timeOfExit = LocalDateTime.now()
+                                    val parkingFee = computationService.computeParkingFee(
+                                        parkerType,
+                                        transaction.timeOfEntry!!,
+                                        timeOfExit
+                                    )
+                                    if (parkingFee.gracePeriod) {
+                                        CoroutineScope(Dispatchers.Swing).launch {
+                                            // play announcement
+                                            view.playAudio()
+                                        }
+
+                                        // update record
+                                        transaction.timeOfExit = timeOfExit
+                                        transaction.status = RetailTransactionStatus.Exited
+                                        transaction.exitTerminal = terminal
+                                        val updatedTransaction = retailTransactionService.save(transaction)
+
+                                        takeSnapshotAndOpenBarrier(updatedTransaction)
+
+                                    } else {
+                                        println("Exceeds Grace Period of Parker Type ${parkerType.code}...")
                                     }
-
-                                    // update record
-                                    transaction.timeOfExit = timeOfExit
-                                    transaction.status = RetailTransactionStatus.Exited
-                                    transaction.exitTerminal = terminal
-                                    val updatedTransaction = retailTransactionService.save(transaction)
-
-                                    takeSnapshotAndOpenBarrier(updatedTransaction)
-
                                 } else {
-                                    println("Exceeds Grace Period of Parker Type ${parkerType.code}...")
+                                    println("ParkerType record (${transaction.parkerType!!.code}) not found...")
                                 }
+
                             } else {
-                                println("ParkerType record (${transaction.parkerType!!.code}) not found...")
+                                println("Terminal record (${properties.terminal}) not found...")
                             }
 
                         } else {
-                            println("Terminal record (${properties.terminal}) not found...")
+                            println("Status of transaction (Card UID: ${transaction.cardUid}) is not Parked...")
                         }
 
                     } else {

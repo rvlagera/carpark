@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ComplimentaryNo in RetailTransaction and PosReportService">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView/Controller testing">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,7 +83,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.DispenserApplication">
+  <component name="RunManager" selected="Spring Boot.ScannerApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -207,15 +205,7 @@
       <workItem from="1701305967752" duration="15697000" />
       <workItem from="1701341069104" duration="3938000" />
       <workItem from="1701346676189" duration="666000" />
-      <workItem from="1701394361782" duration="14904000" />
-    </task>
-    <task id="LOCAL-00028" summary="ComputedAmount to ComputedAmountDto">
-      <option name="closed" value="true" />
-      <created>1700746517612</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1700746517612</updated>
+      <workItem from="1701394361782" duration="16457000" />
     </task>
     <task id="LOCAL-00029" summary="ComputationService cleanup">
       <option name="closed" value="true" />
@@ -601,7 +591,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701417522249</updated>
     </task>
-    <option name="localTasksCounter" value="77" />
+    <task id="LOCAL-00077" summary="PaymentView/Controller testing">
+      <option name="closed" value="true" />
+      <created>1701425403114</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
+      <option name="project" value="LOCAL" />
+      <updated>1701425403114</updated>
+    </task>
+    <option name="localTasksCounter" value="78" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -641,11 +639,11 @@
     <MESSAGE value="Dispenser voicePromptVolume" />
     <MESSAGE value="Scanner voicePromptVolume" />
     <MESSAGE value="PaymentView/Controller CustomerInfo and DiscountInfo" />
-    <MESSAGE value="PaymentView/Controller testing" />
     <MESSAGE value="ComputationUtilityService&#10;&#10;- error in getEndOfPeriod for 0 interval and 0 endsAt in rates" />
     <MESSAGE value="ComplimentaryView and PaymentView cleanup" />
     <MESSAGE value="ComplimentaryNo in RetailTransaction and PosReportService" />
-    <option name="LAST_COMMIT_MESSAGE" value="ComplimentaryNo in RetailTransaction and PosReportService" />
+    <MESSAGE value="PaymentView/Controller testing" />
+    <option name="LAST_COMMIT_MESSAGE" value="PaymentView/Controller testing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
