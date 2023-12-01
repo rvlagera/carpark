@@ -89,9 +89,6 @@ class ScanTicketController(
                                     timeOfPayment
                                 )
                             if (!parkingFee.gracePeriod) {
-                                // update record
-                                parentView.posInfo.transaction = transaction
-
                                 // go to next stage
                                 closeSerialPort()
                                 view.frame.isEnabled = false
@@ -140,9 +137,6 @@ class ScanTicketController(
                     val parkingFee =
                         computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
                     if (!parkingFee.gracePeriod) {
-                        // update record
-                        parentView.posInfo.transaction = transaction
-
                         // go to next stage
                         closeSerialPort()
                         view.frame.isEnabled = false

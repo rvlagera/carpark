@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.pos.config
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.context.annotation.Configuration
+import java.math.BigDecimal
 
 @Configuration
 @ConfigurationProperties(prefix = "pos")
@@ -14,6 +15,7 @@ class AppProperties {
     lateinit var noDiscount: String
     lateinit var scDiscount: String
     lateinit var pwdDiscount: String
+    lateinit var vatRate: BigDecimal
     lateinit var printerPort: String
     lateinit var relayRequestFolder: String
     var relayNo: Int = 0
