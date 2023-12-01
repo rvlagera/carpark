@@ -86,6 +86,9 @@ class RetailTransaction {
     @Column(nullable = false)
     var complimentary: Boolean? = null
 
+    @Column(name = "complimentary_no", length = 50)
+    var complimentaryNo: String? = null
+
     @Column(name = "lost_ticket", nullable = false)
     var lostTicket: Boolean? = null
 
