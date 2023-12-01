@@ -63,6 +63,7 @@ class SnapshotService(
             val cmd = getCommand(
                 CommandRequest(
                     requestId = request.requestId,
+                    snapshotType = request.snapshotType,
                     snapshotNo = 1,
                     curlCommand = request.curlCommand,
                     snapshotImageFolder = request.snapshotImageFolder,
@@ -110,6 +111,7 @@ class SnapshotService(
             val cmd = getCommand(
                 CommandRequest(
                     requestId = request.requestId,
+                    snapshotType = request.snapshotType,
                     snapshotNo = 2,
                     curlCommand = request.curlCommand,
                     snapshotImageFolder = request.snapshotImageFolder,
@@ -158,7 +160,7 @@ class SnapshotService(
             cmd.add("${request.username}:${request.password}")
             cmd.add("http://${request.ipAddress}/cgi-bin/video.cgi?msubmenu=jpg")
             cmd.add("--output")
-            cmd.add("${request.snapshotImageFolder}/${request.requestId}-${request.snapshotNo}.jpg")
+            cmd.add("${request.snapshotImageFolder}/${request.requestId}-${request.snapshotNo}-${request.snapshotType}.jpg")
 
         } else if (request.cameraType == "Rover") {
             cmd.add(request.curlCommand)
@@ -168,7 +170,7 @@ class SnapshotService(
                     "&user=${request.username}" +
                     "&password=${request.password}")
             cmd.add("--output")
-            cmd.add("${request.snapshotImageFolder}/${request.requestId}-${request.snapshotNo}.jpg")
+            cmd.add("${request.snapshotImageFolder}/${request.requestId}-${request.snapshotNo}-${request.snapshotType}.jpg")
         }
 
         return cmd
@@ -213,6 +215,7 @@ class SnapshotService(
 
 private data class CommandRequest(
     val requestId: Int,
+    val snapshotType: SnapshotType,
     val snapshotNo: Int,
     val curlCommand: String,
     val snapshotImageFolder: String,

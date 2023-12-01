@@ -4,10 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView/Controller testing">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/template/complimentary_ticket.txt" beforeDir="false" afterPath="$PROJECT_DIR$/template/complimentary_ticket.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -205,15 +208,7 @@
       <workItem from="1701305967752" duration="15697000" />
       <workItem from="1701341069104" duration="3938000" />
       <workItem from="1701346676189" duration="666000" />
-      <workItem from="1701394361782" duration="16457000" />
-    </task>
-    <task id="LOCAL-00029" summary="ComputationService cleanup">
-      <option name="closed" value="true" />
-      <created>1700746712422</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1700746712422</updated>
+      <workItem from="1701394361782" duration="19583000" />
     </task>
     <task id="LOCAL-00030" summary="BaseRateService cleanup">
       <option name="closed" value="true" />
@@ -599,7 +594,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701425403114</updated>
     </task>
-    <option name="localTasksCounter" value="78" />
+    <task id="LOCAL-00078" summary="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename">
+      <option name="closed" value="true" />
+      <created>1701426947425</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1701426947425</updated>
+    </task>
+    <option name="localTasksCounter" value="79" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -618,7 +621,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="OR template adjustments" />
     <MESSAGE value="ScannerApplication cleanup" />
     <MESSAGE value="SupervisorView and SupervisorController cleanup" />
     <MESSAGE value="Dispenser remove processDelay properties" />
@@ -643,14 +645,15 @@
     <MESSAGE value="ComplimentaryView and PaymentView cleanup" />
     <MESSAGE value="ComplimentaryNo in RetailTransaction and PosReportService" />
     <MESSAGE value="PaymentView/Controller testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="PaymentView/Controller testing" />
+    <MESSAGE value="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename" />
+    <option name="LAST_COMMIT_MESSAGE" value="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt</url>
-          <line>128</line>
+          <line>130</line>
           <option name="timeStamp" value="28" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
@@ -695,6 +698,26 @@
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/BaseRateService.kt</url>
           <line>173</line>
           <option name="timeStamp" value="45" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt</url>
+          <line>85</line>
+          <option name="timeStamp" value="46" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
+          <line>289</line>
+          <option name="timeStamp" value="47" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt</url>
+          <line>27</line>
+          <option name="timeStamp" value="48" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt</url>
+          <line>268</line>
+          <option name="timeStamp" value="49" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

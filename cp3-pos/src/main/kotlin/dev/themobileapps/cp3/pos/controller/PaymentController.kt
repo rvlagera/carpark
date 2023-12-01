@@ -268,6 +268,7 @@ class PaymentController(
                     transaction.vatExempt = BigDecimal.ZERO
                     transaction.zeroRated = BigDecimal.ZERO
 
+                    transaction.status = RetailTransactionStatus.Paid
                     transaction.timeOfPayment = LocalDateTime.now()
                     transaction.cashier = cashier
                     val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)

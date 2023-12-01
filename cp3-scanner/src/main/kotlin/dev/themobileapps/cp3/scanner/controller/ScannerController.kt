@@ -126,7 +126,7 @@ class ScannerController(
                             }
 
                         } else {
-                            println("Status of transaction (${transaction.cardUid}) is not Paid...")
+                            println("Status of transaction (Card UID: ${transaction.cardUid}) is not Paid...")
                         }
 
                     } else {

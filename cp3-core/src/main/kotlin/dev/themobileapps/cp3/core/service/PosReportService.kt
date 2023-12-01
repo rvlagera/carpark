@@ -45,25 +45,27 @@ class PosReportService(
             if (parsedLines.isNotEmpty()) {
                 printerService.printReport(parsedLines, request.printerPort)
 
-                // print 2 copies if SC or PWD
-                if (!request.reprint && isScOrPwd(transaction)) {
-                    val reprintLines = parseReceipt(
+                if (!transaction.complimentary!!) {
+                    // print 2 copies if SC or PWD
+                    if (!request.reprint && isScOrPwd(transaction)) {
+                        val reprintLines = parseReceipt(
+                            terminal = terminal,
+                            user = user,
+                            lines = lines,
+                            transaction = transaction,
+                            qrContent = request.qrContent,
+                            customerCopy = false
+                        )
+                        printerService.printReport(reprintLines, request.printerPort)
+                    }
+                    eJournalService.saveReport(
                         terminal = terminal,
-                        user = user,
-                        lines = lines,
-                        transaction = transaction,
-                        qrContent = request.qrContent,
-                        customerCopy = false
+                        lines = parsedLines,
+                        filename = "official_receipt_${if (request.reprint) "_reprint" else ""}${transaction.orNo}.txt",
+                        includeStart = includeStart,
+                        includeEnd = includeEnd
                     )
-                    printerService.printReport(reprintLines, request.printerPort)
                 }
-                eJournalService.saveReport(
-                    terminal = terminal,
-                    lines = parsedLines,
-                    filename = "official_receipt_${if (request.reprint) "_reprint" else ""}${transaction.orNo}.txt",
-                    includeStart = includeStart,
-                    includeEnd = includeEnd
-                )
 
             }
         }
