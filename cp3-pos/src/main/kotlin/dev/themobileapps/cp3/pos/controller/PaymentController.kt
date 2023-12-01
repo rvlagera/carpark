@@ -74,6 +74,7 @@ class PaymentController(
         view.txtParkingDuration.text = ""
         view.txtPlateNo.text = ""
         view.txtParkerType.text = ""
+        view.txtComplimentary.text = ""
         view.txtLostTicket.text = ""
         view.txtDiscountInfo.text = ""
         view.txtCustomerInfo.text = ""
@@ -90,6 +91,7 @@ class PaymentController(
             view.txtPlateNo.text = transaction.plateNo
         }
         view.txtParkerType.text = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code ?: ""
+        view.txtComplimentary.text = if (transaction.complimentary!!) "Yes" else "No"
         view.txtLostTicket.text = if (transaction.lostTicket!!) "Yes" else "No"
         view.txtDiscountInfo.text = getDiscountInfo(transaction)
         view.txtCustomerInfo.text = getCustomerInfo(transaction)
@@ -147,9 +149,10 @@ class PaymentController(
             F3 - Motorcycle
             F4 - Delivery
             F5 - <Reserved>
-            F6 - Toggle Lost Ticket
-            F7 - Update Discount Info
-            F8 - Update Customer Info
+            F6 - Complimentary
+            F7 - Toggle Lost Ticket
+            F8 - Update Discount Info
+            F9 - Update Customer Info
         """.trimIndent()
         JOptionPane.showConfirmDialog(view.frame, message,
             "Payment", JOptionPane.DEFAULT_OPTION)
@@ -189,6 +192,82 @@ class PaymentController(
     }
 
     fun btnReservedAction(view: PaymentView, parentView: TestPosView) {
+
+    }
+
+    fun btnComplimentaryAction(view: PaymentView, parentView: TestPosView) {
+        val transaction = parentView.posInfo.transaction
+
+            val complimentaryView = ComplimentaryView(
+                view.frame, "${properties.appTitle} - Complimentary")
+            complimentaryView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+            val result = complimentaryView.showDialog()
+            if (result.proceed) {
+                if (result.complimentaryNo.isNotBlank()) {
+                    // confirm
+                    val confirm = JOptionPane.showConfirmDialog(view.frame,
+                        """
+                            Complimentary No.:  ${result.complimentaryNo}
+                            
+                            Choosing YES will make this a zero charge
+                            transaction and print a complimentary ticket.
+                            
+                            Complimentary parking?
+                        """.trimIndent(),
+                        "Complimentary", JOptionPane.YES_NO_OPTION)
+                    if (confirm == JOptionPane.YES_OPTION) {
+                        val cashier = userAccessService.getUserAccess(properties.user)
+
+                        transaction!!.complimentary = true
+
+                        transaction.lostTicket = false
+                        // discount as
+                        transaction.subtotal = BigDecimal.ZERO
+                        transaction.vatDiscount = BigDecimal.ZERO
+                        transaction.discount = BigDecimal.ZERO
+                        transaction.totalAmount = BigDecimal.ZERO
+                        transaction.amountTendered = BigDecimal.ZERO
+                        transaction.changeDue = BigDecimal.ZERO
+                        transaction.vatSales = BigDecimal.ZERO
+                        transaction.vat = BigDecimal.ZERO
+                        transaction.vatExempt = BigDecimal.ZERO
+
+                        transaction.status = RetailTransactionStatus.Paid
+                        transaction.cashier = cashier
+                        val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
+
+                        // print receipt
+                        // compute qr code content
+                        var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                                utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                        qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                            baseSeed = transaction.cardUid!!,
+                            initial = initialPos,
+                            content = qrCodeContent
+                        ).takeLast(properties.validationCodeLen)
+                        qrCodeContent = ">>>$qrCodeContent"
+
+                        // print qr
+                        println("Printing QR Code...")
+                        posReportService.printReceipt(
+                            terminalCode = properties.terminal,
+                            username = properties.user,
+                            request = PosReportDto(
+                                transactionId = transaction.id!!,
+                                templateFolder = properties.templateFolder,
+                                qrContent = qrCodeContent,
+                                printerPort = properties.printerPort,
+                                reprint = false
+                            )
+                        )
+
+                        parentView.posInfo.transaction = updatedTransaction
+                        parentView.posInfo.processed = true
+                        // close this frame
+                    }
+
+                }
+            }
 
     }
 
@@ -278,9 +357,9 @@ class PaymentController(
             if (transaction != null) {
                 val cashier = userAccessService.getUserAccess(properties.user)
                 // update values
-                transaction.plateNo = view.txtPlateNo.text
-                transaction.amountTendered = BigDecimal(view.txtAmountTendered.value.toString())
-                transaction.changeDue = BigDecimal(view.txtChangeDue.value.toString())
+//                transaction.plateNo = view.txtPlateNo.text
+//                transaction.amountTendered = BigDecimal(view.txtAmountTendered.value.toString())
+//                transaction.changeDue = BigDecimal(view.txtChangeDue.value.toString())
                 transaction.status = RetailTransactionStatus.Paid
                 transaction.cashier = cashier
                 val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
@@ -311,6 +390,7 @@ class PaymentController(
                 )
 
                 parentView.posInfo.transaction = updatedTransaction
+                // close this frame
             }
 
         }

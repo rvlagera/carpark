@@ -25,6 +25,7 @@ class PaymentView(view: TestPosView) {
     lateinit var txtPlateNo: JTextField
     lateinit var txtParkerType: JTextField
     lateinit var txtLostTicket: JTextField
+    lateinit var txtComplimentary: JTextField
     lateinit var txtDiscountInfo: JTextField
     lateinit var txtCustomerInfo: JTextField
     lateinit var txtTotalAmount: JFormattedTextField
@@ -90,20 +91,26 @@ class PaymentView(view: TestPosView) {
                 controller.btnReservedAction(this@PaymentView, parentView)
             }
 
+            val mniComplimentary = JMenuItem("Complimentary")
+            mniComplimentary.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F6, 0)
+            mniComplimentary.addActionListener {
+                controller.btnComplimentaryAction(this@PaymentView, parentView)
+            }
+
             val mniLostTicket = JMenuItem("Lost Ticket")
-            mniLostTicket.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F6, 0)
+            mniLostTicket.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F7, 0)
             mniLostTicket.addActionListener {
                 controller.btnLostTicketAction(this@PaymentView, parentView)
             }
 
             val mniDiscountInfo = JMenuItem("Discount Info")
-            mniDiscountInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F7, 0)
+            mniDiscountInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F8, 0)
             mniDiscountInfo.addActionListener {
                 controller.btnDiscountInfoAction(this@PaymentView, parentView)
             }
 
             val mniCustomerInfo = JMenuItem("Customer Info")
-            mniCustomerInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F8, 0)
+            mniCustomerInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F9, 0)
             mniCustomerInfo.addActionListener {
                 controller.btnCustomerInfoAction(this@PaymentView, parentView)
             }
@@ -115,25 +122,33 @@ class PaymentView(view: TestPosView) {
             mnuAction.add(mniDelivery)
             mnuAction.add(mniReserved)
             mnuAction.add(Separator())
+            mnuAction.add(mniComplimentary)
             mnuAction.add(mniLostTicket)
             mnuAction.add(mniDiscountInfo)
             mnuAction.add(mniCustomerInfo)
 
             menubar.add(mnuAction)
 
-            panel = JPanel(MigLayout("wrap,fillx,insets 15 35 15 35", "fill,300:330"))
-            panel.putClientProperty(
-                FlatClientProperties.STYLE,
+            panel = JPanel(MigLayout("wrap,fillx,insets 15 35 15 35",
+                "fill,300:330",
+                "[][]2[][]2[][]2[][]2[][]2[][]2[][]2[][]2[][]2[][]2[][]2[]20[]5"))
+            panel.putClientProperty(FlatClientProperties.STYLE,
                 "arc:20;" +
-                        "[light]background:darken(@background,3%);" +
-                        "[dark]background:lighten(@background,3%);")
+                "[light]background:darken(@background,3%);" +
+                "[dark]background:lighten(@background,3%);")
 
+            val lblTimeOfEntry = JLabel("Time of Entry")
+            lblTimeOfEntry.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtTimeOfEntry = JTextField()
             txtTimeOfEntry.isEnabled = false
 
+            val lblDuration = JLabel("Duration")
+            lblDuration.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtParkingDuration = JTextField()
             txtParkingDuration.isEnabled = false
 
+            val lblPlateNo = JLabel("Plate No.")
+            lblPlateNo.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtPlateNo = JTextField()
             txtPlateNo.addFocusListener(object : FocusAdapter() {
                 override fun focusLost(e: FocusEvent?) {
@@ -143,23 +158,40 @@ class PaymentView(view: TestPosView) {
                 }
             })
 
+            val lblParkerType = JLabel("Parker Type")
+            lblParkerType.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtParkerType = JTextField()
             txtParkerType.isEnabled = false
 
+            val lblComplimentary = JLabel("Complimentary")
+            lblComplimentary.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
+            txtComplimentary = JTextField()
+            txtComplimentary.isEnabled = false
+
+            val lblLostTicket = JLabel("Lost Ticket")
+            lblLostTicket.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtLostTicket = JTextField()
             txtLostTicket.isEnabled = false
 
+            val lblDiscountInfo = JLabel("Discount Info")
+            lblDiscountInfo.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtDiscountInfo = JTextField()
             txtDiscountInfo.isEnabled = false
 
+            val lblCustomerInfo = JLabel("Customer Info")
+            lblCustomerInfo.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtCustomerInfo = JTextField()
             txtCustomerInfo.isEnabled = false
 
+            val lblTotalAmount = JLabel("Total Amount")
+            lblTotalAmount.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtTotalAmount = JFormattedTextField()
             txtTotalAmount.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("##,##0.00")))
             txtTotalAmount.horizontalAlignment = JTextField.RIGHT
             txtTotalAmount.isEnabled = false
 
+            val lblAmountTendered = JLabel("Amount Tendered")
+            lblAmountTendered.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtAmountTendered = JFormattedTextField()
             txtAmountTendered.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("##,##0.00")))
             txtAmountTendered.horizontalAlignment = JTextField.RIGHT
@@ -171,6 +203,8 @@ class PaymentView(view: TestPosView) {
                 }
             })
 
+            val lblChangeDue = JLabel("Change Due")
+            lblChangeDue.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtChangeDue = JFormattedTextField()
             txtChangeDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("##,##0.00")))
             txtChangeDue.horizontalAlignment = JTextField.RIGHT
@@ -196,30 +230,30 @@ class PaymentView(view: TestPosView) {
                 frame.dispose()
             }
 
-//            val lblHeader = JLabel("Press F1 for Actions available")
-//            lblHeader.horizontalAlignment
             panel.add(JLabel("Press F1 for Actions available", SwingConstants.CENTER), "span, align center")
-            panel.add(JLabel("Time of Entry"), "gapy 3")
+            panel.add(lblTimeOfEntry)
             panel.add(txtTimeOfEntry)
-            panel.add(JLabel("Duration"), "gapy 3")
+            panel.add(lblDuration)
             panel.add(txtParkingDuration)
-            panel.add(JLabel("Plate No."), "gapy 3")
+            panel.add(lblPlateNo)
             panel.add(txtPlateNo)
-            panel.add(JLabel("Parker Type"), "gapy 3")
+            panel.add(lblParkerType)
             panel.add(txtParkerType)
-            panel.add(JLabel("Lost Ticket"), "gapy 3")
+            panel.add(lblComplimentary)
+            panel.add(txtComplimentary)
+            panel.add(lblLostTicket)
             panel.add(txtLostTicket)
-            panel.add(JLabel("Discount Info"), "gapy 3")
+            panel.add(lblDiscountInfo)
             panel.add(txtDiscountInfo)
-            panel.add(JLabel("Customer Info"), "gapy 3")
+            panel.add(lblCustomerInfo)
             panel.add(txtCustomerInfo)
-            panel.add(JLabel("Total Amount"), "gapy 3")
+            panel.add(lblTotalAmount)
             panel.add(txtTotalAmount)
-            panel.add(JLabel("Tendered Amount"), "gapy 3")
+            panel.add(lblAmountTendered)
             panel.add(txtAmountTendered)
-            panel.add(JLabel("Change Due"), "gapy 3")
+            panel.add(lblChangeDue)
             panel.add(txtChangeDue)
-            panel.add(btnSaveAndPrint, "gaptop 12, w 48%, split")
+            panel.add(btnSaveAndPrint, "w 48%, split")
             panel.add(btnCancel, "w 48%, wrap")
 
             frame.jMenuBar = menubar

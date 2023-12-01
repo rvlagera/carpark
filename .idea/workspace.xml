@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView/Controller testing">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ComputationUtilityService&#10;&#10;- error in getEndOfPeriod for 0 interval and 0 endsAt in rates">
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/dto/ComplimentaryDto.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ComplimentaryView.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationUtilityService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationUtilityService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -76,6 +78,7 @@
       <recent name="dev.themobileapps.cp3.relay.utility" />
     </key>
     <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
+      <recent name="dev.themobileapps.cp3.pos.view" />
       <recent name="dev.themobileapps.cp3.pos.config" />
       <recent name="dev.themobileapps.cp3.scanner.service" />
       <recent name="dev.themobileapps.cp3.dispenser.config" />
@@ -201,15 +204,9 @@
       <workItem from="1701221739765" duration="8439000" />
       <workItem from="1701262255170" duration="5811000" />
       <workItem from="1701305967752" duration="15697000" />
-      <workItem from="1701341069104" duration="3853000" />
-    </task>
-    <task id="LOCAL-00025" summary="SupervisorView and CashierView cleanup">
-      <option name="closed" value="true" />
-      <created>1700659583607</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1700659583607</updated>
+      <workItem from="1701341069104" duration="3938000" />
+      <workItem from="1701346676189" duration="666000" />
+      <workItem from="1701394361782" duration="8028000" />
     </task>
     <task id="LOCAL-00026" summary="cp3-pos and cp3-dispenser with lib folder">
       <option name="closed" value="true" />
@@ -595,7 +592,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701335695188</updated>
     </task>
-    <option name="localTasksCounter" value="74" />
+    <task id="LOCAL-00074" summary="ComputationUtilityService&#10;&#10;- error in getEndOfPeriod for 0 interval and 0 endsAt in rates">
+      <option name="closed" value="true" />
+      <created>1701346615956</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1701346615957</updated>
+    </task>
+    <option name="localTasksCounter" value="75" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -614,7 +619,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="PosReportService, QrCodeService" />
     <MESSAGE value="DispenserService cleanup" />
     <MESSAGE value="POS templates" />
     <MESSAGE value="OR template adjustments" />
@@ -639,7 +643,8 @@
     <MESSAGE value="Scanner voicePromptVolume" />
     <MESSAGE value="PaymentView/Controller CustomerInfo and DiscountInfo" />
     <MESSAGE value="PaymentView/Controller testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="PaymentView/Controller testing" />
+    <MESSAGE value="ComputationUtilityService&#10;&#10;- error in getEndOfPeriod for 0 interval and 0 endsAt in rates" />
+    <option name="LAST_COMMIT_MESSAGE" value="ComputationUtilityService&#10;&#10;- error in getEndOfPeriod for 0 interval and 0 endsAt in rates" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
