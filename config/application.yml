@@ -10,6 +10,9 @@ pos:
   processDelay: 500
   terminal: 'Offsite 1'
   validationCodeLen: 8
+  noDiscount: '--'
+  scDiscount: 'SC'
+  pwdDiscount: 'PWD'
   templateFolder: './template'
   printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'

@@ -11,6 +11,9 @@ class AppProperties {
     var processDelay: Int = 0
     lateinit var terminal: String
     var validationCodeLen: Int = 0
+    lateinit var noDiscount: String
+    lateinit var scDiscount: String
+    lateinit var pwdDiscount: String
     lateinit var printerPort: String
     lateinit var relayRequestFolder: String
     var relayNo: Int = 0

@@ -103,7 +103,7 @@ class PaymentController(
         var result = ""
         val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
         if (discountType != null) {
-            if (discountType.code == "--") {
+            if (discountType.code == properties.noDiscount) {
                 result = "${discountType.description}"
             } else {
                 result = "${discountType.description} / ${transaction.discountName ?: "<Name>"}" +
@@ -219,6 +219,7 @@ class PaymentController(
                         val cashier = userAccessService.getUserAccess(properties.user)
 
                         transaction!!.complimentary = true
+                        transaction.complimentaryNo = result.complimentaryNo
 
                         transaction.lostTicket = false
                         // discount as
@@ -232,7 +233,7 @@ class PaymentController(
                         transaction.vat = BigDecimal.ZERO
                         transaction.vatExempt = BigDecimal.ZERO
 
-                        transaction.status = RetailTransactionStatus.Paid
+                        transaction.timeOfPayment = LocalDateTime.now()
                         transaction.cashier = cashier
                         val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
 
@@ -295,7 +296,7 @@ class PaymentController(
                 val discountType = discountTypeService.getDiscountType(result.discountType)
                 if (discountType != null) {
                     transaction.discountType = discountType
-                    if (discountType.code == "--") {
+                    if (discountType.code == properties.noDiscount) {
                         transaction.discountName = null
                         transaction.discountNo = null
                     } else {

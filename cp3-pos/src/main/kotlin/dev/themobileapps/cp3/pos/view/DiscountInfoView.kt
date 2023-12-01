@@ -1,13 +1,17 @@
 package dev.themobileapps.cp3.pos.view
 
 import com.formdev.flatlaf.FlatClientProperties
+import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.dto.DiscountInfoDto
+import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import net.miginfocom.swing.MigLayout
 import javax.swing.*
 
 class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) : JDialog(frame, title) {
 
     var result = DiscountInfoDto()
+
+    private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
 
     init {
 
@@ -22,7 +26,7 @@ class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) :
 //        txtDiscountType.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Discount Info")
 //        if (request.discountType.isNotBlank()) txtDiscountType.text = request.discountType
 
-        val discountTypes = arrayOf("--", "SC", "PWD")
+        val discountTypes = arrayOf(properties.noDiscount, properties.scDiscount, properties.pwdDiscount)
         val cbDiscountType = JComboBox(discountTypes)
         cbDiscountType.selectedIndex = discountTypes.indexOf(request.discountType)
 
@@ -44,7 +48,7 @@ class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) :
             if (cbDiscountType.selectedItem != null) {
                 result.discountType = cbDiscountType.selectedItem.toString()
             }
-            if (result.discountType == "--") {
+            if (result.discountType == properties.noDiscount) {
                 result.discountName =  ""
                 result.discountNo = ""
             } else {

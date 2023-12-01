@@ -248,6 +248,10 @@ class PosReportService(
                 if (parsedLine.contains("%%OR_COPY%%"))
                     parsedLine.replace("%%OR_COPY%%", if (customerCopy) "CUSTOMER'S COPY" else "CASHIER'S COPY")
                 else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%COMPLIMENTARY_NO%%"))
+                    parsedLine.replace("%%COMPLIMENTARY_NO%%", transaction.complimentaryNo ?: "")
+                else parsedLine
 
             parsedLines.add(parsedLine)
         }
@@ -437,22 +441,26 @@ class PosReportService(
 
     private fun getTemplateFilename(transaction: RetailTransaction, reprint: Boolean): String {
         var filename = "official_receipt.txt"
-        val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
-        if (discountType != null) {
-            when (discountType.code!!) {
-                "SC" -> {
-                    filename =
-                        "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}_senior.txt"
-                }
+        if (transaction.complimentary!!) {
+            filename = "complimentary_ticket.txt"
+        } else {
+            val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
+            if (discountType != null) {
+                when (discountType.code!!) {
+                    "SC" -> {
+                        filename =
+                            "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}_senior.txt"
+                    }
 
-                "PWD" -> {
-                    filename =
-                        "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}_pwd.txt"
-                }
+                    "PWD" -> {
+                        filename =
+                            "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}_pwd.txt"
+                    }
 
-                else -> {
-                    filename =
-                        "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}.txt"
+                    else -> {
+                        filename =
+                            "official_receipt${if (transaction.payUponEntry!!) "_entry" else ""}${if (reprint) "_reprint" else ""}.txt"
+                    }
                 }
             }
         }
