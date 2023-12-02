@@ -391,41 +391,47 @@ class PaymentController(
             // retrieve transaction record
             val transaction = parentView.posInfo.transaction
             if (transaction != null) {
-                val cashier = userAccessService.getUserAccess(properties.user)
-                // update values
-                transaction.status = RetailTransactionStatus.Paid
-                transaction.cashier = cashier
-                val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
-                transaction.id = updatedTransaction!!.id
+                if (transaction.amountTendered!! >= transaction.totalAmount!!) {
+                    val cashier = userAccessService.getUserAccess(properties.user)
+                    // update values
+                    transaction.status = RetailTransactionStatus.Paid
+                    transaction.cashier = cashier
+                    val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
+                    transaction.id = updatedTransaction!!.id
 
-                // print receipt
-                // compute qr code content
-                var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
-                        utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                qrCodeContent += "|" + qrCodeService.getQrValidationCode(
-                    baseSeed = transaction.cardUid!!,
-                    initial = initialPos,
-                    content = qrCodeContent
-                ).takeLast(properties.validationCodeLen)
-                qrCodeContent = ">>>$qrCodeContent"
+                    // print receipt
+                    // compute qr code content
+                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                        baseSeed = transaction.cardUid!!,
+                        initial = initialPos,
+                        content = qrCodeContent
+                    ).takeLast(properties.validationCodeLen)
+                    qrCodeContent = ">>>$qrCodeContent"
 
-                // print qr
-                println("Printing QR Code...")
-                posReportService.printReceipt(
-                    terminalCode = properties.terminal,
-                    username = properties.user,
-                    request = PosReportDto(
-                        transactionId = transaction.id!!,
-                        templateFolder = properties.templateFolder,
-                        qrContent = qrCodeContent,
-                        printerPort = properties.printerPort,
-                        reprint = false
+                    // print qr
+                    println("Printing QR Code...")
+                    posReportService.printReceipt(
+                        terminalCode = properties.terminal,
+                        username = properties.user,
+                        request = PosReportDto(
+                            transactionId = transaction.id!!,
+                            templateFolder = properties.templateFolder,
+                            qrContent = qrCodeContent,
+                            printerPort = properties.printerPort,
+                            reprint = false
+                        )
                     )
-                )
 
-                parentView.posInfo.processed = true
-                parentView.frame.isEnabled = true
-                view.frame.dispose()
+                    parentView.posInfo.processed = true
+                    parentView.frame.isEnabled = true
+                    view.frame.dispose()
+
+                } else {
+                    println("Amount Tendered less than Total Amount...")
+                }
+
             }
 
         }

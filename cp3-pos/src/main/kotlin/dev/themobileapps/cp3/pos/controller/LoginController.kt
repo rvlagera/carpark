@@ -19,14 +19,14 @@ class LoginController(
 ) {
 
     fun process(view: LoginView) {
-        val userAccess = loginService.validate(view.txtUsername.text,
+        val user = loginService.validateUser(view.txtUsername.text,
             String(view.txtPassword.password))
-        if (userAccess != null) {
-            println("Username: ${userAccess.username}, " +
-                    "User Type: ${userAccess.userType}")
-            properties.user = userAccess.username ?: ""
+        if (user != null) {
+            println("Username: ${user.username}, " +
+                    "User Type: ${user.userType}")
+            properties.user = user.username ?: ""
 
-            when (userAccess.userType!!) {
+            when (user.userType!!) {
                 UserType.Supervisor -> {
                     CoroutineScope(Dispatchers.Swing).launch {
                         view.txtUsername.text = ""
@@ -36,17 +36,22 @@ class LoginController(
                     }
                 }
                 UserType.Cashier -> {
-                    CoroutineScope(Dispatchers.Swing).launch {
-                        view.txtUsername.text = ""
-                        view.txtPassword.text = ""
-                        CashierView()
-                        view.frame.dispose()
+                    if (loginService.validateCashier(properties.terminal, user.username!!)) {
+                        CoroutineScope(Dispatchers.Swing).launch {
+                            view.txtUsername.text = ""
+                            view.txtPassword.text = ""
+                            CashierView()
+                            view.frame.dispose()
+                        }
+                    } else {
+                        println("Invalid Cashier in Shift or no Shift open...")
+                        properties.user = ""
                     }
                 }
             }
 
         } else {
-            println("Invalid Username or Password")
+            println("Invalid Username or Password...")
         }
     }
 }

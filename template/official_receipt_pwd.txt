@@ -2,62 +2,64 @@
 %%FACILITY_NAME%%
 %%FACILITY_ADDRESS1%%
 %%FACILITY_ADDRESS2%%
-VAT REG TIN: %%COMPANY_TIN%%
-   MIN: %%MACHINE_NO%%
-    S/N: %%SERIAL_NO%%
+        VAT REG TIN: %%COMPANY_TIN%%
+           MIN: %%MACHINE_NO%%
+            S/N: %%SERIAL_NO%%
 
-     OFFICIAL RECEIPT
-          PWD
-      %%OR_COPY%%
+             OFFICIAL RECEIPT
+                  PWD
+              %%OR_COPY%%
 
-OR NO.      : %%OR_NO%%
-CASHIER     : %%CASHIER_NAME%%
-TERMINAL    : %%TERMINAL_NAME%%
-PLATE NO.   : %%PLATE_NO%%
-PARKER TYPE : %%PARKER_TYPE_DISPLAY%%
-DATE IN     : %%DATE_OUT%%
-TIME IN     : %%TIME_OUT%%
-DATE OUT    : %%DATE_OUT%%
-TIME OUT    : %%TIME_OUT%%
-DURATION    : %%DURATION%%
-TRANS. NO.  : %%TRANS_NO%%
-%%LOST_CARD%%
- ==============================
- SUBTOTAL         : P %%SUBTOTAL%%
- LESS 12% VAT     : P %%VAT_DISCOUNT%%
- LESS 20% DISCOUNT: P %%DISCOUNT%%
- ==============================
- AMOUNT DUE       : P %%TOTAL_AMOUNT%%
- TENDER TYPE      : CASH
- ==============================
- VATABLE SALES    : P 0.00
- VAT AMOUNT       : P 0.00
- VAT EXEMPT SALES : P %%VAT_EXEMPT%%
- ZERO-RATED SALES : P 0.00
- ==============================
+        OR NO.      : %%OR_NO%%
+        CASHIER     : %%CASHIER_NAME%%
+        TERMINAL    : %%TERMINAL_NAME%%
+        PLATE NO.   : %%PLATE_NO%%
+        PARKER TYPE : %%PARKER_TYPE_DISPLAY%%
+        DATE IN     : %%DATE_OUT%%
+        TIME IN     : %%TIME_OUT%%
+        DATE OUT    : %%DATE_OUT%%
+        TIME OUT    : %%TIME_OUT%%
+        DURATION    : %%DURATION%%
+        TRANS. NO.  : %%TRANS_NO%%
+        %%LOST_CARD%%
+         ==============================
+         SUBTOTAL         : P %%SUBTOTAL%%
+         LESS 12% VAT     : P %%VAT_DISCOUNT%%
+         LESS 20% DISCOUNT: P %%DISCOUNT%%
+         ==============================
+         AMOUNT DUE       : P %%TOTAL_AMOUNT%%
+         TENDER TYPE      : CASH
+         ==============================
+         VATABLE SALES    : P 0.00
+         VAT AMOUNT       : P 0.00
+         VAT EXEMPT SALES : P %%VAT_EXEMPT%%
+         ZERO-RATED SALES : P 0.00
+         ==============================
 
-PWD NAME  : %%DISCOUNT_NAME%%
-PWD ID #  : %%DISCOUNT_NO%%
-ADDRESS   : %%ADDRESS%%
-TIN       : %%TIN_NO%%
-BUSINESS STYLE: %%BUSINESS_STYLE%%
-SIGNATURE : __________________
+        PWD NAME  : %%DISCOUNT_NAME%%
+        PWD ID #  : %%DISCOUNT_NO%%
+        ADDRESS   : %%ADDRESS%%
+        TIN       : %%TIN_NO%%
+        BUSINESS STYLE: %%BUSINESS_STYLE%%
+        SIGNATURE : __________________
 
 %%VENDOR_NAME%%
 %%VENDOR_ADDRESS1%%
 %%VENDOR_ADDRESS2%%
-VAT REG TIN: %%VENDOR_TIN%%
-     ACCREDITATION NO.:
+        VAT REG TIN: %%VENDOR_TIN%%
+             ACCREDITATION NO.:
 %%ACC_NO%%
-   DATE ISSUED: %%ACC_ISSUED%%
-     PERMIT TO USE NO.:
+           DATE ISSUED: %%ACC_ISSUED%%
+             PERMIT TO USE NO.:
 %%PTU_NO%%
-   DATE ISSUED: %%PTU_ISSUED%%
+           DATE ISSUED: %%PTU_ISSUED%%
 
-      THIS SERVES AS AN
-      OFFICIAL RECEIPT
- THIS RECEIPT SHALL BE VALID
- FOR FIVE (5) YEARS FROM THE
-  DATE OF THE PERMIT TO USE.
+              THIS SERVES AS AN
+              OFFICIAL RECEIPT
+         THIS RECEIPT SHALL BE VALID
+         FOR FIVE (5) YEARS FROM THE
+          DATE OF THE PERMIT TO USE.
 
+%%QR_CODE%%
 
+   %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAY%% %%TIME_PAY%%
