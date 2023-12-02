@@ -154,7 +154,7 @@
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib/</classpathPrefix>
-                            <mainClass>dev.themobileapps.cp3.dispenser.DispenserApplicationKt</mainClass>
+                            <mainClass>dev.themobileapps.cp3.pos.PosApplicationKt</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

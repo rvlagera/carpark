@@ -9,7 +9,6 @@ import java.math.BigDecimal
 class AppProperties {
     lateinit var appTitle: String
     var serialPortDelay: Int = 0
-    var processDelay: Int = 0
     lateinit var terminal: String
     var validationCodeLen: Int = 0
     lateinit var noDiscount: String
@@ -37,7 +36,7 @@ class AppProperties {
     lateinit var serialPort: SerialPort
 
     override fun toString(): String {
-        return "AppProperties(appTitle='$appTitle', processDelay=$processDelay, terminal='$terminal', user='$user', serialPort=$serialPort)"
+        return "AppProperties(appTitle='$appTitle', terminal='$terminal', user='$user', serialPort=$serialPort)"
     }
 
 }

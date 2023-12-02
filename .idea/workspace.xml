@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="RetailTransactionStatus Complimentary added">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/LoginService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/LoginService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/LoginController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/LoginController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentView, PaymentController, templates" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -85,7 +79,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.PosApplication">
+  <component name="RunManager" selected="Spring Boot.ScannerApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -208,15 +202,7 @@
       <workItem from="1701341069104" duration="3938000" />
       <workItem from="1701346676189" duration="666000" />
       <workItem from="1701394361782" duration="20156000" />
-      <workItem from="1701481491869" duration="3188000" />
-    </task>
-    <task id="LOCAL-00032" summary="core Services cleanup">
-      <option name="closed" value="true" />
-      <created>1700746975698</created>
-      <option name="number" value="00032" />
-      <option name="presentableId" value="LOCAL-00032" />
-      <option name="project" value="LOCAL" />
-      <updated>1700746975698</updated>
+      <workItem from="1701481491869" duration="4645000" />
     </task>
     <task id="LOCAL-00033" summary="core Services cleanup cont.">
       <option name="closed" value="true" />
@@ -602,7 +588,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701481984594</updated>
     </task>
-    <option name="localTasksCounter" value="81" />
+    <task id="LOCAL-00081" summary="PaymentView, PaymentController, templates">
+      <option name="closed" value="true" />
+      <created>1701487084148</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1701487084148</updated>
+    </task>
+    <option name="localTasksCounter" value="82" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -621,7 +615,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Dispenser remove processDelay properties" />
     <MESSAGE value="Scanner remove processDelay properties" />
     <MESSAGE value="SupervisorReport view and controller" />
     <MESSAGE value="ScanTicketView, PosInfoDto" />
@@ -646,7 +639,8 @@
     <MESSAGE value="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename" />
     <MESSAGE value="POS and Scanner cleanup" />
     <MESSAGE value="RetailTransactionStatus Complimentary added" />
-    <option name="LAST_COMMIT_MESSAGE" value="RetailTransactionStatus Complimentary added" />
+    <MESSAGE value="PaymentView, PaymentController, templates" />
+    <option name="LAST_COMMIT_MESSAGE" value="PaymentView, PaymentController, templates" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -8,7 +8,7 @@
         <version>3.1.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.example</groupId>
+    <groupId>dev.themobileapps</groupId>
     <artifactId>cp3-scanner</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>cp3-scanner</name>
