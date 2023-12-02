@@ -90,7 +90,8 @@ class ScannerController(
                     val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
                     val transaction = retailTransactionService.getRetailTransaction(transactionId)
                     if (transaction != null) {
-                        if (transaction.status == RetailTransactionStatus.Paid) {
+                        if (transaction.status == RetailTransactionStatus.Paid ||
+                            transaction.status == RetailTransactionStatus.Complimentary) {
                             val terminal = terminalService.getTerminal(properties.terminal)
                             if (terminal != null) {
                                 // get parker type
@@ -136,7 +137,7 @@ class ScannerController(
 
             // dispenser qr code
             } else {
-                // validate pos qr code
+                // validate dispenser qr code
                 if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
                     // retrieve transaction record
                     val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)

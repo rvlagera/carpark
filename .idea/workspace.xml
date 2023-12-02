@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/template/complimentary_ticket.txt" beforeDir="false" afterPath="$PROJECT_DIR$/template/complimentary_ticket.txt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="POS and Scanner cleanup" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -208,15 +201,7 @@
       <workItem from="1701305967752" duration="15697000" />
       <workItem from="1701341069104" duration="3938000" />
       <workItem from="1701346676189" duration="666000" />
-      <workItem from="1701394361782" duration="19583000" />
-    </task>
-    <task id="LOCAL-00030" summary="BaseRateService cleanup">
-      <option name="closed" value="true" />
-      <created>1700746778155</created>
-      <option name="number" value="00030" />
-      <option name="presentableId" value="LOCAL-00030" />
-      <option name="project" value="LOCAL" />
-      <updated>1700746778155</updated>
+      <workItem from="1701394361782" duration="20156000" />
     </task>
     <task id="LOCAL-00031" summary="DiscountTypeService cleanup">
       <option name="closed" value="true" />
@@ -602,7 +587,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701426947425</updated>
     </task>
-    <option name="localTasksCounter" value="79" />
+    <task id="LOCAL-00079" summary="POS and Scanner cleanup">
+      <option name="closed" value="true" />
+      <created>1701433661421</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
+      <option name="project" value="LOCAL" />
+      <updated>1701433661421</updated>
+    </task>
+    <option name="localTasksCounter" value="80" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -621,7 +614,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="ScannerApplication cleanup" />
     <MESSAGE value="SupervisorView and SupervisorController cleanup" />
     <MESSAGE value="Dispenser remove processDelay properties" />
     <MESSAGE value="Scanner remove processDelay properties" />
@@ -646,7 +638,8 @@
     <MESSAGE value="ComplimentaryNo in RetailTransaction and PosReportService" />
     <MESSAGE value="PaymentView/Controller testing" />
     <MESSAGE value="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename" />
-    <option name="LAST_COMMIT_MESSAGE" value="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename" />
+    <MESSAGE value="POS and Scanner cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="POS and Scanner cleanup" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
