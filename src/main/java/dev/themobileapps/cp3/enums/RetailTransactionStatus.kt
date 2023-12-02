@@ -4,5 +4,6 @@ enum class RetailTransactionStatus {
     Parked,
     Exited,
     Void,
-    Paid
+    Paid,
+    Complimentary
 }
