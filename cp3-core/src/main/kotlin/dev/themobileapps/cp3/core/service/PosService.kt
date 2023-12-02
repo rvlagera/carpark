@@ -122,6 +122,11 @@ class PosService(
             val newTransaction = retailTransactionService.save(transaction)
             result = newTransaction
 
+            // update terminal
+            terminal.lastTransNo = transNo
+            terminal.lastOrNo = orNo
+            terminalService.save(terminal)
+
             // update counters
             updateCounters(newTransaction)
 
