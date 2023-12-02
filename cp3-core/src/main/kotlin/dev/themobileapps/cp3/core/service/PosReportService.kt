@@ -162,12 +162,12 @@ class PosReportService(
                     parsedLine.replace("%%TIME_OUT%%", utilityService.formatTime(transaction.timeOfExit))
                 else parsedLine
             parsedLine =
-                if (parsedLine.contains("%%DATE_PAY%%"))
-                    parsedLine.replace("%%DATE_PAY%%", utilityService.formatDate(transaction.timeOfPayment))
+                if (parsedLine.contains("%%DATE_PAID%%"))
+                    parsedLine.replace("%%DATE_PAID%%", utilityService.formatDate(transaction.timeOfPayment))
                 else parsedLine
             parsedLine =
-                if (parsedLine.contains("%%TIME_PAY%%"))
-                    parsedLine.replace("%%TIME_PAY%%", utilityService.formatTime(transaction.timeOfPayment))
+                if (parsedLine.contains("%%TIME_PAID%%"))
+                    parsedLine.replace("%%TIME_PAID%%", utilityService.formatTime(transaction.timeOfPayment))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DURATION%%"))
@@ -180,6 +180,10 @@ class PosReportService(
             parsedLine =
                 if (parsedLine.contains("%%SUBTOTAL%%"))
                     parsedLine.replace("%%SUBTOTAL%%", utilityService.formatCurrency(transaction.subtotal))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VAT_DISCOUNT%%"))
+                    parsedLine.replace("%%VAT_DISCOUNT%%", utilityService.formatCurrency(transaction.vatDiscount))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DISCOUNT%%"))
