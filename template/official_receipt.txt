@@ -54,4 +54,4 @@
 
 %%QR_CODE%%
 
-   %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAY%% %%TIME_PAY%%
+   %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAID%% %%TIME_PAY%%

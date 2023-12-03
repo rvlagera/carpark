@@ -16,8 +16,8 @@
         TERMINAL    : %%TERMINAL_NAME%%
         PLATE NO.   : %%PLATE_NO%%
         PARKER TYPE : %%PARKER_TYPE_DISPLAY%%
-        DATE IN     : %%DATE_OUT%%
-        TIME IN     : %%TIME_OUT%%
+        DATE IN     : %%DATE_IN%%
+        TIME IN     : %%TIME_IN%%
         DATE PAID   : %%DATE_PAID%%
         TIME PAID   : %%TIME_PAID%%
         DURATION    : %%DURATION%%
@@ -63,4 +63,4 @@
 
 %%QR_CODE%%
 
-   %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAY%% %%TIME_PAY%%
+   %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAID%% %%TIME_PAY%%
