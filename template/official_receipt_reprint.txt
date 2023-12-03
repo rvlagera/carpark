@@ -16,11 +16,11 @@
         PARKER TYPE : %%PARKER_TYPE_DISPLAY%%
         DATE IN     : %%DATE_IN%%
         TIME IN     : %%TIME_IN%%
-        DATE OUT    : %%DATE_OUT%%
-        TIME OUT    : %%TIME_OUT%%
+        DATE PAID   : %%DATE_PAID%%
+        TIME PAID   : %%TIME_PAID%%
         DURATION    : %%DURATION%%
         TRANS. NO.  : %%TRANS_NO%%
-        %%LOST_CARD%%
+        %%LOST_TICKET%%
          ==============================
          AMOUNT DUE       : P %%TOTAL_AMOUNT%%
          TENDER TYPE      : CASH

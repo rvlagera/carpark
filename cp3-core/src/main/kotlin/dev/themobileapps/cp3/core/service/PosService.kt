@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
+import dev.themobileapps.cp3.core.enums.TerminalType
 import dev.themobileapps.cp3.core.model.RetailSnapshot
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.model.UserAccess
@@ -109,7 +110,7 @@ class PosService(
         val userAccess = userAccessService.getUserAccess(username)
         if (terminal != null && userAccess != null) {
             val transNo = terminal.lastTransNo!! + 1
-            val orDate = if (transaction.payUponEntry!!) transaction.timeOfEntry else transaction.timeOfExit
+            val orDate = if (transaction.payUponEntry!!) transaction.timeOfEntry else transaction.timeOfPayment
             val orNo = terminal.lastOrNo!! + 1
             val reprintNo = 0
 
@@ -118,6 +119,13 @@ class PosService(
             transaction.orNo = orNo
             transaction.transNo = transNo
             transaction.reprintNo = reprintNo
+
+            // check if exit terminal
+            if (terminal.terminalType == TerminalType.Exit) {
+                transaction.exitTerminal = terminal
+                transaction.timeOfExit = transaction.timeOfPayment
+                transaction.status = RetailTransactionStatus.Exited
+            }
 
             val newTransaction = retailTransactionService.save(transaction)
             result = newTransaction

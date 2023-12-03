@@ -396,8 +396,10 @@ class PaymentController(
                     // update values
                     transaction.status = RetailTransactionStatus.Paid
                     transaction.cashier = cashier
+
                     val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
                     transaction.id = updatedTransaction!!.id
+
 
                     // print receipt
                     // compute qr code content

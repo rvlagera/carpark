@@ -15,13 +15,13 @@
         TERMINAL    : %%TERMINAL_NAME%%
         PLATE NO.   : %%PLATE_NO%%
         PARKER TYPE : %%PARKER_TYPE_DISPLAY%%
-        DATE IN     : %%DATE_OUT%%
-        TIME IN     : %%TIME_OUT%%
-        DATE OUT    : %%DATE_OUT%%
-        TIME OUT    : %%TIME_OUT%%
+        DATE IN     : %%DATE_PAID%%
+        TIME IN     : %%TIME_PAID%%
+        DATE PAID   : %%DATE_PAID%%
+        TIME PAID   : %%TIME_PAID%%
         DURATION    : %%DURATION%%
         TRANS. NO.  : %%TRANS_NO%%
-        %%LOST_CARD%%
+        %%LOST_TICKET%%
          ==============================
          SUBTOTAL         : P %%SUBTOTAL%%
          LESS 12% VAT     : P %%VAT_DISCOUNT%%
