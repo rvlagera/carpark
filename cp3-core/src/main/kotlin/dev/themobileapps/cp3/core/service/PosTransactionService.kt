@@ -28,15 +28,20 @@ class PosTransactionService(
                 if (day.begTransNo == 0)
                     day.begTransNo = transaction.transNo
                 day.endTransNo = transaction.transNo
-                day.endGrandSales = day.endGrandSales!! + transaction.subtotal!!
-                day.grossSales = day.grossSales!! + transaction.subtotal!!
+                day.endGrandSales = (day.endGrandSales!! + transaction.subtotal!!)
+                    .setScale(2, RoundingMode.HALF_UP)
+                day.grossSales = (day.grossSales!! + transaction.subtotal!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 day.grossSalesCnt = day.grossSalesCnt!! + 1
-                day.vat = day.vat!! + transaction.vat!! + transaction.vatDiscount!!
+                day.vat = (day.vat!! + transaction.vat!! + transaction.vatDiscount!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 day.vatCnt = day.vatCnt!! + 1
-                day.vatSales = day.vatSales!! + transaction.vatSales!!
+                day.vatSales = (day.vatSales!! + transaction.vatSales!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 if (transaction.vatSales!! > BigDecimal.ZERO)
                     day.vatSalesCnt = day.vatSalesCnt!! + 1
-                day.vatExempt = day.vatExempt!! + transaction.vatExempt!!
+                day.vatExempt = (day.vatExempt!! + transaction.vatExempt!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 if (transaction.vatExempt!! > BigDecimal.ZERO)
                     day.vatExemptCnt = day.vatExemptCnt!! + 1
                 // senior, pwd, other
@@ -49,36 +54,38 @@ class PosTransactionService(
                     } else {
                         when (discountType.code) {
                             "SC" -> {
-                                day.deductSenior = day.deductSenior!! +
-                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                day.deductSenior = (day.deductSenior!! + transaction.discount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 day.deductSeniorCnt = day.deductSeniorCnt!! + 1
-                                day.adjvatDsenior = day.adjvatDsenior!! +
-                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                day.adjvatDsenior = (day.adjvatDsenior!! + transaction.vatDiscount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 day.adjvatDseniorCnt = day.adjvatDseniorCnt!! + 1
                             }
 
                             "PWD" -> {
-                                day.deductPwd = day.deductPwd!! +
-                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                day.deductPwd = (day.deductPwd!! + transaction.discount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 day.deductPwdCnt = day.deductPwdCnt!! + 1
-                                day.adjvatDpwd = day.adjvatDpwd!! +
-                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                day.adjvatDpwd = (day.adjvatDpwd!! + transaction.vatDiscount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 day.adjvatDpwdCnt = day.adjvatDpwdCnt!! + 1
                             }
 
                             else -> {
-                                day.deductOthers = day.deductOthers!! +
-                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                day.deductOthers = (day.deductOthers!! + transaction.discount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 day.deductOthersCnt = day.deductOthersCnt!! + 1
-                                day.adjvatDothers = day.adjvatDothers!! +
-                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                day.adjvatDothers = (day.adjvatDothers!! + transaction.vatDiscount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 day.adjvatDothersCnt = day.adjvatDothersCnt!! + 1
                             }
                         }
                     }
                 }
-                day.netSales = day.netSales!! + transaction.totalAmount!!.setScale(2, RoundingMode.HALF_UP)
-                day.vatPayable = day.vatPayable!! + transaction.vat!!.setScale(2, RoundingMode.HALF_UP)
+                day.netSales = (day.netSales!! + transaction.totalAmount!!)
+                    .setScale(2, RoundingMode.HALF_UP)
+                day.vatPayable = (day.vatPayable!! + transaction.vat!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 transactionDayService.save(day)
             }
 
@@ -90,14 +97,18 @@ class PosTransactionService(
                 if (shift.begTransNo == 0)
                     shift.begTransNo = transaction.transNo
                 shift.endTransNo = transaction.transNo
-                shift.grossSales = shift.grossSales!! + transaction.subtotal!!
+                shift.grossSales = (shift.grossSales!! + transaction.subtotal!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 shift.grossSalesCnt = shift.grossSalesCnt!! + 1
-                shift.vat = shift.vat!! + transaction.vat!! + transaction.vatDiscount!!
+                shift.vat = (shift.vat!! + transaction.vat!! + transaction.vatDiscount!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 shift.vatCnt = shift.vatCnt!! + 1
-                shift.vatSales = shift.vatSales!! + transaction.vatSales!!
+                shift.vatSales = (shift.vatSales!! + transaction.vatSales!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 if (transaction.vatSales!! > BigDecimal.ZERO)
                     shift.vatSalesCnt = shift.vatSalesCnt!! + 1
-                shift.vatExempt = shift.vatExempt!! + transaction.vatExempt!!
+                shift.vatExempt = (shift.vatExempt!! + transaction.vatExempt!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 if (transaction.vatExempt!! > BigDecimal.ZERO)
                     shift.vatExemptCnt = shift.vatExemptCnt!! + 1
                 // senior, pwd, other
@@ -110,36 +121,38 @@ class PosTransactionService(
                     } else {
                         when (discountType.code) {
                             "SC" -> {
-                                shift.deductSenior = shift.deductSenior!! +
-                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.deductSenior = (shift.deductSenior!! + transaction.discount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 shift.deductSeniorCnt = shift.deductSeniorCnt!! + 1
-                                shift.adjvatDsenior = shift.adjvatDsenior!! +
-                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.adjvatDsenior = (shift.adjvatDsenior!! + transaction.vatDiscount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 shift.adjvatDseniorCnt = shift.adjvatDseniorCnt!! + 1
                             }
 
                             "PWD" -> {
-                                shift.deductPwd = shift.deductPwd!! +
-                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.deductPwd = (shift.deductPwd!! + transaction.discount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 shift.deductPwdCnt = shift.deductPwdCnt!! + 1
-                                shift.adjvatDpwd = shift.adjvatDpwd!! +
-                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.adjvatDpwd = (shift.adjvatDpwd!! + transaction.vatDiscount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 shift.adjvatDpwdCnt = shift.adjvatDpwdCnt!! + 1
                             }
 
                             else -> {
-                                shift.deductOthers = shift.deductOthers!! +
-                                        transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.deductOthers = (shift.deductOthers!! + transaction.discount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 shift.deductOthersCnt = shift.deductOthersCnt!! + 1
-                                shift.adjvatDothers = shift.adjvatDothers!! +
-                                        transaction.vatDiscount!!.setScale(2, RoundingMode.HALF_UP)
+                                shift.adjvatDothers = (shift.adjvatDothers!! + transaction.vatDiscount!!)
+                                    .setScale(2, RoundingMode.HALF_UP)
                                 shift.adjvatDothersCnt = shift.adjvatDothersCnt!! + 1
                             }
                         }
                     }
                 }
-                shift.netSales = shift.netSales!! + transaction.totalAmount!!.setScale(2, RoundingMode.HALF_UP)
-                shift.vatPayable = shift.vatPayable!! + transaction.vat!!.setScale(2, RoundingMode.HALF_UP)
+                shift.netSales = (shift.netSales!! + transaction.totalAmount!!)
+                    .setScale(2, RoundingMode.HALF_UP)
+                shift.vatPayable = (shift.vatPayable!! + transaction.vat!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 transactionShiftService.save(shift)
             }
 

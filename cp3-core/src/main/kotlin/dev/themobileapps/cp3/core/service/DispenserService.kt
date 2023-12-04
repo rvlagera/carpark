@@ -58,8 +58,8 @@ class DispenserService(
                     transNo = transactionReq.transNo
                     reprintNo = transactionReq.reprintNo
                     cashier = null
-                    transactionDay = null //transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
-                    transactionShift = null //transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+                    transactionDay = null
+                    transactionShift = null
                     previousTransaction = null
                     snapshot = null
                 }

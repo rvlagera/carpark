@@ -17,11 +17,11 @@ class PosService(
     private val transactionDayService: TransactionDayService,
     private val transactionShiftService: TransactionShiftService,
     private val retailTransactionService: RetailTransactionService,
-    private val retailSnapshotService: RetailSnapshotService
+    private val posTransactionService: PosTransactionService
 ) {
 
-    fun savePayment(terminalCode: String, username: String, transactionReq: RetailTransactionDto): RetailTransactionDto? {
-        var result: RetailTransactionDto? = null
+    fun createPayment(terminalCode: String, username: String, transactionReq: RetailTransactionDto): RetailTransaction? {
+        var result: RetailTransaction? = null
 
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
@@ -37,66 +37,62 @@ class PosService(
                 if (transactionReq.previousTransactionId != null) {
                     previousTransaction = retailTransactionService.getRetailTransaction(transactionReq.previousTransactionId)
                 }
-                var snapshot: RetailSnapshot? = null
-                if (transactionReq.retailSnapshotId != null) {
-                    snapshot = retailSnapshotService.getRetailSnapshot(transactionReq.retailSnapshotId)
-                }
 
                 val transNo = terminal.lastTransNo!! + 1
                 val orDate = if (transactionReq.payUponEntry!!) transactionReq.timeOfEntry else transactionReq.timeOfExit
                 val orNo = terminal.lastOrNo!! + 1
                 val reprintNo = 0
 
-                val transaction = RetailTransaction()
-                transaction.entryTerminal = transactionReq.entryTerminal
-                transaction.paymentTerminal = terminal
-                transaction.exitTerminal = transactionReq.exitTerminal
-                transaction.payUponEntry = transactionReq.payUponEntry
-                transaction.timeOfEntry = transactionReq.timeOfEntry
-                transaction.timeOfExit = transactionReq.timeOfExit
-                transaction.timeOfPayment = transactionReq.timeOfPayment
-                transaction.parkingDuration = transactionReq.parkingDuration
-                transaction.cardUid = transactionReq.cardUid
-                transaction.plateNo = transactionReq.plateNo
-                transaction.parkerType = parkerType
-                transaction.discountType = discountType
-                transaction.discountName = transactionReq.discountName
-                transaction.discountNo = transactionReq.discountNo
-                transaction.notes = transactionReq.notes
-                transaction.status = RetailTransactionStatus.Exited
-                transaction.gracePeriod = transactionReq.gracePeriod
-                transaction.complimentary = transactionReq.complimentary
-                transaction.lostTicket = transactionReq.lostTicket
-                transaction.subtotal = transactionReq.subtotal
-                transaction.vatDiscount = transactionReq.vatDiscount
-                transaction.discount = transactionReq.discount
-                transaction.totalAmount = transactionReq.totalAmount
-                transaction.vatSales = transactionReq.vatSales
-                transaction.vat = transactionReq.vat
-                transaction.vatExempt = transactionReq.vatExempt
-                transaction.zeroRated = transactionReq.zeroRated
-                transaction.orDate = orDate
-                transaction.orNo = orNo
-                transaction.transNo = transNo
-                transaction.reprintNo = reprintNo
-                transaction.cashier = cashier
-                transaction.transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
-                transaction.transactionShift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
-                transaction.previousTransaction = previousTransaction
-                transaction.snapshot = snapshot
+                val transaction = RetailTransaction().apply {
+                    entryTerminal = transactionReq.entryTerminal
+                    paymentTerminal = terminal
+                    exitTerminal = transactionReq.exitTerminal
+                    payUponEntry = transactionReq.payUponEntry
+                    timeOfEntry = transactionReq.timeOfEntry
+                    timeOfExit = transactionReq.timeOfExit
+                    timeOfPayment = transactionReq.timeOfPayment
+                    parkingDuration = transactionReq.parkingDuration
+                    cardUid = transactionReq.cardUid
+                    plateNo = transactionReq.plateNo
+                    this.parkerType = parkerType
+                    this.discountType = discountType
+                    discountName = transactionReq.discountName
+                    discountNo = transactionReq.discountNo
+                    notes = transactionReq.notes
+                    status = RetailTransactionStatus.Exited
+                    gracePeriod = transactionReq.gracePeriod
+                    complimentary = transactionReq.complimentary
+                    lostTicket = transactionReq.lostTicket
+                    subtotal = transactionReq.subtotal
+                    vatDiscount = transactionReq.vatDiscount
+                    discount = transactionReq.discount
+                    totalAmount = transactionReq.totalAmount
+                    vatSales = transactionReq.vatSales
+                    vat = transactionReq.vat
+                    vatExempt = transactionReq.vatExempt
+                    zeroRated = transactionReq.zeroRated
+                    this.orDate = orDate
+                    this.orNo = orNo
+                    this.transNo = transNo
+                    this.reprintNo = reprintNo
+                    this.cashier = cashier
+                    transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+                    transactionShift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+                    previousTransaction = previousTransaction
+                    snapshot = null
+                }
+
                 val newTransaction = retailTransactionService.save(transaction)
-                result = transactionReq.copy(
-                    id = newTransaction.id,
-                    orDate = orDate,
-                    orNo = orNo,
-                    transNo = transNo,
-                    reprintNo = reprintNo
-                )
+                result = newTransaction
+
+                // update terminal
+                terminal.lastTransNo = transNo
+                terminal.lastOrNo = orNo
+                terminalService.save(terminal)
 
                 // update counters
-                updateCounters(newTransaction)
-                
-                // print receipt
+                posTransactionService.updateCounters(newTransaction)
+
             }
         }
 
@@ -136,15 +132,11 @@ class PosService(
             terminalService.save(terminal)
 
             // update counters
-            updateCounters(newTransaction)
+            posTransactionService.updateCounters(newTransaction)
 
         }
 
         return result
-    }
-
-    private fun updateCounters(newTransaction: RetailTransaction) {
-
     }
 
 }
