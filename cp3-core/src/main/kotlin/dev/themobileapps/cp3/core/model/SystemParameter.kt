@@ -12,7 +12,7 @@ import jakarta.persistence.Table
     indexes = arrayOf(Index(columnList = "key, applies_to", unique = true)))
 class SystemParameter : IdentifiableWithNotesTagsUserLog() {
 
-    @Column(nullable = false)
+    @Column(length = 100, nullable = false)
     var key: String? = null
 
     @Column(name = "applies_to", length = 50, nullable = false)
