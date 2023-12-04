@@ -3,7 +3,6 @@ package dev.themobileapps.cp3.core.service
 import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.enums.TerminalType
-import dev.themobileapps.cp3.core.model.RetailSnapshot
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.model.UserAccess
 import org.springframework.stereotype.Service

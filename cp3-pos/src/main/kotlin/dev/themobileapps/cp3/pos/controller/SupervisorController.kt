@@ -1,10 +1,11 @@
 package dev.themobileapps.cp3.pos.controller
 
+import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
-import dev.themobileapps.cp3.core.service.SupervisorService
-import dev.themobileapps.cp3.core.service.TerminalService
+import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.OpenShiftView
+import dev.themobileapps.cp3.pos.view.ReprintOrView
 import dev.themobileapps.cp3.pos.view.SupervisorView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,8 +19,14 @@ import javax.swing.JOptionPane
 class SupervisorController(
     private val properties: AppProperties,
     private val supervisorService: SupervisorService,
-    private val terminalService: TerminalService
+    private val terminalService: TerminalService,
+    private val retailTransactionService: RetailTransactionService,
+    private val posReportService: PosReportService,
+    private val qrCodeService: QrCodeService,
+    private val utilityService: UtilityService
 ) {
+
+    val initialPos: Byte = 0x03
 
     fun openDay(view: SupervisorView) {
         val confirm = JOptionPane.showConfirmDialog(view.frame, "Open Transaction Day?",
@@ -130,7 +137,48 @@ class SupervisorController(
     }
 
     fun reprintOr(view: SupervisorView) {
+        val reprintOrView = ReprintOrView(view.frame, "${properties.appTitle} - Reprint O.R.")
+        reprintOrView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+        val result = reprintOrView.showDialog()
+        if (result.proceed) {
+            val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
 
+            if (transaction != null) {
+                val confirm = JOptionPane.showConfirmDialog(
+                    view.frame, "Reprint O.R. (${result.orNo})?",
+                    "Reprint O.R.", JOptionPane.YES_NO_OPTION
+                )
+                if (confirm == JOptionPane.YES_OPTION) {
+                    transaction.reprintNo = transaction.reprintNo!! + 1
+                    retailTransactionService.save(transaction)
+
+                    // compute qr code content
+                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                        baseSeed = transaction.cardUid!!,
+                        initial = initialPos,
+                        content = qrCodeContent
+                    ).takeLast(properties.validationCodeLen)
+                    qrCodeContent = ">>>$qrCodeContent"
+
+                    // print qr
+                    println("Printing O.R...")
+                    posReportService.printReceipt(terminalCode = properties.terminal,
+                        username = properties.user,
+                        request = PosReportDto(
+                            transactionId = transaction.id!!,
+                            templateFolder = properties.templateFolder,
+                            qrContent = qrCodeContent,
+                            printerPort = properties.printerPort,
+                            reprint = true
+                        )
+                    )
+
+                }
+
+            }
+        }
     }
 
     fun voidOr(view: SupervisorView) {
@@ -138,7 +186,48 @@ class SupervisorController(
     }
 
     fun reprintVoid(view: SupervisorView) {
+        val reprintVoidView = ReprintOrView(view.frame, "${properties.appTitle} - Reprint Void")
+        reprintVoidView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+        val result = reprintVoidView.showDialog()
+        if (result.proceed) {
+            val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
 
+            if (transaction != null) {
+                val confirm = JOptionPane.showConfirmDialog(
+                    view.frame, "Reprint O.R. (${result.orNo})?",
+                    "Reprint O.R.", JOptionPane.YES_NO_OPTION
+                )
+                if (confirm == JOptionPane.YES_OPTION) {
+                    transaction.reprintNo = transaction.reprintNo!! + 1
+                    retailTransactionService.save(transaction)
+
+                    // compute qr code content
+                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                        baseSeed = transaction.cardUid!!,
+                        initial = initialPos,
+                        content = qrCodeContent
+                    ).takeLast(properties.validationCodeLen)
+                    qrCodeContent = ">>>$qrCodeContent"
+
+                    // print qr
+                    println("Printing O.R...")
+                    posReportService.printReceipt(terminalCode = properties.terminal,
+                        username = properties.user,
+                        request = PosReportDto(
+                            transactionId = transaction.id!!,
+                            templateFolder = properties.templateFolder,
+                            qrContent = qrCodeContent,
+                            printerPort = properties.printerPort,
+                            reprint = true
+                        )
+                    )
+
+                }
+
+            }
+        }
     }
 
     fun backupDatabase(view: SupervisorView) {

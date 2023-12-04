@@ -3,6 +3,7 @@ package dev.themobileapps.cp3.core.service
 import dev.themobileapps.cp3.core.dto.ProcessDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.enums.UserType
+import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.model.TransactionDay
 import dev.themobileapps.cp3.core.model.TransactionShift
 import org.springframework.stereotype.Service
@@ -15,6 +16,7 @@ import java.time.LocalDateTime
 class SupervisorService(
     private val terminalService: TerminalService,
     private val userAccessService: UserAccessService,
+    private val retailTransactionService: RetailTransactionService,
     private val transactionDayService: TransactionDayService,
     private val transactionShiftService: TransactionShiftService
 ) {
@@ -272,6 +274,5 @@ class SupervisorService(
 
         return  result
     }
-
 
 }

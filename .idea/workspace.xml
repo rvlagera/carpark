@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="TransactionDay, TransactionShift&#10;&#10;- openDay, closeDay, openShift, closeShift" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SupervisorService cleanup" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -207,15 +207,7 @@
       <workItem from="1701572096411" duration="4745000" />
       <workItem from="1701653205201" duration="405000" />
       <workItem from="1701658435402" duration="8872000" />
-      <workItem from="1701681388390" duration="3175000" />
-    </task>
-    <task id="LOCAL-00046" summary="OR template adjustments">
-      <option name="closed" value="true" />
-      <created>1700836697765</created>
-      <option name="number" value="00046" />
-      <option name="presentableId" value="LOCAL-00046" />
-      <option name="project" value="LOCAL" />
-      <updated>1700836697765</updated>
+      <workItem from="1701681388390" duration="3550000" />
     </task>
     <task id="LOCAL-00047" summary="ScannerApplication cleanup">
       <option name="closed" value="true" />
@@ -601,7 +593,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701684552141</updated>
     </task>
-    <option name="localTasksCounter" value="95" />
+    <task id="LOCAL-00095" summary="SupervisorService cleanup">
+      <option name="closed" value="true" />
+      <created>1701684924125</created>
+      <option name="number" value="00095" />
+      <option name="presentableId" value="LOCAL-00095" />
+      <option name="project" value="LOCAL" />
+      <updated>1701684924126</updated>
+    </task>
+    <option name="localTasksCounter" value="96" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -620,7 +620,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="lostCard to lostTicket" />
     <MESSAGE value="Dispenser voicePromptVolume" />
     <MESSAGE value="Scanner voicePromptVolume" />
     <MESSAGE value="PaymentView/Controller CustomerInfo and DiscountInfo" />
@@ -645,7 +644,8 @@
     <MESSAGE value="SystemParameter&#10;&#10;- key length = 100" />
     <MESSAGE value="PosTransactionService, PosService&#10;&#10;- updateCounters&#10;- createPayment, updatePayment" />
     <MESSAGE value="TransactionDay, TransactionShift&#10;&#10;- openDay, closeDay, openShift, closeShift" />
-    <option name="LAST_COMMIT_MESSAGE" value="TransactionDay, TransactionShift&#10;&#10;- openDay, closeDay, openShift, closeShift" />
+    <MESSAGE value="SupervisorService cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="SupervisorService cleanup" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

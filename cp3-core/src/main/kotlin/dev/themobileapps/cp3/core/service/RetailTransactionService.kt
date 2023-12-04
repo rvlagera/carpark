@@ -17,6 +17,12 @@ class RetailTransactionService(
         return repository.findByIdOrNull(retailTransactionId)
     }
 
+    fun getRetailTransactionByOrNo(orNo: Int?): RetailTransaction? {
+        if (orNo == null) return null
+
+        return repository.findFirstByOrNo(orNo)
+    }
+
     fun save(retailTransaction: RetailTransaction): RetailTransaction {
         return repository.save(retailTransaction)
     }

@@ -5,5 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository
 
 interface RetailTransactionRepository : JpaRepository<RetailTransaction, Int> {
 
+    fun findFirstByOrNo(orNo: Int): RetailTransaction
+
     fun save(retailTransaction: RetailTransaction): RetailTransaction
 }

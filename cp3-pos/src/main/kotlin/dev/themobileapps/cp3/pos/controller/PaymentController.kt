@@ -286,7 +286,7 @@ class PaymentController(
                     qrCodeContent = ">>>$qrCodeContent"
 
                     // print qr
-                    println("Printing QR Code...")
+                    println("Printing O.R...")
                     posReportService.printReceipt(
                         terminalCode = properties.terminal,
                         username = properties.user,
