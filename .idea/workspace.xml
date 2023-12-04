@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="template files upate">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PosView cleanup">
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/VoidTransactionService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -208,15 +210,7 @@
       <workItem from="1701523661994" duration="2948000" />
       <workItem from="1701572096411" duration="4745000" />
       <workItem from="1701653205201" duration="405000" />
-      <workItem from="1701658435402" duration="628000" />
-    </task>
-    <task id="LOCAL-00040" summary="RetailTransaction entryTerminal, paymentTerminal, exitTerminal, amountTendered, changeDue">
-      <option name="closed" value="true" />
-      <created>1700808005681</created>
-      <option name="number" value="00040" />
-      <option name="presentableId" value="LOCAL-00040" />
-      <option name="project" value="LOCAL" />
-      <updated>1700808005681</updated>
+      <workItem from="1701658435402" duration="3057000" />
     </task>
     <task id="LOCAL-00041" summary="RetailTransaction entryTerminal, paymentTerminal, exitTerminal (nullable)">
       <option name="closed" value="true" />
@@ -602,7 +596,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701576828418</updated>
     </task>
-    <option name="localTasksCounter" value="89" />
+    <task id="LOCAL-00089" summary="PosView cleanup">
+      <option name="closed" value="true" />
+      <created>1701659641543</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1701659641543</updated>
+    </task>
+    <option name="localTasksCounter" value="90" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -621,7 +623,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="ScanTicketView and SnapshotView testing" />
     <MESSAGE value="PaymentView, SnapshotView, and ScanTicketView testing" />
     <MESSAGE value="PaymentView testing, UtilityService update" />
     <MESSAGE value="PaymentView testing" />
@@ -646,7 +647,8 @@
     <MESSAGE value="LoginController&#10;&#10;- verify if POS terminal" />
     <MESSAGE value="template files" />
     <MESSAGE value="template files update" />
-    <option name="LAST_COMMIT_MESSAGE" value="template files update" />
+    <MESSAGE value="PosView cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="PosView cleanup" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -711,12 +713,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt</url>
-          <line>27</line>
+          <line>29</line>
           <option name="timeStamp" value="48" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt</url>
-          <line>272</line>
+          <line>279</line>
           <option name="timeStamp" value="49" />
         </line-breakpoint>
       </breakpoints>

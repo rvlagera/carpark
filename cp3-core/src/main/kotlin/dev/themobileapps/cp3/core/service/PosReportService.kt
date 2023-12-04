@@ -6,6 +6,8 @@ import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.model.*
 import org.springframework.stereotype.Service
 import java.io.File
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.time.LocalDateTime
 
 @Service
@@ -15,6 +17,7 @@ class PosReportService(
     private val userAccessService: UserAccessService,
     private val terminalService: TerminalService,
     private val retailTransactionService: RetailTransactionService,
+    private val voidTransactionService: VoidTransactionService,
     private val parkerTypeService: ParkerTypeService,
     private val transactionShiftService: TransactionShiftService,
     private val transactionDayService: TransactionDayService,
@@ -24,13 +27,12 @@ class PosReportService(
 ) {
 
     fun printReceipt(terminalCode: String, username: String, request: PosReportDto) {
-        //terminal: Terminal, user: UserAccess, transaction: RetailTransaction, reprint: Boolean
         val terminal = terminalService.getTerminal(terminalCode)
         val user = userAccessService.getUserAccess(username)
         val transaction = retailTransactionService.getRetailTransaction(request.transactionId)
         if (terminal != null && user != null && transaction != null) {
             val filename = getTemplateFilename(transaction, request.reprint)
-            val templateFolder = getTemplateFolder()
+            val templateFolder = request.templateFolder
             val (includeStart, includeEnd) = getIncludeLines(filename)
             val file = File(templateFolder, filename)
             val lines = file.readLines()
@@ -73,26 +75,31 @@ class PosReportService(
 
     }
 
-//    fun printVoid(terminal: Terminal, user: UserAccess, transaction: VoidTransaction, reprint: Boolean) {
-//        val filename = getVoidTemplateFilename(transaction, reprint)
-//        val templateFolder = getTemplateFolder()
-//        val (includeStart, includeEnd) = getIncludeLines(filename)
-//        val file = File(templateFolder, filename)
-//        val lines = file.readLines()
-//
-//        val parsedLines: List<String> = parseVoid(lines, transaction, terminal, user)
-//        if (parsedLines.isNotEmpty()) {
-//            printerService.printReport(parsedLines)
-//
-//            eJournalService.saveReport(
-//                terminal = terminal,
-//                lines = parsedLines,
-//                filename = "void_receipt_${transaction.voidNo}.txt",
-//                includeStart = includeStart,
-//                includeEnd = includeEnd
-//            )
-//        }
-//    }
+    fun printVoid(terminalCode: String, username: String, request: PosReportDto) {
+        val terminal = terminalService.getTerminal(terminalCode)
+        val user = userAccessService.getUserAccess(username)
+        val transaction = voidTransactionService.getVoidTransaction(request.transactionId)
+        if (terminal != null && user != null && transaction != null) {
+            val filename = getVoidTemplateFilename()
+            val templateFolder = request.templateFolder
+            val (includeStart, includeEnd) = getIncludeLines(filename)
+            val file = File(templateFolder, filename)
+            val lines = file.readLines()
+
+            val parsedLines: List<String> = parseVoid(lines, transaction, terminal, user)
+            if (parsedLines.isNotEmpty()) {
+                printerService.printReport(parsedLines)
+
+                eJournalService.saveReport(
+                    terminal = terminal,
+                    lines = parsedLines,
+                    filename = "void_receipt_${transaction!!.voidNo}.txt",
+                    includeStart = includeStart,
+                    includeEnd = includeEnd
+                )
+            }
+        }
+    }
 
     private fun isScOrPwd(transaction: RetailTransaction): Boolean {
         var result = false
@@ -347,59 +354,60 @@ class PosReportService(
         return parsedLines
     }
 
-////    private fun parseVoid(lines: List<String>, transaction: VoidTransaction, terminal: Terminal, user: UserAccess): List<String> {
-////        val parsedLines: MutableList<String> = mutableListOf()
-////
-////        val shift = transactionShiftService.getTransactionShift(transaction.transactionShift!!.id!!)
-////        val cashier = userAccessService.getUserAccess(shift!!.cashier!!.id!!)
-////
-////        for (line in lines) {
-////            var parsedLine = line
-////            parsedLine =
-////                if (parsedLine.contains("%%VOID_NO%%"))
-////                    parsedLine.replace("%%VOID_NO%%", transaction.voidNo!!.toString().padStart(10, '0'))
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%CASHIER_NAME%%"))
-////                    parsedLine.replace("%%CASHIER_NAME%%", cashier!!.username!!)
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%TERMINAL_NAME%%"))
-////                    parsedLine.replace("%%TERMINAL_NAME%%",
-////                        terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!!)
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%VOID_DATE%%"))
-////                    parsedLine.replace("%%VOID_DATE%%", utilityService.formatDate(transaction.voidDate))
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%VOID_TIME%%"))
-////                    parsedLine.replace("%%VOID_TIME%%", utilityService.formatTime(transaction.voidDate))
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%TRANS_NO%%"))
-////                    parsedLine.replace("%%TRANS_NO%%", utilityService.formatNumber(transaction.transNo, 10))
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%VOIDED_AMOUNT%%"))
-////                    parsedLine.replace("%%VOIDED_AMOUNT%%", utilityService.formatCurrency(transaction.voidedAmount))
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%VOIDED_VAT%%"))
-////                    parsedLine.replace("%%VOIDED_VAT%%", utilityService.formatCurrency(transaction.voidedVat))
-////                else parsedLine
-////            parsedLine =
-////                if (parsedLine.contains("%%TOTAL_VOIDED%%"))
-////                    parsedLine.replace("%%TOTAL_VOIDED%%", utilityService.formatCurrency(
-////                        (transaction.voidedAmount ?: BigDecimal.ZERO) + (transaction.voidedVat ?: BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP)))
-////                else parsedLine
-////
-////            parsedLines.add(parsedLine)
-////        }
-//
-//        // parse common templates before returning
-//        return parseCommon(parsedLines, terminal)
-//    }
+    private fun parseVoid(lines: List<String>, transaction: VoidTransaction, terminal: Terminal, user: UserAccess): List<String> {
+        val parsedLines: MutableList<String> = mutableListOf()
+
+        val shift = transactionShiftService.getTransactionShift(transaction.transactionShift!!.id!!)
+        val cashier = userAccessService.getUserAccess(shift!!.cashier!!.id!!)
+
+        for (line in lines) {
+            var parsedLine = line
+            parsedLine =
+                if (parsedLine.contains("%%VOID_NO%%"))
+                    parsedLine.replace("%%VOID_NO%%", transaction.voidNo!!.toString().padStart(10, '0'))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%CASHIER_NAME%%"))
+                    parsedLine.replace("%%CASHIER_NAME%%", cashier!!.username!!)
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TERMINAL_NAME%%"))
+                    parsedLine.replace("%%TERMINAL_NAME%%",
+                        terminalService.getTerminal(transaction.terminal!!.id!!)!!.code!!)
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOID_DATE%%"))
+                    parsedLine.replace("%%VOID_DATE%%", utilityService.formatDate(transaction.voidDate))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOID_TIME%%"))
+                    parsedLine.replace("%%VOID_TIME%%", utilityService.formatTime(transaction.voidDate))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TRANS_NO%%"))
+                    parsedLine.replace("%%TRANS_NO%%", utilityService.formatNumber(transaction.transNo, 10))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOIDED_AMOUNT%%"))
+                    parsedLine.replace("%%VOIDED_AMOUNT%%", utilityService.formatCurrency(transaction.voidedAmount))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%VOIDED_VAT%%"))
+                    parsedLine.replace("%%VOIDED_VAT%%", utilityService.formatCurrency(transaction.voidedVat))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TOTAL_VOIDED%%"))
+                    parsedLine.replace("%%TOTAL_VOIDED%%", utilityService.formatCurrency(
+                        (transaction.voidedAmount ?: BigDecimal.ZERO) +
+                                (transaction.voidedVat ?: BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP)))
+                else parsedLine
+
+            parsedLines.add(parsedLine)
+        }
+
+        // parse common templates before returning
+        return parseCommon(terminal, user, parsedLines, "")
+    }
 
     private fun getPosName(): String {
         return systemParameterService.getParameterValue("POS Name") ?: ""
@@ -435,16 +443,6 @@ class PosReportService(
         return result.ifBlank { "_".repeat(length) }
     }
 
-    private fun getTemplateFolder(): String {
-        var result = ""
-        val value = systemParameterService.getParameterValue("Template Folder")
-        if (value != null) {
-            result = value
-        }
-
-        return result
-    }
-
     private fun getTemplateFilename(transaction: RetailTransaction, reprint: Boolean): String {
         var filename = "official_receipt.txt"
         if (transaction.complimentary!!) {
@@ -473,9 +471,9 @@ class PosReportService(
         return filename
     }
 
-//    private fun getVoidTemplateFilename(transaction: VoidTransaction, reprint: Boolean): String {
-//        return "void_receipt.txt"
-//    }
+    private fun getVoidTemplateFilename(): String {
+        return "void_receipt.txt"
+    }
 
     private fun getIncludeLines(filename: String): List<Int> {
         var includeStart = 0
@@ -492,7 +490,7 @@ class PosReportService(
         return listOf(includeStart, includeEnd)
     }
 
-    fun printXReading(terminal: Terminal, user: UserAccess) {
+    fun printXReading(terminal: Terminal, user: UserAccess, templateFolder: String) {
 
         // process if not DayClose
         if (terminal.status != TerminalStatus.DayClose) {
@@ -506,7 +504,7 @@ class PosReportService(
                 val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
                 if (day != null) {
                     val filename = "x_reading.txt"
-                    val templateFolder = getTemplateFolder()
+//                    val templateFolder = getTemplateFolder()
                     val (includeStart, includeEnd) = getIncludeLines(filename)
                     val file = File(templateFolder, filename)
                     val lines = file.readLines()
@@ -704,7 +702,7 @@ class PosReportService(
         return parsedLines //parseCommon(parsedLines, terminal)
     }
 
-    fun printZReading(terminal: Terminal, user: UserAccess) {
+    fun printZReading(terminal: Terminal, user: UserAccess, templateFolder: String) {
 
         // process if not DayClose
         if (terminal.status == TerminalStatus.DayClose) {
@@ -716,7 +714,7 @@ class PosReportService(
             }
             if (day != null) {
                 val filename = "z_reading.txt"
-                val templateFolder = getTemplateFolder()
+//                val templateFolder = getTemplateFolder()
                 val (includeStart, includeEnd) = getIncludeLines(filename)
                 val file = File(templateFolder, filename)
                 val lines = file.readLines()
@@ -935,7 +933,7 @@ class PosReportService(
         return parsedLines //parseCommon(parsedLines, terminal)
     }
 
-    fun printSalesSummary(terminal: Terminal, user: UserAccess) {
+    fun printSalesSummary(terminal: Terminal, user: UserAccess, templateFolder: String) {
 
         // process if not DayClose
         if (terminal.status != TerminalStatus.DayClose) {
@@ -949,7 +947,7 @@ class PosReportService(
                 val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
                 if (day != null) {
                     val filename = "sales_summary.txt"
-                    val templateFolder = getTemplateFolder()
+//                    val templateFolder = getTemplateFolder()
                     val (includeStart, includeEnd) = getIncludeLines(filename)
                     val file = File(templateFolder, filename)
                     val lines = file.readLines()
