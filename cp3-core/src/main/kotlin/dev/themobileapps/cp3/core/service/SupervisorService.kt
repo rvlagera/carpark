@@ -188,9 +188,9 @@ class SupervisorService(
             result.errorMessage = ""
 
         } else {
-            println("Error Opening Cashier Shift...")
+            println("Error opening Cashier Shift...")
             result.processed = false
-            result.errorMessage = "Error Opening Cashier Shift."
+            result.errorMessage = "Error opening Cashier Shift."
         }
 
         return result
@@ -205,7 +205,6 @@ class SupervisorService(
         val userAccess = userAccessService.getUserAccess(username)
         val cashierUser = userAccessService.getUserAccess(terminal!!.transactionShift!!.cashier!!.id)
         if (terminal != null && userAccess != null && cashierUser != null) {
-            println("CLOSESHIFT")
 
             val transactionShift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
             if (transactionShift != null) {
@@ -222,15 +221,15 @@ class SupervisorService(
                 result.errorMessage = ""
 
             }  else {
-                println("Error Closing Cashier Shift...")
+                println("Error closing Cashier Shift...")
                 result.processed = false
-                result.errorMessage = "Error Closing Cashier Shift."
+                result.errorMessage = "Error closing Cashier Shift."
             }
 
         } else {
-            println("Error Closing Cashier Shift...")
+            println("Error closing Cashier Shift...")
             result.processed = false
-            result.errorMessage = "Error Closing Cashier Shift."
+            result.errorMessage = "Error closing Cashier Shift."
         }
 
         return result
@@ -244,7 +243,6 @@ class SupervisorService(
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         if (terminal != null && userAccess != null) {
-            println("CLOSEDAY")
 
             val transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
             if (transactionDay != null) {
@@ -261,15 +259,15 @@ class SupervisorService(
                 result.errorMessage = ""
 
             }  else {
-                println("Error Closing Transaction Day...")
+                println("Error closing Transaction Day...")
                 result.processed = false
-                result.errorMessage = "Error Closing Transaction Day."
+                result.errorMessage = "Error closing Transaction Day."
             }
 
         }  else {
-            println("Error Closing Transaction Day...")
+            println("Error closing Transaction Day...")
             result.processed = false
-            result.errorMessage = "Error Closing Transaction Day."
+            result.errorMessage = "Error closing Transaction Day."
         }
 
         return  result
