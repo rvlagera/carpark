@@ -3,12 +3,13 @@ package dev.themobileapps.cp3.core.service
 import dev.themobileapps.cp3.core.dto.ProcessDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.enums.UserType
-import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.model.TransactionDay
 import dev.themobileapps.cp3.core.model.TransactionShift
+import dev.themobileapps.cp3.core.model.VoidTransaction
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.math.BigDecimal
+import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -17,8 +18,10 @@ class SupervisorService(
     private val terminalService: TerminalService,
     private val userAccessService: UserAccessService,
     private val retailTransactionService: RetailTransactionService,
+    private val voidTransactionService: VoidTransactionService,
     private val transactionDayService: TransactionDayService,
-    private val transactionShiftService: TransactionShiftService
+    private val transactionShiftService: TransactionShiftService,
+    private val posTransactionService: PosTransactionService
 ) {
 
     @Transactional
@@ -273,6 +276,45 @@ class SupervisorService(
         }
 
         return  result
+    }
+
+    fun voidOr(terminalCode: String, orNo: Int): VoidTransaction? {
+        var result: VoidTransaction? = null
+
+        val duplicateTransaction = voidTransactionService.getVoidTransactionByRefOrNo(orNo)
+        if (duplicateTransaction == null) {
+            val terminal = terminalService.getTerminal(terminalCode)
+            if (terminal != null) {
+                val shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+                if (shift != null) {
+                    val transaction = retailTransactionService.getRetailTransactionByOrNo(orNo)
+                    if (transaction != null) {
+                        val transNo = terminal.lastTransNo!! + 1
+                        val voidNo = terminal.lastVoidNo!! + 1
+                        val voidTransaction = VoidTransaction().apply {
+                            this.terminal = terminal
+                            transactionShift = shift
+                            this.voidNo = voidNo
+                            voidDate = LocalDateTime.now()
+                            voidedAmount = (transaction.totalAmount!! - transaction.vat!!)
+                                .setScale(2, RoundingMode.HALF_UP)
+                            voidedVat = transaction.vat
+                            refOrNo = transaction.orNo
+                            this.transNo = transNo
+                        }
+                        val newVoidTransaction = voidTransactionService.save(voidTransaction)
+                        result = newVoidTransaction
+
+                        terminal.lastTransNo = transNo
+                        terminal.lastVoidNo = voidNo
+                        terminalService.save(terminal)
+                        posTransactionService.updateVoidCounters(voidTransaction)
+                    }
+                }
+            }
+        }
+
+        return result
     }
 
 }

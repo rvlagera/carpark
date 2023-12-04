@@ -7,6 +7,7 @@ import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.OpenShiftView
 import dev.themobileapps.cp3.pos.view.ReprintOrView
 import dev.themobileapps.cp3.pos.view.SupervisorView
+import dev.themobileapps.cp3.pos.view.VoidOrView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -182,7 +183,22 @@ class SupervisorController(
     }
 
     fun voidOr(view: SupervisorView) {
+        val voidOrView = VoidOrView(view.frame, "${properties.appTitle} - Reprint Void")
+        voidOrView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+        val result = voidOrView.showDialog()
+        if (result.proceed) {
+            val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
 
+            if (transaction != null) {
+                val confirm = JOptionPane.showConfirmDialog(
+                    view.frame, "Reprint O.R. (${result.orNo})?",
+                    "Reprint O.R.", JOptionPane.YES_NO_OPTION
+                )
+                if (confirm == JOptionPane.YES_OPTION) {
+
+                }
+            }
+        }
     }
 
     fun reprintVoid(view: SupervisorView) {
