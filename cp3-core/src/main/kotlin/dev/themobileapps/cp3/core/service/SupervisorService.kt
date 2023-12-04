@@ -1,10 +1,10 @@
 package dev.themobileapps.cp3.core.service
 
+import dev.themobileapps.cp3.core.dto.ProcessDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.enums.UserType
 import dev.themobileapps.cp3.core.model.TransactionDay
 import dev.themobileapps.cp3.core.model.TransactionShift
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.math.BigDecimal
@@ -20,7 +20,9 @@ class SupervisorService(
 ) {
 
     @Transactional
-    fun openDay(terminalCode: String, username: String) {
+    fun openDay(terminalCode: String, username: String): ProcessDto {
+        val result = ProcessDto()
+
         println("Opening Transaction Day...")
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
@@ -95,16 +97,29 @@ class SupervisorService(
                 terminal.transactionDay = newTransactionDay
                 terminalService.save(terminal)
                 println("Transaction Day opened...")
+                result.processed = true
+                result.errorMessage = ""
 
-                // update header, display and button status
-
+            } else {
+                println("Transaction Day already exists...")
+                result.processed = false
+                result.errorMessage = "Transaction Day already exists."
             }
+
+        } else {
+            println("Error opening Transaction Day...")
+            result.processed = false
+            result.errorMessage = "Error opening Transaction Day."
         }
+
+        return result
     }
 
     @Transactional
-    fun openShift(terminalCode: String, username: String, cashier: String, cashFund: BigDecimal) {
-        println("Opening Transaction Shift...")
+    fun openShift(terminalCode: String, username: String, cashier: String, cashFund: BigDecimal): ProcessDto {
+        val result = ProcessDto()
+
+        println("Opening Cashier Shift...")
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         val cashierUser = userAccessService.getUserAccess(cashier)
@@ -168,15 +183,24 @@ class SupervisorService(
             terminal.status = TerminalStatus.ShiftOpen
             terminal.transactionShift = newTransactionShift
             terminalService.save(terminal)
-            println("Transaction Shift opened...")
+            println("Cashier Shift opened...")
+            result.processed = true
+            result.errorMessage = ""
 
-            // update header, display and button status
+        } else {
+            println("Error Opening Cashier Shift...")
+            result.processed = false
+            result.errorMessage = "Error Opening Cashier Shift."
         }
 
+        return result
     }
 
     @Transactional
-    fun closeShift(terminalCode: String, username: String) {
+    fun closeShift(terminalCode: String, username: String): ProcessDto {
+        val result = ProcessDto()
+
+        println("Closing Cashier Shift...")
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         val cashierUser = userAccessService.getUserAccess(terminal!!.transactionShift!!.cashier!!.id)
@@ -194,15 +218,29 @@ class SupervisorService(
                 terminal.transactionShift = null
                 terminal.lastTransactionShift = transactionShift
                 terminalService.save(terminal)
+                result.processed = true
+                result.errorMessage = ""
 
-                // update header, display and button status
-
+            }  else {
+                println("Error Closing Cashier Shift...")
+                result.processed = false
+                result.errorMessage = "Error Closing Cashier Shift."
             }
+
+        } else {
+            println("Error Closing Cashier Shift...")
+            result.processed = false
+            result.errorMessage = "Error Closing Cashier Shift."
         }
+
+        return result
     }
 
     @Transactional
-    fun closeDay(terminalCode: String, username: String) {
+    fun closeDay(terminalCode: String, username: String): ProcessDto {
+        val result = ProcessDto()
+
+        println("Closing Transaction Day...")
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         if (terminal != null && userAccess != null) {
@@ -219,11 +257,22 @@ class SupervisorService(
                 terminal.transactionDay = null
                 terminal.lastTransactionDay = transactionDay
                 terminalService.save(terminal)
+                result.processed = true
+                result.errorMessage = ""
 
-                // update header, display and button status
-
+            }  else {
+                println("Error Closing Transaction Day...")
+                result.processed = false
+                result.errorMessage = "Error Closing Transaction Day."
             }
+
+        }  else {
+            println("Error Closing Transaction Day...")
+            result.processed = false
+            result.errorMessage = "Error Closing Transaction Day."
         }
+
+        return  result
     }
 
 

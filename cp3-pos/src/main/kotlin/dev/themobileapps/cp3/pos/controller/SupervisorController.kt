@@ -26,8 +26,22 @@ class SupervisorController(
             "Open Transaction Day", JOptionPane.YES_NO_OPTION)
         if (confirm == JOptionPane.YES_OPTION) {
             CoroutineScope(Dispatchers.Default).launch {
-                supervisorService.openDay(properties.terminal, properties.user)
-                setHeaderDisplayAndButtonStatus(view)
+                val processResult = supervisorService.openDay(
+                    terminalCode = properties.terminal,
+                    username = properties.user
+                )
+                if (processResult.processed) {
+                    setHeaderDisplayAndButtonStatus(view)
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, "Transaction Day opened.",
+                            "Open Transaction Day", JOptionPane.DEFAULT_OPTION)
+                    }
+                } else {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, processResult.errorMessage,
+                            "Open Transaction Day", JOptionPane.ERROR_MESSAGE)
+                    }
+                }
             }
         }
     }
@@ -41,8 +55,24 @@ class SupervisorController(
                 "Open Cashier Shift", JOptionPane.YES_NO_OPTION)
             if (confirm == JOptionPane.YES_OPTION) {
                 CoroutineScope(Dispatchers.Default).launch {
-                    supervisorService.openShift(properties.terminal, properties.user, result.cashier, result.cashFund)
-                    setHeaderDisplayAndButtonStatus(view)
+                    val processResult = supervisorService.openShift(
+                        terminalCode = properties.terminal,
+                        username = properties.user,
+                        cashier = result.cashier,
+                        cashFund = result.cashFund
+                    )
+                    if (processResult.processed) {
+                        setHeaderDisplayAndButtonStatus(view)
+                        CoroutineScope(Dispatchers.Swing).launch {
+                            JOptionPane.showConfirmDialog(view.frame, "Cashier Shift opened.",
+                                "Open Cashier Shift", JOptionPane.DEFAULT_OPTION)
+                        }
+                    } else {
+                        CoroutineScope(Dispatchers.Swing).launch {
+                            JOptionPane.showConfirmDialog(view.frame, processResult.errorMessage,
+                                "Open Cashier Shift", JOptionPane.ERROR_MESSAGE)
+                        }
+                    }
                 }
             }
         }
@@ -53,8 +83,22 @@ class SupervisorController(
             "Close Cashier Shift", JOptionPane.YES_NO_OPTION)
         if (confirm == JOptionPane.YES_OPTION) {
             CoroutineScope(Dispatchers.Default).launch {
-                supervisorService.closeShift(properties.terminal, properties.user)
-                setHeaderDisplayAndButtonStatus(view)
+                val processResult = supervisorService.closeShift(
+                    terminalCode = properties.terminal,
+                    username = properties.user
+                )
+                if (processResult.processed) {
+                    setHeaderDisplayAndButtonStatus(view)
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, "Cashier Shift closed.",
+                            "Close Cashier Shift", JOptionPane.ERROR_MESSAGE)
+                    }
+                } else {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, processResult.errorMessage,
+                            "Close Cashier Shift", JOptionPane.ERROR_MESSAGE)
+                    }
+                }
             }
         }
     }
@@ -64,8 +108,19 @@ class SupervisorController(
             "Close Transaction Day", JOptionPane.YES_NO_OPTION)
         if (confirm == JOptionPane.YES_OPTION) {
             CoroutineScope(Dispatchers.Default).launch {
-                supervisorService.closeDay(properties.terminal, properties.user)
-                setHeaderDisplayAndButtonStatus(view)
+                val processResult = supervisorService.closeDay(properties.terminal, properties.user)
+                if (processResult.processed) {
+                    setHeaderDisplayAndButtonStatus(view)
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, "Transaction Day closed.",
+                            "Close Transaction Day", JOptionPane.DEFAULT_OPTION)
+                    }
+                } else {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, processResult.errorMessage,
+                            "Close Transaction Day", JOptionPane.ERROR_MESSAGE)
+                    }
+                }
             }
         }
     }
