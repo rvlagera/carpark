@@ -33,9 +33,13 @@ class PosReportService(
         if (terminal != null && user != null && transaction != null) {
             val filename = getTemplateFilename(transaction, request.reprint)
             val templateFolder = request.templateFolder
-            val (includeStart, includeEnd) = getIncludeLines(filename)
+            var (includeStart, includeEnd) = getIncludeLines(filename)
             val file = File(templateFolder, filename)
             val lines = file.readLines()
+            if (includeStart == 0 || includeEnd == 0) {
+                includeStart = 1
+                includeEnd = lines.size
+            }
 
             val parsedLines: List<String> = parseReceipt(
                 terminal = terminal,
@@ -82,9 +86,13 @@ class PosReportService(
         if (terminal != null && user != null && transaction != null) {
             val filename = getVoidTemplateFilename()
             val templateFolder = request.templateFolder
-            val (includeStart, includeEnd) = getIncludeLines(filename)
+            var (includeStart, includeEnd) = getIncludeLines(filename)
             val file = File(templateFolder, filename)
             val lines = file.readLines()
+            if (includeStart == 0 || includeEnd == 0) {
+                includeStart = 1
+                includeEnd = lines.size
+            }
 
             val parsedLines: List<String> = parseVoid(lines, transaction, terminal, user)
             if (parsedLines.isNotEmpty()) {
@@ -505,9 +513,13 @@ class PosReportService(
                 if (day != null) {
                     val filename = "x_reading.txt"
 //                    val templateFolder = getTemplateFolder()
-                    val (includeStart, includeEnd) = getIncludeLines(filename)
+                    var (includeStart, includeEnd) = getIncludeLines(filename)
                     val file = File(templateFolder, filename)
                     val lines = file.readLines()
+                    if (includeStart == 0 || includeEnd == 0) {
+                        includeStart = 1
+                        includeEnd = lines.size
+                    }
 
                     val parsedLines: List<String> = parseXReading(lines, shift, day, terminal, user)
                     if (parsedLines.isNotEmpty()) {
@@ -715,9 +727,13 @@ class PosReportService(
             if (day != null) {
                 val filename = "z_reading.txt"
 //                val templateFolder = getTemplateFolder()
-                val (includeStart, includeEnd) = getIncludeLines(filename)
+                var (includeStart, includeEnd) = getIncludeLines(filename)
                 val file = File(templateFolder, filename)
                 val lines = file.readLines()
+                if (includeStart == 0 || includeEnd == 0) {
+                    includeStart = 1
+                    includeEnd = lines.size
+                }
 
                 val parsedLines: List<String> = parseZReading(lines, day, terminal, user)
                 if (parsedLines.isNotEmpty()) {
@@ -948,9 +964,13 @@ class PosReportService(
                 if (day != null) {
                     val filename = "sales_summary.txt"
 //                    val templateFolder = getTemplateFolder()
-                    val (includeStart, includeEnd) = getIncludeLines(filename)
+                    var (includeStart, includeEnd) = getIncludeLines(filename)
                     val file = File(templateFolder, filename)
                     val lines = file.readLines()
+                    if (includeStart == 0 || includeEnd == 0) {
+                        includeStart = 1
+                        includeEnd = lines.size
+                    }
 
                     val parsedLines: List<String> = parseSalesSummary(lines, shift, day, terminal, user)
                     if (parsedLines.isNotEmpty()) {

@@ -2,34 +2,34 @@
 %%FACILITY_NAME%%
 %%FACILITY_ADDRESS1%%
 %%FACILITY_ADDRESS2%%
-VAT REG TIN: %%COMPANY_TIN%%
-   MIN: %%MACHINE_NO%%
-    S/N: %%SERIAL_NO%%
+        VAT REG TIN: %%COMPANY_TIN%%
+           MIN: %%MACHINE_NO%%
+            S/N: %%SERIAL_NO%%
 
-     ACCREDITATION NO.:
+             ACCREDITATION NO.:
 %%ACC_NO%%
-   DATE ISSUED: %%ACC_ISSUED%%
-     PERMIT TO USE NO.:
+           DATE ISSUED: %%ACC_ISSUED%%
+             PERMIT TO USE NO.:
 %%PTU_NO%%
-   DATE ISSUED: %%PTU_ISSUED%%
+           DATE ISSUED: %%PTU_ISSUED%%
 
-CASHIER'S COLLECTION SUMMARY
+        CASHIER'S COLLECTION SUMMARY
 
-TERMINAL  : %%TERMINAL_NAME%%
-DATE/TIME : %%PRINT_DATE%% %%PRINT_TIME%%
+        TERMINAL  : %%TERMINAL_NAME%%
+        DATE/TIME : %%PRINT_DATE%% %%PRINT_TIME%%
 
-%%DETAIL_LINES%%
-=============================
+        %%DETAIL_LINES%%
+        =============================
 
-TOTALS
-   ISSUED : %%TOTAL_COUNT%%
-   AMOUNT : %%TOTAL_AMOUNT%%
+        TOTALS
+           ISSUED : %%TOTAL_COUNT%%
+           AMOUNT : %%TOTAL_AMOUNT%%
 
-PREPARED BY:
+        PREPARED BY:
 
 
----------------
-%%PREPARED_BY%%
+        ---------------
+        %%PREPARED_BY%%
 
 
 
