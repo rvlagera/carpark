@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PosReportService testing" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="template files upate">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -204,38 +206,9 @@
       <workItem from="1701394361782" duration="20156000" />
       <workItem from="1701481491869" duration="9385000" />
       <workItem from="1701523661994" duration="2948000" />
-    </task>
-    <task id="LOCAL-00036" summary="remove bold escpos in PrinterService">
-      <option name="closed" value="true" />
-      <created>1700751282626</created>
-      <option name="number" value="00036" />
-      <option name="presentableId" value="LOCAL-00036" />
-      <option name="project" value="LOCAL" />
-      <updated>1700751282626</updated>
-    </task>
-    <task id="LOCAL-00037" summary="ComputationService Grace Period">
-      <option name="closed" value="true" />
-      <created>1700792886945</created>
-      <option name="number" value="00037" />
-      <option name="presentableId" value="LOCAL-00037" />
-      <option name="project" value="LOCAL" />
-      <updated>1700792886945</updated>
-    </task>
-    <task id="LOCAL-00038" summary="RetailTransaction parkingDuration and ComputedParkingFeeDto actualDuration set to int">
-      <option name="closed" value="true" />
-      <created>1700795732109</created>
-      <option name="number" value="00038" />
-      <option name="presentableId" value="LOCAL-00038" />
-      <option name="project" value="LOCAL" />
-      <updated>1700795732109</updated>
-    </task>
-    <task id="LOCAL-00039" summary="TestPosController newTransaction">
-      <option name="closed" value="true" />
-      <created>1700795979867</created>
-      <option name="number" value="00039" />
-      <option name="presentableId" value="LOCAL-00039" />
-      <option name="project" value="LOCAL" />
-      <updated>1700795979867</updated>
+      <workItem from="1701572096411" duration="4745000" />
+      <workItem from="1701653205201" duration="405000" />
+      <workItem from="1701658435402" duration="628000" />
     </task>
     <task id="LOCAL-00040" summary="RetailTransaction entryTerminal, paymentTerminal, exitTerminal, amountTendered, changeDue">
       <option name="closed" value="true" />
@@ -597,7 +570,39 @@
       <option name="project" value="LOCAL" />
       <updated>1701527699337</updated>
     </task>
-    <option name="localTasksCounter" value="85" />
+    <task id="LOCAL-00085" summary="PosService, templates&#10;&#10;* update transaction if exit terminal">
+      <option name="closed" value="true" />
+      <created>1701572989957</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
+      <option name="project" value="LOCAL" />
+      <updated>1701572989957</updated>
+    </task>
+    <task id="LOCAL-00086" summary="LoginController&#10;&#10;- verify if POS terminal">
+      <option name="closed" value="true" />
+      <created>1701573435364</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
+      <option name="project" value="LOCAL" />
+      <updated>1701573435364</updated>
+    </task>
+    <task id="LOCAL-00087" summary="template files">
+      <option name="closed" value="true" />
+      <created>1701573854547</created>
+      <option name="number" value="00087" />
+      <option name="presentableId" value="LOCAL-00087" />
+      <option name="project" value="LOCAL" />
+      <updated>1701573854547</updated>
+    </task>
+    <task id="LOCAL-00088" summary="template files upate">
+      <option name="closed" value="true" />
+      <created>1701576828418</created>
+      <option name="number" value="00088" />
+      <option name="presentableId" value="LOCAL-00088" />
+      <option name="project" value="LOCAL" />
+      <updated>1701576828418</updated>
+    </task>
+    <option name="localTasksCounter" value="89" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -616,10 +621,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="SnapshotView" />
-    <MESSAGE value="PaymentView" />
-    <MESSAGE value="ScanTicketController" />
-    <MESSAGE value="ScanTicketController testing" />
     <MESSAGE value="ScanTicketView and SnapshotView testing" />
     <MESSAGE value="PaymentView, SnapshotView, and ScanTicketView testing" />
     <MESSAGE value="PaymentView testing, UtilityService update" />
@@ -641,7 +642,11 @@
     <MESSAGE value="application.yml cleanup" />
     <MESSAGE value="PosService update Terminal values" />
     <MESSAGE value="PosReportService testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="PosReportService testing" />
+    <MESSAGE value="PosService, templates&#10;&#10;* update transaction if exit terminal" />
+    <MESSAGE value="LoginController&#10;&#10;- verify if POS terminal" />
+    <MESSAGE value="template files" />
+    <MESSAGE value="template files update" />
+    <option name="LAST_COMMIT_MESSAGE" value="template files update" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

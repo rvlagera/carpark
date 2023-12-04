@@ -20,7 +20,7 @@ class PosView {
         val menubar = JMenuBar()
         val actionMenu = JMenu("Action")
         val mniHome = JMenuItem("Home")
-        val mniLostCard = JMenuItem("Lost Card")
+        val mniLostCard = JMenuItem("Lost Ticket")
         val mniCar = JMenuItem("Car")
         val mniMotorcycle = JMenuItem("Motorcycle")
         val mniDelivery = JMenuItem("Delivery")
@@ -85,7 +85,7 @@ class PosView {
 //    panelL3.background = Color.YELLOW
         panelL3.add(JButton("F1 - Home/Esc"), "cell 0 0, grow")
         panelL3.add(JButton("Close"), "cell 1 0, grow")
-        panelL3.add(JButton("F2 - Lost Card"), "cell 2 0, grow")
+        panelL3.add(JButton("F2 - Lost Ticket"), "cell 2 0, grow")
         panelL3.add(JButton("Enter"), "cell 0 1, span, grow")
         panelL3.add(JButton("F3 - Car"), "cell 0 2, grow")
         panelL3.add(JButton("F4 - Motorcycle"), "cell 1 2, grow")
