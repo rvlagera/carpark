@@ -14,7 +14,7 @@ import javax.persistence.*
     defaultOrder = "\${key}, \${appliesTo}")
 class SystemParameter : IdentifiableWithNotesTagsUserLog() {
 
-    @Column(nullable = false)
+    @Column(length = 100, nullable = false)
     @Required
     var key: String? = null
 
