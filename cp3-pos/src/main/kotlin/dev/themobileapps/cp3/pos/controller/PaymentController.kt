@@ -271,8 +271,7 @@ class PaymentController(
                     transaction.status = RetailTransactionStatus.Paid
                     transaction.timeOfPayment = LocalDateTime.now()
                     transaction.cashier = cashier
-                    val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
-                    transaction.id = updatedTransaction!!.id
+                    posService.updatePayment(properties.terminal, properties.user, transaction)
 
                     // print receipt
                     // compute qr code content
@@ -386,6 +385,22 @@ class PaymentController(
         }
     }
 
+    fun cancelTransaction(view: PaymentView, parentView: TestPosView) {
+        val transaction = parentView.posInfo.transaction!!
+        val confirm = JOptionPane.showConfirmDialog(view.frame, "Cancel Transaction?",
+            "Payment", JOptionPane.YES_NO_OPTION)
+        if (confirm == JOptionPane.YES_OPTION) {
+            CoroutineScope(Dispatchers.Default).launch {
+                if (parentView.posInfo.updateStatusIfCanceled) {
+                    posService.cancelTransaction(properties.terminal, properties.user, transaction)
+                }
+            }
+            parentView.posInfo.transaction = null
+            parentView.frame.isEnabled = true
+            view.frame.dispose()
+        }
+    }
+
     fun saveAndPrint(view: PaymentView, parentView: TestPosView) {
         CoroutineScope(Dispatchers.Default).launch {
             // retrieve transaction record
@@ -397,9 +412,7 @@ class PaymentController(
                     transaction.status = RetailTransactionStatus.Paid
                     transaction.cashier = cashier
 
-                    val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
-                    transaction.id = updatedTransaction!!.id
-
+                    posService.updatePayment(properties.terminal, properties.user, transaction)
 
                     // print receipt
                     // compute qr code content

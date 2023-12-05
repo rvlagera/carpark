@@ -141,7 +141,7 @@ class TestPosController(
                 transaction.changeDue = BigDecimal(view.txtChangeDue.value.toString())
                 transaction.status = RetailTransactionStatus.Paid
                 transaction.cashier = cashier
-                val updatedTransaction = posService.updatePayment(properties.terminal, properties.user, transaction)
+                posService.updatePayment(properties.terminal, properties.user, transaction)
 
                 // print receipt
                 // compute qr code content

@@ -225,9 +225,7 @@ class PaymentView(view: TestPosView) {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
-                parentView.posInfo.transaction = null
-                view.frame.isEnabled = true
-                frame.dispose()
+                controller.cancelTransaction(this@PaymentView, parentView)
             }
 
             panel.add(JLabel("Press F1 for Actions available", SwingConstants.CENTER), "span, align center")

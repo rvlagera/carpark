@@ -162,9 +162,7 @@ class PosService(
         return result
     }
 
-    fun updatePayment(terminalCode: String, username: String, transaction: RetailTransaction): RetailTransaction? {
-        var result: RetailTransaction? = null
-
+    fun updatePayment(terminalCode: String, username: String, transaction: RetailTransaction) {
         val terminal = terminalService.getTerminal(terminalCode)
         val userAccess = userAccessService.getUserAccess(username)
         if (terminal != null && userAccess != null) {
@@ -186,8 +184,7 @@ class PosService(
                 transaction.status = RetailTransactionStatus.Exited
             }
 
-            val newTransaction = retailTransactionService.save(transaction)
-            result = newTransaction
+            retailTransactionService.save(transaction)
 
             // update terminal
             terminal.lastTransNo = transNo
@@ -195,11 +192,14 @@ class PosService(
             terminalService.save(terminal)
 
             // update counters
-            posTransactionService.updateCounters(newTransaction)
+            posTransactionService.updateCounters(transaction)
 
         }
 
-        return result
     }
 
+    fun cancelTransaction(terminalCode: String, username: String, transaction: RetailTransaction) {
+        transaction.status = RetailTransactionStatus.Canceled
+        retailTransactionService.save(transaction)
+    }
 }
