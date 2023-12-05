@@ -298,7 +298,8 @@ class PaymentController(
                             templateFolder = properties.templateFolder,
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
-                            reprint = false
+                            reprint = false,
+                            exitGracePeriod = posService.getExitGracePeriod(transaction)
                         )
                     )
 
@@ -441,7 +442,8 @@ class PaymentController(
                             templateFolder = properties.templateFolder,
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
-                            reprint = false
+                            reprint = false,
+                            exitGracePeriod = posService.getExitGracePeriod(transaction)
                         )
                     )
 

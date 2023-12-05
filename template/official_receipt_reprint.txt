@@ -54,5 +54,6 @@
           DATE OF THE PERMIT TO USE.
 
 %%QR_CODE%%
-
    %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAID%% %%TIME_PAID%%
+
+   *** Exit before %%DATE_GRACE_PERIOD%% %%TIME_GRACE_PERIOD%% ***

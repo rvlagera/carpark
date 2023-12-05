@@ -5,5 +5,6 @@ data class PosReportDto(
     val templateFolder: String,
     val qrContent: String,
     val printerPort: String,
-    val reprint: Boolean
+    val reprint: Boolean,
+    val exitGracePeriod: Int
 )

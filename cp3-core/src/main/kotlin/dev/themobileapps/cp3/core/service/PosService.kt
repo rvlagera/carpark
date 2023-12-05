@@ -206,4 +206,15 @@ class PosService(
     fun updateTransaction(terminalCode: String, username: String, transaction: RetailTransaction) {
         retailTransactionService.save(transaction)
     }
+
+    fun getExitGracePeriod(transaction: RetailTransaction): Int {
+        var result = 0
+
+        val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id)
+        if (parkerType != null) {
+            result = parkerType.gracePeriod!!
+        }
+
+        return result
+    }
 }

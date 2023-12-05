@@ -22,6 +22,7 @@ class SupervisorController(
     private val supervisorService: SupervisorService,
     private val terminalService: TerminalService,
     private val retailTransactionService: RetailTransactionService,
+    private val posService: PosService,
     private val posReportService: PosReportService,
     private val qrCodeService: QrCodeService,
     private val utilityService: UtilityService
@@ -172,7 +173,8 @@ class SupervisorController(
                             templateFolder = properties.templateFolder,
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
-                            reprint = true
+                            reprint = true,
+                            exitGracePeriod = posService.getExitGracePeriod(transaction)
                         )
                     )
 
@@ -236,7 +238,8 @@ class SupervisorController(
                             templateFolder = properties.templateFolder,
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
-                            reprint = true
+                            reprint = true,
+                            exitGracePeriod = posService.getExitGracePeriod(transaction)
                         )
                     )
 

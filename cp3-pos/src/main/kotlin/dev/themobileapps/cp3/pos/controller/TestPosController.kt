@@ -164,7 +164,8 @@ class TestPosController(
                         templateFolder = properties.templateFolder,
                         qrContent = qrCodeContent,
                         printerPort = properties.printerPort,
-                        reprint = false
+                        reprint = false,
+                        exitGracePeriod = posService.getExitGracePeriod(transaction)
                     )
                 )
 
