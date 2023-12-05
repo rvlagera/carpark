@@ -3,7 +3,6 @@ package dev.themobileapps.cp3.pos.view
 import com.formdev.flatlaf.FlatClientProperties
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.controller.LostTicketController
-import dev.themobileapps.cp3.pos.controller.ScanTicketController
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +18,8 @@ class LostTicketView(view: TestPosView) {
     lateinit var frame: JFrame
     lateinit var panel: JPanel
     lateinit var lblHeader: JLabel
-    lateinit var txtCardUid: JTextField
+    lateinit var txtDateOfEntry: JFormattedTextField
+    lateinit var txtTimeOfEntry: JFormattedTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
     val parentView: TestPosView
@@ -35,7 +35,7 @@ class LostTicketView(view: TestPosView) {
             parentView.frame.isEnabled = false
 
             frame = JFrame()
-            frame.title = "${properties.appTitle} - Scan Ticket"
+            frame.title = "${properties.appTitle} - Lost Ticket"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
 
@@ -54,7 +54,9 @@ class LostTicketView(view: TestPosView) {
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
-            txtCardUid = JTextField()
+            txtDateOfEntry = JFormattedTextField()
+
+            txtTimeOfEntry = JFormattedTextField()
 
             btnNext = JButton("Next")
             btnNext.putClientProperty(
@@ -76,10 +78,12 @@ class LostTicketView(view: TestPosView) {
                 frame.dispose()
             }
 
-            lblHeader = JLabel("Scan ticket or entry Card UID", SwingConstants.CENTER)
+            lblHeader = JLabel("Enter Date and Time of Entry", SwingConstants.CENTER)
             panel.add(lblHeader)
-            panel.add(JLabel("Card UID"), "gapy 8")
-            panel.add(txtCardUid)
+            panel.add(JLabel("Date of Entry"), "gapy 8")
+            panel.add(txtDateOfEntry)
+            panel.add(JLabel("Time of Entry"), "gapy 8")
+            panel.add(txtTimeOfEntry)
 
             panel.add(btnNext, "gaptop 12, w 48%, split")
             panel.add(btnCancel, "w 48%, wrap")

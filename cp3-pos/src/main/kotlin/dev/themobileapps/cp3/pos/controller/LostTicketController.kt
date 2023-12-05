@@ -1,10 +1,8 @@
 package dev.themobileapps.cp3.pos.controller
 
+import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
-import dev.themobileapps.cp3.core.service.ComputationService
-import dev.themobileapps.cp3.core.service.ParkerTypeService
-import dev.themobileapps.cp3.core.service.QrCodeService
-import dev.themobileapps.cp3.core.service.RetailTransactionService
+import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.LostTicketView
 import dev.themobileapps.cp3.pos.view.SnapshotView
@@ -13,16 +11,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
+import java.math.BigDecimal
 import java.time.LocalDateTime
 import javax.swing.JOptionPane
 
 @Controller
 class LostTicketController(
     private val properties: AppProperties,
-    private val qrCodeService: QrCodeService,
     private val retailTransactionService: RetailTransactionService,
     private val parkerTypeService: ParkerTypeService,
     private val computationService: ComputationService,
+    private val posService: PosService,
+    private val utilityService: UtilityService
 ) {
 
     var processing = false
@@ -32,8 +32,32 @@ class LostTicketController(
         processing = true
 
         CoroutineScope(Dispatchers.Default).launch {
-            val transactionId = ("0".repeat(8) + view.txtCardUid.text).takeLast(8).toInt(16)
-            val transaction = retailTransactionService.getRetailTransaction(transactionId)
+            // create entry record
+            val transactionReq = RetailTransactionDto().apply {
+                payUponEntry = false
+                timeOfEntry = LocalDateTime.now() // from dateOfEntry and timeOfEntry
+                // replace with id after saving
+                cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
+                timeOfEntry = LocalDateTime.now()
+                parkingDuration = 0
+                status = (RetailTransactionStatus.Parked).toString()
+                gracePeriod = false
+                complimentary = false
+                lostTicket = true
+                subtotal = BigDecimal.ZERO
+                vatDiscount = BigDecimal.ZERO
+                discount = BigDecimal.ZERO
+                totalAmount = BigDecimal.ZERO
+                amountTendered = BigDecimal.ZERO
+                changeDue = BigDecimal.ZERO
+                transNo = 0
+                reprintNo = 0
+                vatSales = BigDecimal.ZERO
+                vat = BigDecimal.ZERO
+                vatExempt = BigDecimal.ZERO
+                zeroRated = BigDecimal.ZERO
+            }
+            val transaction = posService.saveEntry(properties.terminal, transactionReq)
             if (transaction != null) {
                 if (transaction.status == RetailTransactionStatus.Parked) {
                     // get parker type
@@ -69,10 +93,12 @@ class LostTicketController(
                 }
 
             } else {
-                println("RetailTransaction record (${transactionId}) not found...")
+                println("Cannot create a Lost Ticket RetailTransaction...")
             }
 
-            view.txtCardUid.text = ""
+            view.txtDateOfEntry.value = LocalDateTime.now()
+            view.txtTimeOfEntry.value = LocalDateTime.now()
+
             processing = false
         }
 

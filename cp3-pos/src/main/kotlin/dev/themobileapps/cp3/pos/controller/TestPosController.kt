@@ -5,6 +5,7 @@ import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.view.LostTicketView
 import dev.themobileapps.cp3.pos.view.ScanTicketView
 import dev.themobileapps.cp3.pos.view.TestPosView
 import jssc.SerialPort
@@ -36,6 +37,10 @@ class TestPosController(
 
     fun newTransaction(view: TestPosView) {
         ScanTicketView(view)
+    }
+
+    fun lostTicket(view: TestPosView) {
+        LostTicketView(view)
     }
 
     fun newTransaction2(view: TestPosView) {

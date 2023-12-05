@@ -3,11 +3,11 @@ package dev.themobileapps.cp3.dispenser.controller
 import dev.themobileapps.cp3.core.dto.*
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.enums.SnapshotType
+import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.dispenser.config.AppProperties
 import dev.themobileapps.cp3.dispenser.view.DispenserView
 import jssc.SerialPort
-import jssc.SerialPortList
 import kotlinx.coroutines.*
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
@@ -20,7 +20,7 @@ import java.time.temporal.ChronoUnit
 @Controller
 class DispenserController(
     private val properties: AppProperties,
-    private val dispenserService: DispenserService,
+    private val posService: PosService,
     private val dispenserReportService: DispenserReportService,
     private val qrCodeService: QrCodeService,
     private val barrierService: BarrierService,
@@ -81,7 +81,7 @@ class DispenserController(
 
                 // create retail transaction record
                 val transaction = saveEntry()
-                if (transaction.id != null && transaction.cardUid != null) {
+                if (transaction != null) {
                     CoroutineScope(Dispatchers.Swing).launch {
                         // play announcement
                         view.playAudio()
@@ -154,7 +154,7 @@ class DispenserController(
 
     }
 
-    private fun saveEntry(): RetailTransactionDto {
+    private fun saveEntry(): RetailTransaction? {
         val transactionReq = RetailTransactionDto().apply {
             payUponEntry = false
             timeOfEntry = LocalDateTime.now()
@@ -179,7 +179,8 @@ class DispenserController(
             vatExempt = BigDecimal.ZERO
             zeroRated = BigDecimal.ZERO
         }
-        return dispenserService.saveEntry(properties.terminal, transactionReq)
+
+        return posService.saveEntry(properties.terminal, transactionReq)
     }
 
 }

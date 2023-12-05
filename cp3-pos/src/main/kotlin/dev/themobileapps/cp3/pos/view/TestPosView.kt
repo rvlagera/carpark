@@ -103,13 +103,14 @@ class TestPosView {
                 frame.dispose()
             }
 
-            btnSavePrint = JButton("Save/Print")
+            btnSavePrint = JButton("Lost Ticket")
             btnSavePrint.putClientProperty(
                 FlatClientProperties.STYLE, "" +
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnSavePrint.addActionListener {
-                controller.saveAndPrint(this@TestPosView)
+//                controller.saveAndPrint(this@TestPosView)
+                controller.lostTicket(this@TestPosView)
             }
 
             btnViewSnapshot = JButton("View Snapshot")

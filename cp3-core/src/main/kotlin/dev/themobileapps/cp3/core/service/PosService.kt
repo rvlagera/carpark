@@ -6,6 +6,7 @@ import dev.themobileapps.cp3.core.enums.TerminalType
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.model.UserAccess
 import org.springframework.stereotype.Service
+import java.time.LocalDateTime
 
 @Service
 class PosService(
@@ -16,8 +17,71 @@ class PosService(
     private val transactionDayService: TransactionDayService,
     private val transactionShiftService: TransactionShiftService,
     private val retailTransactionService: RetailTransactionService,
-    private val posTransactionService: PosTransactionService
+    private val posTransactionService: PosTransactionService,
+    private val systemParameterService: SystemParameterService
 ) {
+
+    fun saveEntry(terminalCode: String, transactionReq: RetailTransactionDto): RetailTransaction? {
+        var result: RetailTransaction? = null
+
+        val terminal = terminalService.getTerminal(terminalCode)
+        if (terminal != null) {
+            val parkerType = parkerTypeService.getParkerType(
+                systemParameterService.getParameterValue("Default Retail Parker Type"))
+            val discountType = discountTypeService.getDiscountType(
+                systemParameterService.getParameterValue("Default Discount Type"))
+
+            if (parkerType != null && discountType != null) {
+                val transaction = RetailTransaction().apply {
+                    entryTerminal = terminal
+                    payUponEntry = transactionReq.payUponEntry
+                    timeOfEntry = transactionReq.timeOfEntry
+                    timeOfExit = transactionReq.timeOfExit
+                    timeOfPayment = transactionReq.timeOfPayment
+                    parkingDuration = transactionReq.parkingDuration
+                    cardUid = transactionReq.cardUid
+                    plateNo = transactionReq.plateNo
+                    this.parkerType = parkerType
+                    this.discountType = discountType
+                    discountName = transactionReq.discountName
+                    discountNo = transactionReq.discountNo
+                    notes = transactionReq.notes
+                    status = RetailTransactionStatus.valueOf(transactionReq.status ?: "")
+                    gracePeriod = transactionReq.gracePeriod
+                    complimentary = transactionReq.complimentary
+                    lostTicket = transactionReq.lostTicket
+                    subtotal = transactionReq.subtotal
+                    vatDiscount = transactionReq.vatDiscount
+                    discount = transactionReq.discount
+                    totalAmount = transactionReq.totalAmount
+                    amountTendered = transactionReq.amountTendered
+                    changeDue = transactionReq.changeDue
+                    vatSales = transactionReq.vatSales
+                    vat = transactionReq.vat
+                    vatExempt = transactionReq.vatExempt
+                    zeroRated = transactionReq.zeroRated
+                    orDate = transactionReq.orDate
+                    orNo = transactionReq.orNo
+                    transNo = transactionReq.transNo
+                    reprintNo = transactionReq.reprintNo
+                    cashier = null
+                    transactionDay = null
+                    transactionShift = null
+                    previousTransaction = null
+                    snapshot = null
+                }
+                val newTransaction = retailTransactionService.save(transaction)
+
+                // update card uid
+                newTransaction.cardUid = ("0".repeat(8) + newTransaction.id!!.toString(16)).takeLast(8)
+                retailTransactionService.save(newTransaction)
+                result = newTransaction
+
+            }
+        }
+
+        return result
+    }
 
     fun createPayment(terminalCode: String, username: String, transactionReq: RetailTransactionDto): RetailTransaction? {
         var result: RetailTransaction? = null
