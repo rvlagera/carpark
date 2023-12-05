@@ -5,7 +5,7 @@ import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.LostTicketView
-import dev.themobileapps.cp3.pos.view.SnapshotView
+import dev.themobileapps.cp3.pos.view.PaymentView
 import dev.themobileapps.cp3.pos.view.TestPosView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -73,8 +73,7 @@ class LostTicketController(
 
                             // go to next stage
                             view.frame.isEnabled = false
-                            view.lblHeader.text = "Please wait, retrieving snapshot..."
-                            SnapshotView(parentView)
+                            PaymentView(parentView)
                             parentView.frame.isEnabled = true
                             view.frame.dispose()
 
