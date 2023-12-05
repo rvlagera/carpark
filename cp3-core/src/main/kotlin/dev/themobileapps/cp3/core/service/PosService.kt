@@ -202,4 +202,8 @@ class PosService(
         transaction.status = RetailTransactionStatus.Canceled
         retailTransactionService.save(transaction)
     }
+
+    fun updateTransaction(terminalCode: String, username: String, transaction: RetailTransaction) {
+        retailTransactionService.save(transaction)
+    }
 }

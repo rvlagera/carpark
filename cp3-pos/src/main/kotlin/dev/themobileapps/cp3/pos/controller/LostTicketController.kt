@@ -38,7 +38,7 @@ class LostTicketController(
         CoroutineScope(Dispatchers.Default).launch {
             // create entry record
             val timeOfEntry = LocalDateTime.ofInstant(Instant.ofEpochMilli(
-                SimpleDateFormat("MM/dd/yyyy HH:mma").parse(view.txtTimeOfEntry.value.toString()).time), ZoneId.systemDefault())
+                SimpleDateFormat("MM/dd/yyyy HH:mm a").parse(view.txtTimeOfEntry.value.toString()).time), ZoneId.systemDefault())
             val transactionReq = RetailTransactionDto().apply {
                 payUponEntry = false
                 this.timeOfEntry = timeOfEntry

@@ -148,7 +148,7 @@ class TestPosView {
             txtPlateNo.isEnabled = false
             txtAmountDue.isEnabled = false
             txtChangeDue.isEnabled = false
-            btnSavePrint.isEnabled = false
+            btnSavePrint.isEnabled = true
             btnViewSnapshot.isEnabled = false
             btnNewTrans.requestFocus()
         }

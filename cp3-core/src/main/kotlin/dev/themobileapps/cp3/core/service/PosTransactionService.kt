@@ -168,15 +168,16 @@ class PosTransactionService(
                     day.begTransNo = transaction.transNo
                 day.endTransNo = transaction.transNo
 
-                day.deductVoids = day.deductVoids!! + transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP)
+                day.deductVoids = (day.deductVoids!! + transaction.voidedAmount!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 day.deductVoidsCnt = day.deductVoidsCnt!! + 1
-                day.adjvatOthers = day.adjvatOthers!! + transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                day.adjvatOthers = (day.adjvatOthers!! + transaction.voidedVat!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 if (transaction.voidedVat!! > BigDecimal.ZERO)
                     day.adjvatOthersCnt = day.adjvatOthersCnt!! + 1
-                day.vatPayable = day.vatPayable!! - transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
-                day.netSales = day.netSales!! -
-                        transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP) -
-                        transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                day.vatPayable = (day.vatPayable!! - transaction.voidedVat!!).setScale(2, RoundingMode.HALF_UP)
+                day.netSales = (day.netSales!! - transaction.voidedAmount!! - transaction.voidedVat!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 transactionDayService.save(day)
             }
 
@@ -186,15 +187,17 @@ class PosTransactionService(
                     shift.begTransNo = transaction.transNo
                 shift.endTransNo = transaction.transNo
 
-                shift.deductVoids = shift.deductVoids!! + transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP)
+                shift.deductVoids = (shift.deductVoids!! + transaction.voidedAmount!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 shift.deductVoidsCnt = shift.deductVoidsCnt!! + 1
-                shift.adjvatOthers = shift.adjvatOthers!! + transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                shift.adjvatOthers = (shift.adjvatOthers!! + transaction.voidedVat!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 if (transaction.voidedVat!! > BigDecimal.ZERO)
                     shift.adjvatOthersCnt = shift.adjvatOthersCnt!! + 1
-                shift.vatPayable = shift.vatPayable!! - transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
-                shift.netSales = shift.netSales!! -
-                        transaction.voidedAmount!!.setScale(2, RoundingMode.HALF_UP) -
-                        transaction.voidedVat!!.setScale(2, RoundingMode.HALF_UP)
+                shift.vatPayable = (shift.vatPayable!! - transaction.voidedVat!!)
+                    .setScale(2, RoundingMode.HALF_UP)
+                shift.netSales = (shift.netSales!! - transaction.voidedAmount!! - transaction.voidedVat!!)
+                    .setScale(2, RoundingMode.HALF_UP)
                 transactionShiftService.save(shift)
             }
 

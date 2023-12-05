@@ -61,7 +61,7 @@ class LostTicketView(view: TestPosView) {
                         "[dark]background:lighten(@background,3%);")
 
             txtTimeOfEntry = JFormattedTextField()
-            txtTimeOfEntry.formatterFactory = DefaultFormatterFactory(DateFormatter(SimpleDateFormat("MM/dd/yyyy HH:mma")))
+            txtTimeOfEntry.formatterFactory = DefaultFormatterFactory(DateFormatter(SimpleDateFormat("MM/dd/yyyy HH:mm a")))
             txtTimeOfEntry.value = Date()
 
             btnNext = JButton("Next")

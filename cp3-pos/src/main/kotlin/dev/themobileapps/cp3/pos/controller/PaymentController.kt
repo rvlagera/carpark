@@ -62,10 +62,11 @@ class PaymentController(
                         .divide(BigDecimal(100), 2, RoundingMode.HALF_UP)
                     transaction.vatDiscount = BigDecimal.ZERO
                     transaction.discount = BigDecimal.ZERO
-                    transaction.totalAmount = transaction.subtotal!!
-                        - transaction.vatDiscount!! - transaction.discount!!
+                    transaction.totalAmount = (transaction.subtotal!!
+                        - transaction.vatDiscount!! - transaction.discount!!).setScale(2, RoundingMode.HALF_UP)
                     transaction.vatSales = transaction.totalAmount!!.divide(vatDivisor, 2, RoundingMode.HALF_UP)
-                    transaction.vat = transaction.totalAmount!! - transaction.vatSales!!
+                    transaction.vat = (transaction.totalAmount!! - transaction.vatSales!!)
+                        .setScale(2, RoundingMode.HALF_UP)
                     transaction.vatExempt = BigDecimal.ZERO
                     transaction.zeroRated = BigDecimal.ZERO
 
@@ -74,7 +75,7 @@ class PaymentController(
                     if (discountType != null) {
                         if (discountType.withoutVat!!) {
                             val salesLessVat = transaction.totalAmount!!.divide(vatDivisor, 2, RoundingMode.HALF_UP)
-                            transaction.vatDiscount = transaction.subtotal!! - salesLessVat
+                            transaction.vatDiscount = (transaction.subtotal!! - salesLessVat).setScale(2, RoundingMode.HALF_UP)
                             transaction.vatSales = BigDecimal.ZERO
                             transaction.vat = BigDecimal.ZERO
                         }
@@ -83,10 +84,11 @@ class PaymentController(
                         transaction.discount = (transaction.subtotal!! - transaction.vatDiscount!!)
                             .multiply(discountMultiplier)
                         transaction.discount = transaction.discount!!.setScale(2, RoundingMode.HALF_UP)
-                        transaction.totalAmount = transaction.subtotal!!
-                            - transaction.vatDiscount!! - transaction.discount!!
+                        transaction.totalAmount = (transaction.subtotal!!
+                            - transaction.vatDiscount!! - transaction.discount!!).setScale(2, RoundingMode.HALF_UP)
                         if (transaction.vatDiscount!! > BigDecimal.ZERO) {
-                            transaction.vatExempt = transaction.subtotal!! - transaction.vatDiscount!!
+                            transaction.vatExempt = (transaction.subtotal!! - transaction.vatDiscount!!)
+                                .setScale(2, RoundingMode.HALF_UP)
                         }
                     }
 
@@ -117,7 +119,8 @@ class PaymentController(
     }
 
     fun updateDisplay(view: PaymentView, parentView: TestPosView) {
-        val transaction = parentView.posInfo.transaction!!
+        val transaction = parentView.posInfo.transaction ?: return
+
         view.txtTimeOfEntry.text = utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
         view.txtParkingDuration.text = utilityService.formatDuration(transaction.parkingDuration)
         if (view.txtPlateNo.text.isBlank()) {
@@ -322,8 +325,8 @@ class PaymentController(
                 view.frame, "${properties.appTitle} - Open Cashier Shift",
                 DiscountInfoDto(
                     discountType = discountType.code ?: "",
-                    discountName = transaction!!.discountName ?: "",
-                    discountNo = transaction!!.discountNo ?: ""
+                    discountName = transaction.discountName ?: "",
+                    discountNo = transaction.discountNo ?: ""
                 )
             )
             discountInfoView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
@@ -339,8 +342,10 @@ class PaymentController(
                         transaction.discountName = result.discountName
                         transaction.discountNo = result.discountNo
                     }
+
                 }
 
+                computeParkingFee(view, parentView)
                 updateDisplay(view, parentView)
             }
         }
