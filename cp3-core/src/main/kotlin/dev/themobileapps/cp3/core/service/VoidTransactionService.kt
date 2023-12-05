@@ -19,7 +19,7 @@ class VoidTransactionService(
     fun getVoidTransactionByRefOrNo(refOrNo: Int?): VoidTransaction? {
         if (refOrNo == null) return null
 
-        return repository.findFirstByRefOrNo(refOrNo)
+        return repository.findRefOrNo(refOrNo)
     }
 
     fun save(voidTransaction: VoidTransaction): VoidTransaction {
