@@ -4,15 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="LostTicketView, LostTicketController">
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DispenserService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/LostTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/LostTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/LostTicketView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/LostTicketView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="LostTicketController cleanup" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -216,23 +208,7 @@
       <workItem from="1701653205201" duration="405000" />
       <workItem from="1701658435402" duration="8872000" />
       <workItem from="1701681388390" duration="8561000" />
-      <workItem from="1701738178571" duration="3124000" />
-    </task>
-    <task id="LOCAL-00050" summary="SupervisorView and SupervisorController cleanup">
-      <option name="closed" value="true" />
-      <created>1700922182834</created>
-      <option name="number" value="00050" />
-      <option name="presentableId" value="LOCAL-00050" />
-      <option name="project" value="LOCAL" />
-      <updated>1700922182834</updated>
-    </task>
-    <task id="LOCAL-00051" summary="Dispenser remove processDelay properties">
-      <option name="closed" value="true" />
-      <created>1701008996541</created>
-      <option name="number" value="00051" />
-      <option name="presentableId" value="LOCAL-00051" />
-      <option name="project" value="LOCAL" />
-      <updated>1701008996542</updated>
+      <workItem from="1701738178571" duration="4025000" />
     </task>
     <task id="LOCAL-00052" summary="Scanner remove processDelay properties">
       <option name="closed" value="true" />
@@ -610,7 +586,23 @@
       <option name="project" value="LOCAL" />
       <updated>1701741941403</updated>
     </task>
-    <option name="localTasksCounter" value="99" />
+    <task id="LOCAL-00099" summary="DispenserController removed, LostTicket* cleanup">
+      <option name="closed" value="true" />
+      <created>1701744043907</created>
+      <option name="number" value="00099" />
+      <option name="presentableId" value="LOCAL-00099" />
+      <option name="project" value="LOCAL" />
+      <updated>1701744043908</updated>
+    </task>
+    <task id="LOCAL-00100" summary="LostTicketController cleanup">
+      <option name="closed" value="true" />
+      <created>1701744115818</created>
+      <option name="number" value="00100" />
+      <option name="presentableId" value="LOCAL-00100" />
+      <option name="project" value="LOCAL" />
+      <updated>1701744115818</updated>
+    </task>
+    <option name="localTasksCounter" value="101" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -629,8 +621,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="ComputationUtilityService&#10;&#10;- error in getEndOfPeriod for 0 interval and 0 endsAt in rates" />
-    <MESSAGE value="ComplimentaryView and PaymentView cleanup" />
     <MESSAGE value="ComplimentaryNo in RetailTransaction and PosReportService" />
     <MESSAGE value="PaymentView/Controller testing" />
     <MESSAGE value="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename" />
@@ -654,7 +644,9 @@
     <MESSAGE value="ReprintOr" />
     <MESSAGE value="VoidOr, ReprintVoid" />
     <MESSAGE value="LostTicketView, LostTicketController" />
-    <option name="LAST_COMMIT_MESSAGE" value="LostTicketView, LostTicketController" />
+    <MESSAGE value="DispenserController removed, LostTicket* cleanup" />
+    <MESSAGE value="LostTicketController cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="LostTicketController cleanup" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

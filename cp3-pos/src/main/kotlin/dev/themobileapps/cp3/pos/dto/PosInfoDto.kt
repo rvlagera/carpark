@@ -4,5 +4,6 @@ import dev.themobileapps.cp3.core.model.RetailTransaction
 
 data class PosInfoDto(
     var processed: Boolean = false,
-    var transaction: RetailTransaction? = null
+    var transaction: RetailTransaction? = null,
+    var updateStatusIfCanceled: Boolean = false
 )

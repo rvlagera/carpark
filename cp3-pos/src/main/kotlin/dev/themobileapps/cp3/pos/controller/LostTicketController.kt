@@ -70,6 +70,7 @@ class LostTicketController(
                         if (!parkingFee.gracePeriod) {
                             // update record
                             parentView.posInfo.transaction = transaction
+                            parentView.posInfo.updateStatusIfCanceled = true
 
                             // go to next stage
                             view.frame.isEnabled = false
