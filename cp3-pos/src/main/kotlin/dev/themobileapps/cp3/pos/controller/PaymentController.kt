@@ -11,6 +11,7 @@ import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.awt.Dialog
 import java.math.BigDecimal
@@ -121,7 +122,7 @@ class PaymentController(
     fun updateDisplay(view: PaymentView, parentView: TestPosView) {
         val transaction = parentView.posInfo.transaction ?: return
 
-        view.txtTimeOfEntry.text = utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+        view.txtTimeOfEntry.text = utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy hh:mm a")
         view.txtParkingDuration.text = utilityService.formatDuration(transaction.parkingDuration)
         if (view.txtPlateNo.text.isBlank()) {
             view.txtPlateNo.text = transaction.plateNo
@@ -449,6 +450,10 @@ class PaymentController(
                     view.frame.dispose()
 
                 } else {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, "Amount Tendered less than Total Amount.",
+                            "Payment", JOptionPane.DEFAULT_OPTION)
+                    }
                     println("Amount Tendered less than Total Amount...")
                 }
 

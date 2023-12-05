@@ -47,7 +47,7 @@ class DispenserReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIME_IN%%"))
-                    parsedLine.replace("%%TIME_IN%%", utilityService.formatTime(transaction.timeOfEntry))
+                    parsedLine.replace("%%TIME_IN%%", utilityService.formatTime(transaction.timeOfEntry, "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%QR_CODE%%"))

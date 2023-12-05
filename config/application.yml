@@ -13,6 +13,7 @@ pos:
   scDiscount: 'SC'
   pwdDiscount: 'PWD'
   vatRate: 12.0
+  lostTicketHours: 1
   templateFolder: './template'
   printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'

@@ -166,7 +166,7 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIME_IN%%"))
-                    parsedLine.replace("%%TIME_IN%%", utilityService.formatTime(transaction.timeOfEntry))
+                    parsedLine.replace("%%TIME_IN%%", utilityService.formatTime(transaction.timeOfEntry, "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DATE_OUT%%"))
@@ -174,7 +174,7 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIME_OUT%%"))
-                    parsedLine.replace("%%TIME_OUT%%", utilityService.formatTime(transaction.timeOfExit))
+                    parsedLine.replace("%%TIME_OUT%%", utilityService.formatTime(transaction.timeOfExit, "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DATE_PAID%%"))
@@ -182,7 +182,7 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIME_PAID%%"))
-                    parsedLine.replace("%%TIME_PAID%%", utilityService.formatTime(transaction.timeOfPayment))
+                    parsedLine.replace("%%TIME_PAID%%", utilityService.formatTime(transaction.timeOfPayment, "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DURATION%%"))
@@ -389,7 +389,7 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%VOID_TIME%%"))
-                    parsedLine.replace("%%VOID_TIME%%", utilityService.formatTime(transaction.voidDate))
+                    parsedLine.replace("%%VOID_TIME%%", utilityService.formatTime(transaction.voidDate, "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TRANS_NO%%"))
@@ -552,7 +552,7 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%PRINT_TIME%%"))
-                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(LocalDateTime.now()))
+                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(LocalDateTime.now(), "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))

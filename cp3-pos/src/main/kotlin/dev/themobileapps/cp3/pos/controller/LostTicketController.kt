@@ -32,78 +32,84 @@ class LostTicketController(
     var processing = false
 
     fun nextStage(view: LostTicketView, parentView: TestPosView) {
-        parentView.transaction = null
-        processing = true
+        val confirm = JOptionPane.showConfirmDialog(view.frame, "Create Lost Ticket record (" +
+                "${SimpleDateFormat("MM/dd/yyyy hh:mm a").format(view.txtTimeOfEntry.value as Date)})?",
+            "Lost Ticket", JOptionPane.YES_NO_OPTION)
+        if (confirm == JOptionPane.YES_OPTION) {
+            parentView.transaction = null
+            processing = true
 
-        CoroutineScope(Dispatchers.Default).launch {
-            // create entry record
-            val timeOfEntry = LocalDateTime.ofInstant(Instant.ofEpochMilli(
-                SimpleDateFormat("MM/dd/yyyy HH:mm a").parse(view.txtTimeOfEntry.value.toString()).time), ZoneId.systemDefault())
-            val transactionReq = RetailTransactionDto().apply {
-                payUponEntry = false
-                this.timeOfEntry = timeOfEntry
-                // replace with id after saving
-                cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
-                parkingDuration = 0
-                status = (RetailTransactionStatus.Parked).toString()
-                gracePeriod = false
-                complimentary = false
-                lostTicket = true
-                subtotal = BigDecimal.ZERO
-                vatDiscount = BigDecimal.ZERO
-                discount = BigDecimal.ZERO
-                totalAmount = BigDecimal.ZERO
-                amountTendered = BigDecimal.ZERO
-                changeDue = BigDecimal.ZERO
-                transNo = 0
-                reprintNo = 0
-                vatSales = BigDecimal.ZERO
-                vat = BigDecimal.ZERO
-                vatExempt = BigDecimal.ZERO
-                zeroRated = BigDecimal.ZERO
-            }
-            val transaction = posService.saveEntry(properties.terminal, transactionReq)
-            if (transaction != null) {
-                if (transaction.status == RetailTransactionStatus.Parked) {
-                    // get parker type
-                    val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
-                    if (parkerType != null) {
-                        // compute amount due
-                        val timeOfPayment = LocalDateTime.now()
-                        val parkingFee =
-                            computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
-                        if (!parkingFee.gracePeriod) {
-                            // update record
-                            parentView.posInfo.transaction = transaction
-                            parentView.posInfo.updateStatusIfCanceled = true
+            CoroutineScope(Dispatchers.Default).launch {
+                // create entry record
+                val timeOfEntry = LocalDateTime.ofInstant(Instant.ofEpochMilli(
+                    (view.txtTimeOfEntry.value as Date).time), ZoneId.systemDefault())
+                val transactionReq = RetailTransactionDto().apply {
+                    payUponEntry = false
+                    this.timeOfEntry = timeOfEntry
+                    // replace with id after saving
+                    cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
+                    parkingDuration = 0
+                    status = (RetailTransactionStatus.Parked).toString()
+                    gracePeriod = false
+                    complimentary = false
+                    lostTicket = true
+                    subtotal = BigDecimal.ZERO
+                    vatDiscount = BigDecimal.ZERO
+                    discount = BigDecimal.ZERO
+                    totalAmount = BigDecimal.ZERO
+                    amountTendered = BigDecimal.ZERO
+                    changeDue = BigDecimal.ZERO
+                    transNo = 0
+                    reprintNo = 0
+                    vatSales = BigDecimal.ZERO
+                    vat = BigDecimal.ZERO
+                    vatExempt = BigDecimal.ZERO
+                    zeroRated = BigDecimal.ZERO
+                }
+                val transaction = posService.saveEntry(properties.terminal, transactionReq)
+                if (transaction != null) {
+                    if (transaction.status == RetailTransactionStatus.Parked) {
+                        // get parker type
+                        val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+                        if (parkerType != null) {
+                            // compute amount due
+                            val timeOfPayment = LocalDateTime.now()
+                            val parkingFee =
+                                computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
+                            if (!parkingFee.gracePeriod) {
+                                // update record
+                                parentView.posInfo.transaction = transaction
+                                parentView.posInfo.updateStatusIfCanceled = true
 
-                            // go to next stage
-                            view.frame.isEnabled = false
-                            PaymentView(parentView)
-                            parentView.frame.isEnabled = true
-                            view.frame.dispose()
+                                // go to next stage
+                                view.frame.isEnabled = false
+                                PaymentView(parentView)
+                                parentView.frame.isEnabled = true
+                                view.frame.dispose()
+
+                            } else {
+                                println("Within Grace Period of Parker Type ${parkerType.code}...")
+                                JOptionPane.showConfirmDialog(view.frame, "Within Grace Period, no charges yet.",
+                                    "POS", JOptionPane.DEFAULT_OPTION)
+                            }
 
                         } else {
-                            println("Within Grace Period of Parker Type ${parkerType.code}...")
-                            JOptionPane.showConfirmDialog(view.frame, "Within Grace Period, no charges yet.",
-                                "POS", JOptionPane.DEFAULT_OPTION)
+                            println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
                         }
 
                     } else {
-                        println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
+                        println("Status of transaction (Card UID: ${transaction.cardUid}) is not Parked...")
                     }
 
                 } else {
-                    println("Status of transaction (Card UID: ${transaction.cardUid}) is not Parked...")
+                    println("Cannot create a Lost Ticket RetailTransaction...")
                 }
 
-            } else {
-                println("Cannot create a Lost Ticket RetailTransaction...")
+                view.txtTimeOfEntry.value = Date()
+
+                processing = false
             }
 
-            view.txtTimeOfEntry.value = Date()
-
-            processing = false
         }
 
     }
