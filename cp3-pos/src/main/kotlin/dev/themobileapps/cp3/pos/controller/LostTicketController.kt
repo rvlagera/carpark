@@ -12,7 +12,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
 import java.math.BigDecimal
+import java.text.SimpleDateFormat
+import java.time.Instant
 import java.time.LocalDateTime
+import java.time.ZoneId
+import java.util.*
 import javax.swing.JOptionPane
 
 @Controller
@@ -33,12 +37,13 @@ class LostTicketController(
 
         CoroutineScope(Dispatchers.Default).launch {
             // create entry record
+            val timeOfEntry = LocalDateTime.ofInstant(Instant.ofEpochMilli(
+                SimpleDateFormat("MM/dd/yyyy HH:mma").parse(view.txtTimeOfEntry.value.toString()).time), ZoneId.systemDefault())
             val transactionReq = RetailTransactionDto().apply {
                 payUponEntry = false
-                timeOfEntry = LocalDateTime.now() // from dateOfEntry and timeOfEntry
+                this.timeOfEntry = timeOfEntry
                 // replace with id after saving
                 cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
-                timeOfEntry = LocalDateTime.now()
                 parkingDuration = 0
                 status = (RetailTransactionStatus.Parked).toString()
                 gracePeriod = false
@@ -96,8 +101,7 @@ class LostTicketController(
                 println("Cannot create a Lost Ticket RetailTransaction...")
             }
 
-            view.txtDateOfEntry.value = LocalDateTime.now()
-            view.txtTimeOfEntry.value = LocalDateTime.now()
+            view.txtTimeOfEntry.value = Date()
 
             processing = false
         }

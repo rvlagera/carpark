@@ -160,7 +160,6 @@ class DispenserController(
             timeOfEntry = LocalDateTime.now()
             // replace with id after saving
             cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
-            timeOfEntry = LocalDateTime.now()
             parkingDuration = 0
             status = (RetailTransactionStatus.Parked).toString()
             gracePeriod = false

@@ -11,14 +11,21 @@ import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
+import java.text.DecimalFormat
+import java.text.SimpleDateFormat
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.util.*
 import javax.swing.*
+import javax.swing.text.DateFormatter
+import javax.swing.text.DefaultFormatterFactory
+import javax.swing.text.NumberFormatter
 
 class LostTicketView(view: TestPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
     lateinit var lblHeader: JLabel
-    lateinit var txtDateOfEntry: JFormattedTextField
     lateinit var txtTimeOfEntry: JFormattedTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
@@ -26,7 +33,6 @@ class LostTicketView(view: TestPosView) {
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("lostTicketController") as LostTicketController
-
 
     init {
         parentView = view
@@ -54,9 +60,9 @@ class LostTicketView(view: TestPosView) {
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
-            txtDateOfEntry = JFormattedTextField()
-
             txtTimeOfEntry = JFormattedTextField()
+            txtTimeOfEntry.formatterFactory = DefaultFormatterFactory(DateFormatter(SimpleDateFormat("MM/dd/yyyy HH:mma")))
+            txtTimeOfEntry.value = Date()
 
             btnNext = JButton("Next")
             btnNext.putClientProperty(
@@ -80,8 +86,6 @@ class LostTicketView(view: TestPosView) {
 
             lblHeader = JLabel("Enter Date and Time of Entry", SwingConstants.CENTER)
             panel.add(lblHeader)
-            panel.add(JLabel("Date of Entry"), "gapy 8")
-            panel.add(txtDateOfEntry)
             panel.add(JLabel("Time of Entry"), "gapy 8")
             panel.add(txtTimeOfEntry)
 
