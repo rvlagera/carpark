@@ -299,7 +299,7 @@ class PaymentController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = false,
-                            exitGracePeriod = posService.getExitGracePeriod(transaction)
+                            paymentGracePeriod = properties.paymentGracePeriod
                         )
                     )
 
@@ -443,7 +443,7 @@ class PaymentController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = false,
-                            exitGracePeriod = posService.getExitGracePeriod(transaction)
+                            paymentGracePeriod = properties.paymentGracePeriod
                         )
                     )
 

@@ -165,7 +165,7 @@ class TestPosController(
                         qrContent = qrCodeContent,
                         printerPort = properties.printerPort,
                         reprint = false,
-                        exitGracePeriod = posService.getExitGracePeriod(transaction)
+                        paymentGracePeriod = properties.paymentGracePeriod
                     )
                 )
 

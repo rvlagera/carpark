@@ -47,7 +47,7 @@ class PosReportService(
                 lines = lines,
                 transaction = transaction,
                 qrContent = request.qrContent,
-                exitGracePeriod = request.exitGracePeriod
+                paymentGracePeriod = request.paymentGracePeriod
             )
             if (parsedLines.isNotEmpty()) {
                 printerService.printReport(parsedLines, request.printerPort)
@@ -61,7 +61,7 @@ class PosReportService(
                             lines = lines,
                             transaction = transaction,
                             qrContent = request.qrContent,
-                            exitGracePeriod = request.exitGracePeriod,
+                            paymentGracePeriod = request.paymentGracePeriod,
                             customerCopy = false
                         )
                         printerService.printReport(reprintLines, request.printerPort)
@@ -126,7 +126,7 @@ class PosReportService(
 
     private fun parseReceipt(terminal: Terminal, user: UserAccess, lines: List<String>,
                              transaction: RetailTransaction, qrContent: String,
-                             exitGracePeriod: Int, customerCopy: Boolean = true): List<String> {
+                             paymentGracePeriod: Int, customerCopy: Boolean = true): List<String> {
         val parsedLines: MutableList<String> = mutableListOf()
 
         for (line in lines) {
@@ -188,11 +188,11 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DATE_GRACE_PERIOD%%"))
-                    parsedLine.replace("%%DATE_GRACE_PERIOD%%", utilityService.formatDate(transaction.timeOfPayment!!.plusMinutes(exitGracePeriod.toLong())))
+                    parsedLine.replace("%%DATE_GRACE_PERIOD%%", utilityService.formatDate(transaction.timeOfPayment!!.plusMinutes(paymentGracePeriod.toLong())))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIME_GRACE_PERIOD%%"))
-                    parsedLine.replace("%%TIME_GRACE_PERIOD%%", utilityService.formatTime(transaction.timeOfPayment!!.plusMinutes(exitGracePeriod.toLong()), "hh:mm a"))
+                    parsedLine.replace("%%TIME_GRACE_PERIOD%%", utilityService.formatTime(transaction.timeOfPayment!!.plusMinutes(paymentGracePeriod.toLong()), "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%DURATION%%"))

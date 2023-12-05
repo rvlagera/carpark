@@ -16,6 +16,7 @@ class AppProperties {
     lateinit var pwdDiscount: String
     lateinit var vatRate: BigDecimal
     var lostTicketHours: Int = 0
+    var paymentGracePeriod: Int = 0
     lateinit var printerPort: String
     lateinit var relayRequestFolder: String
     var relayNo: Int = 0

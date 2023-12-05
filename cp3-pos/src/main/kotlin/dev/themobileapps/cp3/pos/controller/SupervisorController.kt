@@ -174,7 +174,7 @@ class SupervisorController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = true,
-                            exitGracePeriod = posService.getExitGracePeriod(transaction)
+                            paymentGracePeriod = properties.paymentGracePeriod
                         )
                     )
 
@@ -239,7 +239,7 @@ class SupervisorController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = true,
-                            exitGracePeriod = posService.getExitGracePeriod(transaction)
+                            paymentGracePeriod = properties.paymentGracePeriod
                         )
                     )
 
