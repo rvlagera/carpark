@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Exit before message">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="paymentGracePeriod" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -212,14 +210,7 @@
       <workItem from="1701681388390" duration="8561000" />
       <workItem from="1701738178571" duration="18235000" />
       <workItem from="1701781902510" duration="12000" />
-    </task>
-    <task id="LOCAL-00060" summary="ScanTicketView and SnapshotView testing">
-      <option name="closed" value="true" />
-      <created>1701181838469</created>
-      <option name="number" value="00060" />
-      <option name="presentableId" value="LOCAL-00060" />
-      <option name="project" value="LOCAL" />
-      <updated>1701181838469</updated>
+      <workItem from="1701782731984" duration="963000" />
     </task>
     <task id="LOCAL-00061" summary="PaymentView testing">
       <option name="closed" value="true" />
@@ -605,7 +596,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701776257571</updated>
     </task>
-    <option name="localTasksCounter" value="109" />
+    <task id="LOCAL-00109" summary="paymentGracePeriod">
+      <option name="closed" value="true" />
+      <created>1701783677352</created>
+      <option name="number" value="00109" />
+      <option name="presentableId" value="LOCAL-00109" />
+      <option name="project" value="LOCAL" />
+      <updated>1701783677352</updated>
+    </task>
+    <option name="localTasksCounter" value="110" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -624,7 +623,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="PosService update Terminal values" />
     <MESSAGE value="PosReportService testing" />
     <MESSAGE value="PosService, templates&#10;&#10;* update transaction if exit terminal" />
     <MESSAGE value="LoginController&#10;&#10;- verify if POS terminal" />
@@ -649,7 +647,8 @@
     <MESSAGE value="TIME_PAY to TIME_PAID" />
     <MESSAGE value="display time in 12-hour format" />
     <MESSAGE value="Exit before message" />
-    <option name="LAST_COMMIT_MESSAGE" value="Exit before message" />
+    <MESSAGE value="paymentGracePeriod" />
+    <option name="LAST_COMMIT_MESSAGE" value="paymentGracePeriod" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

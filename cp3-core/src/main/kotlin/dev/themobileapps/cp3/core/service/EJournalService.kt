@@ -33,13 +33,13 @@ class EJournalService(
             var lineNo = 1
             for (line in lines) {
                 val saveLine = "$line\n"
-                fos.write(line.toByteArray())
+                fos.write(saveLine.toByteArray())
                 if (includeStart > 0 && includeEnd > 0) {
-                    if (lineNo >= includeStart && lineNo <= includeEnd) {
-                        fosej.write(line.toByteArray())
+                    if (lineNo in includeStart..includeEnd) {
+                        fosej.write(saveLine.toByteArray())
                     }
                 } else {
-                    fosej.write(line.toByteArray())
+                    fosej.write(saveLine.toByteArray())
                 }
                 lineNo++
             }
