@@ -32,6 +32,15 @@
 		<controller name="Print"/>
 	</module>
 
+	<module name="RetailTransactionPlateNo">
+		<model name="RetailTransaction"/>
+		<view name="PlateNo"/>
+		<tab name="PlateNoUpdate"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+		<controller name="UpdateOnly"/>
+	</module>
+
 	<module name="SystemLog">
 		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
 		<model name="SystemLog"/>

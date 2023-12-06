@@ -63,4 +63,32 @@
                 class="dev.themobileapps.cp3.action.LoadServerLogAction"/>
     </controller>
 
+    <controller name="UpdateOnly">
+
+        <action name="save" mode="detail"
+                by-default="if-possible"
+                class="org.openxava.actions.SaveAction"
+                image="save.gif"
+                icon="content-save"
+                keystroke="Control S">
+            <set property="resetAfter" value="false"/>
+        </action>
+
+        <action name="refresh" mode="detail"
+                class="org.openxava.actions.SearchAction"
+                image="refresh.gif"
+                icon="refresh"
+                keystroke="control B"/>
+
+        <action name="searchByViewKey" hidden="true"
+                class="org.openxava.actions.SearchByViewKeyAction"/>
+
+        <action name="searchExecutingOnChange" hidden="true"
+                class="org.openxava.actions.SearchExecutingOnChangeAction"/>
+
+        <action name="searchReadOnly" hidden="true"
+                class="org.openxava.actions.SearchReadOnlyAction"/>
+
+    </controller>
+
 </controllers>
