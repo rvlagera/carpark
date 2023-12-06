@@ -102,11 +102,20 @@ class ScannerView {
 
     }
 
-    fun playAudio() {
+    fun playAudio1() {
         CoroutineScope(Dispatchers.Swing).launch {
             videoPlayer.mediaPlayer().controls().pause()
             audioPlayer.mediaPlayer().audio().setVolume(properties.voicePromptVolume)
             audioPlayer.mediaPlayer().media().play(properties.voicePrompt1)
+            paused = true
+        }
+    }
+
+    fun playAudio2() {
+        CoroutineScope(Dispatchers.Swing).launch {
+            videoPlayer.mediaPlayer().controls().pause()
+            audioPlayer.mediaPlayer().audio().setVolume(properties.voicePromptVolume)
+            audioPlayer.mediaPlayer().media().play(properties.voicePrompt2)
             paused = true
         }
     }

@@ -9,7 +9,6 @@ import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.scanner.config.AppProperties
 import dev.themobileapps.cp3.scanner.view.ScannerView
 import jssc.SerialPort
-import jssc.SerialPortList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -103,7 +102,7 @@ class ScannerController(
                                     if (properties.paymentGracePeriod >= ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)) {
                                         CoroutineScope(Dispatchers.Swing).launch {
                                             // play announcement
-                                            view.playAudio()
+                                            view.playAudio1()
                                         }
 
                                         // update record
@@ -115,7 +114,11 @@ class ScannerController(
                                         takeSnapshotAndOpenBarrier(updatedTransaction)
 
                                     } else {
-                                        println("Exceeds Payment Grace Period (${properties.paymentGracePeriod} min. <" +
+                                        CoroutineScope(Dispatchers.Swing).launch {
+                                            // play announcement
+                                            view.playAudio2()
+                                        }
+                                        println("Exceeded Payment Grace Period (${properties.paymentGracePeriod} min. <" +
                                                 "${ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)})...")
                                     }
                                 } else {
@@ -159,7 +162,7 @@ class ScannerController(
                                     if (parkingFee.gracePeriod) {
                                         CoroutineScope(Dispatchers.Swing).launch {
                                             // play announcement
-                                            view.playAudio()
+                                            view.playAudio1()
                                         }
 
                                         // update record
@@ -171,8 +174,13 @@ class ScannerController(
                                         takeSnapshotAndOpenBarrier(updatedTransaction)
 
                                     } else {
+                                        CoroutineScope(Dispatchers.Swing).launch {
+                                            // play announcement
+                                            view.playAudio2()
+                                        }
                                         println("Exceeds Grace Period of Parker Type ${parkerType.code}...")
                                     }
+
                                 } else {
                                     println("ParkerType record (${transaction.parkerType!!.code}) not found...")
                                 }

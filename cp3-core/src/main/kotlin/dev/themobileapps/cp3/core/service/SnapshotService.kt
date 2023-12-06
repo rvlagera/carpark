@@ -19,7 +19,7 @@ class SnapshotService(
 ) {
 
     class SaveSnapshot(
-        val snapshotId: Int,
+        val transaction: RetailTransaction,
         val snapshotType: SnapshotType,
         val snapshotNo: Int,
         val imageContent: ByteArray
@@ -27,20 +27,15 @@ class SnapshotService(
 
     val channel = Channel<SaveSnapshot>()
 
+    init {
+        CoroutineScope(Dispatchers.IO).launch {
+            saveSnapshot()
+        }
+    }
+
     fun takeSnapshotsAndSave(request: SnapshotDto) {
         val transaction = retailTransactionService.getRetailTransaction(request.requestId)
         if (transaction != null) {
-            // create RetailSnapshot if not existing
-            if (transaction.snapshot == null) {
-                val retailSnapshot = retailSnapshotService.save(RetailSnapshot())
-                transaction.snapshot = retailSnapshot
-                retailTransactionService.save(transaction)
-            }
-
-            CoroutineScope(Dispatchers.IO).launch {
-                saveSnapshot()
-            }
-
             CoroutineScope(Dispatchers.IO).launch {
                 takeSnapshot1AndSave(request, transaction)
             }
@@ -78,8 +73,8 @@ class SnapshotService(
             val result = issueCommand(cmd)
             println("Snapshot result 1: $result")
             if (result) {
-                // wait 2 sec. before reading
-                delay(1000)
+                // wait 0.5 sec. before reading
+                delay(500)
                 val file = File("${request.snapshotImageFolder}/${request.requestId}-1-${request.snapshotType}.jpg")
                 if (file.exists()) {
                     println("Snapshot 1 file (${file}) found...")
@@ -88,7 +83,7 @@ class SnapshotService(
                     // save image
                     channel.send(
                         SaveSnapshot(
-                            snapshotId = transaction.snapshot!!.id!!,
+                            transaction = transaction,
                             snapshotType = request.snapshotType,
                             snapshotNo = 1,
                             imageContent = imageContent
@@ -126,8 +121,8 @@ class SnapshotService(
             val result = issueCommand(cmd.toList())
             println("Snapshot result 2: $result")
             if (result) {
-                // wait 1 sec. before reading
-                delay(1000)
+                // wait 0.5 sec. before reading
+                delay(500)
                 val file = File("${request.snapshotImageFolder}/${request.requestId}-2-${request.snapshotType}.jpg")
                 if (file.exists()) {
                     println("Snapshot 2 file (${file}) found...")
@@ -136,7 +131,7 @@ class SnapshotService(
                     // save image
                     channel.send(
                         SaveSnapshot(
-                            snapshotId = transaction.snapshot!!.id!!,
+                            transaction = transaction,
                             snapshotType = request.snapshotType,
                             snapshotNo = 2,
                             imageContent = imageContent
@@ -192,8 +187,15 @@ class SnapshotService(
 
     suspend fun saveSnapshot() {
         for (saveSnapshot in channel) {
-            val snapshot = retailSnapshotService.getRetailSnapshot(saveSnapshot.snapshotId)
+            // create RetailSnapshot if not existing
+            if (saveSnapshot.transaction.snapshot == null) {
+                val retailSnapshot = retailSnapshotService.save(RetailSnapshot())
+                saveSnapshot.transaction.snapshot = retailSnapshot
+                retailTransactionService.save(saveSnapshot.transaction)
+            }
+            val snapshot = retailSnapshotService.getRetailSnapshot(saveSnapshot.transaction.snapshot!!.id!!)
             if (snapshot != null) {
+                println("${saveSnapshot.snapshotType} - ${saveSnapshot.snapshotNo}")
                 if (saveSnapshot.snapshotType == SnapshotType.Entry) {
                     if (saveSnapshot.snapshotNo == 1) {
                         snapshot.entryImage1 = saveSnapshot.imageContent

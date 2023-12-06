@@ -82,6 +82,7 @@ scanner:
   terminal: 'Exit 1'
   mainVideo: './media/free_footage1.mp4'
   voicePrompt1: './media/seda_thank_you.mp3'
+  voicePrompt2: './media/seda_exceed_grace_period.mp3'
   voicePromptVolume: 70
   paymentGracePeriod: 15
   relayRequestFolder: './relay'
