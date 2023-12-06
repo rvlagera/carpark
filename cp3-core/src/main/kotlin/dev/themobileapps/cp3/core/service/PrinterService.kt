@@ -37,7 +37,7 @@ class PrinterService {
                         out.write(byteArrayOf(0x1b, 0x61, 0x01))
                         out.write(toQrCode(content))
                         // left justified text
-                        out.write(byteArrayOf(0x1b, 0x61, 0x010))
+                        out.write(byteArrayOf(0x1b, 0x61, 0x00))
 
                     } else {
                         out.write((line + linefeed).toByteArray())

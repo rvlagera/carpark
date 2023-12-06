@@ -30,7 +30,6 @@ class ScannerController(
     private val computationService: ComputationService,
     private val barrierService: BarrierService,
     private val snapshotService: SnapshotService,
-    private val utilityService: UtilityService
 ) {
 
     val initialDispenser: Byte = 0x02
@@ -200,6 +199,7 @@ class ScannerController(
             }
 
             delay(properties.processTimeout.toLong())
+            println("Waiting for QR code scan event...")
             processing = false
             dataAvailable = false
         }

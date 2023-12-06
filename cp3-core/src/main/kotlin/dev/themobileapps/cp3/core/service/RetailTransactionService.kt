@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.core.service
 
+import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.repository.RetailTransactionRepository
 import org.springframework.beans.factory.annotation.Autowired
@@ -21,6 +22,12 @@ class RetailTransactionService(
         if (orNo == null) return null
 
         return repository.findOrNo(orNo)
+    }
+
+    fun getRetailTransactionByPlateNoAndStatus(plateNo: String?, status: RetailTransactionStatus?): RetailTransaction? {
+        if (plateNo == null || status == null) return null
+
+        return repository.findFirstByPlateNoAndStatusOrderByIdDesc(plateNo, status)
     }
 
     fun save(retailTransaction: RetailTransaction): RetailTransaction {
