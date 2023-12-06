@@ -5,7 +5,9 @@ import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.time.LocalDateTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Date
 
 @Service
 class UtilityService {
@@ -43,5 +45,13 @@ class UtilityService {
         val minutes = duration % 60
 
         return if (hours > 0) "$hours hr. $minutes min." else "$minutes min."
+    }
+
+    fun dateToLocalDateTime(date: Date): LocalDateTime {
+        return date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()
+    }
+
+    fun localDateTimeToDate(localDateTime: LocalDateTime): Date {
+        return Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant())
     }
 }

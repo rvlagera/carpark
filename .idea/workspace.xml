@@ -4,14 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SnapshotService race condition">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ScanTicketController&#10;&#10;- add search by plate no.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/RetailTransactionService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/RetailTransactionService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ScanTicketView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ScanTicketView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -219,15 +215,7 @@
       <workItem from="1701738178571" duration="18235000" />
       <workItem from="1701781902510" duration="12000" />
       <workItem from="1701782731984" duration="963000" />
-      <workItem from="1701825509331" duration="13522000" />
-    </task>
-    <task id="LOCAL-00063" summary="PaymentView testing">
-      <option name="closed" value="true" />
-      <created>1701242563515</created>
-      <option name="number" value="00063" />
-      <option name="presentableId" value="LOCAL-00063" />
-      <option name="project" value="LOCAL" />
-      <updated>1701242563515</updated>
+      <workItem from="1701825509331" duration="14569000" />
     </task>
     <task id="LOCAL-00064" summary="PaymentView testing">
       <option name="closed" value="true" />
@@ -613,7 +601,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701829591820</updated>
     </task>
-    <option name="localTasksCounter" value="112" />
+    <task id="LOCAL-00112" summary="ScanTicketController&#10;&#10;- add search by plate no.">
+      <option name="closed" value="true" />
+      <created>1701862712887</created>
+      <option name="number" value="00112" />
+      <option name="presentableId" value="LOCAL-00112" />
+      <option name="project" value="LOCAL" />
+      <updated>1701862712887</updated>
+    </task>
+    <option name="localTasksCounter" value="113" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -632,7 +628,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="LoginController&#10;&#10;- verify if POS terminal" />
     <MESSAGE value="template files" />
     <MESSAGE value="template files update" />
     <MESSAGE value="PosView cleanup" />
@@ -657,7 +652,8 @@
     <MESSAGE value="paymentGracePeriod" />
     <MESSAGE value="EJournalService line break" />
     <MESSAGE value="SnapshotService race condition" />
-    <option name="LAST_COMMIT_MESSAGE" value="SnapshotService race condition" />
+    <MESSAGE value="ScanTicketController&#10;&#10;- add search by plate no." />
+    <option name="LAST_COMMIT_MESSAGE" value="ScanTicketController&#10;&#10;- add search by plate no." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
