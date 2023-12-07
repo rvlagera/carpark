@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ScanTicketController&#10;&#10;- add search by plate no.">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ScanTicketController&#10;&#10;- paid that exceeded grace period">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,7 +81,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.ScannerApplication">
+  <component name="RunManager" selected="Spring Boot.PosApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -215,15 +213,8 @@
       <workItem from="1701738178571" duration="18235000" />
       <workItem from="1701781902510" duration="12000" />
       <workItem from="1701782731984" duration="963000" />
-      <workItem from="1701825509331" duration="14569000" />
-    </task>
-    <task id="LOCAL-00064" summary="PaymentView testing">
-      <option name="closed" value="true" />
-      <created>1701244776450</created>
-      <option name="number" value="00064" />
-      <option name="presentableId" value="LOCAL-00064" />
-      <option name="project" value="LOCAL" />
-      <updated>1701244776450</updated>
+      <workItem from="1701825509331" duration="16232000" />
+      <workItem from="1701912812149" duration="1415000" />
     </task>
     <task id="LOCAL-00065" summary="PaymentView testing, UtilityService update">
       <option name="closed" value="true" />
@@ -609,7 +600,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701862712887</updated>
     </task>
-    <option name="localTasksCounter" value="113" />
+    <task id="LOCAL-00113" summary="ScanTicketController&#10;&#10;- paid that exceeded grace period">
+      <option name="closed" value="true" />
+      <created>1701874969459</created>
+      <option name="number" value="00113" />
+      <option name="presentableId" value="LOCAL-00113" />
+      <option name="project" value="LOCAL" />
+      <updated>1701874969459</updated>
+    </task>
+    <option name="localTasksCounter" value="114" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -628,7 +627,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="template files" />
     <MESSAGE value="template files update" />
     <MESSAGE value="PosView cleanup" />
     <MESSAGE value="PosReport, VoidTransactionService" />
@@ -653,7 +651,8 @@
     <MESSAGE value="EJournalService line break" />
     <MESSAGE value="SnapshotService race condition" />
     <MESSAGE value="ScanTicketController&#10;&#10;- add search by plate no." />
-    <option name="LAST_COMMIT_MESSAGE" value="ScanTicketController&#10;&#10;- add search by plate no." />
+    <MESSAGE value="ScanTicketController&#10;&#10;- paid that exceeded grace period" />
+    <option name="LAST_COMMIT_MESSAGE" value="ScanTicketController&#10;&#10;- paid that exceeded grace period" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -740,6 +739,11 @@
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
           <line>335</line>
           <option name="timeStamp" value="53" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt</url>
+          <line>217</line>
+          <option name="timeStamp" value="54" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

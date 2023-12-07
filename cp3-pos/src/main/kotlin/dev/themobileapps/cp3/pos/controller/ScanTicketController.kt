@@ -256,6 +256,8 @@ class ScanTicketController(
                                 vat = BigDecimal.ZERO
                                 vatExempt = BigDecimal.ZERO
                                 zeroRated = BigDecimal.ZERO
+                                retailSnapshotId = transaction.snapshot!!.id!!
+                                previousTransactionId = transaction.id!!
                             }
                             val newTransaction = posService.saveEntry(properties.terminal, transactionReq)
                             if (newTransaction != null) {
@@ -269,6 +271,12 @@ class ScanTicketController(
                                             computationService.computeParkingFee(parkerType, newTransaction.timeOfEntry!!, timeOfPayment)
                                         if (!parkingFee.gracePeriod) {
                                             // update record
+                                            transaction.status = RetailTransactionStatus.Exited
+                                            transaction.notes = transaction.notes +
+                                                    (if (transaction.notes.isNullOrBlank()) "" else "; ") +
+                                                    "Exceeded grace period, new Card UID ${newTransaction.cardUid}"
+                                            posService.updateTransaction(properties.terminal, properties.user, transaction)
+
                                             parentView.posInfo.transaction = newTransaction
                                             parentView.posInfo.updateStatusIfCanceled = true
 
