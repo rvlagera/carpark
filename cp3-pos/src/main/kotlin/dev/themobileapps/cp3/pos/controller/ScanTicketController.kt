@@ -224,7 +224,7 @@ class ScanTicketController(
                     val timeOfEntryDisplay = utilityService.formatDate(transaction.timeOfPayment!!,
                         "MM/dd/yyyy hh:mm a")
                     val confirm = JOptionPane.showConfirmDialog(view.frame,
-                        "Create new transaction ($timeOfEntryDisplay)?",
+                        "Create new transaction \n(starting at $timeOfEntryDisplay)?",
                         "Exceeded Grace Period", JOptionPane.YES_NO_OPTION)
                     if (confirm == JOptionPane.YES_OPTION) {
                         parentView.transaction = null
@@ -240,7 +240,6 @@ class ScanTicketController(
                                 cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
                                 parkingDuration = 0
                                 status = (RetailTransactionStatus.Parked).toString()
-                                plateNo = transaction.plateNo
                                 gracePeriod = false
                                 complimentary = false
                                 lostTicket = false
@@ -256,8 +255,6 @@ class ScanTicketController(
                                 vat = BigDecimal.ZERO
                                 vatExempt = BigDecimal.ZERO
                                 zeroRated = BigDecimal.ZERO
-                                retailSnapshotId = transaction.snapshot!!.id!!
-                                previousTransactionId = transaction.id!!
                             }
                             val newTransaction = posService.saveEntry(properties.terminal, transactionReq)
                             if (newTransaction != null) {
@@ -270,7 +267,20 @@ class ScanTicketController(
                                         val parkingFee =
                                             computationService.computeParkingFee(parkerType, newTransaction.timeOfEntry!!, timeOfPayment)
                                         if (!parkingFee.gracePeriod) {
-                                            // update record
+                                            // update new record
+                                            newTransaction.plateNo = transaction.plateNo
+                                            newTransaction.lostTicket = transaction.lostTicket
+                                            newTransaction.snapshot = transaction.snapshot
+                                            newTransaction.previousTransaction = transaction
+                                            newTransaction.discountType = transaction.discountType
+                                            newTransaction.discountName = transaction.discountName
+                                            newTransaction.customerName = transaction.customerName
+                                            newTransaction.customerAddress = transaction.customerAddress
+                                            newTransaction.customerTin = transaction.customerTin
+                                            newTransaction.customerBusiness = transaction.customerBusiness
+                                            posService.updateTransaction(properties.terminal, properties.user, newTransaction)
+
+                                            // update old record
                                             transaction.status = RetailTransactionStatus.Exited
                                             transaction.notes = transaction.notes +
                                                     (if (transaction.notes.isNullOrBlank()) "" else "; ") +
