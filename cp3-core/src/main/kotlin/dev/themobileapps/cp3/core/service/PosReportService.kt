@@ -257,19 +257,19 @@ class PosReportService(
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%NAME%%"))
-                    parsedLine.replace("%%NAME%%", getNameAddress(transaction.notes, "Name"))
+                    parsedLine.replace("%%NAME%%", getNameAddress(transaction.customerName, "Name"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%ADDRESS%%"))
-                    parsedLine.replace("%%ADDRESS%%", getNameAddress(transaction.notes, "Address"))
+                    parsedLine.replace("%%ADDRESS%%", getNameAddress(transaction.customerAddress, "Address"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TIN_NO%%"))
-                    parsedLine.replace("%%TIN_NO%%", getNameAddress(transaction.notes, "TinNo"))
+                    parsedLine.replace("%%TIN_NO%%", getNameAddress(transaction.customerTin, "TinNo"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%BUSINESS_STYLE%%"))
-                    parsedLine.replace("%%BUSINESS_STYLE%%", getNameAddress(transaction.notes, "BusinessStyle"))
+                    parsedLine.replace("%%BUSINESS_STYLE%%", getNameAddress(transaction.customerBusiness, "BusinessStyle"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%LOST_TICKET%%"))
@@ -443,22 +443,17 @@ class PosReportService(
         return result
     }
 
-    private fun getNameAddress(notes: String?, field: String): String {
+    private fun getNameAddress(value: String?, field: String): String {
         var result = ""
 
         val length = (systemParameterService.getParameterValue("Default Length of $field") ?: "10").toInt()
-        val pattern = when (field) {
-            "Name" -> """\[1:(.*?)\]"""
-            "Address" -> """\[2:(.*?)\]"""
-            "TinNo" -> """\[3:(.*?)\]"""
-            "BusinessStyle" -> """\[4:(.*?)\]"""
-            else -> "_".repeat(length)
+        if (value.isNullOrBlank()) {
+            result = "_".repeat(length)
+        } else {
+            result = value.take(length)
         }
-        val match = Regex(pattern).find(notes ?: "")
-        if (match != null) {
-            result = match.groupValues[1]
-        }
-        return result.ifBlank { "_".repeat(length) }
+
+        return result
     }
 
     private fun getTemplateFilename(transaction: RetailTransaction, reprint: Boolean): String {

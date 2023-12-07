@@ -359,9 +359,9 @@ class PaymentController(
         val customerInfoView = CustomerInfoView(view.frame, "${properties.appTitle} - Open Cashier Shift",
             CustomerInfoDto(
                 name = transaction!!.customerName ?: "",
-                address = transaction!!.customerAddress ?: "",
-                tinNo = transaction!!.customerTin ?: "",
-                businessStyle = transaction!!.customerBusiness ?: ""
+                address = transaction.customerAddress ?: "",
+                tinNo = transaction.customerTin ?: "",
+                businessStyle = transaction.customerBusiness ?: ""
             )
         )
         customerInfoView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
