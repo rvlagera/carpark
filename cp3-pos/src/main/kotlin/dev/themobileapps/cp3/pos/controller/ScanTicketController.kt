@@ -282,7 +282,7 @@ class ScanTicketController(
                                             posService.updateTransaction(properties.terminal, properties.user, newTransaction)
 
                                             // update old record
-                                            transaction.status = RetailTransactionStatus.Paid
+                                            transaction.status = RetailTransactionStatus.Exited
                                             transaction.notes =
                                                 (if (transaction.notes.isNullOrBlank()) "" else "${transaction.notes}; ") +
                                                 "Exceeded grace period, new Card UID ${newTransaction.cardUid}"

@@ -18,6 +18,7 @@ class SnapshotView(view: TestPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
+    lateinit var txtPlateNo: JTextField
     lateinit var lblEntry1: JLabel
     lateinit var lblEntry2: JLabel
     lateinit var lblExit1: JLabel
@@ -75,15 +76,19 @@ class SnapshotView(view: TestPosView) {
                 frame.dispose()
             }
 
+            txtPlateNo = JTextField()
             lblEntry1 = JLabel("Entry 1")
-
             lblEntry2 = JLabel("Entry 2")
-
             lblExit1 = JLabel("Exit 1")
-
             lblExit2 = JLabel("Exit 2")
 
             val transaction = parentView.posInfo.transaction
+            if (transaction != null) {
+                txtPlateNo.text = transaction.plateNo
+                panel.add(JLabel("Plate No."), "gapy 8")
+                panel.add(txtPlateNo)
+            }
+
             val snapshot = controller.getRetailSnapshot(transaction!!.snapshot!!.id!!)
             if (snapshot != null) {
                 if (snapshot.entryImage1 != null) {

@@ -19,6 +19,10 @@ class SnapshotController(
     }
 
     fun nextStage(view: SnapshotView, parentView: TestPosView) {
+        val transaction = parentView.posInfo.transaction
+        if (transaction != null) {
+            transaction.plateNo = view.txtPlateNo.text
+        }
         parentView.frame.isEnabled = true
         PaymentView(parentView)
         view.frame.dispose()

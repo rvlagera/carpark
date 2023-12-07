@@ -90,7 +90,7 @@ class CashierView {
                 controller.reprintVoid(this@CashierView)
             }
 
-            btnTestPos = JButton("Test POS")
+            btnTestPos = JButton("Offsite POS")
             btnTestPos.putClientProperty(FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")

@@ -156,4 +156,7 @@ class TestPosView {
 
     }
 
+    fun updateDisplay(view: TestPosView) {
+        controller.updateDisplay(view)
+    }
 }

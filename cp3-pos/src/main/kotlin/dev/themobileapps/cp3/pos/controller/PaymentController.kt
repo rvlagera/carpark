@@ -450,6 +450,7 @@ class PaymentController(
                     parentView.posInfo.processed = true
                     parentView.frame.isEnabled = true
                     view.frame.dispose()
+                    parentView.updateDisplay(parentView)
 
                 } else {
                     CoroutineScope(Dispatchers.Swing).launch {

@@ -49,7 +49,9 @@ class TestPosController(
                 view.txtTimeOfEntry.text = utilityService.formatDate(transaction.timeOfEntry,
                     "MM/dd/yyyy hh:mm a")
                 view.txtPlateNo.text = transaction.plateNo
-                view.
+                view.txtTotalAmount.value = transaction.totalAmount
+                view.txtAmountTendered.value = transaction.amountTendered
+                view.txtChangeDue.value = transaction.changeDue
 
             }
         }
