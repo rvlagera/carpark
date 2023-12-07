@@ -4,15 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="template files&#10;&#10;- total amount">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SnapshotView Plate No. entry">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SnapshotController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SnapshotController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CashierView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/CashierView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/config/AppProperties.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/config/AppProperties.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/view/ScannerView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/view/ScannerView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,7 +85,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.DispenserApplication">
+  <component name="RunManager" selected="Spring Boot.ScannerApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -221,15 +218,7 @@
       <workItem from="1701781902510" duration="12000" />
       <workItem from="1701782731984" duration="963000" />
       <workItem from="1701825509331" duration="16232000" />
-      <workItem from="1701912812149" duration="8715000" />
-    </task>
-    <task id="LOCAL-00070" summary="Dispenser voicePromptVolume">
-      <option name="closed" value="true" />
-      <created>1701324356594</created>
-      <option name="number" value="00070" />
-      <option name="presentableId" value="LOCAL-00070" />
-      <option name="project" value="LOCAL" />
-      <updated>1701324356594</updated>
+      <workItem from="1701912812149" duration="10399000" />
     </task>
     <task id="LOCAL-00071" summary="Scanner voicePromptVolume">
       <option name="closed" value="true" />
@@ -615,7 +604,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701941493596</updated>
     </task>
-    <option name="localTasksCounter" value="119" />
+    <task id="LOCAL-00119" summary="SnapshotView Plate No. entry">
+      <option name="closed" value="true" />
+      <created>1701954662873</created>
+      <option name="number" value="00119" />
+      <option name="presentableId" value="LOCAL-00119" />
+      <option name="project" value="LOCAL" />
+      <updated>1701954662873</updated>
+    </task>
+    <option name="localTasksCounter" value="120" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -634,7 +631,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="PosTransactionService, PosService&#10;&#10;- updateCounters&#10;- createPayment, updatePayment" />
     <MESSAGE value="TransactionDay, TransactionShift&#10;&#10;- openDay, closeDay, openShift, closeShift" />
     <MESSAGE value="SupervisorService cleanup" />
     <MESSAGE value="ReprintOr" />
@@ -659,7 +655,8 @@
     <MESSAGE value="ScanTicketController&#10;&#10;- exceeded payment grace period" />
     <MESSAGE value="template files&#10;&#10;- amount tendered, change due" />
     <MESSAGE value="template files&#10;&#10;- total amount" />
-    <option name="LAST_COMMIT_MESSAGE" value="template files&#10;&#10;- total amount" />
+    <MESSAGE value="SnapshotView Plate No. entry" />
+    <option name="LAST_COMMIT_MESSAGE" value="SnapshotView Plate No. entry" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

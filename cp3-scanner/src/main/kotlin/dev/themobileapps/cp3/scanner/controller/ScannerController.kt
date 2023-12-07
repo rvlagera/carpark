@@ -165,6 +165,7 @@ class ScannerController(
                                         }
 
                                         // update record
+                                        transaction.gracePeriod = true
                                         transaction.timeOfExit = timeOfExit
                                         transaction.status = RetailTransactionStatus.Exited
                                         transaction.exitTerminal = terminal

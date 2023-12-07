@@ -42,13 +42,14 @@ pos:
 
 dispenser-qr:
   appTitle: 'CarPark v3 QR Code Dispenser'
+  displaySize: '1750,980'
   serialPortDelay: 200
   processTimeout: 60_000
   terminal: 'Entry 1'
   validationCodeLen: 8
   templateFile: './template/dispenser.txt'
   printerPort: '\\ZenbookS13\POSPrinter'
-  mainVideo: './media/free_footage1.mp4'
+  mainVideo: './media/seda_hotels.mp4'
   voicePrompt1: './media/seda_welcome.mp3'
   voicePromptVolume: 70
   relayRequestFolder: './relay'
@@ -76,11 +77,12 @@ dispenser-qr:
 
 scanner:
   appTitle: 'CarPark v3 QR Code Scanner'
+  displaySize: '1750,980'
   processDelay: 200
   serialPortDelay: 200
   processTimeout: 15_000
   terminal: 'Exit 1'
-  mainVideo: './media/free_footage1.mp4'
+  mainVideo: './media/seda_hotels.mp4'
   voicePrompt1: './media/seda_thank_you.mp3'
   voicePrompt2: './media/seda_exceed_grace_period.mp3'
   voicePromptVolume: 70

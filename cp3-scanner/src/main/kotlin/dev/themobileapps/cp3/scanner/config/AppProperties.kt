@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration
 @ConfigurationProperties(prefix = "scanner")
 class AppProperties {
     lateinit var appTitle: String
+    lateinit var displaySize: String
     var serialPortDelay: Int = 0
     var processTimeout: Int = 0
     lateinit var terminal: String

@@ -43,7 +43,8 @@ class DispenserView {
             frame.title = properties.appTitle
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
-            frame.setSize(1366, 768)
+            val (width, height) = properties.displaySize.split(",")
+            frame.setSize(width.toInt(), height.toInt())
             frame.setLocationRelativeTo(null)
 
             frame.addWindowListener(object : WindowAdapter() {
