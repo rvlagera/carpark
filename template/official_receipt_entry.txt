@@ -20,7 +20,7 @@
         TRANS. NO.  : %%TRANS_NO%%
         %%LOST_TICKET%%
          ==============================
-         AMOUNT DUE       : P %%TOTAL_AMOUNT%%
+         TOTAL AMOUNT     : P %%TOTAL_AMOUNT%%
          AMOUNT TENDERED  : P %%AMOUNT_TENDERED%%
          CHANGE DUE:      : P %%CHANGE_DUE%%
          TENDER TYPE      : CASH

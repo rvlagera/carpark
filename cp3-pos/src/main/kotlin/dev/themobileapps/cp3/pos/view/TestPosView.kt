@@ -13,7 +13,6 @@ import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
 import java.awt.event.FocusAdapter
 import java.awt.event.FocusEvent
-import java.awt.event.FocusListener
 import java.text.DecimalFormat
 import javax.swing.*
 import javax.swing.text.DefaultFormatterFactory
@@ -25,12 +24,12 @@ class TestPosView {
     lateinit var panel: JPanel
     lateinit var txtTimeOfEntry: JTextField
     lateinit var txtPlateNo: JTextField
-    lateinit var txtAmountDue: JFormattedTextField
+    lateinit var txtTotalAmount: JFormattedTextField
     lateinit var txtAmountTendered: JFormattedTextField
     lateinit var txtChangeDue: JFormattedTextField
     lateinit var btnNewTrans: JButton
-    lateinit var btnSavePrint: JButton
-    lateinit var btnViewSnapshot: JButton
+    lateinit var btnLostTicket: JButton
+    lateinit var btnReprintOr: JButton
     lateinit var btnClose: JButton
 
     lateinit var posInfo: PosInfoDto
@@ -53,17 +52,16 @@ class TestPosView {
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
-
             txtTimeOfEntry = JTextField()
             txtTimeOfEntry.horizontalAlignment = JTextField.RIGHT
 
             txtPlateNo = JTextField()
             txtPlateNo.horizontalAlignment = JTextField.RIGHT
 
-            txtAmountDue = JFormattedTextField()
-            txtAmountDue.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
-            txtAmountDue.horizontalAlignment = JTextField.RIGHT
-            txtAmountDue.value = 0.0
+            txtTotalAmount = JFormattedTextField()
+            txtTotalAmount.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
+            txtTotalAmount.horizontalAlignment = JTextField.RIGHT
+            txtTotalAmount.value = 0.0
 
             txtAmountTendered = JFormattedTextField()
             txtAmountTendered.formatterFactory = DefaultFormatterFactory(NumberFormatter(DecimalFormat("#,##0.00")))
@@ -103,31 +101,30 @@ class TestPosView {
                 frame.dispose()
             }
 
-            btnSavePrint = JButton("Lost Ticket")
-            btnSavePrint.putClientProperty(
+            btnLostTicket = JButton("Lost Ticket")
+            btnLostTicket.putClientProperty(
                 FlatClientProperties.STYLE, "" +
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
-            btnSavePrint.addActionListener {
-//                controller.saveAndPrint(this@TestPosView)
+            btnLostTicket.addActionListener {
                 controller.lostTicket(this@TestPosView)
             }
 
-            btnViewSnapshot = JButton("View Snapshot")
-            btnViewSnapshot.putClientProperty(
+            btnReprintOr = JButton("Reprint O.R.")
+            btnReprintOr.putClientProperty(
                 FlatClientProperties.STYLE, "" +
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
-            btnViewSnapshot.addActionListener {
-                controller.viewSnapshot(this@TestPosView)
+            btnReprintOr.addActionListener {
+//                controller.viewSnapshot(this@TestPosView)
             }
 
             panel.add(JLabel("Time of Entry"), "gapy 8")
             panel.add(txtTimeOfEntry)
             panel.add(JLabel("Plate No."), "gapy 8")
             panel.add(txtPlateNo)
-            panel.add(JLabel("Amount Due"), "gapy 8")
-            panel.add(txtAmountDue)
+            panel.add(JLabel("Total Amount"), "gapy 8")
+            panel.add(txtTotalAmount)
             panel.add(JLabel("Tendered Amount"), "gapy 8")
             panel.add(txtAmountTendered)
             panel.add(JLabel("Change Due"), "gapy 8")
@@ -135,8 +132,8 @@ class TestPosView {
 
             panel.add(btnNewTrans, "gaptop 12, w 48%, split")
             panel.add(btnClose, "w 48%, wrap")
-            panel.add(btnSavePrint, "w 48%, split")
-            panel.add(btnViewSnapshot, "w 48%, wrap")
+            panel.add(btnLostTicket, "w 48%, split")
+            panel.add(btnReprintOr, "w 48%, wrap")
 
             frame.add(panel)
             frame.pack()
@@ -146,10 +143,14 @@ class TestPosView {
             // initial component status
             txtTimeOfEntry.isEnabled = false
             txtPlateNo.isEnabled = false
-            txtAmountDue.isEnabled = false
+            txtTotalAmount.isEnabled = false
+            txtAmountTendered.isEnabled = false
             txtChangeDue.isEnabled = false
-            btnSavePrint.isEnabled = true
-            btnViewSnapshot.isEnabled = false
+
+            btnNewTrans.isEnabled = true
+            btnLostTicket.isEnabled = true
+            btnLostTicket.isEnabled = true
+            btnReprintOr.isEnabled = false
             btnNewTrans.requestFocus()
         }
 

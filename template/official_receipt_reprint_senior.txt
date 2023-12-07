@@ -28,7 +28,7 @@
          LESS 12% VAT     : P %%VAT_DISCOUNT%%
          LESS 20% DISCOUNT: P %%DISCOUNT%%
          ==============================
-         AMOUNT DUE       : P %%TOTAL_AMOUNT%%
+         TOTAL AMOUNT     : P %%TOTAL_AMOUNT%%
          AMOUNT TENDERED  : P %%AMOUNT_TENDERED%%
          CHANGE DUE:      : P %%CHANGE_DUE%%
          TENDER TYPE      : CASH

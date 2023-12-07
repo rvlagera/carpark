@@ -1,6 +1,5 @@
 package dev.themobileapps.cp3.pos.controller
 
-import dev.themobileapps.cp3.core.dto.DispenserReportDto
 import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
@@ -41,6 +40,19 @@ class TestPosController(
 
     fun lostTicket(view: TestPosView) {
         LostTicketView(view)
+    }
+
+    fun updateDisplay(view: TestPosView) {
+        if (view.posInfo.processed) {
+            val transaction = view.posInfo.transaction
+            if (transaction != null) {
+                view.txtTimeOfEntry.text = utilityService.formatDate(transaction.timeOfEntry,
+                    "MM/dd/yyyy hh:mm a")
+                view.txtPlateNo.text = transaction.plateNo
+                view.
+
+            }
+        }
     }
 
     fun newTransaction2(view: TestPosView) {
@@ -102,11 +114,11 @@ class TestPosController(
 
                             // update display
                             view.transaction = transaction
-                            view.txtAmountDue.value = parkingFee.amount
+                            view.txtTotalAmount.value = parkingFee.amount
                             view.txtPlateNo.isEnabled = true
                             view.txtAmountTendered.isEnabled = true
-                            view.btnSavePrint.isEnabled = true
-                            view.btnViewSnapshot.isEnabled = true
+                            view.btnLostTicket.isEnabled = true
+                            view.btnReprintOr.isEnabled = true
                         } else {
                             println("Within Grace Period of Parker Type ${parkerType.code}...")
                         }
@@ -173,7 +185,7 @@ class TestPosController(
                 view.transaction = null
                 view.txtTimeOfEntry.text = ""
                 view.txtPlateNo.text = ""
-                view.txtAmountDue.value = BigDecimal.ZERO
+                view.txtTotalAmount.value = BigDecimal.ZERO
                 view.txtAmountTendered.value = BigDecimal.ZERO
                 view.txtChangeDue.value = BigDecimal.ZERO
             }
@@ -181,15 +193,15 @@ class TestPosController(
         }
     }
 
-    fun viewSnapshot(view: TestPosView) {
+    fun reprintOr(view: TestPosView) {
 
     }
 
     fun recomputeChangeDue(view: TestPosView) {
-        println(BigDecimal(view.txtAmountDue.value.toString()))
+        println(BigDecimal(view.txtTotalAmount.value.toString()))
         println(BigDecimal(view.txtAmountTendered.value.toString()))
         view.txtChangeDue.value = BigDecimal(view.txtAmountTendered.value.toString()) -
-                BigDecimal(view.txtAmountDue.value.toString())
+                BigDecimal(view.txtTotalAmount.value.toString())
 
     }
 
