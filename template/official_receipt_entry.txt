@@ -21,6 +21,8 @@
         %%LOST_TICKET%%
          ==============================
          AMOUNT DUE       : P %%TOTAL_AMOUNT%%
+         AMOUNT TENDERED  : P %%AMOUNT_TENDERED%%
+         CHANGE DUE:      : P %%CHANGE_DUE%%
          TENDER TYPE      : CASH
          ==============================
          VATABLE SALES    : P %%VAT_SALES%%

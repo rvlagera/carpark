@@ -224,7 +224,7 @@ class ScanTicketController(
                     val timeOfEntryDisplay = utilityService.formatDate(transaction.timeOfPayment!!,
                         "MM/dd/yyyy hh:mm a")
                     val confirm = JOptionPane.showConfirmDialog(view.frame,
-                        "Create new transaction \n(starting at $timeOfEntryDisplay)?",
+                        "Create new transaction \n(restarting at $timeOfEntryDisplay)?",
                         "Exceeded Grace Period", JOptionPane.YES_NO_OPTION)
                     if (confirm == JOptionPane.YES_OPTION) {
                         parentView.transaction = null
@@ -269,6 +269,7 @@ class ScanTicketController(
                                         if (!parkingFee.gracePeriod) {
                                             // update new record
                                             newTransaction.plateNo = transaction.plateNo
+                                            newTransaction.entryTerminal = transaction.entryTerminal
                                             newTransaction.lostTicket = transaction.lostTicket
                                             newTransaction.snapshot = transaction.snapshot
                                             newTransaction.previousTransaction = transaction
@@ -281,10 +282,10 @@ class ScanTicketController(
                                             posService.updateTransaction(properties.terminal, properties.user, newTransaction)
 
                                             // update old record
-                                            transaction.status = RetailTransactionStatus.Exited
-                                            transaction.notes = transaction.notes +
-                                                    (if (transaction.notes.isNullOrBlank()) "" else "; ") +
-                                                    "Exceeded grace period, new Card UID ${newTransaction.cardUid}"
+                                            transaction.status = RetailTransactionStatus.Paid
+                                            transaction.notes =
+                                                (if (transaction.notes.isNullOrBlank()) "" else "${transaction.notes}; ") +
+                                                "Exceeded grace period, new Card UID ${newTransaction.cardUid}"
                                             posService.updateTransaction(properties.terminal, properties.user, transaction)
 
                                             parentView.posInfo.transaction = newTransaction
