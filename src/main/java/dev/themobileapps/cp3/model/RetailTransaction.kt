@@ -16,7 +16,7 @@ import javax.persistence.*
         "payUponEntry, cardUid; " +
         "timeOfEntry, timeOfExit; timeOfPayment; parkingDuration, plateNo; " +
         "parkerType, notes; status; gracePeriod, complimentary; lostTicket; " +
-        "discountType; discountName, discountNo; customer_name, customer_address; " +
+        "discountType, computeParameter; discountName, discountNo; customer_name, customer_address; " +
         "customer_tin, customer_business; subtotal; vatDiscount, discount; " +
         "totalAmount; amountTendered, changeDue; transNo, reprintNo; orDate, orNo; " +
         "vatSales, vat; vatExempt, zeroRated; cashier; transactionDay, transactionShift; " +
@@ -91,6 +91,9 @@ class RetailTransaction {
     @JoinColumn(name = "parker_type_id")
     @DescriptionsList(descriptionProperties = "code, description")
     var parkerType: ParkerType? = null
+
+    @Column(name = "compute_parameter")
+    var computeParameter: String? = null
 
     var notes: String? = null
 
