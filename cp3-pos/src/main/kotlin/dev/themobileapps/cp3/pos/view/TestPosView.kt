@@ -44,7 +44,7 @@ class TestPosView {
         CoroutineScope(Dispatchers.Swing).launch {
             posInfo = PosInfoDto()
 
-            frame = JFrame("${properties.appTitle} - Test POS")
+            frame = JFrame("${properties.appTitle} - Offsite POS")
             panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,300:330"))
             panel.putClientProperty(
                 FlatClientProperties.STYLE, "" +
