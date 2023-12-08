@@ -50,6 +50,9 @@ class RetailTransaction {
     @JoinColumn(name = "parker_type_id")
     var parkerType: ParkerType? = null
 
+    @Column(name = "compute_parameter")
+    var computeParameter: String? = null
+
     var notes: String? = null
 
     @Column(nullable = false)

@@ -7,4 +7,6 @@ interface ParkerTypeRepository : JpaRepository<ParkerType, Int> {
 
     fun findFirstByCode(code: String): ParkerType
 
+    fun findAllByOrderByCode(): List<ParkerType>
+
 }

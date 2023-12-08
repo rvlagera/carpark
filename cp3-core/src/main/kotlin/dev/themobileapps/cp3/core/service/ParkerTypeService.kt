@@ -27,4 +27,9 @@ class ParkerTypeService(
 
         return repository.findByIdOrNull(parkerTypeId)
     }
+
+    fun getAllParkerType(): List<ParkerType> {
+        return repository.findAllByOrderByCode()
+    }
+
 }

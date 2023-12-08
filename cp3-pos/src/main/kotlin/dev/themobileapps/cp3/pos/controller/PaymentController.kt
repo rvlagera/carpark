@@ -7,6 +7,7 @@ import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.dto.CustomerInfoDto
 import dev.themobileapps.cp3.pos.dto.DiscountInfoDto
+import dev.themobileapps.cp3.pos.dto.ParkerTypeDto
 import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -231,6 +232,29 @@ class PaymentController(
     }
 
     fun btnParkerTypeAction(view: PaymentView, parentView: TestPosView) {
+        val transaction = parentView.posInfo.transaction
+        var parkerType = parkerTypeService.getParkerType(transaction!!.parkerType!!.id!!)
+        if (parkerType != null) {
+            val parkerTypeView = ParkerTypeView(
+                view.frame, "${properties.appTitle} - Open Cashier Shift",
+                ParkerTypeDto(
+                    parkerType = parkerType.code ?: "",
+                    parameter = transaction.computeParameter ?: ""
+                )
+            )
+            parkerTypeView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+            val result = parkerTypeView.showDialog()
+            if (result.proceed) {
+                parkerType = parkerTypeService.getParkerType(result.parkerType)
+                if (parkerType != null) {
+                    transaction.parkerType = parkerType
+                    transaction.computeParameter = result.parameter
+                }
+
+                computeParkingFee(view, parentView)
+                updateDisplay(view, parentView)
+            }
+        }
 
     }
 
