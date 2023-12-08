@@ -4,15 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ParkerTypeAction">
-      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ParkerTypeViewController.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/dto/ParkerTypeDto.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="dispenser.txt">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/RetailTransaction.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/model/RetailTransaction.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/ParkerTypeRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/ParkerTypeRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ParkerTypeService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ParkerTypeService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ParkerTypeView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ParkerTypeView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -223,23 +217,7 @@
       <workItem from="1701782731984" duration="963000" />
       <workItem from="1701825509331" duration="16232000" />
       <workItem from="1701912812149" duration="12175000" />
-      <workItem from="1701998904929" duration="4219000" />
-    </task>
-    <task id="LOCAL-00074" summary="ComputationUtilityService&#10;&#10;- error in getEndOfPeriod for 0 interval and 0 endsAt in rates">
-      <option name="closed" value="true" />
-      <created>1701346615956</created>
-      <option name="number" value="00074" />
-      <option name="presentableId" value="LOCAL-00074" />
-      <option name="project" value="LOCAL" />
-      <updated>1701346615957</updated>
-    </task>
-    <task id="LOCAL-00075" summary="ComplimentaryView and PaymentView cleanup">
-      <option name="closed" value="true" />
-      <created>1701403399808</created>
-      <option name="number" value="00075" />
-      <option name="presentableId" value="LOCAL-00075" />
-      <option name="project" value="LOCAL" />
-      <updated>1701403399808</updated>
+      <workItem from="1701998904929" duration="6263000" />
     </task>
     <task id="LOCAL-00076" summary="ComplimentaryNo in RetailTransaction and PosReportService">
       <option name="closed" value="true" />
@@ -617,7 +595,23 @@
       <option name="project" value="LOCAL" />
       <updated>1701999612153</updated>
     </task>
-    <option name="localTasksCounter" value="123" />
+    <task id="LOCAL-00123" summary="ParkerTypeAction, computeParameter">
+      <option name="closed" value="true" />
+      <created>1702003484436</created>
+      <option name="number" value="00123" />
+      <option name="presentableId" value="LOCAL-00123" />
+      <option name="project" value="LOCAL" />
+      <updated>1702003484436</updated>
+    </task>
+    <task id="LOCAL-00124" summary="dispenser.txt">
+      <option name="closed" value="true" />
+      <created>1702004014707</created>
+      <option name="number" value="00124" />
+      <option name="presentableId" value="LOCAL-00124" />
+      <option name="project" value="LOCAL" />
+      <updated>1702004014707</updated>
+    </task>
+    <option name="localTasksCounter" value="125" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -636,8 +630,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="VoidOr, ReprintVoid" />
-    <MESSAGE value="LostTicketView, LostTicketController" />
     <MESSAGE value="DispenserController removed, LostTicket* cleanup" />
     <MESSAGE value="RetailTransactionStatus Canceled,&#10;PosInfoDto updateStatusIfCanceled" />
     <MESSAGE value="LostTicketController cleanup" />
@@ -661,7 +653,9 @@
     <MESSAGE value="Seda Hotels background display" />
     <MESSAGE value="remove media files" />
     <MESSAGE value="ParkerTypeAction" />
-    <option name="LAST_COMMIT_MESSAGE" value="ParkerTypeAction" />
+    <MESSAGE value="ParkerTypeAction, computeParameter" />
+    <MESSAGE value="dispenser.txt" />
+    <option name="LAST_COMMIT_MESSAGE" value="dispenser.txt" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -721,7 +715,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>316</line>
+          <line>317</line>
           <option name="timeStamp" value="47" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
@@ -746,7 +740,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>359</line>
+          <line>360</line>
           <option name="timeStamp" value="53" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">

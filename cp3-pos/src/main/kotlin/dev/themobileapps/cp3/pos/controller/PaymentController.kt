@@ -128,7 +128,8 @@ class PaymentController(
         if (view.txtPlateNo.text.isBlank()) {
             view.txtPlateNo.text = transaction.plateNo
         }
-        view.txtParkerType.text = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code ?: ""
+        view.txtParkerType.text = (parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code ?: "") +
+                (if (transaction.computeParameter.isNullOrBlank()) "" else " / ${transaction.computeParameter}")
         view.txtComplimentary.text = if (transaction.complimentary!!) "Yes" else "No"
         view.txtLostTicket.text = if (transaction.lostTicket!!) "Yes" else "No"
         view.txtDiscountInfo.text = getDiscountInfo(transaction)
@@ -248,7 +249,7 @@ class PaymentController(
                 parkerType = parkerTypeService.getParkerType(result.parkerType)
                 if (parkerType != null) {
                     transaction.parkerType = parkerType
-                    transaction.computeParameter = result.parameter
+                    transaction.computeParameter = result.parameter.ifBlank { null }
                 }
 
                 computeParkingFee(view, parentView)
