@@ -184,7 +184,7 @@ class PaymentController(
             F2 - Car
             F3 - Motorcycle
             F4 - Delivery
-            F5 - <Reserved>
+            F5 - Parker Type
             F6 - Complimentary
             F7 - Toggle Lost Ticket
             F8 - Update Discount Info
@@ -230,7 +230,7 @@ class PaymentController(
         }
     }
 
-    fun btnReservedAction(view: PaymentView, parentView: TestPosView) {
+    fun btnParkerTypeAction(view: PaymentView, parentView: TestPosView) {
 
     }
 

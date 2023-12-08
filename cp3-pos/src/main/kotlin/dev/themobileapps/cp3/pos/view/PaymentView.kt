@@ -85,10 +85,10 @@ class PaymentView(view: TestPosView) {
                 controller.btnDeliveryAction(this@PaymentView, parentView)
             }
 
-            val mniReserved = JMenuItem("<Reserved>")
-            mniReserved.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0)
-            mniReserved.addActionListener {
-                controller.btnReservedAction(this@PaymentView, parentView)
+            val mniParkerType = JMenuItem("Parker Type")
+            mniParkerType.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0)
+            mniParkerType.addActionListener {
+                controller.btnParkerTypeAction(this@PaymentView, parentView)
             }
 
             val mniComplimentary = JMenuItem("Complimentary")
@@ -120,7 +120,7 @@ class PaymentView(view: TestPosView) {
             mnuAction.add(mniCar)
             mnuAction.add(mniMotorcycle)
             mnuAction.add(mniDelivery)
-            mnuAction.add(mniReserved)
+            mnuAction.add(mniParkerType)
             mnuAction.add(Separator())
             mnuAction.add(mniComplimentary)
             mnuAction.add(mniLostTicket)
