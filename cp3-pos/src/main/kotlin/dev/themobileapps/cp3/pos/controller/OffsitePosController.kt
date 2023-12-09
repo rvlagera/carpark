@@ -7,7 +7,7 @@ import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.LostTicketView
 import dev.themobileapps.cp3.pos.view.ScanTicketView
-import dev.themobileapps.cp3.pos.view.TestPosView
+import dev.themobileapps.cp3.pos.view.OffsitePosView
 import jssc.SerialPort
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +18,7 @@ import java.math.BigDecimal
 import java.time.LocalDateTime
 
 @Controller
-class TestPosController(
+class OffsitePosController(
     private val properties: AppProperties,
     private val qrCodeService: QrCodeService,
     private val retailTransactionService: RetailTransactionService,
@@ -39,15 +39,15 @@ class TestPosController(
         customerDisplayService.clearDisplay()
     }
 
-    fun newTransaction(view: TestPosView) {
+    fun newTransaction(view: OffsitePosView) {
         ScanTicketView(view)
     }
 
-    fun lostTicket(view: TestPosView) {
+    fun lostTicket(view: OffsitePosView) {
         LostTicketView(view)
     }
 
-    fun updateDisplay(view: TestPosView) {
+    fun updateDisplay(view: OffsitePosView) {
         if (view.posInfo.processed) {
             val transaction = view.posInfo.transaction
             if (transaction != null) {
@@ -62,7 +62,7 @@ class TestPosController(
         }
     }
 
-    fun newTransaction2(view: TestPosView) {
+    fun newTransaction2(view: OffsitePosView) {
         if (processing) return
         processing = true
         view.transaction = null
@@ -148,7 +148,7 @@ class TestPosController(
 
     }
 
-    fun saveAndPrint(view: TestPosView) {
+    fun saveAndPrint(view: OffsitePosView) {
         CoroutineScope(Dispatchers.Default).launch {
             // retrieve transaction record
             val transaction = view.transaction
@@ -201,11 +201,11 @@ class TestPosController(
         }
     }
 
-    fun reprintOr(view: TestPosView) {
+    fun reprintOr(view: OffsitePosView) {
 
     }
 
-    fun recomputeChangeDue(view: TestPosView) {
+    fun recomputeChangeDue(view: OffsitePosView) {
         println(BigDecimal(view.txtTotalAmount.value.toString()))
         println(BigDecimal(view.txtAmountTendered.value.toString()))
         view.txtChangeDue.value = BigDecimal(view.txtAmountTendered.value.toString()) -

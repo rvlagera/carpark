@@ -5,17 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="CustomerDisplayService">
-      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/service/CustomerDisplayService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/CustomerDisplayService.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/LostTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/LostTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/TestPosController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/LostTicketView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/LostTicketView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ScanTicketView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ScanTicketView.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/service/CustomerDisplayService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/service/CustomerDisplayService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -227,15 +217,7 @@
       <workItem from="1701825509331" duration="16232000" />
       <workItem from="1701912812149" duration="12175000" />
       <workItem from="1701998904929" duration="6934000" />
-      <workItem from="1702085446736" duration="15733000" />
-    </task>
-    <task id="LOCAL-00082" summary="application.yml cleanup">
-      <option name="closed" value="true" />
-      <created>1701508301232</created>
-      <option name="number" value="00082" />
-      <option name="presentableId" value="LOCAL-00082" />
-      <option name="project" value="LOCAL" />
-      <updated>1701508301232</updated>
+      <workItem from="1702085446736" duration="16088000" />
     </task>
     <task id="LOCAL-00083" summary="PosService update Terminal values">
       <option name="closed" value="true" />
@@ -621,7 +603,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702115874220</updated>
     </task>
-    <option name="localTasksCounter" value="131" />
+    <task id="LOCAL-00131" summary="CustomerDisplayService">
+      <option name="closed" value="true" />
+      <created>1702119043516</created>
+      <option name="number" value="00131" />
+      <option name="presentableId" value="LOCAL-00131" />
+      <option name="project" value="LOCAL" />
+      <updated>1702119043516</updated>
+    </task>
+    <option name="localTasksCounter" value="132" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

@@ -6,7 +6,6 @@ import dev.themobileapps.cp3.pos.controller.ScanTicketController
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
@@ -14,7 +13,7 @@ import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
 
-class ScanTicketView(view: TestPosView) {
+class ScanTicketView(view: OffsitePosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -22,7 +21,7 @@ class ScanTicketView(view: TestPosView) {
     lateinit var txtCardUid: JTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
-    val parentView: TestPosView
+    val parentView: OffsitePosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("scanTicketController") as ScanTicketController

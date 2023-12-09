@@ -95,7 +95,7 @@ class CashierView {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnTestPos.addActionListener {
-                TestPosView()
+                OffsitePosView()
                 frame.dispose()
             }
 

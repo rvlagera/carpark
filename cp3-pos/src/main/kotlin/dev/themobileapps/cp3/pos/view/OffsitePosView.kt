@@ -3,7 +3,7 @@ package dev.themobileapps.cp3.pos.view
 import com.formdev.flatlaf.FlatClientProperties
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.pos.config.AppProperties
-import dev.themobileapps.cp3.pos.controller.TestPosController
+import dev.themobileapps.cp3.pos.controller.OffsitePosController
 import dev.themobileapps.cp3.pos.dto.PosInfoDto
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import kotlinx.coroutines.CoroutineScope
@@ -18,7 +18,7 @@ import javax.swing.*
 import javax.swing.text.DefaultFormatterFactory
 import javax.swing.text.NumberFormatter
 
-class TestPosView {
+class OffsitePosView {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -34,9 +34,8 @@ class TestPosView {
 
     lateinit var posInfo: PosInfoDto
 
-
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
-    private val controller = ApplicationContextProvider.getBean("testPosController") as TestPosController
+    private val controller = ApplicationContextProvider.getBean("offsitePosController") as OffsitePosController
 
     var transaction: RetailTransaction? = null
 
@@ -70,7 +69,7 @@ class TestPosView {
             txtAmountTendered.addFocusListener(object : FocusAdapter() {
                 override fun focusLost(e: FocusEvent?) {
                     CoroutineScope(Dispatchers.Swing).launch {
-                        controller.recomputeChangeDue(this@TestPosView)
+                        controller.recomputeChangeDue(this@OffsitePosView)
                     }
                 }
             })
@@ -87,7 +86,7 @@ class TestPosView {
                         "[dark]background:lighten(@background,10%);")
             btnNewTrans.addActionListener {
                 //btnNewTrans.isEnabled = false
-                controller.newTransaction(this@TestPosView)
+                controller.newTransaction(this@OffsitePosView)
             }
 
             btnClose = JButton("Close")
@@ -107,7 +106,7 @@ class TestPosView {
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnLostTicket.addActionListener {
-                controller.lostTicket(this@TestPosView)
+                controller.lostTicket(this@OffsitePosView)
             }
 
             btnReprintOr = JButton("Reprint O.R.")
@@ -160,7 +159,7 @@ class TestPosView {
 
     }
 
-    fun updateDisplay(view: TestPosView) {
+    fun updateDisplay(view: OffsitePosView) {
         controller.updateDisplay(view)
     }
 }

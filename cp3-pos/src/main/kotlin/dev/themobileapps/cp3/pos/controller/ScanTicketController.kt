@@ -8,7 +8,7 @@ import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.PaymentView
 import dev.themobileapps.cp3.pos.view.ScanTicketView
 import dev.themobileapps.cp3.pos.view.SnapshotView
-import dev.themobileapps.cp3.pos.view.TestPosView
+import dev.themobileapps.cp3.pos.view.OffsitePosView
 import jssc.SerialPort
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +37,7 @@ class ScanTicketController(
     val initialPos: Byte = 0x03
     var port: SerialPort? = null
 
-    fun waitForScan(view: ScanTicketView, parentView: TestPosView) {
+    fun waitForScan(view: ScanTicketView, parentView: OffsitePosView) {
         customerDisplayService.displayWelcome()
 
         parentView.transaction = null
@@ -104,7 +104,7 @@ class ScanTicketController(
         }
     }
 
-    fun nextStage(view: ScanTicketView, parentView: TestPosView) {
+    fun nextStage(view: ScanTicketView, parentView: OffsitePosView) {
         parentView.transaction = null
         processing = true
 
@@ -160,7 +160,7 @@ class ScanTicketController(
 
     }
 
-    fun cancelTransaction(view: ScanTicketView, parentView: TestPosView) {
+    fun cancelTransaction(view: ScanTicketView, parentView: OffsitePosView) {
         closeSerialPort()
         parentView.posInfo.transaction = null
         parentView.frame.isEnabled = true
@@ -176,7 +176,7 @@ class ScanTicketController(
         }
     }
 
-    private fun processDispenserQrCode(view: ScanTicketView, parentView: TestPosView, qrCodeData: String) {
+    private fun processDispenserQrCode(view: ScanTicketView, parentView: OffsitePosView, qrCodeData: String) {
         // retrieve transaction record
         val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
         val transaction = retailTransactionService.getRetailTransaction(transactionId)
@@ -225,7 +225,7 @@ class ScanTicketController(
 
     }
 
-    private fun processPosQrCode(view: ScanTicketView, parentView: TestPosView, qrCodeData: String) {
+    private fun processPosQrCode(view: ScanTicketView, parentView: OffsitePosView, qrCodeData: String) {
         // retrieve transaction record
         val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
         val transaction = retailTransactionService.getRetailTransaction(transactionId)

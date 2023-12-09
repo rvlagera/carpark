@@ -14,7 +14,7 @@ import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
 
-class SnapshotView(view: TestPosView) {
+class SnapshotView(view: OffsitePosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -25,7 +25,7 @@ class SnapshotView(view: TestPosView) {
     lateinit var lblExit2: JLabel
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
-    lateinit var parentView: TestPosView
+    lateinit var parentView: OffsitePosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("snapshotController") as SnapshotController
@@ -43,9 +43,7 @@ class SnapshotView(view: TestPosView) {
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
-                    parentView.posInfo.transaction = null
-                    view.frame.isEnabled = true
-                    frame.dispose()
+                    controller.cancelTransaction(this@SnapshotView, parentView)
                 }
             })
 
@@ -71,9 +69,7 @@ class SnapshotView(view: TestPosView) {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
-                parentView.posInfo.transaction = null
-                parentView.frame.isEnabled = true
-                frame.dispose()
+                controller.cancelTransaction(this@SnapshotView, parentView)
             }
 
             txtPlateNo = JTextField()

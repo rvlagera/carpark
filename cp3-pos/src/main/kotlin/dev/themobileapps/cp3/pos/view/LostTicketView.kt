@@ -11,7 +11,6 @@ import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
-import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -19,9 +18,8 @@ import java.util.*
 import javax.swing.*
 import javax.swing.text.DateFormatter
 import javax.swing.text.DefaultFormatterFactory
-import javax.swing.text.NumberFormatter
 
-class LostTicketView(view: TestPosView) {
+class LostTicketView(view: OffsitePosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -29,7 +27,7 @@ class LostTicketView(view: TestPosView) {
     lateinit var txtTimeOfEntry: JFormattedTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
-    val parentView: TestPosView
+    val parentView: OffsitePosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("lostTicketController") as LostTicketController

@@ -3,22 +3,24 @@ package dev.themobileapps.cp3.pos.controller
 import dev.themobileapps.cp3.core.model.RetailSnapshot
 import dev.themobileapps.cp3.core.service.RetailSnapshotService
 import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.PaymentView
 import dev.themobileapps.cp3.pos.view.SnapshotView
-import dev.themobileapps.cp3.pos.view.TestPosView
+import dev.themobileapps.cp3.pos.view.OffsitePosView
 import org.springframework.stereotype.Controller
 
 @Controller
 class SnapshotController(
     private val properties: AppProperties,
-    private val retailSnapshotService: RetailSnapshotService
+    private val retailSnapshotService: RetailSnapshotService,
+    private val customerDisplayService: CustomerDisplayService
 ) {
 
     fun getRetailSnapshot(retailSnapshotId: Int): RetailSnapshot? {
         return retailSnapshotService.getRetailSnapshot(retailSnapshotId)
     }
 
-    fun nextStage(view: SnapshotView, parentView: TestPosView) {
+    fun nextStage(view: SnapshotView, parentView: OffsitePosView) {
         val transaction = parentView.posInfo.transaction
         if (transaction != null) {
             transaction.plateNo = view.txtPlateNo.text
@@ -27,4 +29,13 @@ class SnapshotController(
         PaymentView(parentView)
         view.frame.dispose()
     }
+
+    fun cancelTransaction(view: SnapshotView, parentView: OffsitePosView) {
+        parentView.posInfo.transaction = null
+        parentView.frame.isEnabled = true
+        view.frame.dispose()
+
+        customerDisplayService.clearDisplay()
+    }
+
 }

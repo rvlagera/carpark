@@ -61,10 +61,10 @@ class CustomerDisplayService(
             }
 
             // display line 1
-            port.writeString((" ".repeat(properties.customerDisplaySize) + displayLine1)
+            port.writeString((displayLine1 + " ".repeat(properties.customerDisplaySize))
                 .take(properties.customerDisplaySize))
             // display line 2
-            port.writeString((" ".repeat(properties.customerDisplaySize) + displayLine2)
+            port.writeString((displayLine2 + " ".repeat(properties.customerDisplaySize))
                 .take(properties.customerDisplaySize))
 
             println("Closing Customer Display Port (${properties.displayPort.comPort})...")

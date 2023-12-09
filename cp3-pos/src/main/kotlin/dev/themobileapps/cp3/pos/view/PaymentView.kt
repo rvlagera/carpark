@@ -16,7 +16,7 @@ import javax.swing.JToolBar.Separator
 import javax.swing.text.DefaultFormatterFactory
 import javax.swing.text.NumberFormatter
 
-class PaymentView(view: TestPosView) {
+class PaymentView(view: OffsitePosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -34,7 +34,7 @@ class PaymentView(view: TestPosView) {
 
     lateinit var btnSaveAndPrint: JButton
     lateinit var btnCancel: JButton
-    var parentView: TestPosView
+    var parentView: OffsitePosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("paymentController") as PaymentController
@@ -52,9 +52,7 @@ class PaymentView(view: TestPosView) {
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
-                    parentView.posInfo.transaction = null
-                    view.frame.isEnabled = true
-                    frame.dispose()
+                    controller.cancelTransaction(this@PaymentView, parentView)
                 }
             })
 
