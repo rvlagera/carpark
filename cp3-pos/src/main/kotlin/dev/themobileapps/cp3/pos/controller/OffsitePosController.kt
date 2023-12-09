@@ -66,92 +66,6 @@ class OffsitePosController(
         }
     }
 
-    fun newTransaction2(view: OffsitePosView) {
-        if (processing) return
-        processing = true
-        view.transaction = null
-
-        CoroutineScope(Dispatchers.IO).launch {
-            println("Opening Serial Port ${properties.scannerPort.comPort}...")
-            val port = SerialPort(properties.scannerPort.comPort)
-            port.openPort()
-            port.setParams(
-                properties.scannerPort.baudRate,
-                properties.scannerPort.dataBits,
-                properties.scannerPort.stopBits,
-                when (properties.scannerPort.parity.uppercase()) {
-                    "ODD" -> SerialPort.PARITY_ODD
-                    "EVEN" -> SerialPort.PARITY_EVEN
-                    "MARK" -> SerialPort.PARITY_MARK
-                    "SPACE" -> SerialPort.PARITY_SPACE
-                    else -> SerialPort.PARITY_NONE
-                }
-            )
-            var dataAvailable = false
-            port.addEventListener() { event ->
-                if (event.isRXCHAR) {
-                    dataAvailable = true
-                }
-            }
-
-            while (!dataAvailable) {
-                delay(300)
-            }
-
-            delay(200)
-            val qrCodeData = port.readString().lines().first()
-            println(qrCodeData)
-
-            port.closePort()
-            println("Closing Serial Port...")
-
-            // validate qr code
-            if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
-                // retrieve transaction record
-                val transactionId = qrCodeData.take(qrCodeData.indexOf("|")).toInt(16)
-                val transaction = retailTransactionService.getRetailTransaction(transactionId)
-                if (transaction != null) {
-                    // get parker type
-                    val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
-                    if (parkerType != null) {
-                        // compute amount due
-                        val timeOfPayment = LocalDateTime.now()
-                        val parkingFee = computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
-                        if (!parkingFee.gracePeriod) {
-                            // update record
-                            transaction.timeOfPayment = timeOfPayment
-                            transaction.totalAmount = parkingFee.amount
-                            transaction.parkingDuration = parkingFee.actualDuration
-
-                            // update display
-                            view.transaction = transaction
-                            view.txtTotalAmount.value = parkingFee.amount
-                            view.txtPlateNo.isEnabled = true
-                            view.txtAmountTendered.isEnabled = true
-                            view.btnLostTicket.isEnabled = true
-                            view.btnReprintOr.isEnabled = true
-                        } else {
-                            println("Within Grace Period of Parker Type ${parkerType.code}...")
-                        }
-                    } else {
-                        println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
-                    }
-
-                } else {
-                    println("RetailTransaction record (${transactionId}) not found...")
-                }
-
-            } else {
-                println("Invalid QR Code...")
-            }
-
-            view.btnNewTrans.isEnabled = true
-            view.btnNewTrans.requestFocus()
-            processing = false
-        }
-
-    }
-
     fun saveAndPrint(view: OffsitePosView) {
         CoroutineScope(Dispatchers.Default).launch {
             // retrieve transaction record
@@ -245,6 +159,12 @@ class OffsitePosController(
                 }
 
             }
+
+        } else {
+            JOptionPane.showConfirmDialog(
+                view.frame, "No payment transaction.",
+                "Reprint O.R.", JOptionPane.DEFAULT_OPTION
+            )
         }
     }
 

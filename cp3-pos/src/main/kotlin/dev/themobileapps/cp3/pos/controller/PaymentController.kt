@@ -444,62 +444,67 @@ class PaymentController(
     }
 
     fun saveAndPrint(view: PaymentView, parentView: OffsitePosView) {
-        CoroutineScope(Dispatchers.Default).launch {
-            // retrieve transaction record
-            val transaction = parentView.posInfo.transaction
-            if (transaction != null) {
-                if (transaction.amountTendered!! >= transaction.totalAmount!!) {
-                    val cashier = userAccessService.getUserAccess(properties.user)
-                    // update values
-                    transaction.status = RetailTransactionStatus.Paid
-                    transaction.cashier = cashier
+        val transaction = parentView.posInfo.transaction!!
+        val confirm = JOptionPane.showConfirmDialog(view.frame, "Proceed with save and print?",
+            "Payment", JOptionPane.YES_NO_OPTION)
+        if (confirm == JOptionPane.YES_OPTION) {
+            CoroutineScope(Dispatchers.Default).launch {
+                // retrieve transaction record
+                val transaction = parentView.posInfo.transaction
+                if (transaction != null) {
+                    if (transaction.amountTendered!! >= transaction.totalAmount!!) {
+                        val cashier = userAccessService.getUserAccess(properties.user)
+                        // update values
+                        transaction.status = RetailTransactionStatus.Paid
+                        transaction.cashier = cashier
 
-                    posService.updatePayment(properties.terminal, properties.user, transaction)
+                        posService.updatePayment(properties.terminal, properties.user, transaction)
 
-                    // print receipt
-                    // compute qr code content
-                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
-                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
-                        baseSeed = transaction.cardUid!!,
-                        initial = initialPos,
-                        content = qrCodeContent
-                    ).takeLast(properties.validationCodeLen)
-                    qrCodeContent = ">>>$qrCodeContent"
+                        // print receipt
+                        // compute qr code content
+                        var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                                utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                        qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                            baseSeed = transaction.cardUid!!,
+                            initial = initialPos,
+                            content = qrCodeContent
+                        ).takeLast(properties.validationCodeLen)
+                        qrCodeContent = ">>>$qrCodeContent"
 
-                    // print qr
-                    println("Printing QR Code...")
-                    posReportService.printReceipt(
-                        terminalCode = properties.terminal,
-                        username = properties.user,
-                        request = PosReportDto(
-                            transactionId = transaction.id!!,
-                            templateFolder = properties.templateFolder,
-                            qrContent = qrCodeContent,
-                            printerPort = properties.printerPort,
-                            reprint = false,
-                            paymentGracePeriod = properties.paymentGracePeriod,
-                            openCashDrawer = properties.openCashDrawer
+                        // print qr
+                        println("Printing QR Code...")
+                        posReportService.printReceipt(
+                            terminalCode = properties.terminal,
+                            username = properties.user,
+                            request = PosReportDto(
+                                transactionId = transaction.id!!,
+                                templateFolder = properties.templateFolder,
+                                qrContent = qrCodeContent,
+                                printerPort = properties.printerPort,
+                                reprint = false,
+                                paymentGracePeriod = properties.paymentGracePeriod,
+                                openCashDrawer = properties.openCashDrawer
+                            )
                         )
-                    )
 
-                    parentView.posInfo.processed = true
-                    parentView.frame.isEnabled = true
-                    view.frame.dispose()
-                    parentView.updateDisplay(parentView)
+                        parentView.posInfo.processed = true
+                        parentView.frame.isEnabled = true
+                        view.frame.dispose()
+                        parentView.updateDisplay(parentView)
 
-                    customerDisplayService.displayThankYou()
+                        customerDisplayService.displayThankYou()
 
-                } else {
-                    CoroutineScope(Dispatchers.Swing).launch {
-                        JOptionPane.showConfirmDialog(view.frame, "Amount Tendered less than Total Amount.",
-                            "Payment", JOptionPane.DEFAULT_OPTION)
+                    } else {
+                        CoroutineScope(Dispatchers.Swing).launch {
+                            JOptionPane.showConfirmDialog(view.frame, "Amount Tendered less than Total Amount.",
+                                "Payment", JOptionPane.DEFAULT_OPTION)
+                        }
+                        println("Amount Tendered less than Total Amount...")
                     }
-                    println("Amount Tendered less than Total Amount...")
+
                 }
 
             }
-
         }
     }
 }
