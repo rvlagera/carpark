@@ -82,7 +82,7 @@ dispenser-qr:
   ipCameraUsername2: 'admin'
   ipCameraPassword2: 'montaj1213'
 
-  serialPort:
+  pushButtonPort:
     comPort: COM1
     baudRate: 9600
     dataBits: 8
@@ -117,7 +117,7 @@ scanner:
   ipCameraUsername2: 'admin'
   ipCameraPassword2: 'montaj1213'
 
-  serialPort:
+  scannerPort:
     comPort: COM3
     baudRate: 9600
     dataBits: 8

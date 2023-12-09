@@ -35,14 +35,14 @@ class DispenserController(
     suspend fun process(view: DispenserView) {
         println(Thread.currentThread().name)
 
-        println("Opening Serial Port ${properties.serialPort.comPort}...")
-        val port = SerialPort(properties.serialPort.comPort)
+        println("Opening Serial Port ${properties.pushButtonPort.comPort}...")
+        val port = SerialPort(properties.pushButtonPort.comPort)
         port.openPort()
         port.setParams(
-            properties.serialPort.baudRate,
-            properties.serialPort.dataBits,
-            properties.serialPort.stopBits,
-            when (properties.serialPort.parity.uppercase()) {
+            properties.pushButtonPort.baudRate,
+            properties.pushButtonPort.dataBits,
+            properties.pushButtonPort.stopBits,
+            when (properties.pushButtonPort.parity.uppercase()) {
                 "ODD" -> SerialPort.PARITY_ODD
                 "EVEN" -> SerialPort.PARITY_EVEN
                 "MARK" -> SerialPort.PARITY_MARK

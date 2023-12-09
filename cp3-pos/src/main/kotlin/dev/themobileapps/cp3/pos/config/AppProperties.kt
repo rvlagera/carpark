@@ -47,7 +47,7 @@ class AppProperties {
     lateinit var displayPort: SerialPortDto
 
     override fun toString(): String {
-        return "AppProperties(appTitle='$appTitle', terminal='$terminal', user='$user', serialPort=$scannerPort)"
+        return "AppProperties(appTitle='$appTitle', terminal='$terminal', user='$user', scannerPort=$scannerPort), displayPort=$displayPort)"
     }
 
 }
