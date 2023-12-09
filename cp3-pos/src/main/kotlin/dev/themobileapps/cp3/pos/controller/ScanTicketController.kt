@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service
 import java.math.BigDecimal
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
-import java.util.*
 import javax.swing.JOptionPane
 
 @Service
@@ -41,14 +40,14 @@ class ScanTicketController(
         processing = false
 
         CoroutineScope(Dispatchers.IO).launch {
-            println("Opening Serial Port ${properties.serialPort.comPort}...")
-            port = SerialPort(properties.serialPort.comPort)
+            println("Opening Serial Port ${properties.scannerPort.comPort}...")
+            port = SerialPort(properties.scannerPort.comPort)
             port!!.openPort()
             port!!.setParams(
-                properties.serialPort.baudRate,
-                properties.serialPort.dataBits,
-                properties.serialPort.stopBits,
-                when (properties.serialPort.parity.uppercase()) {
+                properties.scannerPort.baudRate,
+                properties.scannerPort.dataBits,
+                properties.scannerPort.stopBits,
+                when (properties.scannerPort.parity.uppercase()) {
                     "ODD" -> SerialPort.PARITY_ODD
                     "EVEN" -> SerialPort.PARITY_EVEN
                     "MARK" -> SerialPort.PARITY_MARK
@@ -159,7 +158,7 @@ class ScanTicketController(
 
     fun closeSerialPort() {
         if (port != null) {
-            println("Closing Serial Port ${properties.serialPort.comPort}...")
+            println("Closing Serial Port ${properties.scannerPort.comPort}...")
             port!!.closePort()
         }
     }

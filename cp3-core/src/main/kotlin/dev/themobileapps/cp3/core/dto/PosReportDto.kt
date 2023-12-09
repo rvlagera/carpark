@@ -6,5 +6,6 @@ data class PosReportDto(
     val qrContent: String,
     val printerPort: String,
     val reprint: Boolean,
-    val paymentGracePeriod: Int
+    val paymentGracePeriod: Int,
+    val openCashDrawer: String
 )

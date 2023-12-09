@@ -63,14 +63,14 @@ class TestPosController(
         view.transaction = null
 
         CoroutineScope(Dispatchers.IO).launch {
-            println("Opening Serial Port ${properties.serialPort.comPort}...")
-            val port = SerialPort(properties.serialPort.comPort)
+            println("Opening Serial Port ${properties.scannerPort.comPort}...")
+            val port = SerialPort(properties.scannerPort.comPort)
             port.openPort()
             port.setParams(
-                properties.serialPort.baudRate,
-                properties.serialPort.dataBits,
-                properties.serialPort.stopBits,
-                when (properties.serialPort.parity.uppercase()) {
+                properties.scannerPort.baudRate,
+                properties.scannerPort.dataBits,
+                properties.scannerPort.stopBits,
+                when (properties.scannerPort.parity.uppercase()) {
                     "ODD" -> SerialPort.PARITY_ODD
                     "EVEN" -> SerialPort.PARITY_EVEN
                     "MARK" -> SerialPort.PARITY_MARK
@@ -179,7 +179,8 @@ class TestPosController(
                         qrContent = qrCodeContent,
                         printerPort = properties.printerPort,
                         reprint = false,
-                        paymentGracePeriod = properties.paymentGracePeriod
+                        paymentGracePeriod = properties.paymentGracePeriod,
+                        openCashDrawer = properties.openCashDrawer
                     )
                 )
 

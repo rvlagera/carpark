@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.pos.config
 
+import dev.themobileapps.cp3.core.dto.SerialPortDto
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.context.annotation.Configuration
 import java.math.BigDecimal
@@ -17,6 +18,13 @@ class AppProperties {
     lateinit var vatRate: BigDecimal
     var lostTicketHours: Int = 0
     var paymentGracePeriod: Int = 0
+    lateinit var openCashDrawer: String
+    var withCustomerDisplay: Boolean = false
+    var customerDisplaySize: Int = 0
+    lateinit var welcomeDisplay1: String
+    lateinit var welcomeDisplay2: String
+    lateinit var thankYouDisplay1: String
+    lateinit var thankYouDisplay2: String
     lateinit var printerPort: String
     lateinit var relayRequestFolder: String
     var relayNo: Int = 0
@@ -35,10 +43,11 @@ class AppProperties {
     lateinit var ipCameraPassword2: String
     lateinit var templateFolder: String
     var user: String = ""
-    lateinit var serialPort: SerialPort
+    lateinit var scannerPort: SerialPortDto
+    lateinit var displayPort: SerialPortDto
 
     override fun toString(): String {
-        return "AppProperties(appTitle='$appTitle', terminal='$terminal', user='$user', serialPort=$serialPort)"
+        return "AppProperties(appTitle='$appTitle', terminal='$terminal', user='$user', serialPort=$scannerPort)"
     }
 
 }

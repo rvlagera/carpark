@@ -174,7 +174,8 @@ class SupervisorController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = true,
-                            paymentGracePeriod = properties.paymentGracePeriod
+                            paymentGracePeriod = properties.paymentGracePeriod,
+                            openCashDrawer = ""
                         )
                     )
 
@@ -239,7 +240,8 @@ class SupervisorController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = true,
-                            paymentGracePeriod = properties.paymentGracePeriod
+                            paymentGracePeriod = properties.paymentGracePeriod,
+                            openCashDrawer = ""
                         )
                     )
 

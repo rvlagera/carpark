@@ -324,7 +324,8 @@ class PaymentController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = false,
-                            paymentGracePeriod = properties.paymentGracePeriod
+                            paymentGracePeriod = properties.paymentGracePeriod,
+                            openCashDrawer = ""
                         )
                     )
 
@@ -468,7 +469,8 @@ class PaymentController(
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = false,
-                            paymentGracePeriod = properties.paymentGracePeriod
+                            paymentGracePeriod = properties.paymentGracePeriod,
+                            openCashDrawer = properties.openCashDrawer
                         )
                     )
 

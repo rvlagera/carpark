@@ -14,7 +14,7 @@ class PrinterService {
 
     }
 
-    fun printReport(lines: List<String>, printerPort: String) {
+    fun printReport(lines: List<String>, printerPort: String, openCashDrawer: String = "") {
         println("Printing QR...")
         val linefeed = "\n"
 
@@ -49,6 +49,13 @@ class PrinterService {
                     out.write(byte)
                 }
                 out.writeByte(0x00)
+
+                if (openCashDrawer.isNotEmpty()) {
+                    for (hex in openCashDrawer.split(",")) {
+                        println(hex.toInt(16))
+                        out.write(hex.toInt(16))
+                    }
+                }
             }
 
         } catch (e: IOException) {

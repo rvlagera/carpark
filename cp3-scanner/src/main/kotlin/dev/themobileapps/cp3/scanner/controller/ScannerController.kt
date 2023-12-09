@@ -38,14 +38,14 @@ class ScannerController(
     suspend fun process(view: ScannerView) {
         println(Thread.currentThread().name)
 
-        println("Opening Serial Port ${properties.serialPort.comPort}...")
-        val port = SerialPort(properties.serialPort.comPort)
+        println("Opening Serial Port ${properties.scannerPort.comPort}...")
+        val port = SerialPort(properties.scannerPort.comPort)
         port.openPort()
         port.setParams(
-            properties.serialPort.baudRate,
-            properties.serialPort.dataBits,
-            properties.serialPort.stopBits,
-            when (properties.serialPort.parity.uppercase()) {
+            properties.scannerPort.baudRate,
+            properties.scannerPort.dataBits,
+            properties.scannerPort.stopBits,
+            when (properties.scannerPort.parity.uppercase()) {
                 "ODD" -> SerialPort.PARITY_ODD
                 "EVEN" -> SerialPort.PARITY_EVEN
                 "MARK" -> SerialPort.PARITY_MARK

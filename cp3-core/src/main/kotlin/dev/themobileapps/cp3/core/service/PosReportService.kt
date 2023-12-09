@@ -50,7 +50,7 @@ class PosReportService(
                 paymentGracePeriod = request.paymentGracePeriod
             )
             if (parsedLines.isNotEmpty()) {
-                printerService.printReport(parsedLines, request.printerPort)
+                printerService.printReport(parsedLines, request.printerPort, request.openCashDrawer)
 
                 if (!transaction.complimentary!!) {
                     // print 2 copies if SC or PWD
@@ -103,7 +103,7 @@ class PosReportService(
                 eJournalService.saveReport(
                     terminal = terminal,
                     lines = parsedLines,
-                    filename = "void_receipt_${transaction!!.voidNo}.txt",
+                    filename = "void_receipt_${transaction.voidNo}.txt",
                     includeStart = includeStart,
                     includeEnd = includeEnd
                 )

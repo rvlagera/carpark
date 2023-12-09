@@ -15,6 +15,13 @@ pos:
   vatRate: 12.0
   lostTicketHours: 1
   paymentGracePeriod: 15
+  openCashDrawer: '1b,70,00'
+  withCustomerDisplay: Yes
+  customerDisplaySize: 20
+  welcomeDisplay1: 'Welcome to'
+  welcomeDisplay2: 'Seda Vertis North'
+  thankYouDisplay1: 'Thank you.'
+  thankYouDisplay2: 'Have a nice day!'
   templateFolder: './template'
   printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'
@@ -33,7 +40,14 @@ pos:
   ipCameraUsername2: 'admin'
   ipCameraPassword2: 'montaj1213'
 
-  serialPort:
+  scannerPort:
+    comPort: COM3
+    baudRate: 9600
+    dataBits: 8
+    stopBits: 1
+    parity: None
+
+  displayPort:
     comPort: COM1
     baudRate: 9600
     dataBits: 8

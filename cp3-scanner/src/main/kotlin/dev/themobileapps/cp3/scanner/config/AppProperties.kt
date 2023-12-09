@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.scanner.config
 
+import dev.themobileapps.cp3.core.dto.SerialPortDto
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.context.annotation.Configuration
 
@@ -31,10 +32,10 @@ class AppProperties {
     lateinit var ipCameraAddress2: String
     lateinit var ipCameraUsername2: String
     lateinit var ipCameraPassword2: String
-    lateinit var serialPort: SerialPort
+    lateinit var scannerPort: SerialPortDto
 
     override fun toString(): String {
-        return "AppProperties(appTitle='$appTitle', serialPortDelay=$serialPortDelay, processTimeout=$processTimeout, terminal='$terminal', mainVideo='$mainVideo', voicePrompt1='$voicePrompt1', relayRequestFolder='$relayRequestFolder', relayNo=$relayNo, relayActiveDuration=$relayActiveDuration, takeSnapshot=$takeSnapshot, snapshotImageFolder='$snapshotImageFolder', curlCommand='$curlCommand', ipCameraType1='$ipCameraType1', ipCameraAddress1='$ipCameraAddress1', ipCameraUsername1='$ipCameraUsername1', ipCameraPassword1='$ipCameraPassword1', dualCamera=$dualCamera, ipCameraType2='$ipCameraType2', ipCameraAddress2='$ipCameraAddress2', ipCameraUsername2='$ipCameraUsername2', ipCameraPassword2='$ipCameraPassword2', serialPort=$serialPort)"
+        return "AppProperties(appTitle='$appTitle', serialPortDelay=$serialPortDelay, processTimeout=$processTimeout, terminal='$terminal', mainVideo='$mainVideo', voicePrompt1='$voicePrompt1', relayRequestFolder='$relayRequestFolder', relayNo=$relayNo, relayActiveDuration=$relayActiveDuration, takeSnapshot=$takeSnapshot, snapshotImageFolder='$snapshotImageFolder', curlCommand='$curlCommand', ipCameraType1='$ipCameraType1', ipCameraAddress1='$ipCameraAddress1', ipCameraUsername1='$ipCameraUsername1', ipCameraPassword1='$ipCameraPassword1', dualCamera=$dualCamera, ipCameraType2='$ipCameraType2', ipCameraAddress2='$ipCameraAddress2', ipCameraUsername2='$ipCameraUsername2', ipCameraPassword2='$ipCameraPassword2', serialPort=$scannerPort)"
     }
 
 
