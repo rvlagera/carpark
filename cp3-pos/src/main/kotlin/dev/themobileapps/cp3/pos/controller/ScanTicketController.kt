@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.PaymentView
 import dev.themobileapps.cp3.pos.view.ScanTicketView
 import dev.themobileapps.cp3.pos.view.SnapshotView
@@ -27,7 +28,8 @@ class ScanTicketController(
     private val parkerTypeService: ParkerTypeService,
     private val computationService: ComputationService,
     private val utilityService: UtilityService,
-    private val posService: PosService
+    private val posService: PosService,
+    private val customerDisplayService: CustomerDisplayService
 ) {
 
     var processing = false
@@ -36,6 +38,8 @@ class ScanTicketController(
     var port: SerialPort? = null
 
     fun waitForScan(view: ScanTicketView, parentView: TestPosView) {
+        customerDisplayService.displayWelcome()
+
         parentView.transaction = null
         processing = false
 
@@ -154,6 +158,15 @@ class ScanTicketController(
             processing = false
         }
 
+    }
+
+    fun cancelTransaction(view: ScanTicketView, parentView: TestPosView) {
+        closeSerialPort()
+        parentView.posInfo.transaction = null
+        parentView.frame.isEnabled = true
+        view.frame.dispose()
+
+        customerDisplayService.clearDisplay()
     }
 
     fun closeSerialPort() {

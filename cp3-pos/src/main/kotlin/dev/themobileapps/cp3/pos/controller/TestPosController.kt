@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.LostTicketView
 import dev.themobileapps.cp3.pos.view.ScanTicketView
 import dev.themobileapps.cp3.pos.view.TestPosView
@@ -26,13 +27,17 @@ class TestPosController(
     private val userAccessService: UserAccessService,
     private val posService: PosService,
     private val posReportService: PosReportService,
-    private val utilityService: UtilityService
+    private val utilityService: UtilityService,
+    private val customerDisplayService: CustomerDisplayService
 ) {
 
     var processing = false
     val initialDispenser: Byte = 0x02
     val initialPos: Byte = 0x03
 
+    fun clearCustomerDisplay() {
+        customerDisplayService.clearDisplay()
+    }
 
     fun newTransaction(view: TestPosView) {
         ScanTicketView(view)

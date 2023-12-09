@@ -40,10 +40,7 @@ class ScanTicketView(view: TestPosView) {
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
-                    controller.closeSerialPort()
-                    parentView.posInfo.transaction = null
-                    view.frame.isEnabled = true
-                    frame.dispose()
+                    controller.cancelTransaction(this@ScanTicketView, parentView)
                 }
             })
 
@@ -68,10 +65,7 @@ class ScanTicketView(view: TestPosView) {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
-                controller.closeSerialPort()
-                parentView.posInfo.transaction = null
-                parentView.frame.isEnabled = true
-                frame.dispose()
+                controller.cancelTransaction(this@ScanTicketView, parentView)
             }
 
             lblHeader = JLabel("Scan ticket or entry Card UID", SwingConstants.CENTER)

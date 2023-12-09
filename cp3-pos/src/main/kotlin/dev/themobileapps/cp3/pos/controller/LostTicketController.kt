@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.dto.RetailTransactionDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.LostTicketView
 import dev.themobileapps.cp3.pos.view.PaymentView
 import dev.themobileapps.cp3.pos.view.TestPosView
@@ -26,7 +27,8 @@ class LostTicketController(
     private val parkerTypeService: ParkerTypeService,
     private val computationService: ComputationService,
     private val posService: PosService,
-    private val utilityService: UtilityService
+    private val utilityService: UtilityService,
+    private val customerDisplayService: CustomerDisplayService
 ) {
 
     var processing = false
@@ -112,6 +114,14 @@ class LostTicketController(
 
         }
 
+    }
+
+    fun cancelTransaction(view: LostTicketView, parentView: TestPosView) {
+        parentView.posInfo.transaction = null
+        parentView.frame.isEnabled = true
+        view.frame.dispose()
+
+        customerDisplayService.clearDisplay()
     }
 
 }

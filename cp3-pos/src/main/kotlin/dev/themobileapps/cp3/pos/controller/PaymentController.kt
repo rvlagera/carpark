@@ -8,6 +8,7 @@ import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.dto.CustomerInfoDto
 import dev.themobileapps.cp3.pos.dto.DiscountInfoDto
 import dev.themobileapps.cp3.pos.dto.ParkerTypeDto
+import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Controller
 import java.awt.Dialog
 import java.math.BigDecimal
 import java.math.RoundingMode
+import java.text.DecimalFormat
 import java.time.LocalDateTime
 import javax.swing.JOptionPane
 
@@ -30,7 +32,8 @@ class PaymentController(
     private val posService: PosService,
     private val posReportService: PosReportService,
     private val qrCodeService: QrCodeService,
-    private val utilityService: UtilityService
+    private val utilityService: UtilityService,
+    private val customerDisplayService: CustomerDisplayService
 ) {
 
     val initialPos: Byte = 0x03
@@ -136,6 +139,10 @@ class PaymentController(
         view.txtCustomerInfo.text = getCustomerInfo(transaction)
         view.txtTotalAmount.value = transaction.totalAmount
         recomputeChangeDue(view, parentView)
+
+        customerDisplayService.updateDisplay("Total Amount:",
+            (" ".repeat(properties.customerDisplaySize) + DecimalFormat("##,##0.00")
+                .format(transaction.totalAmount)).takeLast(properties.customerDisplaySize))
     }
 
     fun getDiscountInfo(transaction: RetailTransaction): String {
@@ -431,6 +438,8 @@ class PaymentController(
             parentView.posInfo.transaction = null
             parentView.frame.isEnabled = true
             view.frame.dispose()
+
+            customerDisplayService.clearDisplay()
         }
     }
 
@@ -478,6 +487,8 @@ class PaymentController(
                     parentView.frame.isEnabled = true
                     view.frame.dispose()
                     parentView.updateDisplay(parentView)
+
+                    customerDisplayService.displayThankYou()
 
                 } else {
                     CoroutineScope(Dispatchers.Swing).launch {

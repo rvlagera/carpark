@@ -47,9 +47,7 @@ class LostTicketView(view: TestPosView) {
 
             frame.addWindowListener(object : WindowAdapter() {
                 override fun windowClosing(e: WindowEvent) {
-                    parentView.posInfo.transaction = null
-                    view.frame.isEnabled = true
-                    frame.dispose()
+                    controller.cancelTransaction(this@LostTicketView, parentView)
                 }
             })
 
@@ -81,9 +79,7 @@ class LostTicketView(view: TestPosView) {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnCancel.addActionListener {
-                parentView.posInfo.transaction = null
-                parentView.frame.isEnabled = true
-                frame.dispose()
+                controller.cancelTransaction(this@LostTicketView, parentView)
             }
 
             lblHeader = JLabel("Enter Date and Time of Entry", SwingConstants.CENTER)

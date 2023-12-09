@@ -152,6 +152,10 @@ class TestPosView {
             btnLostTicket.isEnabled = true
             btnReprintOr.isEnabled = false
             btnNewTrans.requestFocus()
+
+            CoroutineScope(Dispatchers.Default).launch {
+                controller.clearCustomerDisplay()
+            }
         }
 
     }
