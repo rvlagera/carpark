@@ -13,6 +13,8 @@ import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
 import java.awt.event.FocusAdapter
 import java.awt.event.FocusEvent
+import java.awt.event.WindowAdapter
+import java.awt.event.WindowEvent
 import java.text.DecimalFormat
 import javax.swing.*
 import javax.swing.text.DefaultFormatterFactory
@@ -44,6 +46,16 @@ class OffsitePosView {
             posInfo = PosInfoDto()
 
             frame = JFrame("${properties.appTitle} - Offsite POS")
+            frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
+            frame.isResizable = false
+
+            frame.addWindowListener(object : WindowAdapter() {
+                override fun windowClosing(e: WindowEvent) {
+                    controller.closeView(this@OffsitePosView)
+                }
+            })
+
+
             panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,300:330"))
             panel.putClientProperty(
                 FlatClientProperties.STYLE, "" +
@@ -95,9 +107,7 @@ class OffsitePosView {
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnClose.addActionListener {
-                CashierView()
-                frame.isVisible = false
-                frame.dispose()
+                controller.closeView(this@OffsitePosView)
             }
 
             btnLostTicket = JButton("Lost Ticket")
