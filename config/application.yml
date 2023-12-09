@@ -49,7 +49,7 @@ dispenser-qr:
   validationCodeLen: 8
   templateFile: './template/dispenser.txt'
   printerPort: '\\ZenbookS13\POSPrinter'
-  mainVideo: './media/seda_hotels.mp4'
+  mainVideo: './media/seda_vertis.mp4'
   voicePrompt1: './media/seda_welcome.mp3'
   voicePromptVolume: 70
   relayRequestFolder: './relay'
@@ -82,7 +82,7 @@ scanner:
   serialPortDelay: 200
   processTimeout: 15_000
   terminal: 'Exit 1'
-  mainVideo: './media/seda_hotels.mp4'
+  mainVideo: './media/seda_vertis.mp4'
   voicePrompt1: './media/seda_thank_you.mp3'
   voicePrompt2: './media/seda_exceed_grace_period.mp3'
   voicePromptVolume: 70

@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="computeParameter">
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/TestPosView.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Test POS to Offsite POS label">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +83,7 @@
       <recent name="dev.themobileapps.cp3.dispenser.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.PosApplication">
+  <component name="RunManager" selected="Spring Boot.DispenserApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -216,15 +217,8 @@
       <workItem from="1701782731984" duration="963000" />
       <workItem from="1701825509331" duration="16232000" />
       <workItem from="1701912812149" duration="12175000" />
-      <workItem from="1701998904929" duration="6713000" />
-    </task>
-    <task id="LOCAL-00077" summary="PaymentView/Controller testing">
-      <option name="closed" value="true" />
-      <created>1701425403114</created>
-      <option name="number" value="00077" />
-      <option name="presentableId" value="LOCAL-00077" />
-      <option name="project" value="LOCAL" />
-      <updated>1701425403114</updated>
+      <workItem from="1701998904929" duration="6934000" />
+      <workItem from="1702085446736" duration="1309000" />
     </task>
     <task id="LOCAL-00078" summary="SnapshotService change filename&#10;&#10;* add Exit or Entry in filename">
       <option name="closed" value="true" />
@@ -610,7 +604,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702005458043</updated>
     </task>
-    <option name="localTasksCounter" value="126" />
+    <task id="LOCAL-00126" summary="Test POS to Offsite POS label">
+      <option name="closed" value="true" />
+      <created>1702005771013</created>
+      <option name="number" value="00126" />
+      <option name="presentableId" value="LOCAL-00126" />
+      <option name="project" value="LOCAL" />
+      <updated>1702005771013</updated>
+    </task>
+    <option name="localTasksCounter" value="127" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -629,7 +631,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="RetailTransactionStatus Canceled,&#10;PosInfoDto updateStatusIfCanceled" />
     <MESSAGE value="LostTicketController cleanup" />
     <MESSAGE value="RetailTransactionRepository, VoidTransactionRepository cleanup" />
     <MESSAGE value="PaymentView, PaymentController&#10;&#10;- cancelTransaction" />
@@ -654,7 +655,8 @@
     <MESSAGE value="ParkerTypeAction, computeParameter" />
     <MESSAGE value="dispenser.txt" />
     <MESSAGE value="computeParameter" />
-    <option name="LAST_COMMIT_MESSAGE" value="computeParameter" />
+    <MESSAGE value="Test POS to Offsite POS label" />
+    <option name="LAST_COMMIT_MESSAGE" value="Test POS to Offsite POS label" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
