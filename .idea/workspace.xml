@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="customer display">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="reset after printing">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/CashierController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/CashierController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/OffsitePosController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/OffsitePosController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/OffsitePosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/OffsitePosView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,7 +86,7 @@
       <recent name="dev.themobileapps.cp3.scanner.service" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.PosApplication">
+  <component name="RunManager" selected="Spring Boot.PosApplication (1)">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -218,15 +221,7 @@
       <workItem from="1701825509331" duration="16232000" />
       <workItem from="1701912812149" duration="12175000" />
       <workItem from="1701998904929" duration="6934000" />
-      <workItem from="1702085446736" duration="17641000" />
-    </task>
-    <task id="LOCAL-00085" summary="PosService, templates&#10;&#10;* update transaction if exit terminal">
-      <option name="closed" value="true" />
-      <created>1701572989957</created>
-      <option name="number" value="00085" />
-      <option name="presentableId" value="LOCAL-00085" />
-      <option name="project" value="LOCAL" />
-      <updated>1701572989957</updated>
+      <workItem from="1702085446736" duration="20145000" />
     </task>
     <task id="LOCAL-00086" summary="LoginController&#10;&#10;- verify if POS terminal">
       <option name="closed" value="true" />
@@ -612,7 +607,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702120209438</updated>
     </task>
-    <option name="localTasksCounter" value="134" />
+    <task id="LOCAL-00134" summary="reset after printing">
+      <option name="closed" value="true" />
+      <created>1702120979818</created>
+      <option name="number" value="00134" />
+      <option name="presentableId" value="LOCAL-00134" />
+      <option name="project" value="LOCAL" />
+      <updated>1702120979818</updated>
+    </task>
+    <option name="localTasksCounter" value="135" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -631,7 +634,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="display time in 12-hour format" />
     <MESSAGE value="Exit before message" />
     <MESSAGE value="paymentGracePeriod" />
     <MESSAGE value="EJournalService line break" />
@@ -656,7 +658,8 @@
     <MESSAGE value="application.yml serial port cleanup" />
     <MESSAGE value="CustomerDisplayService" />
     <MESSAGE value="customer display" />
-    <option name="LAST_COMMIT_MESSAGE" value="customer display" />
+    <MESSAGE value="reset after printing" />
+    <option name="LAST_COMMIT_MESSAGE" value="reset after printing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -758,6 +761,11 @@
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt</url>
           <line>246</line>
           <option name="timeStamp" value="56" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt</url>
+          <line>145</line>
+          <option name="timeStamp" value="57" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

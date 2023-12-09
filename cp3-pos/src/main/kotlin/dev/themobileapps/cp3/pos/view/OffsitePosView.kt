@@ -125,7 +125,8 @@ class OffsitePosView {
                         "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnReprintOr.addActionListener {
-//                controller.viewSnapshot(this@TestPosView)
+                controller.reprintOr(this@OffsitePosView)
+
             }
 
             panel.add(JLabel("Time of Entry"), "gapy 8")
@@ -159,7 +160,7 @@ class OffsitePosView {
             btnNewTrans.isEnabled = true
             btnLostTicket.isEnabled = true
             btnLostTicket.isEnabled = true
-            btnReprintOr.isEnabled = false
+            btnReprintOr.isEnabled = true
             btnNewTrans.requestFocus()
 
             CoroutineScope(Dispatchers.Default).launch {

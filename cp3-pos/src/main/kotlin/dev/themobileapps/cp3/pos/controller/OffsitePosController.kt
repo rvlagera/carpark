@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
 import java.math.BigDecimal
 import java.time.LocalDateTime
+import javax.swing.JOptionPane
 
 @Controller
 class OffsitePosController(
@@ -41,6 +42,8 @@ class OffsitePosController(
     }
 
     fun newTransaction(view: OffsitePosView) {
+        clearDisplay(view)
+
         ScanTicketView(view)
     }
 
@@ -203,7 +206,46 @@ class OffsitePosController(
     }
 
     fun reprintOr(view: OffsitePosView) {
+        if (view.posInfo.processed) {
+            val transaction = view.posInfo.transaction
+            if (transaction != null) {
+                val confirm = JOptionPane.showConfirmDialog(
+                    view.frame, "Reprint O.R. (${transaction.orNo})?",
+                    "Reprint O.R.", JOptionPane.YES_NO_OPTION
+                )
+                if (confirm == JOptionPane.YES_OPTION) {
+                    transaction.reprintNo = transaction.reprintNo!! + 1
+                    retailTransactionService.save(transaction)
 
+                    // compute qr code content
+                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                        baseSeed = transaction.cardUid!!,
+                        initial = initialPos,
+                        content = qrCodeContent
+                    ).takeLast(properties.validationCodeLen)
+                    qrCodeContent = ">>>$qrCodeContent"
+
+                    // print qr
+                    println("Printing O.R...")
+                    posReportService.printReceipt(terminalCode = properties.terminal,
+                        username = properties.user,
+                        request = PosReportDto(
+                            transactionId = transaction.id!!,
+                            templateFolder = properties.templateFolder,
+                            qrContent = qrCodeContent,
+                            printerPort = properties.printerPort,
+                            reprint = true,
+                            paymentGracePeriod = properties.paymentGracePeriod,
+                            openCashDrawer = ""
+                        )
+                    )
+
+                }
+
+            }
+        }
     }
 
     fun recomputeChangeDue(view: OffsitePosView) {
@@ -220,6 +262,14 @@ class OffsitePosController(
         view.frame.dispose()
 
         customerDisplayService.clearDisplay()
+    }
+
+    fun clearDisplay(view: OffsitePosView) {
+        view.txtTimeOfEntry.text = ""
+        view.txtPlateNo.text = ""
+        view.txtTotalAmount.value = 0.0
+        view.txtAmountTendered.value = 0.0
+        view.txtChangeDue.value = 0.0
     }
 
 }
