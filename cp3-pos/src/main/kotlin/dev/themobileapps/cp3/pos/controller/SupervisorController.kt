@@ -267,7 +267,22 @@ class SupervisorController(
     }
 
     fun backupDatabase(view: SupervisorView) {
-
+        val confirm = JOptionPane.showConfirmDialog(view.frame, "Backup database in local drive?",
+            "Backup Database", JOptionPane.YES_NO_OPTION)
+        if (confirm == JOptionPane.YES_OPTION) {
+            view.frame.isEnabled = false
+            CoroutineScope(Dispatchers.IO).launch {
+                ProcessBuilder(properties.databaseBackupCommand)
+                    .redirectOutput(ProcessBuilder.Redirect.INHERIT)
+                    .start()
+                    .waitFor()
+                CoroutineScope(Dispatchers.Swing).launch {
+                    JOptionPane.showConfirmDialog(view.frame, "Database backup completed.",
+                        "Backup Database", JOptionPane.DEFAULT_OPTION)
+                    view.frame.isEnabled = true
+                }
+            }
+        }
     }
 
     fun setHeaderDisplayAndButtonStatus(view: SupervisorView) {

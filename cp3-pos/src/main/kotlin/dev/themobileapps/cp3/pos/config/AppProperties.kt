@@ -41,6 +41,7 @@ class AppProperties {
     lateinit var ipCameraAddress2: String
     lateinit var ipCameraUsername2: String
     lateinit var ipCameraPassword2: String
+    lateinit var databaseBackupCommand: String
     lateinit var templateFolder: String
     var user: String = ""
     lateinit var scannerPort: SerialPortDto

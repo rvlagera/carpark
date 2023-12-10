@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Void OR">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Reprint Void">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -219,31 +221,7 @@
       <workItem from="1701912812149" duration="12175000" />
       <workItem from="1701998904929" duration="6934000" />
       <workItem from="1702085446736" duration="21848000" />
-      <workItem from="1702174122448" duration="2439000" />
-    </task>
-    <task id="LOCAL-00089" summary="PosView cleanup">
-      <option name="closed" value="true" />
-      <created>1701659641543</created>
-      <option name="number" value="00089" />
-      <option name="presentableId" value="LOCAL-00089" />
-      <option name="project" value="LOCAL" />
-      <updated>1701659641543</updated>
-    </task>
-    <task id="LOCAL-00090" summary="PosReport, VoidTransactionService">
-      <option name="closed" value="true" />
-      <created>1701661981358</created>
-      <option name="number" value="00090" />
-      <option name="presentableId" value="LOCAL-00090" />
-      <option name="project" value="LOCAL" />
-      <updated>1701661981358</updated>
-    </task>
-    <task id="LOCAL-00091" summary="PosReportService, templates">
-      <option name="closed" value="true" />
-      <created>1701663012465</created>
-      <option name="number" value="00091" />
-      <option name="presentableId" value="LOCAL-00091" />
-      <option name="project" value="LOCAL" />
-      <updated>1701663012465</updated>
+      <workItem from="1702174122448" duration="4859000" />
     </task>
     <task id="LOCAL-00092" summary="SystemParameter&#10;&#10;- key length = 100">
       <option name="closed" value="true" />
@@ -613,7 +591,31 @@
       <option name="project" value="LOCAL" />
       <updated>1702176049770</updated>
     </task>
-    <option name="localTasksCounter" value="138" />
+    <task id="LOCAL-00138" summary="Void OR">
+      <option name="closed" value="true" />
+      <created>1702177000568</created>
+      <option name="number" value="00138" />
+      <option name="presentableId" value="LOCAL-00138" />
+      <option name="project" value="LOCAL" />
+      <updated>1702177000569</updated>
+    </task>
+    <task id="LOCAL-00139" summary="Reprint Void">
+      <option name="closed" value="true" />
+      <created>1702177497252</created>
+      <option name="number" value="00139" />
+      <option name="presentableId" value="LOCAL-00139" />
+      <option name="project" value="LOCAL" />
+      <updated>1702177497252</updated>
+    </task>
+    <task id="LOCAL-00140" summary="Reprint Void">
+      <option name="closed" value="true" />
+      <created>1702177723801</created>
+      <option name="number" value="00140" />
+      <option name="presentableId" value="LOCAL-00140" />
+      <option name="project" value="LOCAL" />
+      <updated>1702177723801</updated>
+    </task>
+    <option name="localTasksCounter" value="141" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -632,7 +634,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="SnapshotService race condition" />
     <MESSAGE value="ScanTicketController&#10;&#10;- add search by plate no." />
     <MESSAGE value="ScanTicketController&#10;&#10;- paid that exceeded grace period" />
     <MESSAGE value="ScanTicketController testing" />
@@ -657,7 +658,8 @@
     <MESSAGE value="OR reprint" />
     <MESSAGE value="OR reprint, save and print confirmation" />
     <MESSAGE value="Void OR" />
-    <option name="LAST_COMMIT_MESSAGE" value="Void OR" />
+    <MESSAGE value="Reprint Void" />
+    <option name="LAST_COMMIT_MESSAGE" value="Reprint Void" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -762,7 +764,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt</url>
-          <line>147</line>
+          <line>146</line>
           <option name="timeStamp" value="57" />
         </line-breakpoint>
       </breakpoints>

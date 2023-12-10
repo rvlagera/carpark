@@ -39,6 +39,7 @@ pos:
   ipCameraAddress2: '192.168.254.120:5001'
   ipCameraUsername2: 'admin'
   ipCameraPassword2: 'montaj1213'
+  databaseBackupCommand: './backup_database.bat'
 
   scannerPort:
     comPort: COM3
