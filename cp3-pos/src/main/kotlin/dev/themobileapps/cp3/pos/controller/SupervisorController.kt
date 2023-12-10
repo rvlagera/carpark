@@ -1,6 +1,7 @@
 package dev.themobileapps.cp3.pos.controller
 
 import dev.themobileapps.cp3.core.dto.PosReportDto
+import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.awt.Dialog
+import java.text.DecimalFormat
 import javax.swing.JOptionPane
 
 @Controller
@@ -22,7 +24,7 @@ class SupervisorController(
     private val supervisorService: SupervisorService,
     private val terminalService: TerminalService,
     private val retailTransactionService: RetailTransactionService,
-    private val posService: PosService,
+    private val voidTransactionService: VoidTransactionService,
     private val posReportService: PosReportService,
     private val qrCodeService: QrCodeService,
     private val utilityService: UtilityService
@@ -186,19 +188,25 @@ class SupervisorController(
     }
 
     fun voidOr(view: SupervisorView) {
-        val voidOrView = VoidOrView(view.frame, "${properties.appTitle} - Reprint Void")
+        val voidOrView = VoidOrView(view.frame, "${properties.appTitle} - Void O.R.")
         voidOrView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
         val result = voidOrView.showDialog()
         if (result.proceed) {
             val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
-
             if (transaction != null) {
-                val confirm = JOptionPane.showConfirmDialog(
-                    view.frame, "Reprint O.R. (${result.orNo})?",
-                    "Reprint O.R.", JOptionPane.YES_NO_OPTION
-                )
-                if (confirm == JOptionPane.YES_OPTION) {
-
+                val dupVoidTransaction = voidTransactionService.getVoidTransactionByRefOrNo(transaction.orNo)
+                if (dupVoidTransaction == null) {
+                    val confirm = JOptionPane.showConfirmDialog(
+                        view.frame, "Void O.R. (${transaction.orNo} - " +
+                                "${DecimalFormat("##,##0.00").format(transaction.totalAmount)})?",
+                        "Void O.R.", JOptionPane.YES_NO_OPTION
+                    )
+                    if (confirm == JOptionPane.YES_OPTION) {
+                        supervisorService.voidOr(properties.terminal, properties.user, transaction.orNo!!)
+                    }
+                } else {
+                    JOptionPane.showConfirmDialog(view.frame, "O.R. ${transaction.orNo} already voided.",
+                        "Void O.R.", JOptionPane.DEFAULT_OPTION)
                 }
             }
         }

@@ -278,38 +278,39 @@ class SupervisorService(
         return  result
     }
 
-    fun voidOr(terminalCode: String, orNo: Int): VoidTransaction? {
+    @Transactional
+    fun voidOr(terminalCode: String, username: String, orNo: Int): VoidTransaction? {
         var result: VoidTransaction? = null
 
-        val duplicateTransaction = voidTransactionService.getVoidTransactionByRefOrNo(orNo)
-        if (duplicateTransaction == null) {
-            val terminal = terminalService.getTerminal(terminalCode)
-            if (terminal != null) {
-                val shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
-                if (shift != null) {
-                    val transaction = retailTransactionService.getRetailTransactionByOrNo(orNo)
-                    if (transaction != null) {
-                        val transNo = terminal.lastTransNo!! + 1
-                        val voidNo = terminal.lastVoidNo!! + 1
-                        val voidTransaction = VoidTransaction().apply {
-                            this.terminal = terminal
-                            transactionShift = shift
-                            this.voidNo = voidNo
-                            voidDate = LocalDateTime.now()
-                            voidedAmount = (transaction.totalAmount!! - transaction.vat!!)
-                                .setScale(2, RoundingMode.HALF_UP)
-                            voidedVat = transaction.vat
-                            refOrNo = transaction.orNo
-                            this.transNo = transNo
-                        }
-                        val newVoidTransaction = voidTransactionService.save(voidTransaction)
-                        result = newVoidTransaction
-
-                        terminal.lastTransNo = transNo
-                        terminal.lastVoidNo = voidNo
-                        terminalService.save(terminal)
-                        posTransactionService.updateVoidCounters(voidTransaction)
+        val terminal = terminalService.getTerminal(terminalCode)
+        val user = userAccessService.getUserAccess(username)
+        if (terminal != null && user != null) {
+            val shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+            if (shift != null) {
+                val transaction = retailTransactionService.getRetailTransactionByOrNo(orNo)
+                if (transaction != null) {
+                    val transNo = terminal.lastTransNo!! + 1
+                    val voidNo = terminal.lastVoidNo!! + 1
+                    val voidTransaction = VoidTransaction().apply {
+                        this.terminal = terminal
+                        transactionShift = shift
+                        this.voidNo = voidNo
+                        voidDate = LocalDateTime.now()
+                        voidedAmount = (transaction.totalAmount!! - transaction.vat!!)
+                            .setScale(2, RoundingMode.HALF_UP)
+                        voidedVat = transaction.vat
+                        refOrNo = transaction.orNo
+                        this.transNo = transNo
+                        reprintNo = 0
                     }
+                    val newVoidTransaction = voidTransactionService.save(voidTransaction)
+                    result = newVoidTransaction
+
+                    terminal.lastTransNo = transNo
+                    terminal.lastVoidNo = voidNo
+                    terminalService.save(terminal)
+
+                    posTransactionService.updateVoidCounters(voidTransaction)
                 }
             }
         }

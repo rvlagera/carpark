@@ -8,6 +8,6 @@ import org.springframework.data.repository.query.Param
 interface VoidTransactionRepository : JpaRepository<VoidTransaction, Int> {
 
     @Query("SELECT v from VoidTransaction v WHERE v.refOrNo = :refOrNo")
-    fun findRefOrNo(@Param("refOrNo")refOrNo: Int): VoidTransaction
+    fun findRefOrNo(@Param("refOrNo")refOrNo: Int): VoidTransaction?
 
 }
