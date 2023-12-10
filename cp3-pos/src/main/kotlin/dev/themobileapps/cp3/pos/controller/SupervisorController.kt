@@ -238,8 +238,8 @@ class SupervisorController(
 
             if (voidTransaction != null) {
                 val confirm = JOptionPane.showConfirmDialog(
-                    view.frame, "Reprint O.R. (${result.orNo})?",
-                    "Reprint O.R.", JOptionPane.YES_NO_OPTION
+                    view.frame, "Reprint Void (${voidTransaction.refOrNo})?",
+                    "Reprint Void", JOptionPane.YES_NO_OPTION
                 )
                 if (confirm == JOptionPane.YES_OPTION) {
                     voidTransaction.reprintNo = voidTransaction.reprintNo!! + 1
@@ -247,7 +247,7 @@ class SupervisorController(
 
                     // print qr
                     println("Printing Void...")
-                    posReportService.printReceipt(terminalCode = properties.terminal,
+                    posReportService.printVoid(terminalCode = properties.terminal,
                         username = properties.user,
                         request = PosReportDto(
                             transactionId = voidTransaction.id!!,
