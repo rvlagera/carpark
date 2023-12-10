@@ -197,15 +197,33 @@ class SupervisorController(
                 val dupVoidTransaction = voidTransactionService.getVoidTransactionByRefOrNo(transaction.orNo)
                 if (dupVoidTransaction == null) {
                     val confirm = JOptionPane.showConfirmDialog(
-                        view.frame, "Void O.R. (${transaction.orNo} - " +
-                                "${DecimalFormat("##,##0.00").format(transaction.totalAmount)})?",
+                        view.frame, "Void O.R. (O.R. No. ${transaction.orNo} - " +
+                                "Amount ${DecimalFormat("##,##0.00").format(transaction.totalAmount)})?",
                         "Void O.R.", JOptionPane.YES_NO_OPTION
                     )
                     if (confirm == JOptionPane.YES_OPTION) {
-                        supervisorService.voidOr(properties.terminal, properties.user, transaction.orNo!!)
+                        val voidTransaction = supervisorService.voidOr(properties.terminal, properties.user, transaction.orNo!!)
+
+                        if (voidTransaction != null) {
+                            // print void
+                            println("Printing Void transaction...")
+                            posReportService.printVoid(
+                                terminalCode = properties.terminal,
+                                username = properties.user,
+                                request = PosReportDto(
+                                    transactionId = voidTransaction.id!!,
+                                    templateFolder = properties.templateFolder,
+                                    qrContent = "",
+                                    printerPort = properties.printerPort,
+                                    reprint = false,
+                                    paymentGracePeriod = properties.paymentGracePeriod,
+                                    openCashDrawer = ""
+                                )
+                            )
+                        }
                     }
                 } else {
-                    JOptionPane.showConfirmDialog(view.frame, "O.R. ${transaction.orNo} already voided.",
+                    JOptionPane.showConfirmDialog(view.frame, "O.R. No. ${transaction.orNo} already voided.",
                         "Void O.R.", JOptionPane.DEFAULT_OPTION)
                 }
             }
