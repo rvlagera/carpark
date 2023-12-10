@@ -719,7 +719,7 @@ class PosReportService(
         }
 
         // parse common templates before returning
-        return parsedLines //parseCommon(parsedLines, terminal)
+        return parseCommon(terminal, user, parsedLines)
     }
 
     fun printZReading(terminalCode: String, username: String, request: PosReportDto) {
@@ -957,7 +957,7 @@ class PosReportService(
         }
 
         // parse common templates before returning
-        return parsedLines //parseCommon(parsedLines, terminal)
+        return parseCommon(terminal, user, parsedLines)
     }
 
     fun printSalesSummary(terminalCode: String, username: String, request: PosReportDto) {
@@ -1179,7 +1179,7 @@ class PosReportService(
         }
 
         // parse common templates before returning
-        return parsedLines //parseCommon(parsedLines, terminal)
+        return parseCommon(terminal, user, parsedLines)
     }
 
     private fun getSalesSummaryLines(shift: TransactionShift): List<SalesSummaryLineDto> {
