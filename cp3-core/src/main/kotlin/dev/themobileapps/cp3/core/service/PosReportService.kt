@@ -530,7 +530,7 @@ class PosReportService(
 
                         val parsedLines: List<String> = parseXReading(lines, shift, day, terminal, user)
                         if (parsedLines.isNotEmpty()) {
-                            printerService.printReport(parsedLines)
+                            printerService.printReport(parsedLines, request.printerPort)
 
                             eJournalService.saveReport(
                                 terminal = terminal,
@@ -747,7 +747,7 @@ class PosReportService(
 
                     val parsedLines: List<String> = parseZReading(lines, day, terminal, user)
                     if (parsedLines.isNotEmpty()) {
-                        printerService.printReport(parsedLines)
+                        printerService.printReport(parsedLines, request.printerPort)
 
                         eJournalService.saveReport(
                             terminal = terminal,
@@ -987,7 +987,7 @@ class PosReportService(
 
                         val parsedLines: List<String> = parseSalesSummary(lines, shift, day, terminal, user)
                         if (parsedLines.isNotEmpty()) {
-                            printerService.printReport(parsedLines)
+                            printerService.printReport(parsedLines, request.printerPort)
 
                             eJournalService.saveReport(
                                 terminal = terminal,
