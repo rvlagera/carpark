@@ -4,10 +4,7 @@ import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
-import dev.themobileapps.cp3.pos.view.OpenShiftView
-import dev.themobileapps.cp3.pos.view.ReprintOrView
-import dev.themobileapps.cp3.pos.view.SupervisorView
-import dev.themobileapps.cp3.pos.view.VoidOrView
+import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -136,7 +133,8 @@ class SupervisorController(
     }
 
     fun reports(view: SupervisorView) {
-
+        SupervisorReportView()
+        view.frame.dispose()
     }
 
     fun reprintOr(view: SupervisorView) {

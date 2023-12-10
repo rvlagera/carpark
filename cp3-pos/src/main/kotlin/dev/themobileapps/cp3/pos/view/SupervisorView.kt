@@ -35,7 +35,7 @@ class SupervisorView() {
     init {
         CoroutineScope(Dispatchers.Swing).launch {
             frame = JFrame()
-            frame.title = "${properties.appTitle} (Supervisor)"
+            frame.title = "${properties.appTitle} - Supervisor"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
 
@@ -55,7 +55,7 @@ class SupervisorView() {
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
-            lblHeader = JLabel()
+            lblHeader = JLabel("", SwingConstants.CENTER)
 
             btnOpenDay = JButton("Open Transaction Day")
             btnOpenDay.putClientProperty(FlatClientProperties.STYLE,
@@ -140,7 +140,7 @@ class SupervisorView() {
                 frame.dispose()
             }
 
-            panel.add(lblHeader, "gaptop 5")
+            panel.add(lblHeader, "")
             panel.add(btnOpenDay, "gapy 10")
             panel.add(btnOpenShift, "gapy 10")
             panel.add(btnCloseShift, "gapy 10")

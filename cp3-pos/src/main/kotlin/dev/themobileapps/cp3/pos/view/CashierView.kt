@@ -33,7 +33,7 @@ class CashierView {
     init {
         CoroutineScope(Dispatchers.Swing).launch {
             frame = JFrame()
-            frame.title = "${properties.appTitle} (Cashier)"
+            frame.title = "${properties.appTitle} - Cashier"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
 

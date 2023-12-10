@@ -33,7 +33,7 @@ class SupervisorReportView {
     init {
         CoroutineScope(Dispatchers.Swing).launch {
             frame = JFrame()
-            frame.title = "${properties.appTitle} (Supervisor Report)"
+            frame.title = "${properties.appTitle} - Supervisor Reports"
             frame.defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             frame.isResizable = false
 
@@ -52,8 +52,6 @@ class SupervisorReportView {
                 "arc:20;" +
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
-
-            lblHeader = JLabel("Supervisor Reports")
 
             btnShiftSummary = JButton("Shift Summary")
             btnShiftSummary.putClientProperty(FlatClientProperties.STYLE,
@@ -95,6 +93,12 @@ class SupervisorReportView {
                 SupervisorView()
                 frame.dispose()
             }
+
+            panel.add(btnShiftSummary, "gapy 10")
+            panel.add(btnXReading, "gapy 10")
+            panel.add(btnZReading, "gapy 10")
+            panel.add(btnEJournal, "gapy 10")
+            panel.add(btnBack, "gapy 10")
 
             frame.add(panel)
             frame.pack()
