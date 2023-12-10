@@ -503,41 +503,44 @@ class PosReportService(
         return listOf(includeStart, includeEnd)
     }
 
-    fun printXReading(terminal: Terminal, user: UserAccess, templateFolder: String) {
-
-        // process if not DayClose
-        if (terminal.status != TerminalStatus.DayClose) {
-            var shift: TransactionShift? = null
-            if (terminal.transactionShift != null) {
-                shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
-            } else {
-                shift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
-            }
-            if (shift != null) {
-                val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
-                if (day != null) {
-                    val filename = "x_reading.txt"
+    fun printXReading(terminalCode: String, username: String, request: PosReportDto) {
+        val terminal = terminalService.getTerminal(terminalCode)
+        val user = userAccessService.getUserAccess(username)
+        if (terminal != null && user != null) {
+            // process if not DayClose
+            if (terminal.status != TerminalStatus.DayClose) {
+                var shift: TransactionShift? = null
+                if (terminal.transactionShift != null) {
+                    shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+                } else {
+                    shift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
+                }
+                if (shift != null) {
+                    val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
+                    if (day != null) {
+                        val filename = "x_reading.txt"
 //                    val templateFolder = getTemplateFolder()
-                    var (includeStart, includeEnd) = getIncludeLines(filename)
-                    val file = File(templateFolder, filename)
-                    val lines = file.readLines()
-                    if (includeStart == 0 || includeEnd == 0) {
-                        includeStart = 1
-                        includeEnd = lines.size
-                    }
+                        var (includeStart, includeEnd) = getIncludeLines(filename)
+                        val file = File(request.templateFolder, filename)
+                        val lines = file.readLines()
+                        if (includeStart == 0 || includeEnd == 0) {
+                            includeStart = 1
+                            includeEnd = lines.size
+                        }
 
-                    val parsedLines: List<String> = parseXReading(lines, shift, day, terminal, user)
-                    if (parsedLines.isNotEmpty()) {
-                        printerService.printReport(parsedLines)
+                        val parsedLines: List<String> = parseXReading(lines, shift, day, terminal, user)
+                        if (parsedLines.isNotEmpty()) {
+                            printerService.printReport(parsedLines)
 
-                        eJournalService.saveReport(
-                            terminal = terminal,
-                            lines = parsedLines,
-                            filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
-                            includeStart = includeStart,
-                            includeEnd = includeEnd
-                        )
+                            eJournalService.saveReport(
+                                terminal = terminal,
+                                lines = parsedLines,
+                                filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
+                                includeStart = includeStart,
+                                includeEnd = includeEnd
+                            )
 
+                        }
                     }
                 }
             }
@@ -719,39 +722,42 @@ class PosReportService(
         return parsedLines //parseCommon(parsedLines, terminal)
     }
 
-    fun printZReading(terminal: Terminal, user: UserAccess, templateFolder: String) {
-
-        // process if not DayClose
-        if (terminal.status == TerminalStatus.DayClose) {
-            var day: TransactionDay? = null
-            if (terminal.transactionDay != null) {
-                day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
-            } else {
-                day = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
-            }
-            if (day != null) {
-                val filename = "z_reading.txt"
-//                val templateFolder = getTemplateFolder()
-                var (includeStart, includeEnd) = getIncludeLines(filename)
-                val file = File(templateFolder, filename)
-                val lines = file.readLines()
-                if (includeStart == 0 || includeEnd == 0) {
-                    includeStart = 1
-                    includeEnd = lines.size
+    fun printZReading(terminalCode: String, username: String, request: PosReportDto) {
+        val terminal = terminalService.getTerminal(terminalCode)
+        val user = userAccessService.getUserAccess(username)
+        if (terminal != null && user != null) {
+            // process if not DayClose
+            if (terminal.status == TerminalStatus.DayClose) {
+                var day: TransactionDay? = null
+                if (terminal.transactionDay != null) {
+                    day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+                } else {
+                    day = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
                 }
+                if (day != null) {
+                    val filename = "z_reading.txt"
+//                val templateFolder = getTemplateFolder()
+                    var (includeStart, includeEnd) = getIncludeLines(filename)
+                    val file = File(request.templateFolder, filename)
+                    val lines = file.readLines()
+                    if (includeStart == 0 || includeEnd == 0) {
+                        includeStart = 1
+                        includeEnd = lines.size
+                    }
 
-                val parsedLines: List<String> = parseZReading(lines, day, terminal, user)
-                if (parsedLines.isNotEmpty()) {
-                    printerService.printReport(parsedLines)
+                    val parsedLines: List<String> = parseZReading(lines, day, terminal, user)
+                    if (parsedLines.isNotEmpty()) {
+                        printerService.printReport(parsedLines)
 
-                    eJournalService.saveReport(
-                        terminal = terminal,
-                        lines = parsedLines,
-                        filename = "z_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}.txt",
-                        includeStart = includeStart,
-                        includeEnd = includeEnd
-                    )
+                        eJournalService.saveReport(
+                            terminal = terminal,
+                            lines = parsedLines,
+                            filename = "z_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}.txt",
+                            includeStart = includeStart,
+                            includeEnd = includeEnd
+                        )
 
+                    }
                 }
             }
         }
@@ -954,45 +960,49 @@ class PosReportService(
         return parsedLines //parseCommon(parsedLines, terminal)
     }
 
-    fun printSalesSummary(terminal: Terminal, user: UserAccess, templateFolder: String) {
-
-        // process if not DayClose
-        if (terminal.status != TerminalStatus.DayClose) {
-            var shift: TransactionShift? = null
-            if (terminal.transactionShift != null) {
-                shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
-            } else {
-                shift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
-            }
-            if (shift != null) {
-                val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
-                if (day != null) {
-                    val filename = "sales_summary.txt"
+    fun printSalesSummary(terminalCode: String, username: String, request: PosReportDto) {
+        val terminal = terminalService.getTerminal(terminalCode)
+        val user = userAccessService.getUserAccess(username)
+        if (terminal != null && user != null) {
+            // process if not DayClose
+            if (terminal.status != TerminalStatus.DayClose) {
+                var shift: TransactionShift? = null
+                if (terminal.transactionShift != null) {
+                    shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
+                } else {
+                    shift = transactionShiftService.getTransactionShift(terminal.lastTransactionShift!!.id!!)
+                }
+                if (shift != null) {
+                    val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
+                    if (day != null) {
+                        val filename = "sales_summary.txt"
 //                    val templateFolder = getTemplateFolder()
-                    var (includeStart, includeEnd) = getIncludeLines(filename)
-                    val file = File(templateFolder, filename)
-                    val lines = file.readLines()
-                    if (includeStart == 0 || includeEnd == 0) {
-                        includeStart = 1
-                        includeEnd = lines.size
-                    }
+                        var (includeStart, includeEnd) = getIncludeLines(filename)
+                        val file = File(request.templateFolder, filename)
+                        val lines = file.readLines()
+                        if (includeStart == 0 || includeEnd == 0) {
+                            includeStart = 1
+                            includeEnd = lines.size
+                        }
 
-                    val parsedLines: List<String> = parseSalesSummary(lines, shift, day, terminal, user)
-                    if (parsedLines.isNotEmpty()) {
-                        printerService.printReport(parsedLines)
+                        val parsedLines: List<String> = parseSalesSummary(lines, shift, day, terminal, user)
+                        if (parsedLines.isNotEmpty()) {
+                            printerService.printReport(parsedLines)
 
-                        eJournalService.saveReport(
-                            terminal = terminal,
-                            lines = parsedLines,
-                            filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
-                            includeStart = includeStart,
-                            includeEnd = includeEnd
-                        )
+                            eJournalService.saveReport(
+                                terminal = terminal,
+                                lines = parsedLines,
+                                filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
+                                includeStart = includeStart,
+                                includeEnd = includeEnd
+                            )
 
+                        }
                     }
                 }
             }
         }
+
     }
 
     private fun parseSalesSummary(lines: List<String>, shift: TransactionShift, day: TransactionDay, terminal: Terminal, user: UserAccess): List<String> {
