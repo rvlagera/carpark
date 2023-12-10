@@ -1,7 +1,6 @@
 package dev.themobileapps.cp3.pos.controller
 
 import dev.themobileapps.cp3.core.dto.PosReportDto
-import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
@@ -206,7 +205,7 @@ class SupervisorController(
 
                         if (voidTransaction != null) {
                             // print void
-                            println("Printing Void transaction...")
+                            println("Printing Void...")
                             posReportService.printVoid(
                                 terminalCode = properties.terminal,
                                 username = properties.user,
@@ -216,7 +215,7 @@ class SupervisorController(
                                     qrContent = "",
                                     printerPort = properties.printerPort,
                                     reprint = false,
-                                    paymentGracePeriod = properties.paymentGracePeriod,
+                                    paymentGracePeriod = 0,
                                     openCashDrawer = ""
                                 )
                             )
@@ -235,38 +234,28 @@ class SupervisorController(
         reprintVoidView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
         val result = reprintVoidView.showDialog()
         if (result.proceed) {
-            val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
+            val voidTransaction = voidTransactionService.getVoidTransactionByRefOrNo(result.orNo.toInt())
 
-            if (transaction != null) {
+            if (voidTransaction != null) {
                 val confirm = JOptionPane.showConfirmDialog(
                     view.frame, "Reprint O.R. (${result.orNo})?",
                     "Reprint O.R.", JOptionPane.YES_NO_OPTION
                 )
                 if (confirm == JOptionPane.YES_OPTION) {
-                    transaction.reprintNo = transaction.reprintNo!! + 1
-                    retailTransactionService.save(transaction)
-
-                    // compute qr code content
-                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
-                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
-                        baseSeed = transaction.cardUid!!,
-                        initial = initialPos,
-                        content = qrCodeContent
-                    ).takeLast(properties.validationCodeLen)
-                    qrCodeContent = ">>>$qrCodeContent"
+                    voidTransaction.reprintNo = voidTransaction.reprintNo!! + 1
+                    voidTransactionService.save(voidTransaction)
 
                     // print qr
-                    println("Printing O.R...")
+                    println("Printing Void...")
                     posReportService.printReceipt(terminalCode = properties.terminal,
                         username = properties.user,
                         request = PosReportDto(
-                            transactionId = transaction.id!!,
+                            transactionId = voidTransaction.id!!,
                             templateFolder = properties.templateFolder,
-                            qrContent = qrCodeContent,
+                            qrContent = "",
                             printerPort = properties.printerPort,
                             reprint = true,
-                            paymentGracePeriod = properties.paymentGracePeriod,
+                            paymentGracePeriod = 0,
                             openCashDrawer = ""
                         )
                     )
