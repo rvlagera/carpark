@@ -41,7 +41,7 @@ class EJournalService(
                 reportCopy.delete()
             }
             val fos = FileOutputStream(reportCopy)
-            val fosej = FileOutputStream(File(folder, ejFilename))
+            val fosej = FileOutputStream(File(folder, ejFilename), true)
             var lineNo = 1
             for (line in lines) {
                 val saveLine = "$line\n"
