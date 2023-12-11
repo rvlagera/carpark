@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.core.repository
 
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
+import dev.themobileapps.cp3.core.model.TransactionShift
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
@@ -12,6 +13,8 @@ interface RetailTransactionRepository : JpaRepository<RetailTransaction, Int> {
     fun findOrNo(@Param("orNo") orNo: Int): RetailTransaction
 
     fun findFirstByPlateNoAndStatusOrderByIdDesc(plateNo: String, status: RetailTransactionStatus): RetailTransaction
+
+    fun findAllByTransactionShift(shift: TransactionShift): List<RetailTransaction>
 
     fun save(retailTransaction: RetailTransaction): RetailTransaction
 }

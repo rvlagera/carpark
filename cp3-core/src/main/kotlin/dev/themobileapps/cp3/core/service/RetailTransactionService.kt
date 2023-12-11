@@ -2,6 +2,7 @@ package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
+import dev.themobileapps.cp3.core.model.TransactionShift
 import dev.themobileapps.cp3.core.repository.RetailTransactionRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.repository.findByIdOrNull
@@ -33,4 +34,9 @@ class RetailTransactionService(
     fun save(retailTransaction: RetailTransaction): RetailTransaction {
         return repository.save(retailTransaction)
     }
+
+    fun getAllRetailTransactionByShift(shift: TransactionShift): List<RetailTransaction> {
+        return repository.findAllByTransactionShift(shift)
+    }
+
 }
