@@ -5,6 +5,8 @@ import dev.themobileapps.cp3.core.dto.ProcessDto
 import dev.themobileapps.cp3.core.dto.SalesSummaryLineDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.model.*
+import kotlinx.coroutines.processNextEventInCurrentThread
+import org.springframework.cglib.core.EmitUtils
 import org.springframework.stereotype.Service
 import java.io.File
 import java.math.BigDecimal
@@ -1221,12 +1223,84 @@ class PosReportService(
     private fun getSalesSummaryLines(shift: TransactionShift): List<SalesSummaryLineDto> {
         val result = mutableListOf<SalesSummaryLineDto>()
 
-        result.add(SalesSummaryLineDto(description = "GRACE PERIOD     "))
-        result.add(SalesSummaryLineDto(description = "COMPLIMENTARY    "))
-        result.add(SalesSummaryLineDto(description = "SENIOR CITIZEN   "))
-        result.add(SalesSummaryLineDto(description = "PWD              "))
+        val descLen = 17
 
-//        val transactions = retailTransactionService.
+        result.add(SalesSummaryLineDto(description = ("GRACE PERIOD" + " ".repeat(descLen)).take(descLen)))
+        result.add(SalesSummaryLineDto(description = ("COMPLIMENTARY" + " ".repeat(descLen)).take(descLen)))
+        result.add(SalesSummaryLineDto(description = ("SENIOR CITIZEN" + " ".repeat(descLen)).take(descLen)))
+        result.add(SalesSummaryLineDto(description = ("PWD" + " ".repeat(descLen)).take(descLen)))
+
+        val transactions = retailTransactionService.getAllRetailTransactionByShift(shift)
+        for (transaction in transactions) {
+            val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
+            val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
+
+            if (transaction.gracePeriod!!) {
+                for (line in result) {
+                    if (line.description == ("GRACE PERIOD" + " ".repeat(descLen)).take(descLen)) {
+                        line.count += 1
+                        break
+                    }
+                }
+
+            } else if (transaction.complimentary!!) {
+                for (line in result) {
+                    if (line.description == ("COMPLIMENTARY" + " ".repeat(descLen)).take(descLen)) {
+                        line.count += 1
+                        break
+                    }
+                }
+
+            } else if (discountType!!.code == "SC") {
+                for (line in result) {
+                    if (line.description == ("SENIOR CITIZEN" + " ".repeat(descLen)).take(descLen)) {
+                        line.count += 1
+                        line.amount = (line.amount + transaction.totalAmount!!)
+                            .setScale(2, RoundingMode.HALF_UP)
+                        break
+                    }
+                }
+
+            } else if (discountType!!.code == "PWD") {
+                for (line in result) {
+                    if (line.description == ("PWD" + " ".repeat(descLen)).take(descLen)) {
+                        line.count += 1
+                        line.amount = (line.amount + transaction.totalAmount!!)
+                            .setScale(2, RoundingMode.HALF_UP)
+                        break
+                    }
+                }
+
+            } else {
+                var exists = false
+                for (line in result) {
+                    if (line.parkerType!!.id!! == parkerType!!.id!!) {
+                        line.count += 1
+                        line.amount += (line.amount + transaction.totalAmount!!)
+                            .setScale(2, RoundingMode.HALF_UP)
+                        exists = true
+                        break
+                    }
+                }
+                if (!exists) {
+                    var description = " ".repeat(17)
+                    if (parkerType != null) {
+                        description = (parkerType.code + " ".repeat(17)).take(17)
+                    } else {
+                        description = ("UNKNOWN" + " ".repeat(17)).take(17)
+                    }
+                    result.add(SalesSummaryLineDto(
+                        parkerType = parkerType,
+                        description = description,
+                        count = 1,
+                        amount = transaction.totalAmount!!
+                    ))
+                }
+            }
+        }
+
+//        val voidTransactions = voidTransactionService.
+
         return result
     }
 }
