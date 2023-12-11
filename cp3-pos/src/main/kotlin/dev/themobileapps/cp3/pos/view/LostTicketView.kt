@@ -59,7 +59,7 @@ class LostTicketView(view: OffsitePosView) {
             txtTimeOfEntry = JFormattedTextField()
             txtTimeOfEntry.formatterFactory = DefaultFormatterFactory(DateFormatter(SimpleDateFormat("MM/dd/yyyy hh:mm a")))
             txtTimeOfEntry.value = Date.from(
-                LocalDateTime.now().minusHours(properties.lostTicketHours.toLong())
+                controller.getNow().minusHours(properties.lostTicketHours.toLong())
                     .atZone(ZoneId.systemDefault()).toInstant())
 
             btnNext = JButton("Next")

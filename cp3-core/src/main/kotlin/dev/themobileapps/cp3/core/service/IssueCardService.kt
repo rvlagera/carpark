@@ -9,7 +9,8 @@ import java.time.LocalDateTime
 class IssueCardService(
     private val terminalService: TerminalService,
     private val userAccessService: UserAccessService,
-    private val retailEntryService: RetailEntryService
+    private val retailEntryService: RetailEntryService,
+    private val utilityService: UtilityService
 ) {
 
     fun issueCard(terminalCode: String, username: String, cardUid: String, plateNo: String) {
@@ -18,7 +19,7 @@ class IssueCardService(
         if (terminal != null && userAccess != null) {
             val retailEntry = RetailEntry()
             retailEntry.terminal = terminal
-            retailEntry.timeOfEntry = LocalDateTime.now()
+            retailEntry.timeOfEntry = utilityService.getNow()
             retailEntry.cardUid = cardUid
             retailEntry.plateNo = plateNo
             retailEntry.user = userAccess

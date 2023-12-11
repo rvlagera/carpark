@@ -30,6 +30,7 @@ class ScannerController(
     private val computationService: ComputationService,
     private val barrierService: BarrierService,
     private val snapshotService: SnapshotService,
+    private val utilityService: UtilityService
 ) {
 
     val initialDispenser: Byte = 0x02
@@ -76,7 +77,7 @@ class ScannerController(
             delay(properties.serialPortDelay.toLong())
             var qrCodeData = port.readString().lines().first()
 
-            println("${LocalDateTime.now()} QR code scanned...")
+            println("${utilityService.getNow()} QR code scanned...")
             println(qrCodeData)
 
             // pos qr code
@@ -96,7 +97,7 @@ class ScannerController(
                                 val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                                 if (parkerType != null) {
                                     // compute amount due
-                                    val timeOfExit = LocalDateTime.now()
+                                    val timeOfExit = utilityService.getNow()
                                     val timeOfPayment = transaction.timeOfPayment
                                     if (properties.paymentGracePeriod >= ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)) {
                                         CoroutineScope(Dispatchers.Swing).launch {
@@ -152,7 +153,7 @@ class ScannerController(
                                 val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                                 if (parkerType != null) {
                                     // compute amount due
-                                    val timeOfExit = LocalDateTime.now()
+                                    val timeOfExit = utilityService.getNow()
                                     val parkingFee = computationService.computeParkingFee(
                                         parkerType,
                                         transaction.timeOfEntry!!,

@@ -47,7 +47,7 @@ class OffsitePosController(
         if (terminal != null) {
             val day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
             if (day != null) {
-                val duration = Duration.between(day.openedAt!!, LocalDateTime.now())
+                val duration = Duration.between(day.openedAt!!, utilityService.getNow())
                 if (duration.toHours() <= properties.transactionDayMaxHours.toLong()) {
                     clearDisplay(view)
                     ScanTicketView(view)

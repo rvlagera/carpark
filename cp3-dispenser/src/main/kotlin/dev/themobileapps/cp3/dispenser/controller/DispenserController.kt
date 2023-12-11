@@ -29,7 +29,7 @@ class DispenserController(
 ) {
 //    private lateinit var port: SerialPort
     private var dataReceived = ""
-    private var lastReceived = LocalDateTime.now()
+    private var lastReceived = utilityService.getNow()
     private var processing = false
 
     suspend fun process(view: DispenserView) {
@@ -57,13 +57,13 @@ class DispenserController(
                     port.readString()
                 } else {
                     println("Serial event...")
-                    if (ChronoUnit.MILLIS.between(lastReceived, LocalDateTime.now()) <= properties.serialPortDelay + 100) {
+                    if (ChronoUnit.MILLIS.between(lastReceived, utilityService.getNow()) <= properties.serialPortDelay + 100) {
                         dataReceived += port.readString()
                     } else {
                         dataReceived = ""
                     }
 //                CoroutineScope(Dispatchers.Default).launch { waitAndRead() }
-                    lastReceived = LocalDateTime.now()
+                    lastReceived = utilityService.getNow()
                 }
             }
         }
@@ -77,7 +77,7 @@ class DispenserController(
             if (dataReceived.length >= 2) {
                 processing = true
                 dataReceived = ""
-                println("${LocalDateTime.now()} Button pushed...")
+                println("${utilityService.getNow()} Button pushed...")
 
                 // create retail transaction record
                 val transaction = saveEntry()
@@ -157,9 +157,9 @@ class DispenserController(
     private fun saveEntry(): RetailTransaction? {
         val transactionReq = RetailTransactionDto().apply {
             payUponEntry = false
-            timeOfEntry = LocalDateTime.now()
+            timeOfEntry = utilityService.getNow()
             // replace with id after saving
-            cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
+            cardUid = utilityService.formatDate(utilityService.getNow(), "MM/dd HH:mm:ss")
             parkingDuration = 0
             status = (RetailTransactionStatus.Parked).toString()
             gracePeriod = false

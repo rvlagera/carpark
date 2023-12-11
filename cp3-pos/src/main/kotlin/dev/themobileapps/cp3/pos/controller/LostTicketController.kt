@@ -49,7 +49,7 @@ class LostTicketController(
                     payUponEntry = false
                     this.timeOfEntry = timeOfEntry
                     // replace with id after saving
-                    cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
+                    cardUid = utilityService.formatDate(utilityService.getNow(), "MM/dd HH:mm:ss")
                     parkingDuration = 0
                     status = (RetailTransactionStatus.Parked).toString()
                     gracePeriod = false
@@ -75,7 +75,7 @@ class LostTicketController(
                         val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                         if (parkerType != null) {
                             // compute amount due
-                            val timeOfPayment = LocalDateTime.now()
+                            val timeOfPayment = utilityService.getNow()
                             val parkingFee =
                                 computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
                             if (!parkingFee.gracePeriod) {
@@ -124,4 +124,7 @@ class LostTicketController(
         customerDisplayService.clearDisplay()
     }
 
+    fun getNow(): LocalDateTime {
+        return utilityService.getNow()
+    }
 }

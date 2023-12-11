@@ -573,11 +573,11 @@ class PosReportService(
             var parsedLine = line
             parsedLine =
                 if (parsedLine.contains("%%PRINT_DATE%%"))
-                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(LocalDateTime.now()))
+                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(utilityService.getNow()))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%PRINT_TIME%%"))
-                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(LocalDateTime.now(), "hh:mm a"))
+                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(utilityService.getNow(), "hh:mm a"))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))
@@ -800,11 +800,11 @@ class PosReportService(
             var parsedLine = line
             parsedLine =
                 if (parsedLine.contains("%%PRINT_DATE%%"))
-                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(LocalDateTime.now()))
+                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(utilityService.getNow()))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%PRINT_TIME%%"))
-                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(LocalDateTime.now()))
+                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(utilityService.getNow()))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))
@@ -1058,11 +1058,11 @@ class PosReportService(
             var parsedLine = line
             parsedLine =
                 if (parsedLine.contains("%%PRINT_DATE%%"))
-                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(LocalDateTime.now()))
+                    parsedLine.replace("%%PRINT_DATE%%", utilityService.formatDate(utilityService.getNow()))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%PRINT_TIME%%"))
-                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(LocalDateTime.now()))
+                    parsedLine.replace("%%PRINT_TIME%%", utilityService.formatTime(utilityService.getNow()))
                 else parsedLine
             parsedLine =
                 if (parsedLine.contains("%%TERMINAL_NAME%%"))

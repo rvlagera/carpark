@@ -121,7 +121,7 @@ class ScanTicketController(
                     val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                     if (parkerType != null) {
                         // compute amount due
-                        val timeOfPayment = LocalDateTime.now()
+                        val timeOfPayment = utilityService.getNow()
                         val parkingFee =
                             computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
                         if (!parkingFee.gracePeriod) {
@@ -186,7 +186,7 @@ class ScanTicketController(
                 val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                 if (parkerType != null) {
                     // compute amount due
-                    val timeOfPayment = LocalDateTime.now()
+                    val timeOfPayment = utilityService.getNow()
                     val parkingFee =
                         computationService.computeParkingFee(
                             parkerType,
@@ -231,7 +231,7 @@ class ScanTicketController(
         val transaction = retailTransactionService.getRetailTransaction(transactionId)
         if (transaction != null) {
             if (transaction.status == RetailTransactionStatus.Paid) {
-                if (properties.paymentGracePeriod < ChronoUnit.MINUTES.between(transaction.timeOfPayment, LocalDateTime.now())) {
+                if (properties.paymentGracePeriod < ChronoUnit.MINUTES.between(transaction.timeOfPayment, utilityService.getNow())) {
                     // exceeded grace period ask if new record will be created
                     val timeOfEntryDisplay = utilityService.formatDate(transaction.timeOfPayment!!,
                         "MM/dd/yyyy hh:mm a")
@@ -249,7 +249,7 @@ class ScanTicketController(
                                 payUponEntry = false
                                 this.timeOfEntry = timeOfEntry
                                 // replace with id after saving
-                                cardUid = utilityService.formatDate(LocalDateTime.now(), "MM/dd HH:mm:ss")
+                                cardUid = utilityService.formatDate(utilityService.getNow(), "MM/dd HH:mm:ss")
                                 parkingDuration = 0
                                 status = (RetailTransactionStatus.Parked).toString()
                                 gracePeriod = false
@@ -275,7 +275,7 @@ class ScanTicketController(
                                     val parkerType = parkerTypeService.getParkerType(newTransaction.parkerType!!.id!!)
                                     if (parkerType != null) {
                                         // compute amount due
-                                        val timeOfPayment = LocalDateTime.now()
+                                        val timeOfPayment = utilityService.getNow()
                                         val parkingFee =
                                             computationService.computeParkingFee(parkerType, newTransaction.timeOfEntry!!, timeOfPayment)
                                         if (!parkingFee.gracePeriod) {

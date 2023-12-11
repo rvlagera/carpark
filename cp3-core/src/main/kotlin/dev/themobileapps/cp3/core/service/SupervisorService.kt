@@ -21,7 +21,8 @@ class SupervisorService(
     private val voidTransactionService: VoidTransactionService,
     private val transactionDayService: TransactionDayService,
     private val transactionShiftService: TransactionShiftService,
-    private val posTransactionService: PosTransactionService
+    private val posTransactionService: PosTransactionService,
+    private val utilityService: UtilityService
 ) {
 
     @Transactional
@@ -53,7 +54,7 @@ class SupervisorService(
                 val transactionDay = TransactionDay().apply { 
                     this.terminal = terminal
                     openedBy = userAccess
-                    openedAt = LocalDateTime.now()
+                    openedAt = utilityService.getNow()
                     begOrNo = 0
                     endOrNo = 0
                     begTransNo = 0
@@ -142,7 +143,7 @@ class SupervisorService(
                 this.terminal = terminal
                 transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
                 openedBy = userAccess
-                openedAt = LocalDateTime.now()
+                openedAt = utilityService.getNow()
                 this.cashier = cashierUser
                 this.cashFund = cashFund
                 begOrNo = 0
@@ -214,7 +215,7 @@ class SupervisorService(
             val transactionShift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
             if (transactionShift != null) {
                 transactionShift.closedBy = userAccess
-                transactionShift.closedAt = LocalDateTime.now()
+                transactionShift.closedAt = utilityService.getNow()
                 transactionShiftService.save(transactionShift)
 
                 // update Terminal Status
@@ -252,7 +253,7 @@ class SupervisorService(
             val transactionDay = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
             if (transactionDay != null) {
                 transactionDay.closedBy = userAccess
-                transactionDay.closedAt = LocalDateTime.now()
+                transactionDay.closedAt = utilityService.getNow()
                 transactionDayService.save(transactionDay)
 
                 // update Terminal Status
@@ -295,7 +296,7 @@ class SupervisorService(
                         this.terminal = terminal
                         transactionShift = shift
                         this.voidNo = voidNo
-                        voidDate = LocalDateTime.now()
+                        voidDate = utilityService.getNow()
                         voidedAmount = (transaction.totalAmount!! - transaction.vat!!)
                             .setScale(2, RoundingMode.HALF_UP)
                         voidedVat = transaction.vat

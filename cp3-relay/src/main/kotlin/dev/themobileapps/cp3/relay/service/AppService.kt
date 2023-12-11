@@ -9,9 +9,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Service
 import java.nio.file.*
-import java.time.LocalDateTime
-
-
 
 @Service
 class AppService(
@@ -30,7 +27,6 @@ class AppService(
             writeToSerialPort()
         }
 
-        var lastDisplay = LocalDateTime.now()
         println("Starting a background process for watching folder")
 
         val directory = Path.of(properties.relayRequestFolder)
