@@ -1219,10 +1219,12 @@ class PosReportService(
                     parsedLine.replace("%%CASH_FUND%%", utilityService.formatCurrency(shift.cashFund))
                 else parsedLine
             if (parsedLine.contains("%%DETAIL_LINES")) {
+                val spaces = parsedLine.indexOf("%%DETAIL_LINES")
                 val summaryLines = getSalesSummaryLines(shift)
                 for (summaryLine in summaryLines) {
                     val newLine =
                         buildString {
+                            append(" ".repeat(spaces))
                             append("${summaryLine.description}: ")
                             append("${utilityService.formatNumber(summaryLine.count, 4)} - ")
                             append(utilityService.formatCurrency(summaryLine.amount))
@@ -1261,7 +1263,7 @@ class PosReportService(
 
         val descLen = 17
 
-        result.add(SalesSummaryLineDto(description = ("GRACE PERIOD" + " ".repeat(descLen)).take(descLen)))
+//        result.add(SalesSummaryLineDto(description = ("GRACE PERIOD" + " ".repeat(descLen)).take(descLen)))
         result.add(SalesSummaryLineDto(description = ("COMPLIMENTARY" + " ".repeat(descLen)).take(descLen)))
         result.add(SalesSummaryLineDto(description = ("SENIOR CITIZEN" + " ".repeat(descLen)).take(descLen)))
         result.add(SalesSummaryLineDto(description = ("PWD" + " ".repeat(descLen)).take(descLen)))
@@ -1271,15 +1273,17 @@ class PosReportService(
             val discountType = discountTypeService.getDiscountType(transaction.discountType!!.id!!)
             val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
 
-            if (transaction.gracePeriod!!) {
-                for (line in result) {
-                    if (line.description == ("GRACE PERIOD" + " ".repeat(descLen)).take(descLen)) {
-                        line.count += 1
-                        break
-                    }
-                }
+//            if (transaction.gracePeriod!!) {
+//                for (line in result) {
+//                    if (line.description == ("GRACE PERIOD" + " ".repeat(descLen)).take(descLen)) {
+//                        line.count += 1
+//                        break
+//                    }
+//                }
+//
+//            } else
 
-            } else if (transaction.complimentary!!) {
+            if (transaction.complimentary!!) {
                 for (line in result) {
                     if (line.description == ("COMPLIMENTARY" + " ".repeat(descLen)).take(descLen)) {
                         line.count += 1
@@ -1310,12 +1314,14 @@ class PosReportService(
             } else {
                 var exists = false
                 for (line in result) {
-                    if (line.parkerType!!.id!! == parkerType!!.id!!) {
-                        line.count += 1
-                        line.amount += (line.amount + transaction.totalAmount!!)
-                            .setScale(2, RoundingMode.HALF_UP)
-                        exists = true
-                        break
+                    if (line.parkerType != null) {
+                        if (line.parkerType!!.id!! == parkerType!!.id!!) {
+                            line.count += 1
+                            line.amount += (line.amount + transaction.totalAmount!!)
+                                .setScale(2, RoundingMode.HALF_UP)
+                            exists = true
+                            break
+                        }
                     }
                 }
                 if (!exists) {

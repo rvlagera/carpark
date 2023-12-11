@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SalesSummary">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="TransactionDay and TransactionShift set after payment">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -108,13 +107,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="PosApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="cp3-pos" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.PosApplication" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="PosApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-pos" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.PosApplicationKt" />
@@ -151,7 +143,6 @@
       </method>
     </configuration>
     <list>
-      <item itemvalue="Spring Boot.PosApplication (1)" />
       <item itemvalue="Spring Boot.RelayApplication (1)" />
       <item itemvalue="Spring Boot.ScannerApplication (1)" />
       <item itemvalue="Spring Boot.DispenserApplication (1)" />
@@ -222,15 +213,7 @@
       <workItem from="1702085446736" duration="21848000" />
       <workItem from="1702174122448" duration="5652000" />
       <workItem from="1702191380048" duration="2699000" />
-      <workItem from="1702258413434" duration="12433000" />
-    </task>
-    <task id="LOCAL-00104" summary="PaymentView, PaymentController&#10;&#10;- cancelTransaction">
-      <option name="closed" value="true" />
-      <created>1701768022684</created>
-      <option name="number" value="00104" />
-      <option name="presentableId" value="LOCAL-00104" />
-      <option name="project" value="LOCAL" />
-      <updated>1701768022684</updated>
+      <workItem from="1702258413434" duration="15152000" />
     </task>
     <task id="LOCAL-00105" summary="cleanup addition or subtraction of two or more BigDecimal">
       <option name="closed" value="true" />
@@ -616,7 +599,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702271540486</updated>
     </task>
-    <option name="localTasksCounter" value="153" />
+    <task id="LOCAL-00153" summary="TransactionDay and TransactionShift set after payment">
+      <option name="closed" value="true" />
+      <created>1702272639222</created>
+      <option name="number" value="00153" />
+      <option name="presentableId" value="LOCAL-00153" />
+      <option name="project" value="LOCAL" />
+      <updated>1702272639222</updated>
+    </task>
+    <option name="localTasksCounter" value="154" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -635,7 +626,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="template files&#10;&#10;- amount tendered, change due" />
     <MESSAGE value="template files&#10;&#10;- total amount" />
     <MESSAGE value="SnapshotView Plate No. entry" />
     <MESSAGE value="Seda Hotels background display" />
@@ -660,7 +650,8 @@
     <MESSAGE value="SalesSummaryLine" />
     <MESSAGE value="VoidTransaction" />
     <MESSAGE value="SalesSummary" />
-    <option name="LAST_COMMIT_MESSAGE" value="SalesSummary" />
+    <MESSAGE value="TransactionDay and TransactionShift set after payment" />
+    <option name="LAST_COMMIT_MESSAGE" value="TransactionDay and TransactionShift set after payment" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -765,12 +756,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt</url>
-          <line>1221</line>
+          <line>1222</line>
           <option name="timeStamp" value="58" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt</url>
-          <line>1268</line>
+          <line>1270</line>
           <option name="timeStamp" value="60" />
         </line-breakpoint>
       </breakpoints>
