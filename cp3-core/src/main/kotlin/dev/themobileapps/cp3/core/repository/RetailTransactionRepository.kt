@@ -6,6 +6,7 @@ import dev.themobileapps.cp3.core.model.TransactionShift
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
+import java.time.LocalDateTime
 
 interface RetailTransactionRepository : JpaRepository<RetailTransaction, Int> {
 
@@ -17,4 +18,7 @@ interface RetailTransactionRepository : JpaRepository<RetailTransaction, Int> {
     fun findAllByTransactionShift(shift: TransactionShift): List<RetailTransaction>
 
     fun save(retailTransaction: RetailTransaction): RetailTransaction
+
+    @Query(value = "SELECT LOCALTIMESTAMP", nativeQuery = true)
+    fun getNow(): LocalDateTime?
 }

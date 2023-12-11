@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.core.service
 
+import dev.themobileapps.cp3.core.repository.RetailTransactionRepository
 import org.springframework.stereotype.Service
 import java.math.BigDecimal
 import java.text.DecimalFormat
@@ -10,7 +11,13 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 
 @Service
-class UtilityService {
+class UtilityService(
+    private val retailTransactionRepository: RetailTransactionRepository
+) {
+
+    fun getNow(): LocalDateTime {
+        return retailTransactionRepository.getNow() ?: LocalDateTime.now()
+    }
 
     fun formatDate(date: LocalDateTime?, format: String = "MM/dd/yyyy"): String {
         if (date == null) return ""

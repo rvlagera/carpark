@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="remove printer reset" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="append to E-Journal file">
+      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DatabaseService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -210,15 +213,7 @@
       <workItem from="1702085446736" duration="21848000" />
       <workItem from="1702174122448" duration="5652000" />
       <workItem from="1702191380048" duration="2699000" />
-      <workItem from="1702258413434" duration="23081000" />
-    </task>
-    <task id="LOCAL-00110" summary="EJournalService line break">
-      <option name="closed" value="true" />
-      <created>1701826036303</created>
-      <option name="number" value="00110" />
-      <option name="presentableId" value="LOCAL-00110" />
-      <option name="project" value="LOCAL" />
-      <updated>1701826036303</updated>
+      <workItem from="1702258413434" duration="23858000" />
     </task>
     <task id="LOCAL-00111" summary="SnapshotService race condition">
       <option name="closed" value="true" />
@@ -604,7 +599,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702285357741</updated>
     </task>
-    <option name="localTasksCounter" value="159" />
+    <task id="LOCAL-00159" summary="append to E-Journal file">
+      <option name="closed" value="true" />
+      <created>1702285643296</created>
+      <option name="number" value="00159" />
+      <option name="presentableId" value="LOCAL-00159" />
+      <option name="project" value="LOCAL" />
+      <updated>1702285643296</updated>
+    </task>
+    <option name="localTasksCounter" value="160" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -623,7 +626,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="ParkerTypeAction" />
     <MESSAGE value="ParkerTypeAction, computeParameter" />
     <MESSAGE value="dispenser.txt" />
     <MESSAGE value="computeParameter" />
@@ -648,7 +650,8 @@
     <MESSAGE value="backup database" />
     <MESSAGE value="eReportFolder" />
     <MESSAGE value="remove printer reset" />
-    <option name="LAST_COMMIT_MESSAGE" value="remove printer reset" />
+    <MESSAGE value="append to E-Journal file" />
+    <option name="LAST_COMMIT_MESSAGE" value="append to E-Journal file" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
