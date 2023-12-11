@@ -44,9 +44,10 @@ class AppProperties {
     lateinit var ipCameraPassword2: String
     lateinit var databaseBackupCommand: String
     lateinit var templateFolder: String
-    var user: String = ""
+    lateinit var eReportFolder: String
     lateinit var scannerPort: SerialPortDto
     lateinit var displayPort: SerialPortDto
+    var user: String = ""
 
     override fun toString(): String {
         return "AppProperties(appTitle='$appTitle', terminal='$terminal', user='$user', scannerPort=$scannerPort), displayPort=$displayPort)"

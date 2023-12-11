@@ -24,6 +24,7 @@ pos:
   thankYouDisplay2: 'Have a nice day!'
   transactionDayMaxHours: 25
   templateFolder: './template'
+  eReportFolder: './ereport'
   printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'
   relayNo: 1

@@ -14,7 +14,7 @@ class EJournalService(
     val utilityService: UtilityService
 ) {
 
-    fun saveReport(terminal: Terminal, lines: List<String>, filename: String, includeStart: Int, includeEnd: Int) {
+    fun saveReport(terminal: Terminal, lines: List<String>, folder: String, filename: String, includeStart: Int, includeEnd: Int) {
         var transactionDate: LocalDateTime? = null
         var day: TransactionDay? = null
 
@@ -33,15 +33,15 @@ class EJournalService(
         }
         if (transactionDate == null) return
 
-        val ejFilename = "ejournal${utilityService.formatDate(transactionDate, "yyyyMMdd")}.txt"
+        val ejFilename = "ejournal_${utilityService.formatDate(transactionDate, "yyyyMMdd")}.txt"
 
         try {
-            val reportCopy = File(filename)
+            val reportCopy = File(folder, filename)
             if (reportCopy.exists()) {
                 reportCopy.delete()
             }
             val fos = FileOutputStream(reportCopy)
-            val fosej = FileOutputStream(File(ejFilename))
+            val fosej = FileOutputStream(File(folder, ejFilename))
             var lineNo = 1
             for (line in lines) {
                 val saveLine = "$line\n"

@@ -5,8 +5,6 @@ import dev.themobileapps.cp3.core.dto.ProcessDto
 import dev.themobileapps.cp3.core.dto.SalesSummaryLineDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.model.*
-import kotlinx.coroutines.processNextEventInCurrentThread
-import org.springframework.cglib.core.EmitUtils
 import org.springframework.stereotype.Service
 import java.io.File
 import java.math.BigDecimal
@@ -69,9 +67,11 @@ class PosReportService(
                         )
                         printerService.printReport(reprintLines, request.printerPort)
                     }
+
                     eJournalService.saveReport(
                         terminal = terminal,
                         lines = parsedLines,
+                        folder = request.eReportFolder,
                         filename = "official_receipt_${if (request.reprint) "_reprint" else ""}${transaction.orNo}.txt",
                         includeStart = includeStart,
                         includeEnd = includeEnd
@@ -106,6 +106,7 @@ class PosReportService(
                 eJournalService.saveReport(
                     terminal = terminal,
                     lines = parsedLines,
+                    folder = request.eReportFolder,
                     filename = "void_receipt_${transaction.voidNo}.txt",
                     includeStart = includeStart,
                     includeEnd = includeEnd
@@ -542,6 +543,7 @@ class PosReportService(
                             eJournalService.saveReport(
                                 terminal = terminal,
                                 lines = parsedLines,
+                                folder = request.eReportFolder,
                                 filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
                                 includeStart = includeStart,
                                 includeEnd = includeEnd
@@ -771,6 +773,7 @@ class PosReportService(
                         eJournalService.saveReport(
                             terminal = terminal,
                             lines = parsedLines,
+                            folder = request.eReportFolder,
                             filename = "z_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}.txt",
                             includeStart = includeStart,
                             includeEnd = includeEnd
@@ -1023,6 +1026,7 @@ class PosReportService(
                             eJournalService.saveReport(
                                 terminal = terminal,
                                 lines = parsedLines,
+                                folder = request.eReportFolder,
                                 filename = "x_reading_${utilityService.formatDate(day.openedAt, "yyyyMMddHHmm")}_${user.username}.txt",
                                 includeStart = includeStart,
                                 includeEnd = includeEnd
@@ -1359,4 +1363,45 @@ class PosReportService(
 
         return result
     }
+
+    fun printEJournal(terminalCode: String, username: String, request: PosReportDto): ProcessDto {
+        val result = ProcessDto(
+            processed = false,
+            errorMessage = "Error processing report."
+        )
+
+        val terminal = terminalService.getTerminal(terminalCode)
+        val user = userAccessService.getUserAccess(username)
+        if (terminal != null && user != null) {
+            // process if not DayClose
+            if (terminal.status == TerminalStatus.DayClose) {
+                var day: TransactionDay? = null
+                if (terminal.transactionDay != null) {
+                    day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+                } else {
+                    day = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
+                }
+                if (day != null) {
+                    val filename = "ejournal_${utilityService.formatDate(day.openedAt, "yyyyMMdd")}.txt"
+
+                    val file = File(filename)
+                    val lines = file.readLines()
+
+                    if (lines.isNotEmpty()) {
+                        printerService.printReport(lines, request.printerPort)
+
+                        result.processed = true
+                        result.errorMessage = ""
+                    }
+                }
+
+            } else {
+                result.processed = false
+                result.errorMessage = "Transaction Day is not closed."
+            }
+        }
+
+        return result
+    }
+
 }

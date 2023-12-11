@@ -98,18 +98,29 @@ class SupervisorReportController(
     }
 
     fun eJournal(view: SupervisorReportView) {
-//        posReportService.printZReading(
-//            terminalCode = properties.terminal,
-//            username = properties.user,
-//            request = PosReportDto(
-//                transactionId = 0,
-//                templateFolder = properties.templateFolder,
-//                qrContent = "",
-//                printerPort = properties.printerPort,
-//                reprint = false,
-//                paymentGracePeriod = 0,
-//                openCashDrawer = ""
-//            )
-//        )
+        view.frame.isEnabled = false
+        CoroutineScope(Dispatchers.Default).launch {
+            val result = posReportService.printEJournal(
+                terminalCode = properties.terminal,
+                username = properties.user,
+                request = PosReportDto(
+                    transactionId = 0,
+                    templateFolder = properties.templateFolder,
+                    qrContent = "",
+                    printerPort = properties.printerPort,
+                    reprint = false,
+                    paymentGracePeriod = 0,
+                    openCashDrawer = ""
+                )
+            )
+            if (result.processed) {
+                JOptionPane.showConfirmDialog(view.frame, "Report processed.",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            } else {
+                JOptionPane.showConfirmDialog(view.frame, "ERROR: ${result.errorMessage}",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            }
+            view.frame.isEnabled = true
+        }
     }
 }
