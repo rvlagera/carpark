@@ -1384,7 +1384,7 @@ class PosReportService(
                 if (day != null) {
                     val filename = "ejournal_${utilityService.formatDate(day.openedAt, "yyyyMMdd")}.txt"
 
-                    val file = File(filename)
+                    val file = File(request.eReportFolder, filename)
                     val lines = file.readLines()
 
                     if (lines.isNotEmpty()) {

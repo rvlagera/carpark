@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="time from database">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="write 0x00 after qr, reset printer" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -83,7 +80,7 @@
       <recent name="dev.themobileapps.cp3.scanner.service" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.DispenserApplication">
+  <component name="RunManager" selected="Spring Boot.PosApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -213,15 +210,7 @@
       <workItem from="1702085446736" duration="21848000" />
       <workItem from="1702174122448" duration="5652000" />
       <workItem from="1702191380048" duration="2699000" />
-      <workItem from="1702258413434" duration="25601000" />
-    </task>
-    <task id="LOCAL-00113" summary="ScanTicketController&#10;&#10;- paid that exceeded grace period">
-      <option name="closed" value="true" />
-      <created>1701874969459</created>
-      <option name="number" value="00113" />
-      <option name="presentableId" value="LOCAL-00113" />
-      <option name="project" value="LOCAL" />
-      <updated>1701874969459</updated>
+      <workItem from="1702258413434" duration="26393000" />
     </task>
     <task id="LOCAL-00114" summary="ScanTicketController testing">
       <option name="closed" value="true" />
@@ -607,7 +596,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702287737476</updated>
     </task>
-    <option name="localTasksCounter" value="162" />
+    <task id="LOCAL-00162" summary="write 0x00 after qr, reset printer">
+      <option name="closed" value="true" />
+      <created>1702288265366</created>
+      <option name="number" value="00162" />
+      <option name="presentableId" value="LOCAL-00162" />
+      <option name="project" value="LOCAL" />
+      <updated>1702288265366</updated>
+    </task>
+    <option name="localTasksCounter" value="163" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -626,7 +623,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="dispenser.txt" />
     <MESSAGE value="computeParameter" />
     <MESSAGE value="Test POS to Offsite POS label" />
     <MESSAGE value="change mainVideo" />
@@ -651,7 +647,8 @@
     <MESSAGE value="remove printer reset" />
     <MESSAGE value="append to E-Journal file" />
     <MESSAGE value="time from database" />
-    <option name="LAST_COMMIT_MESSAGE" value="time from database" />
+    <MESSAGE value="write 0x00 after qr, reset printer" />
+    <option name="LAST_COMMIT_MESSAGE" value="write 0x00 after qr, reset printer" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
