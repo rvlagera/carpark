@@ -1,5 +1,6 @@
 package dev.themobileapps.cp3.core.service
 
+import dev.themobileapps.cp3.core.model.TransactionShift
 import dev.themobileapps.cp3.core.model.VoidTransaction
 import dev.themobileapps.cp3.core.repository.VoidTransactionRepository
 import org.springframework.data.repository.findByIdOrNull
@@ -24,6 +25,10 @@ class VoidTransactionService(
 
     fun save(voidTransaction: VoidTransaction): VoidTransaction {
         return repository.save(voidTransaction)
+    }
+
+    fun getAllByTransactionShift(shift: TransactionShift): List<VoidTransaction> {
+        return repository.findAllByTransactionShift(shift)
     }
 
 }
