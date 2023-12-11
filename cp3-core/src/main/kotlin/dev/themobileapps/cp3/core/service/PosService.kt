@@ -176,6 +176,8 @@ class PosService(
             transaction.orNo = orNo
             transaction.transNo = transNo
             transaction.reprintNo = reprintNo
+            transaction.transactionShift = terminal.transactionShift
+            transaction.transactionDay = terminal.transactionDay
 
             // check if exit terminal
             if (terminal.terminalType == TerminalType.Exit) {

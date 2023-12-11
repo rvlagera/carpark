@@ -1243,7 +1243,7 @@ class PosReportService(
                     parsedLine.replace("%%TOTAL_AMOUNT%%", utilityService.formatCurrency(totalAmount))
                 else parsedLine
             parsedLine =
-                if (parsedLine.contains("%%CASH_IN_DRAWERT%%"))
+                if (parsedLine.contains("%%CASH_IN_DRAWER%%"))
                     parsedLine.replace("%%CASH_IN_DRAWER%%",
                         utilityService.formatCurrency((shift.cashFund!! + shift.netSales!!)
                             .setScale(2, RoundingMode.HALF_UP)))
