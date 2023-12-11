@@ -48,6 +48,7 @@ class PrinterService {
                 for (byte in arrayOf(0x1b, 0x64, 0x01, 0x1d, 0x56, 0x42)) {
                     out.write(byte)
                 }
+                out.writeByte(0x00)
 
                 if (openCashDrawer.isNotEmpty()) {
                     for (hex in openCashDrawer.split(",")) {
@@ -57,7 +58,7 @@ class PrinterService {
                 }
 
                 // reset
-//                out.write(byteArrayOf(0x1b, 0x40))
+                out.write(byteArrayOf(0x1b, 0x40))
             }
 
         } catch (e: IOException) {

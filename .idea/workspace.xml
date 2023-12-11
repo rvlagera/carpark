@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="append to E-Journal file">
-      <change afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/DatabaseService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="time from database">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PrinterService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,7 +83,7 @@
       <recent name="dev.themobileapps.cp3.scanner.service" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.PosApplication">
+  <component name="RunManager" selected="Spring Boot.DispenserApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -213,23 +213,7 @@
       <workItem from="1702085446736" duration="21848000" />
       <workItem from="1702174122448" duration="5652000" />
       <workItem from="1702191380048" duration="2699000" />
-      <workItem from="1702258413434" duration="23858000" />
-    </task>
-    <task id="LOCAL-00111" summary="SnapshotService race condition">
-      <option name="closed" value="true" />
-      <created>1701829591820</created>
-      <option name="number" value="00111" />
-      <option name="presentableId" value="LOCAL-00111" />
-      <option name="project" value="LOCAL" />
-      <updated>1701829591820</updated>
-    </task>
-    <task id="LOCAL-00112" summary="ScanTicketController&#10;&#10;- add search by plate no.">
-      <option name="closed" value="true" />
-      <created>1701862712887</created>
-      <option name="number" value="00112" />
-      <option name="presentableId" value="LOCAL-00112" />
-      <option name="project" value="LOCAL" />
-      <updated>1701862712887</updated>
+      <workItem from="1702258413434" duration="25601000" />
     </task>
     <task id="LOCAL-00113" summary="ScanTicketController&#10;&#10;- paid that exceeded grace period">
       <option name="closed" value="true" />
@@ -607,7 +591,23 @@
       <option name="project" value="LOCAL" />
       <updated>1702285643296</updated>
     </task>
-    <option name="localTasksCounter" value="160" />
+    <task id="LOCAL-00160" summary="time from database">
+      <option name="closed" value="true" />
+      <created>1702286659517</created>
+      <option name="number" value="00160" />
+      <option name="presentableId" value="LOCAL-00160" />
+      <option name="project" value="LOCAL" />
+      <updated>1702286659517</updated>
+    </task>
+    <task id="LOCAL-00161" summary="time from database">
+      <option name="closed" value="true" />
+      <created>1702287737476</created>
+      <option name="number" value="00161" />
+      <option name="presentableId" value="LOCAL-00161" />
+      <option name="project" value="LOCAL" />
+      <updated>1702287737476</updated>
+    </task>
+    <option name="localTasksCounter" value="162" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -626,7 +626,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="ParkerTypeAction, computeParameter" />
     <MESSAGE value="dispenser.txt" />
     <MESSAGE value="computeParameter" />
     <MESSAGE value="Test POS to Offsite POS label" />
@@ -651,16 +650,12 @@
     <MESSAGE value="eReportFolder" />
     <MESSAGE value="remove printer reset" />
     <MESSAGE value="append to E-Journal file" />
-    <option name="LAST_COMMIT_MESSAGE" value="append to E-Journal file" />
+    <MESSAGE value="time from database" />
+    <option name="LAST_COMMIT_MESSAGE" value="time from database" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SnapshotService.kt</url>
-          <line>125</line>
-          <option name="timeStamp" value="28" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/OffsitePosController.kt</url>
           <line>114</line>
@@ -691,7 +686,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt</url>
-          <line>76</line>
+          <line>77</line>
           <option name="timeStamp" value="43" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
