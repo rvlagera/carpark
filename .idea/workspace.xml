@@ -4,8 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="SalesSummaryLine">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="VoidTransaction">
       <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -221,23 +220,7 @@
       <workItem from="1702085446736" duration="21848000" />
       <workItem from="1702174122448" duration="5652000" />
       <workItem from="1702191380048" duration="2699000" />
-      <workItem from="1702258413434" duration="7443000" />
-    </task>
-    <task id="LOCAL-00100" summary="LostTicketController cleanup">
-      <option name="closed" value="true" />
-      <created>1701744115818</created>
-      <option name="number" value="00100" />
-      <option name="presentableId" value="LOCAL-00100" />
-      <option name="project" value="LOCAL" />
-      <updated>1701744115818</updated>
-    </task>
-    <task id="LOCAL-00101" summary="RetailTransactionStatus Canceled,&#10;PosInfoDto updateStatusIfCanceled">
-      <option name="closed" value="true" />
-      <created>1701760016367</created>
-      <option name="number" value="00101" />
-      <option name="presentableId" value="LOCAL-00101" />
-      <option name="project" value="LOCAL" />
-      <updated>1701760016367</updated>
+      <workItem from="1702258413434" duration="8082000" />
     </task>
     <task id="LOCAL-00102" summary="LostTicketController cleanup">
       <option name="closed" value="true" />
@@ -615,7 +598,23 @@
       <option name="project" value="LOCAL" />
       <updated>1702264205628</updated>
     </task>
-    <option name="localTasksCounter" value="149" />
+    <task id="LOCAL-00149" summary="SalesSummaryLine">
+      <option name="closed" value="true" />
+      <created>1702265988195</created>
+      <option name="number" value="00149" />
+      <option name="presentableId" value="LOCAL-00149" />
+      <option name="project" value="LOCAL" />
+      <updated>1702265988195</updated>
+    </task>
+    <task id="LOCAL-00150" summary="VoidTransaction">
+      <option name="closed" value="true" />
+      <created>1702266097280</created>
+      <option name="number" value="00150" />
+      <option name="presentableId" value="LOCAL-00150" />
+      <option name="project" value="LOCAL" />
+      <updated>1702266097280</updated>
+    </task>
+    <option name="localTasksCounter" value="151" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -634,7 +633,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Customer Info printout" />
     <MESSAGE value="ScanTicketController&#10;&#10;- exceeded payment grace period" />
     <MESSAGE value="template files&#10;&#10;- amount tendered, change due" />
     <MESSAGE value="template files&#10;&#10;- total amount" />
@@ -659,7 +657,8 @@
     <MESSAGE value="Database backup" />
     <MESSAGE value="Supervisor Reports" />
     <MESSAGE value="SalesSummaryLine" />
-    <option name="LAST_COMMIT_MESSAGE" value="SalesSummaryLine" />
+    <MESSAGE value="VoidTransaction" />
+    <option name="LAST_COMMIT_MESSAGE" value="VoidTransaction" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

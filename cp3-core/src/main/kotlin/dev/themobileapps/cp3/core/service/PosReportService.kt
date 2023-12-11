@@ -1212,6 +1212,10 @@ class PosReportService(
                 else parsedLine
 
             // sales summary specific
+            parsedLine =
+                if (parsedLine.contains("%%PREPARED_BY%%"))
+                    parsedLine.replace("%%PREPARED_BY%%", user.username ?: "")
+                else parsedLine
 
             parsedLines.add(parsedLine)
         }
@@ -1285,9 +1289,9 @@ class PosReportService(
                 if (!exists) {
                     var description = " ".repeat(17)
                     if (parkerType != null) {
-                        description = (parkerType.code + " ".repeat(17)).take(17)
+                        description = (parkerType.code + " ".repeat(descLen)).take(descLen)
                     } else {
-                        description = ("UNKNOWN" + " ".repeat(17)).take(17)
+                        description = ("UNKNOWN" + " ".repeat(descLen)).take(descLen)
                     }
                     result.add(SalesSummaryLineDto(
                         parkerType = parkerType,
@@ -1299,7 +1303,21 @@ class PosReportService(
             }
         }
 
-//        val voidTransactions = voidTransactionService.
+        val voidTransactions = voidTransactionService.getAllByTransactionShift(shift)
+        if (voidTransactions.isNotEmpty()) {
+            result.add(SalesSummaryLineDto(description = ("**VOID" + " ".repeat(descLen)).take(descLen)))
+            for (voidTransaction in voidTransactions) {
+                for (line in result) {
+                    if (line.description == ("**VOID" + " ".repeat(descLen)).take(descLen)) {
+                        line.count += 1
+                        line.amount += voidTransaction.voidedVat!!
+                        line.amount += voidTransaction.voidedAmount!!
+                        break
+                    }
+                }
+            }
+
+        }
 
         return result
     }
