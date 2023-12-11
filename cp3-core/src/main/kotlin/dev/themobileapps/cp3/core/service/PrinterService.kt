@@ -51,13 +51,13 @@ class PrinterService {
 
                 if (openCashDrawer.isNotEmpty()) {
                     for (hex in openCashDrawer.split(",")) {
-//                        println(hex.toInt(16))
+                        println(hex.toInt(16))
                         out.write(hex.toInt(16))
                     }
                 }
 
                 // reset
-                out.write(byteArrayOf(0x1b, 0x40))
+//                out.write(byteArrayOf(0x1b, 0x40))
             }
 
         } catch (e: IOException) {
