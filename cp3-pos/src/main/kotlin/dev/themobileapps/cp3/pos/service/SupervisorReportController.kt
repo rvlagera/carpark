@@ -1,9 +1,14 @@
 package dev.themobileapps.cp3.pos.service
 
+import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.service.PosReportService
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.SupervisorReportView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
+import javax.swing.JOptionPane
 
 @Controller
 class SupervisorReportController(
@@ -12,18 +17,99 @@ class SupervisorReportController(
 ) {
 
     fun shiftSummary(view: SupervisorReportView) {
-//        posReportService.printSalesSummary(properties.terminal, properties.user, properties.templateFolder)
+        view.frame.isEnabled = false
+        CoroutineScope(Dispatchers.Default).launch {
+            val result = posReportService.printSalesSummary(
+                terminalCode = properties.terminal,
+                username = properties.user,
+                request = PosReportDto(
+                    transactionId = 0,
+                    templateFolder = properties.templateFolder,
+                    qrContent = "",
+                    printerPort = properties.printerPort,
+                    reprint = false,
+                    paymentGracePeriod = 0,
+                    openCashDrawer = ""
+                )
+            )
+            if (result.processed) {
+                JOptionPane.showConfirmDialog(view.frame, "Report processed.",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            } else {
+                JOptionPane.showConfirmDialog(view.frame, "ERROR: ${result.errorMessage}",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            }
+            view.frame.isEnabled = true
+        }
     }
 
     fun xReading(view: SupervisorReportView) {
-
+        view.frame.isEnabled = false
+        CoroutineScope(Dispatchers.Default).launch {
+            val result = posReportService.printXReading(
+                terminalCode = properties.terminal,
+                username = properties.user,
+                request = PosReportDto(
+                    transactionId = 0,
+                    templateFolder = properties.templateFolder,
+                    qrContent = "",
+                    printerPort = properties.printerPort,
+                    reprint = false,
+                    paymentGracePeriod = 0,
+                    openCashDrawer = ""
+                )
+            )
+            if (result.processed) {
+                JOptionPane.showConfirmDialog(view.frame, "Report processed.",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            } else {
+                JOptionPane.showConfirmDialog(view.frame, "ERROR: ${result.errorMessage}",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            }
+            view.frame.isEnabled = true
+        }
     }
 
     fun zReading(view: SupervisorReportView) {
-
+        view.frame.isEnabled = false
+        CoroutineScope(Dispatchers.Default).launch {
+            val result = posReportService.printZReading(
+                terminalCode = properties.terminal,
+                username = properties.user,
+                request = PosReportDto(
+                    transactionId = 0,
+                    templateFolder = properties.templateFolder,
+                    qrContent = "",
+                    printerPort = properties.printerPort,
+                    reprint = false,
+                    paymentGracePeriod = 0,
+                    openCashDrawer = ""
+                )
+            )
+            if (result.processed) {
+                JOptionPane.showConfirmDialog(view.frame, "Report processed.",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            } else {
+                JOptionPane.showConfirmDialog(view.frame, "ERROR: ${result.errorMessage}",
+                    "Supervisor Report", JOptionPane.DEFAULT_OPTION)
+            }
+            view.frame.isEnabled = true
+        }
     }
 
     fun eJournal(view: SupervisorReportView) {
-
+//        posReportService.printZReading(
+//            terminalCode = properties.terminal,
+//            username = properties.user,
+//            request = PosReportDto(
+//                transactionId = 0,
+//                templateFolder = properties.templateFolder,
+//                qrContent = "",
+//                printerPort = properties.printerPort,
+//                reprint = false,
+//                paymentGracePeriod = 0,
+//                openCashDrawer = ""
+//            )
+//        )
     }
 }

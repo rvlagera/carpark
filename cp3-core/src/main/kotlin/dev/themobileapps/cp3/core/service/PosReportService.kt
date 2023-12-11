@@ -1,6 +1,7 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.dto.PosReportDto
+import dev.themobileapps.cp3.core.dto.ProcessDto
 import dev.themobileapps.cp3.core.dto.SalesSummaryLineDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.model.*
@@ -503,7 +504,12 @@ class PosReportService(
         return listOf(includeStart, includeEnd)
     }
 
-    fun printXReading(terminalCode: String, username: String, request: PosReportDto) {
+    fun printXReading(terminalCode: String, username: String, request: PosReportDto): ProcessDto {
+        val result = ProcessDto(
+            processed = false,
+            errorMessage = "Error processing report."
+        )
+
         val terminal = terminalService.getTerminal(terminalCode)
         val user = userAccessService.getUserAccess(username)
         if (terminal != null && user != null) {
@@ -519,7 +525,6 @@ class PosReportService(
                     val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
                     if (day != null) {
                         val filename = "x_reading.txt"
-//                    val templateFolder = getTemplateFolder()
                         var (includeStart, includeEnd) = getIncludeLines(filename)
                         val file = File(request.templateFolder, filename)
                         val lines = file.readLines()
@@ -540,11 +545,19 @@ class PosReportService(
                                 includeEnd = includeEnd
                             )
 
+                            result.processed = true
+                            result.errorMessage = ""
                         }
                     }
                 }
+
+            } else {
+                result.processed = false
+                result.errorMessage = "Transaction Day is closed."
             }
         }
+
+        return result
     }
 
     private fun parseXReading(lines: List<String>, shift: TransactionShift, day: TransactionDay, terminal: Terminal, user: UserAccess): List<String> {
@@ -722,7 +735,12 @@ class PosReportService(
         return parseCommon(terminal, user, parsedLines)
     }
 
-    fun printZReading(terminalCode: String, username: String, request: PosReportDto) {
+    fun printZReading(terminalCode: String, username: String, request: PosReportDto): ProcessDto {
+        val result = ProcessDto(
+            processed = false,
+            errorMessage = "Error processing report."
+        )
+
         val terminal = terminalService.getTerminal(terminalCode)
         val user = userAccessService.getUserAccess(username)
         if (terminal != null && user != null) {
@@ -736,7 +754,6 @@ class PosReportService(
                 }
                 if (day != null) {
                     val filename = "z_reading.txt"
-//                val templateFolder = getTemplateFolder()
                     var (includeStart, includeEnd) = getIncludeLines(filename)
                     val file = File(request.templateFolder, filename)
                     val lines = file.readLines()
@@ -757,10 +774,18 @@ class PosReportService(
                             includeEnd = includeEnd
                         )
 
+                        result.processed = true
+                        result.errorMessage = ""
                     }
                 }
+
+            } else {
+                result.processed = false
+                result.errorMessage = "Transaction Day is not closed."
             }
         }
+
+        return result
     }
 
     private fun parseZReading(lines: List<String>, day: TransactionDay, terminal: Terminal, user: UserAccess): List<String> {
@@ -960,7 +985,12 @@ class PosReportService(
         return parseCommon(terminal, user, parsedLines)
     }
 
-    fun printSalesSummary(terminalCode: String, username: String, request: PosReportDto) {
+    fun printSalesSummary(terminalCode: String, username: String, request: PosReportDto): ProcessDto {
+        val result = ProcessDto(
+            processed = false,
+            errorMessage = "Error processing report."
+        )
+
         val terminal = terminalService.getTerminal(terminalCode)
         val user = userAccessService.getUserAccess(username)
         if (terminal != null && user != null) {
@@ -976,7 +1006,6 @@ class PosReportService(
                     val day = transactionDayService.getTransactionDay(shift.transactionDay!!.id!!)
                     if (day != null) {
                         val filename = "sales_summary.txt"
-//                    val templateFolder = getTemplateFolder()
                         var (includeStart, includeEnd) = getIncludeLines(filename)
                         val file = File(request.templateFolder, filename)
                         val lines = file.readLines()
@@ -997,12 +1026,19 @@ class PosReportService(
                                 includeEnd = includeEnd
                             )
 
+                            result.processed = true
+                            result.errorMessage = ""
                         }
                     }
                 }
+
+            } else {
+                result.processed = false
+                result.errorMessage = "Transaction Day is closed."
             }
         }
 
+        return result
     }
 
     private fun parseSalesSummary(lines: List<String>, shift: TransactionShift, day: TransactionDay, terminal: Terminal, user: UserAccess): List<String> {

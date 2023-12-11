@@ -1,6 +1,7 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.model.Terminal
+import dev.themobileapps.cp3.core.model.TransactionDay
 import org.springframework.stereotype.Service
 import java.io.File
 import java.io.FileOutputStream
@@ -15,9 +16,20 @@ class EJournalService(
 
     fun saveReport(terminal: Terminal, lines: List<String>, filename: String, includeStart: Int, includeEnd: Int) {
         var transactionDate: LocalDateTime? = null
-        val day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
-        if (day != null) {
-            transactionDate = day.openedAt
+        var day: TransactionDay? = null
+
+        if (terminal.transactionDay != null) {
+            day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+            if (day != null) {
+                transactionDate = day.openedAt
+            } else {
+                if (terminal.lastTransactionDay != null) {
+                    day = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
+                    if (day != null) {
+                        transactionDate = day.openedAt
+                    }
+                }
+            }
         }
         if (transactionDate == null) return
 

@@ -25,6 +25,7 @@ class AppProperties {
     lateinit var welcomeDisplay2: String
     lateinit var thankYouDisplay1: String
     lateinit var thankYouDisplay2: String
+    var transactionDayMaxHours: Int = 0
     lateinit var printerPort: String
     lateinit var relayRequestFolder: String
     var relayNo: Int = 0

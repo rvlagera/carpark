@@ -22,6 +22,7 @@ pos:
   welcomeDisplay2: 'Seda Vertis North'
   thankYouDisplay1: 'Thank you.'
   thankYouDisplay2: 'Have a nice day!'
+  transactionDayMaxHours: 25
   templateFolder: './template'
   printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'

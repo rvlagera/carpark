@@ -9,13 +9,12 @@ import dev.themobileapps.cp3.pos.view.CashierView
 import dev.themobileapps.cp3.pos.view.LostTicketView
 import dev.themobileapps.cp3.pos.view.ScanTicketView
 import dev.themobileapps.cp3.pos.view.OffsitePosView
-import jssc.SerialPort
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Controller
 import java.math.BigDecimal
+import java.time.Duration
 import java.time.LocalDateTime
 import javax.swing.JOptionPane
 
@@ -26,7 +25,9 @@ class OffsitePosController(
     private val retailTransactionService: RetailTransactionService,
     private val parkerTypeService: ParkerTypeService,
     private val computationService: ComputationService,
+    private val terminalService: TerminalService,
     private val userAccessService: UserAccessService,
+    private val transactionDayService: TransactionDayService,
     private val posService: PosService,
     private val posReportService: PosReportService,
     private val utilityService: UtilityService,
@@ -42,9 +43,24 @@ class OffsitePosController(
     }
 
     fun newTransaction(view: OffsitePosView) {
-        clearDisplay(view)
+        val terminal = terminalService.getTerminal(properties.terminal)
+        if (terminal != null) {
+            val day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
+            if (day != null) {
+                val duration = Duration.between(day.openedAt!!, LocalDateTime.now())
+                if (duration.toHours() <= properties.transactionDayMaxHours.toLong()) {
+                    clearDisplay(view)
+                    ScanTicketView(view)
 
-        ScanTicketView(view)
+                } else {
+                    JOptionPane.showConfirmDialog(view.frame, "Exceeded maximum hours per Transaction Day.\n" +
+                            "Opened since ${utilityService.formatDate(day.openedAt!!, "MM/dd/yyyy HH:mm a")}.\n\n" +
+                            "Create a new Transaction Day.", "New Transaction", JOptionPane.DEFAULT_OPTION)
+                }
+
+
+            }
+        }
     }
 
     fun lostTicket(view: OffsitePosView) {
