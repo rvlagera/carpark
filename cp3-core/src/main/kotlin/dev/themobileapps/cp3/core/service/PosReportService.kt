@@ -1047,6 +1047,8 @@ class PosReportService(
         val parsedLines: MutableList<String> = mutableListOf()
 
         val cashier = userAccessService.getUserAccess(shift.cashier!!.id!!)
+        var totalCount = 0
+        var totalAmount = BigDecimal.ZERO
 
         for (line in lines) {
             var parsedLine = line
@@ -1213,8 +1215,38 @@ class PosReportService(
 
             // sales summary specific
             parsedLine =
-                if (parsedLine.contains("%%PREPARED_BY%%"))
-                    parsedLine.replace("%%PREPARED_BY%%", user.username ?: "")
+                if (parsedLine.contains("%%CASH_FUND%%"))
+                    parsedLine.replace("%%CASH_FUND%%", utilityService.formatCurrency(shift.cashFund))
+                else parsedLine
+            if (parsedLine.contains("%%DETAIL_LINES")) {
+                val summaryLines = getSalesSummaryLines(shift)
+                for (summaryLine in summaryLines) {
+                    val newLine =
+                        buildString {
+                            append("${summaryLine.description}: ")
+                            append("${utilityService.formatNumber(summaryLine.count, 4)} - ")
+                            append(utilityService.formatCurrency(summaryLine.amount))
+                        }
+                    parsedLines.add(newLine)
+                    totalCount += summaryLine.count
+                    totalAmount += summaryLine.amount
+                }
+                // skip the rest of parsing
+                continue
+            }
+            parsedLine =
+                if (parsedLine.contains("%%TOTAL_COUNT%%"))
+                    parsedLine.replace("%%TOTAL_COUNT%%", utilityService.formatNumber(totalCount, 4))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%TOTAL_AMOUNT%%"))
+                    parsedLine.replace("%%TOTAL_AMOUNT%%", utilityService.formatCurrency(totalAmount))
+                else parsedLine
+            parsedLine =
+                if (parsedLine.contains("%%CASH_IN_DRAWERT%%"))
+                    parsedLine.replace("%%CASH_IN_DRAWER%%",
+                        utilityService.formatCurrency((shift.cashFund!! + shift.netSales!!)
+                            .setScale(2, RoundingMode.HALF_UP)))
                 else parsedLine
 
             parsedLines.add(parsedLine)

@@ -2,57 +2,57 @@
 %%FACILITY_NAME%%
 %%FACILITY_ADDRESS1%%
 %%FACILITY_ADDRESS2%%
-VAT REG TIN: %%COMPANY_TIN%%
-   MIN: %%MACHINE_NO%%
-    S/N: %%SERIAL_NO%%
+        VAT REG TIN: %%COMPANY_TIN%%
+           MIN: %%MACHINE_NO%%
+            S/N: %%SERIAL_NO%%
 
-       SHIFT SUMMARY
+               SHIFT SUMMARY
 
-PRINT DATE       : %%PRINT_DATE%%
-PRINT TIME       : %%PRINT_TIME%%
-TERMINAL         : %%TERMINAL_NAME%%
-CASHIER          : %%CASHIER_NAME%%
-TRANSACTION DATE : %%TRANSACTION_DATE%%
-CASH FUND        : P%%CASH_FUND%%
+        PRINT DATE       : %%PRINT_DATE%%
+        PRINT TIME       : %%PRINT_TIME%%
+        TERMINAL         : %%TERMINAL_NAME%%
+        CASHIER          : %%CASHIER_NAME%%
+        TRANSACTION DATE : %%TRANSACTION_DATE%%
+        CASH FUND        : P%%CASH_FUND%%
 
-DETAILS
--------------------------------
-%%DETAIL_LINES%%
+        DETAILS
+        -------------------------------
+        %%DETAIL_LINES%%
 
-SUMMARY OF TRANSACTIONS
--------------------------------
-BEG. TRANS. NO.  : %%BEG_TRANS_NO%%
-ENDING TRANS. NO.: %%END_TRANS_NO%%
-BEGINNING OR NO. : %%BEG_OR_NO%%
-ENDING OR NO.    : %%END_OR_NO%%
-GROSS SALES      : P%%GROSS_SALES%%
-VATABLE SALES    : P%%VAT_SALES%%
-VAT AMOUNT       : P%%VAT_GROSS%%
-VAT EXEMPT SALES : P%%VAT_EXEMPT%%
-ZERO RATED SALES : P0.0
-DEDUCTIONS
-  DISC. SENIOR C.: P%%DEDUCT_SENIOR%%
-  DISC. PWD      : P%%DEDUCT_PWD%%
-  DISC. OTHERS   : P%%DEDUCT_OTHERS%%
-  RETURNS        : P%%DEDUCT_RETURNS%%
-  VOIDS          : P%%DEDUCT_VOIDS%%
-ADJUSTMENT ON VAT
-  DISC. SENIOR C.: P%%ADJVAT_DSENIOR%%
-  DISC. PWD      : P%%ADJVAT_DPWD%%
-  DISC. OTHERS   : P%%ADJVAT_DOTHERS%%
-  RETURNS        : P%%ADJVAT_RETURNS%%
-  OTHERS         : P%%ADJVAT_OTHERS%%
-VAT PAYABLE      : P%%VAT_AMOUNT%%
-NET SALES        : P%%NET_SALES%%
+        SUMMARY OF TRANSACTIONS
+        -------------------------------
+        BEG. TRANS. NO.  : %%BEG_TRANS_NO%%
+        ENDING TRANS. NO.: %%END_TRANS_NO%%
+        BEGINNING OR NO. : %%BEG_OR_NO%%
+        ENDING OR NO.    : %%END_OR_NO%%
+        GROSS SALES      : P%%GROSS_SALES%%
+        VATABLE SALES    : P%%VAT_SALES%%
+        VAT AMOUNT       : P%%VAT_GROSS%%
+        VAT EXEMPT SALES : P%%VAT_EXEMPT%%
+        ZERO RATED SALES : P0.0
+        DEDUCTIONS
+          DISC. SENIOR C.: P%%DEDUCT_SENIOR%%
+          DISC. PWD      : P%%DEDUCT_PWD%%
+          DISC. OTHERS   : P%%DEDUCT_OTHERS%%
+          RETURNS        : P%%DEDUCT_RETURNS%%
+          VOIDS          : P%%DEDUCT_VOIDS%%
+        ADJUSTMENT ON VAT
+          DISC. SENIOR C.: P%%ADJVAT_DSENIOR%%
+          DISC. PWD      : P%%ADJVAT_DPWD%%
+          DISC. OTHERS   : P%%ADJVAT_DOTHERS%%
+          RETURNS        : P%%ADJVAT_RETURNS%%
+          OTHERS         : P%%ADJVAT_OTHERS%%
+        VAT PAYABLE      : P%%VAT_AMOUNT%%
+        NET SALES        : P%%NET_SALES%%
 
-CASH IN DRAWER   : P%%CASH_IN_DRAWER%%
+        CASH IN DRAWER   : P%%CASH_IN_DRAWER%%
 
-PREPARED BY:
+        PREPARED BY:
 
 
----------------
-%%PREPARED_BY%%
+        ---------------
+        %%PREPARED_BY%%
 
-%%POS_NAME%%
+        %%POS_NAME%%
 
 
