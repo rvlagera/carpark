@@ -4,7 +4,6 @@ import dev.themobileapps.cp3.utility.Common
 import org.openxava.annotations.Hidden
 import org.openxava.annotations.ReadOnly
 import org.openxava.annotations.Stereotype
-import org.openxava.util.Users
 import java.util.Date
 import javax.persistence.*
 
@@ -40,7 +39,7 @@ open class IdentifiableWithNotesTagsUserLog {
 
     @PrePersist
     fun recordCreated() {
-        val currentUser = Common().getCurrentUser()
+        val currentUser = Common.getCurrentUser()
         val now = Date()
         this.createdBy = currentUser
         this.dateCreated = now
@@ -50,7 +49,7 @@ open class IdentifiableWithNotesTagsUserLog {
 
     @PreUpdate
     fun recordUpdated() {
-        val currentUser = Common().getCurrentUser()
+        val currentUser = Common.getCurrentUser()
         val now = Date()
         this.updatedBy = currentUser
         this.dateUpdated = now

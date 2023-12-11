@@ -9,76 +9,77 @@ import java.util.*
 import java.util.concurrent.atomic.AtomicInteger
 
 
-class CreateExcel2 {
+class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: String, val sheetName: String, val placeholders: Map<String, Any>) {
 
-    /**
-     * Path of the template Excel file.
-     */
-    private var templatePath = ""
-
-    /**
-     * Sheet index of your template.
-     */
-    private var sheetIndex = 0
-
-    /**
-     * Path for the resulting Excel file.
-     */
-    private var savePath = ""
-
-    /**
-     * Sheet name for the resulting Excel workbook.
-     */
-    private var sheetName = ""
-
-    /**
-     * Contains the placeholders together with their value.
-     *
-     *
-     * * Note that the placeholder from the template should starts with dollar
-     * sign (**$**). But dollar sign when putting placeholder in HashMap is
-     * not necessary.
-     * */
-    //private var placeholders: Map<String, Any>? = null
-    private var placeholders = mapOf<String, Any>()
-
+//    /**
+//     * Path of the template Excel file.
+//     */
+//    private var templatePath = ""
+//
+//    /**
+//     * Sheet index of your template.
+//     */
+//    private var sheetIndex = 0
+//
+//    /**
+//     * Path for the resulting Excel file.
+//     */
+//    private var savePath = ""
+//
+//    /**
+//     * Sheet name for the resulting Excel workbook.
+//     */
+//    private var sheetName = ""
+//
+//    /**
+//     * Contains the placeholders together with their value.
+//     *
+//     *
+//     * * Note that the placeholder from the template should starts with dollar
+//     * sign (**$**). But dollar sign when putting placeholder in HashMap is
+//     * not necessary.
+//     * */
+//    //private var placeholders: Map<String, Any>? = null
+//    private var placeholders = mapOf<String, Any>()
+//
     /**
      * Template file.
      */
     private lateinit var templateFile: File
 
-    /**
-     * Create an Excel file that will contains the process data.
-     *
-     *
-     * You must have the template Excel file before invoking this method,
-     * because this is an dependent processing of Excel file. This needs a
-     * template file to create a resulting Excel file.
-     * *
-     * Note: If save path is null or empty, it will be moved to your
-     * **Desktop** directory. And for file path, null or empty value will be
-     * handled by the IOException. Also the placeholder from the template should
-     * starts with dollar sign (**$**), but not necessary when putting in the
-     * [HashMap]. Ex. map.put("replaceMe", "Hello");
-     * *
-     *
-     * @param templatePath Path of the template Excel file
-     * @param sheetIndex Sheet index of your template
-     * @param savePath Path for the resulting Excel file
-     * @param sheetName Sheet name for the resulting Excel workbook
-     * @param placeholders A [Map] contains the placeholder and value. The
-     * `key` must be a type of [String] or a type of [List]
-     * with a type argument of `List<String`.
-     * `E.g. Map<String, String> or Map<String, List<List<String>>`.
-     */
-    fun CreateExcel2(templatePath: String, sheetIndex: Int, savePath: String,
-        sheetName: String, placeholders: Map<String, Any>) {
-        this.templatePath = templatePath
-        this.sheetIndex = sheetIndex
-        this.savePath = checkSavePath(savePath)
-        this.sheetName = sheetName
-        this.placeholders = placeholders
-    }
+//    /**
+//     * Create an Excel file that will contains the process data.
+//     *
+//     *
+//     * You must have the template Excel file before invoking this method,
+//     * because this is an dependent processing of Excel file. This needs a
+//     * template file to create a resulting Excel file.
+//     * *
+//     * Note: If save path is null or empty, it will be moved to your
+//     * **Desktop** directory. And for file path, null or empty value will be
+//     * handled by the IOException. Also the placeholder from the template should
+//     * starts with dollar sign (**$**), but not necessary when putting in the
+//     * [HashMap]. Ex. map.put("replaceMe", "Hello");
+//     * *
+//     *
+//     * @param templatePath Path of the template Excel file
+//     * @param sheetIndex Sheet index of your template
+//     * @param savePath Path for the resulting Excel file
+//     * @param sheetName Sheet name for the resulting Excel workbook
+//     * @param placeholders A [Map] contains the placeholder and value. The
+//     * `key` must be a type of [String] or a type of [List]
+//     * with a type argument of `List<String`.
+//     * `E.g. Map<String, String> or Map<String, List<List<String>>`.
+//     */
+//    fun CreateExcel2(templatePath: String, sheetIndex: Int, savePath: String,
+//        sheetName: String, placeholders: Map<String, Any>) {
+//        this.templatePath = templatePath
+//        this.sheetIndex = sheetIndex
+//        this.savePath = checkSavePath(savePath)
+//        this.sheetName = sheetName
+//        this.placeholders = placeholders
+//    }
+
 
     /**
      * Process the creation of the Excel report.
@@ -91,11 +92,11 @@ class CreateExcel2 {
         var result = false
         val templateDesign = getDesign()
         if (templateDesign == null) {
-            println("Template file path is invalid [$templatePath]")
+            println("Template file path is invalid [${templatePath}]")
             return false // Return immediately!
         }
         // To ensure that templateFile would have valid value
-        templateFile = File(templatePath)
+        templateFile = File(this.templatePath)
         val bis = BufferedInputStream(templateDesign)
         var bos: BufferedOutputStream? = null
         // Load the template file

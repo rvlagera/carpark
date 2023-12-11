@@ -7,6 +7,7 @@ import javax.persistence.EntityManager
 import javax.persistence.TypedQuery
 
 class SystemParameterService {
+
     fun getParameterValue(key: String) : String? {
         var result: String? = null
         val em: EntityManager = XPersistence.createManager()
@@ -18,7 +19,7 @@ class SystemParameterService {
                     "FROM SystemParameter s " +
                     "WHERE s.key = :key AND s.appliesTo = :appliesTo") as TypedQuery<SystemParameter>
         query.setParameter("key", key)
-        query.setParameter("appliesTo", Common().getCurrentUser())
+        query.setParameter("appliesTo", Common.getCurrentUser())
         params = query.resultList as ArrayList<SystemParameter>
         for (param in params) {
             result = param.value
@@ -39,4 +40,5 @@ class SystemParameterService {
         if (em.isOpen) em.close()
         return result
     }
+
 }
