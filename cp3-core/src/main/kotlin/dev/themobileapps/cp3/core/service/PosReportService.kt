@@ -1219,9 +1219,14 @@ class PosReportService(
     }
 
     private fun getSalesSummaryLines(shift: TransactionShift): List<SalesSummaryLineDto> {
-        val result: List<SalesSummaryLineDto> = mutableListOf()
+        val result = mutableListOf<SalesSummaryLineDto>()
 
+        result.add(SalesSummaryLineDto(description = "GRACE PERIOD     "))
+        result.add(SalesSummaryLineDto(description = "COMPLIMENTARY    "))
+        result.add(SalesSummaryLineDto(description = "SENIOR CITIZEN   "))
+        result.add(SalesSummaryLineDto(description = "PWD              "))
 
+//        val transactions = retailTransactionService.
         return result
     }
 }
