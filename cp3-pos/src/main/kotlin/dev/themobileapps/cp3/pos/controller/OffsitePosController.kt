@@ -115,6 +115,7 @@ class OffsitePosController(
                     request = PosReportDto(
                         transactionId = transaction.id!!,
                         templateFolder = properties.templateFolder,
+                        eReportFolder = properties.eReportFolder,
                         qrContent = qrCodeContent,
                         printerPort = properties.printerPort,
                         reprint = false,
@@ -163,6 +164,7 @@ class OffsitePosController(
                         username = properties.user,
                         request = PosReportDto(
                             transactionId = transaction.id!!,
+                            eReportFolder = properties.eReportFolder,
                             templateFolder = properties.templateFolder,
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,

@@ -25,6 +25,7 @@ class SupervisorReportController(
                 request = PosReportDto(
                     transactionId = 0,
                     templateFolder = properties.templateFolder,
+                    eReportFolder = properties.eReportFolder,
                     qrContent = "",
                     printerPort = properties.printerPort,
                     reprint = false,
@@ -52,6 +53,7 @@ class SupervisorReportController(
                 request = PosReportDto(
                     transactionId = 0,
                     templateFolder = properties.templateFolder,
+                    eReportFolder = properties.eReportFolder,
                     qrContent = "",
                     printerPort = properties.printerPort,
                     reprint = false,
@@ -79,6 +81,7 @@ class SupervisorReportController(
                 request = PosReportDto(
                     transactionId = 0,
                     templateFolder = properties.templateFolder,
+                    eReportFolder = properties.eReportFolder,
                     qrContent = "",
                     printerPort = properties.printerPort,
                     reprint = false,
@@ -106,6 +109,7 @@ class SupervisorReportController(
                 request = PosReportDto(
                     transactionId = 0,
                     templateFolder = properties.templateFolder,
+                    eReportFolder = properties.eReportFolder,
                     qrContent = "",
                     printerPort = properties.printerPort,
                     reprint = false,

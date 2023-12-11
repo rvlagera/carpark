@@ -60,6 +60,7 @@ class CashierController(
                         request = PosReportDto(
                             transactionId = transaction.id!!,
                             templateFolder = properties.templateFolder,
+                            eReportFolder = properties.eReportFolder,
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = true,

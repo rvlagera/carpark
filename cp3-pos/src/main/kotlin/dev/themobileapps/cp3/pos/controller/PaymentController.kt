@@ -328,6 +328,7 @@ class PaymentController(
                         request = PosReportDto(
                             transactionId = transaction.id!!,
                             templateFolder = properties.templateFolder,
+                            eReportFolder = properties.eReportFolder,
                             qrContent = qrCodeContent,
                             printerPort = properties.printerPort,
                             reprint = false,
@@ -479,6 +480,7 @@ class PaymentController(
                             request = PosReportDto(
                                 transactionId = transaction.id!!,
                                 templateFolder = properties.templateFolder,
+                                eReportFolder = properties.eReportFolder,
                                 qrContent = qrCodeContent,
                                 printerPort = properties.printerPort,
                                 reprint = false,
