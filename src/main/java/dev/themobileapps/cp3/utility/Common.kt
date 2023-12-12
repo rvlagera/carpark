@@ -22,4 +22,15 @@ object Common {
     fun isWindows(): Boolean {
         return System.getProperty("os.name").lowercase().contains("win")
     }
+
+    fun getSavePath(): String {
+        val homePath = StringBuilder()
+        if (Common.isWindows()) {
+            return System.getenv("USERPROFILE") + "\\Desktop\\GeneratedReports\\"
+        } else {
+            homePath.append(System.getenv("HOME"))
+        }
+        return homePath.append("/").toString().replace("\\\\".toRegex(), "/")
+    }
+
 }

@@ -11,17 +11,18 @@ class SystemParameterService {
     fun getParameterValue(key: String) : String? {
         var result: String? = null
         val em: EntityManager = XPersistence.createManager()
-        var params: ArrayList<SystemParameter>? = null
+        var params: List<Any?>? = null
 
         // check appliesTo user
-        val query: TypedQuery<SystemParameter> = em.createQuery(
+        val query = em.createQuery(
             "SELECT s " +
                     "FROM SystemParameter s " +
-                    "WHERE s.key = :key AND s.appliesTo = :appliesTo") as TypedQuery<SystemParameter>
+                    "WHERE s.key = :key AND s.appliesTo = :appliesTo")
         query.setParameter("key", key)
         query.setParameter("appliesTo", Common.getCurrentUser())
-        params = query.resultList as ArrayList<SystemParameter>
+        params = query.resultList.toList()
         for (param in params) {
+            if (param is SystemParameter)
             result = param.value
             break
         }
@@ -30,10 +31,12 @@ class SystemParameterService {
         if (result == null) {
             query.setParameter("key", key)
             query.setParameter("appliesTo", "*")
-            params = query.resultList as ArrayList<SystemParameter>
+            params = query.resultList.toList()
             for (param in params) {
-                result = param.value
-                break
+                if (param is SystemParameter) {
+                    result = param.value
+                    break
+                }
             }
         }
 

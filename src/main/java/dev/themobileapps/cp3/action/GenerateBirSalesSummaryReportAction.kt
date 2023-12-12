@@ -21,16 +21,16 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
 
     private val SHEET_NAME = "BIRSalesSummaryReport"
 
-    private lateinit var current: Date
-    private var savePath: String = ""
+    private var current: Date
+    private var savePath: String
     private var filename: String = ""
     private var terminal: Terminal? = null
     private lateinit var startDate: Date
     private lateinit var endDate: Date
 
-    fun GenerateBirSalesSummaryReportAction() {
+    init {
         current = Date()
-        savePath = getSavePath()
+        savePath = Common.getSavePath()
     }
 
     @Throws(Exception::class)
@@ -116,7 +116,7 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
         param["serial_no"] = "Serial No.:  " + terminal!!.serialNo
         param["min_no"] = "Machine Identification No.:  " + terminal.accNo
         param["terminal"] = "POS Terminal:  " + terminal.description
-        param["date_printed"] = "Date/Time Generated:  " + Common.dateToString(current, "MMM d, yyyy h:mmaa")
+        param["date_printed"] = "Date/Time Generated:  " + Common.dateToString(current, "MMM d, yyyy h:mm a")
         param["printed_by"] = "Printed By:  $currentUser"
         param["report_range"] =
             (("Report Range:  " + Common.dateToString(startDate, "MMM d, yyyy")).toString() + " to " +
@@ -393,21 +393,6 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
 
     override fun inNewWindow(): Boolean {
         return true
-    }
-
-    /**
-     * Get the save path
-     *
-     * @return Save path
-     */
-    private fun getSavePath(): String {
-        val homePath = StringBuilder()
-        if (Common.isWindows()) {
-            return System.getenv("USERPROFILE") + "\\Desktop\\GeneratedReports\\"
-        } else {
-            homePath.append(System.getenv("HOME"))
-        }
-        return homePath.append("/").toString().replace("\\\\".toRegex(), "/")
     }
 
 }
