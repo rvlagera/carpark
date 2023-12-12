@@ -76,9 +76,11 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
         if (file.exists()) {
             file.delete() // To ensure a completely new copy
         }
+
         if (em.isOpen) {
             em.close()
         }
+
         return generate()
     }
 
