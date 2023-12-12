@@ -19,7 +19,6 @@ import java.awt.Dialog
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormat
-import java.time.LocalDateTime
 import javax.swing.JOptionPane
 
 @Controller
@@ -198,6 +197,7 @@ class PaymentController(
             F7 - Toggle Lost Ticket
             F8 - Update Discount Info
             F9 - Update Customer Info
+            F10 - Update Notes
         """.trimIndent()
         JOptionPane.showConfirmDialog(view.frame, message,
             "Payment", JOptionPane.DEFAULT_OPTION)
@@ -420,6 +420,23 @@ class PaymentController(
                 transaction.customerBusiness = result.businessStyle
             } else if (transaction.customerBusiness != null) {
                 transaction.customerBusiness = null
+            }
+
+            updateDisplay(view, parentView)
+        }
+    }
+
+    fun btnUpdateNotesAction(view: PaymentView, parentView: OffsitePosView) {
+        val transaction = parentView.posInfo.transaction
+        val updateNotesView = UpdateNotesView(view.frame, "${properties.appTitle} - Open Cashier Shift",
+            transaction!!.notes)
+        updateNotesView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+        val result = updateNotesView.showDialog()
+        if (result.proceed) {
+            if (result.notes.isNotBlank()) {
+                transaction.notes = result.notes
+            } else if (transaction.notes != null) {
+                transaction.notes = null
             }
 
             updateDisplay(view, parentView)

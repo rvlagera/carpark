@@ -113,6 +113,12 @@ class PaymentView(view: OffsitePosView) {
                 controller.btnCustomerInfoAction(this@PaymentView, parentView)
             }
 
+            val mniUpdateNotes = JMenuItem("Update Notes")
+            mniUpdateNotes.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F10, 0)
+            mniUpdateNotes.addActionListener {
+                controller.btnUpdateNotesAction(this@PaymentView, parentView)
+            }
+
             mnuAction.add(mniHelp)
             mnuAction.add(Separator())
             mnuAction.add(mniCar)
@@ -124,6 +130,8 @@ class PaymentView(view: OffsitePosView) {
             mnuAction.add(mniLostTicket)
             mnuAction.add(mniDiscountInfo)
             mnuAction.add(mniCustomerInfo)
+            mnuAction.add(Separator())
+            mnuAction.add(mniUpdateNotes)
 
             menubar.add(mnuAction)
 
