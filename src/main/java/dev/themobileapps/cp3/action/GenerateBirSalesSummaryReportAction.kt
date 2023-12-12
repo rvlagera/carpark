@@ -274,7 +274,7 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                 "general"
             )
             val ce = CreateExcel2(
-                templatePath = "BIR_Sales_Summary_Report.xlsx",
+                templatePath = """C:\carpark.v3\reports\BIR_Sales_Summary_Report.xlsx""",
                 sheetIndex = 0,
                 savePath = savePath + filename,
                 sheetName = SHEET_NAME,
@@ -321,19 +321,23 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                     "FROM TransactionDay p " +
                     "WHERE p.terminal = :terminal AND " +
                     "p.openedAt BETWEEN :startRange AND :endRange " +
-                    "ORDER BY p.id DESC ", Int::class.java
+                    "ORDER BY p.id DESC "
         )
         query.setParameter("terminal", terminal)
         query.setParameter("startRange", startRange)
         query.setParameter("endRange", endRange)
-        val posDayIds = query.resultList
-        for (entry: Int in posDayIds) {
-            result = entry
-            break
+        val posDays = query.resultList
+        for (posDay in posDays) {
+            if (posDay is TransactionDay) {
+                result = posDay.id!!
+                break
+            }
         }
+
         if (em.isOpen) {
             em.close()
         }
+
         return result
     }
 
@@ -348,18 +352,22 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                     "FROM TransactionDay p " +
                     "WHERE p.terminal = :terminal AND " +
                     "p.openedAt < :refDate " +
-                    "ORDER BY p.id DESC "), TransactionDay::class.java
+                    "ORDER BY p.id DESC ")
         )
         query.setParameter("terminal", terminal)
         query.setParameter("refDate", refDate)
         val posDays = query.resultList
-        for (posDay: TransactionDay in posDays) {
-            result = posDay.begGrandSales!!
-            break
+        for (posDay in posDays) {
+            if (posDay is TransactionDay) {
+                result = posDay.begGrandSales!!
+                break
+            }
         }
+
         if (em.isOpen) {
             em.close()
         }
+
         return result
     }
 
@@ -394,7 +402,7 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
     }
 
     override fun getForwardURI(): String {
-        return "/DownloadGeneratedFile?path=$savePath&filename=$filename"
+        return ("/DownloadGeneratedFile?path=$savePath&filename=$filename").replace("\\", "/")
     }
 
     override fun inNewWindow(): Boolean {

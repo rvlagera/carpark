@@ -4,6 +4,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
 import javax.servlet.ServletException
+import javax.servlet.annotation.WebServlet
 import javax.servlet.http.HttpServlet
 import javax.servlet.http.HttpServletRequest
 import javax.servlet.http.HttpServletResponse
@@ -11,6 +12,7 @@ import kotlin.ByteArray
 import kotlin.Throws
 
 
+@WebServlet("/DownloadGeneratedFile")
 class DownloadGeneratedFile : HttpServlet() {
     private val serialVersionUID = 1L
     private val BUFFER_SIZE = 1024 * 4
@@ -20,6 +22,7 @@ class DownloadGeneratedFile : HttpServlet() {
      */
     @Throws(ServletException::class, IOException::class)
     override fun doGet(request: HttpServletRequest, response: HttpServletResponse) {
+        println(">>>>>>>>>>>>>>>>>>DownloadGeneratedFile")
         val path = request.getParameter("path")
         val filename = request.getParameter("filename").replace("\\s".toRegex(), "_").replace(" ".toRegex(), "_")
         val file = File(path + filename)

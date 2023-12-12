@@ -106,25 +106,31 @@ class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: 
                 wb.setSheetName(sheetIndex, sheetName) // Override the one on the template
                 var row: XSSFRow
                 var cell: XSSFCell
-                val rowIndex = AtomicInteger()
-                val cellIndex = AtomicInteger()
+                var rowIndex = 0
+                var cellIndex = 0
                 // New: Cell index of the detail placeholder
-                val tempCellIndex = AtomicInteger()
+                var tempCellIndex = 0
                 var cellStr = ""
                 // New: User must place #end to tell the program that it is the
                 // last row
                 // Get row until it reaches the #end
                 while (true) {
-                    row = sheet.getRow(rowIndex.get())
-                    if (row == null) {
-                        row = sheet.createRow(rowIndex.get())
+                    println("$rowIndex - ${sheet.lastRowNum}")
+                    try {
+                        row = sheet.getRow(rowIndex)
+
+                    } catch (e: NullPointerException) {
+                        row = sheet.createRow(rowIndex)
+
                     }
+//                    if (row == null) {
+//                    }
 
                     // We only support fixed column length and expanding row.
                     val cellCount = row.getLastCellNum()
-                    cellIndex.set(0)
-                    while (cellIndex.get() < cellCount) {
-                        cell = row.getCell(cellIndex.get())
+                    cellIndex = 0
+                    while (cellIndex < cellCount) {
+                        cell = row.getCell(cellIndex)
                         cellStr = if (cell == null) "" else cell.toString()
 
                         // Immediately break if cellStr is #end
@@ -149,22 +155,22 @@ class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: 
                             // This will give a free row for the detail placeholder,
                             // moving the existing rows based on detail row count
                             val detailCount = getValueArr(cellStr)!!.size
-                            sheet.shiftRows(rowIndex.get(), rowIndex.get() + detailCount, detailCount)
+                            sheet.shiftRows(rowIndex, rowIndex + detailCount, detailCount)
                             var formatList: List<String?>? = null
                             var formatArr: Array<String?>? = null
-                            if (placeholders!!.containsKey("records_format")) {
+                            if (placeholders.containsKey("records_format")) {
                                 formatList =
-                                    placeholders!!["records_format"] as List<String?>?
+                                    placeholders["records_format"] as List<String?>?
                                 formatArr = arrayOfNulls(formatList!!.size)
 //                                formatArr = formatList.toArray(formatArr)
                             }
-                            tempCellIndex.set(cellIndex.get())
+                            tempCellIndex = cellIndex
                             var detailLength = 0
                             for (valuesArr in getValueArr(cellStr)!!) {
-                                row = sheet.createRow(rowIndex.getAndIncrement())
+                                row = sheet.createRow(rowIndex++)
                                 var col = 0
                                 for (value in valuesArr) {
-                                    val currCell = cellIndex.getAndIncrement()
+                                    val currCell = cellIndex++
                                     cell = row.createCell(currCell)
                                     setValue(cell, value)
                                     if (formatArr != null) {
@@ -180,12 +186,12 @@ class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: 
                                     }
                                     col++
                                 }
-                                cellIndex.set(tempCellIndex.get())
+                                cellIndex = tempCellIndex
                                 detailLength = valuesArr.size
                             }
-                            cellIndex.set(tempCellIndex.get() + detailLength)
+                            cellIndex = tempCellIndex + detailLength
                         }
-                        cellIndex.getAndIncrement()
+                        cellIndex++
                     }
                     // End the iteration
                     if (isEndingCell(cellStr)) {
@@ -194,7 +200,7 @@ class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: 
                         setValue(row.getCell(0), "")
                         break
                     }
-                    rowIndex.getAndIncrement()
+                    rowIndex++
                 }
 
                 // Process the creation of the new Excel file
