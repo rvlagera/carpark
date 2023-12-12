@@ -125,7 +125,7 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                     Common.dateToString(endDate, "MMM d, yyyy"))
         try {
             val sdf = SimpleDateFormat("yyyy-MM-dd")
-            var refDate =startDate
+            var refDate = startDate
             while (sdf.format(refDate) <= sdf.format(endDate)) {
                 println("Processing $refDate...")
                 var dBegOrNo = ""
@@ -241,7 +241,7 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                 refDate = c.getTime()
             }
             param["records"] = records
-            param["records_format"] = Arrays.asList(
+            param["records_format"] = listOf(
                 "date",
                 "general",
                 "general",
