@@ -2,7 +2,6 @@ package dev.themobileapps.cp3.action
 
 import dev.themobileapps.cp3.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.model.RetailTransaction
-import dev.themobileapps.cp3.model.SystemParameter
 import dev.themobileapps.cp3.model.Terminal
 import dev.themobileapps.cp3.model.TransactionDay
 import dev.themobileapps.cp3.service.SystemParameterService
@@ -71,7 +70,6 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
             startDate = SimpleDateFormat(dateTime).parse(SimpleDateFormat(date).format(startDate) + " 00:00:00")
             endDate = SimpleDateFormat(dateTime).parse(SimpleDateFormat(date).format(endDate) + " 00:00:00")
         } catch (e: ParseException) {
-            // TODO Auto-generated catch block
             e.printStackTrace()
         }
         filename = getFilename() + ".xlsx"
@@ -140,20 +138,20 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
 
                     // Senior Citizen
                     if (transaction.discountType!!.code!!.compareTo("SC") == 0) {
-                        vatExempt = transaction.vatExempt
+                        vatExempt = transaction.vatExempt!!
                         discountInfo = "SC: " + transaction.discountName + " " + transaction.discountNo
-                        discount = transaction.discount
-                        lessVat = transaction.vatDiscount
-                        grossSales = transaction.subtotal
+                        discount = transaction.discount!!
+                        lessVat = transaction.vatDiscount!!
+                        grossSales = transaction.subtotal!!
                     } else if (transaction.discountType!!.code!!.compareTo("PWD") == 0) {
-                        vatExempt = transaction.vatExempt
+                        vatExempt = transaction.vatExempt!!
                         discountInfo = "PWD: " + transaction.discountName + " " + transaction.discountNo
-                        discount = transaction.discount
-                        lessVat = transaction.vatDiscount
-                        grossSales = transaction.subtotal
+                        discount = transaction.discount!!
+                        lessVat = transaction.vatDiscount!!
+                        grossSales = transaction.subtotal!!
                     }
                     records.add(
-                        Arrays.asList(
+                        listOf(
                             Common.dateToString(transaction.timeOfExit!!, "MM/dd/yyyy HH:mm"),
                             orNo,
                             discountInfo,
@@ -179,15 +177,23 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
                 "money",
                 "general"
             )
-            val ce = CreateExcel2("BIR_SC_PWD_Sales_Report.xlsx", 0, savePath + filename, SHEET_NAME, param)
+            val ce = CreateExcel2(
+                templatePath = "BIR_SC_PWD_Sales_Report.xlsx",
+                sheetIndex = 0,
+                savePath = savePath + filename,
+                sheetName = SHEET_NAME,
+                placeholders = param
+            )
             result = ce.execute()
         } catch (e: Exception) {
             e.printStackTrace()
             result = false
         }
+
         if (em.isOpen) {
             em.close()
         }
+
         return result
     }
 
@@ -242,9 +248,11 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
             )
             result.addAll(query.resultList)
         }
+
         if (em.isOpen) {
             em.close()
         }
+
         return result
     }
 

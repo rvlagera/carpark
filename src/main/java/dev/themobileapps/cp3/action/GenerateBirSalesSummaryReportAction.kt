@@ -123,8 +123,8 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                     Common.dateToString(endDate, "MMM d, yyyy"))
         try {
             val sdf = SimpleDateFormat("yyyy-MM-dd")
-            var refDate = Date(startDate.getTime())
-            while (sdf.format(refDate).compareTo(sdf.format(endDate)) <= 0) {
+            var refDate =startDate
+            while (sdf.format(refDate) <= sdf.format(endDate)) {
                 println("Processing $refDate...")
                 var dBegOrNo = ""
                 var dEndOrNo = ""
@@ -160,45 +160,45 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                 if (posDay != null) {
                     dBegOrNo = posDay.begOrNo.toString()
                     dEndOrNo = posDay.endOrNo.toString()
-                    dGrandEndSales = posDay.endGrandSales
-                    dGrandBegSales = posDay.begGrandSales
-                    dGrossSales = posDay.grossSales
-                    dVatSales = posDay.vatSales
-                    dVatGross = posDay.vat
-                    dVatExempt = posDay.vatExempt
-                    dDeductSenior = posDay.deductSenior
-                    dDeductPwd = posDay.deductPwd
-                    dDeductOthers = posDay.deductOthers
-                    dDeductReturns = posDay.deductReturns
-                    dDeductVoids = posDay.deductVoids
+                    dGrandEndSales = posDay.endGrandSales!!
+                    dGrandBegSales = posDay.begGrandSales!!
+                    dGrossSales = posDay.grossSales!!
+                    dVatSales = posDay.vatSales!!
+                    dVatGross = posDay.vat!!
+                    dVatExempt = posDay.vatExempt!!
+                    dDeductSenior = posDay.deductSenior!!
+                    dDeductPwd = posDay.deductPwd!!
+                    dDeductOthers = posDay.deductOthers!!
+                    dDeductReturns = posDay.deductReturns!!
+                    dDeductVoids = posDay.deductVoids!!
                     dDeductTotal = dDeductSenior.add(dDeductPwd).add(dDeductOthers)
                         .add(dDeductReturns).add(dDeductVoids)
-                    dAdjvatDsenior = posDay.adjvatDsenior
-                    dAdjvatDpwd = posDay.adjvatDpwd
-                    dAdjvatDothers = posDay.adjvatDothers
-                    dAdjvatReturns = posDay.adjvatReturns
-                    dAdjvatOthers = posDay.adjvatOthers
+                    dAdjvatDsenior = posDay.adjvatDsenior!!
+                    dAdjvatDpwd = posDay.adjvatDpwd!!
+                    dAdjvatDothers = posDay.adjvatDothers!!
+                    dAdjvatReturns = posDay.adjvatReturns!!
+                    dAdjvatOthers = posDay.adjvatOthers!!
                     dAdjvatTotal = dAdjvatDsenior.add(dAdjvatDpwd).add(dAdjvatDothers)
                         .add(dAdjvatReturns).add(dAdjvatOthers)
-                    dVatAmount = posDay.vatPayable
-                    dNetSales = posDay.netSales
-                    dTotalIncome = posDay.netSales
-                    dZCounter = java.lang.String.valueOf(posDay.zcounter)
+                    dVatAmount = posDay.vatPayable!!
+                    dNetSales = posDay.netSales!!
+                    dTotalIncome = posDay.netSales!!
+                    dZCounter = posDay.zcounter.toString()
                 } else {
                     dGrandBegSales = getPreviousPosDayBalance(refDate)
                     dGrandEndSales = dGrandBegSales
                 }
 
                 // add to record
-                if (!dBegOrNo.isEmpty()) {
+                if (dBegOrNo.isNotEmpty()) {
                     dBegOrNo = "'" + String.format("%010d", dBegOrNo.toInt())
                     dEndOrNo = "'" + String.format("%010d", dEndOrNo.toInt())
                 }
-                if (!dZCounter.isEmpty()) {
+                if (dZCounter.isNotEmpty()) {
                     dZCounter = "'" + String.format("%05d", dZCounter.toInt())
                 }
                 records.add(
-                    Arrays.asList(
+                    listOf(
                         Common.dateToString(refDate, "MM/dd/yyyy"),
                         dBegOrNo,
                         dEndOrNo,
@@ -231,7 +231,6 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                         dRemarks
                     )
                 )
-
 
                 // add day to refDate
                 val c: Calendar = Calendar.getInstance()
@@ -272,15 +271,23 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                 "number",
                 "general"
             )
-            val ce = CreateExcel2("BIR_Sales_Summary_Report.xlsx", 0, savePath + filename, SHEET_NAME, param)
+            val ce = CreateExcel2(
+                templatePath = "BIR_Sales_Summary_Report.xlsx",
+                sheetIndex = 0,
+                savePath = savePath + filename,
+                sheetName = SHEET_NAME,
+                placeholders = param
+            )
             result = ce.execute()
         } catch (e: Exception) {
             e.printStackTrace()
             result = false
         }
+
         if (em.isOpen) {
             em.close()
         }
+
         return result
     }
 
@@ -329,12 +336,9 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
     }
 
 
-    private fun getPreviousPosDayBalance(refDate: Date): BigDecimal? {
+    private fun getPreviousPosDayBalance(refDate: Date): BigDecimal {
         var result = BigDecimal.ZERO
         val em = XPersistence.createManager()
-
-        // define date range
-        val startRange = Date(refDate.getTime())
 
         // get first POS Day within range
         val query = em.createQuery(
@@ -345,10 +349,10 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                     "ORDER BY p.id DESC "), TransactionDay::class.java
         )
         query.setParameter("terminal", terminal)
-        query.setParameter("refDate", startRange)
+        query.setParameter("refDate", refDate)
         val posDays = query.resultList
         for (posDay: TransactionDay in posDays) {
-            result = posDay.begGrandSales
+            result = posDay.begGrandSales!!
             break
         }
         if (em.isOpen) {
