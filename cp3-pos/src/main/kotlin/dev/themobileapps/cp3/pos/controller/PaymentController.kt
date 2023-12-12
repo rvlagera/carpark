@@ -133,7 +133,8 @@ class PaymentController(
         view.txtParkerType.text = (parkerTypeService.getParkerType(transaction.parkerType!!.id!!)!!.code ?: "") +
                 (if (transaction.computeParameter.isNullOrBlank()) "" else " / ${transaction.computeParameter}")
         view.txtComplimentary.text = if (transaction.complimentary!!) "Yes" else "No"
-        view.txtLostTicket.text = if (transaction.lostTicket!!) "Yes" else "No"
+        view.txtLostTicket.text = (if (transaction.lostTicket!!) "Yes" else "No") + " / " +
+                (if (transaction.notes == null) "<Notes>" else transaction.notes)
         view.txtDiscountInfo.text = getDiscountInfo(transaction)
         view.txtCustomerInfo.text = getCustomerInfo(transaction)
         view.txtTotalAmount.value = transaction.totalAmount

@@ -174,7 +174,7 @@ class PaymentView(view: OffsitePosView) {
             txtComplimentary = JTextField()
             txtComplimentary.isEnabled = false
 
-            val lblLostTicket = JLabel("Lost Ticket")
+            val lblLostTicket = JLabel("Lost Ticket / Notes")
             lblLostTicket.putClientProperty(FlatClientProperties.STYLE, "font:plain -2")
             txtLostTicket = JTextField()
             txtLostTicket.isEnabled = false

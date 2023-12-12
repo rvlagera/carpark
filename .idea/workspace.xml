@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="reports">
-      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/dto/UpdateNotesDto.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/UpdateNotesView.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="UpdateNotes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/UpdateNotesView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/UpdateNotesView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -217,31 +218,7 @@
       <workItem from="1702258413434" duration="27338000" />
       <workItem from="1702295103312" duration="1343000" />
       <workItem from="1702343668286" duration="1210000" />
-      <workItem from="1702348675146" duration="1326000" />
-    </task>
-    <task id="LOCAL-00115" summary="Customer Info printout">
-      <option name="closed" value="true" />
-      <created>1701924723887</created>
-      <option name="number" value="00115" />
-      <option name="presentableId" value="LOCAL-00115" />
-      <option name="project" value="LOCAL" />
-      <updated>1701924723887</updated>
-    </task>
-    <task id="LOCAL-00116" summary="ScanTicketController&#10;&#10;- exceeded payment grace period">
-      <option name="closed" value="true" />
-      <created>1701925471086</created>
-      <option name="number" value="00116" />
-      <option name="presentableId" value="LOCAL-00116" />
-      <option name="project" value="LOCAL" />
-      <updated>1701925471086</updated>
-    </task>
-    <task id="LOCAL-00117" summary="template files&#10;&#10;- amount tendered, change due">
-      <option name="closed" value="true" />
-      <created>1701940045121</created>
-      <option name="number" value="00117" />
-      <option name="presentableId" value="LOCAL-00117" />
-      <option name="project" value="LOCAL" />
-      <updated>1701940045121</updated>
+      <workItem from="1702348675146" duration="3814000" />
     </task>
     <task id="LOCAL-00118" summary="template files&#10;&#10;- total amount">
       <option name="closed" value="true" />
@@ -611,7 +588,31 @@
       <option name="project" value="LOCAL" />
       <updated>1702289646729</updated>
     </task>
-    <option name="localTasksCounter" value="164" />
+    <task id="LOCAL-00164" summary="UpdateNotes">
+      <option name="closed" value="true" />
+      <created>1702376689103</created>
+      <option name="number" value="00164" />
+      <option name="presentableId" value="LOCAL-00164" />
+      <option name="project" value="LOCAL" />
+      <updated>1702376689104</updated>
+    </task>
+    <task id="LOCAL-00165" summary="UpdateNotes">
+      <option name="closed" value="true" />
+      <created>1702376910642</created>
+      <option name="number" value="00165" />
+      <option name="presentableId" value="LOCAL-00165" />
+      <option name="project" value="LOCAL" />
+      <updated>1702376910642</updated>
+    </task>
+    <task id="LOCAL-00166" summary="UpdateNotes">
+      <option name="closed" value="true" />
+      <created>1702377632771</created>
+      <option name="number" value="00166" />
+      <option name="presentableId" value="LOCAL-00166" />
+      <option name="project" value="LOCAL" />
+      <updated>1702377632771</updated>
+    </task>
+    <option name="localTasksCounter" value="167" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -630,7 +631,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Test POS to Offsite POS label" />
     <MESSAGE value="change mainVideo" />
     <MESSAGE value="open drawer, start of CustomerDisplayService" />
     <MESSAGE value="application.yml serial port cleanup" />
@@ -655,7 +655,8 @@
     <MESSAGE value="time from database" />
     <MESSAGE value="write 0x00 after qr, reset printer" />
     <MESSAGE value="reports" />
-    <option name="LAST_COMMIT_MESSAGE" value="reports" />
+    <MESSAGE value="UpdateNotes" />
+    <option name="LAST_COMMIT_MESSAGE" value="UpdateNotes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -700,7 +701,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>324</line>
+          <line>325</line>
           <option name="timeStamp" value="47" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
@@ -720,7 +721,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>369</line>
+          <line>370</line>
           <option name="timeStamp" value="53" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">

@@ -5,12 +5,12 @@ import dev.themobileapps.cp3.pos.dto.UpdateNotesDto
 import net.miginfocom.swing.MigLayout
 import javax.swing.*
 
-class UpdateNotesView(frame: JFrame, title: String, notes: String?) : JDialog(frame, title)  {
+class UpdateNotesView(frame: JFrame, title: String, oldNotes: String?) : JDialog(frame, title)  {
 
     var result = UpdateNotesDto()
 
     init {
-        val panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,160:190"))
+        val panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,250:280"))
         panel.putClientProperty(
             FlatClientProperties.STYLE, "" +
                     "arc:20;" +
@@ -19,11 +19,11 @@ class UpdateNotesView(frame: JFrame, title: String, notes: String?) : JDialog(fr
 
         val txtNotes = JTextField()
         txtNotes.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter notes")
-        if (notes.isNullOrBlank()) {
-            txtNotes.text = notes
+        if (!oldNotes.isNullOrBlank()) {
+            txtNotes.text = oldNotes
         }
 
-        val btnOk = JButton("Reprint O.R.")
+        val btnOk = JButton("Update Notes")
         btnOk.putClientProperty(
             FlatClientProperties.STYLE, "" +
                     "[light]background:darken(@background,10%);" +
@@ -46,7 +46,7 @@ class UpdateNotesView(frame: JFrame, title: String, notes: String?) : JDialog(fr
             dispose()
         }
 
-        panel.add(JLabel("O.R. No."), "gapy 8")
+        panel.add(JLabel("Notes"), "gapy 8")
         panel.add(txtNotes)
         panel.add(btnOk, "split")
         panel.add(btnCancel, "gapy 25")
