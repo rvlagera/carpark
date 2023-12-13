@@ -25,8 +25,8 @@ import javax.persistence.*
 )
 @View(name = "PlateNo", members = "#cardUid, status; entryTerminal, timeOfEntry; " +
         "parkerType; plateNo, notes; snapshot { snapshot; }")
-@Tab(properties = "id, cardUid, timeOfEntry, timeOfExit, plateNo, " +
-        "parkerType.code, complimentary, complimentaryNo, notes, status, totalAmount, orNo",
+@Tab(properties = "cardUid, timeOfEntry, timeOfExit, plateNo, parkerType.code, " +
+        "complimentary, complimentaryNo, computeParameter, notes, status, totalAmount, orNo",
     defaultOrder = "\${id} desc")
 @Tab(name = "PlateNoUpdate", properties = "cardUid, status, entryTerminal.code, timeOfEntry, " +
         "parkerType.code, plateNo, notes",
