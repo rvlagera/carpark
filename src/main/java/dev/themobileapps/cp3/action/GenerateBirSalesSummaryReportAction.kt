@@ -272,8 +272,12 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                 "number",
                 "general"
             )
+            var templateFolder = SystemParameterService().getParameterValue("Report Template Folder")
+            if (templateFolder == null) {
+                templateFolder = """C:\carpark.v3\reports\"""
+            }
             val ce = CreateExcel(
-                templatePath = """C:\carpark.v3\reports\BIR_Sales_Summary_Report.xlsx""",
+                templatePath = """${templateFolder}BIR_Sales_Summary_Report.xlsx""",
                 sheetIndex = 0,
                 savePath = savePath + filename,
                 sheetName = SHEET_NAME,
