@@ -161,8 +161,8 @@ class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: 
                             if (placeholders.containsKey("records_format")) {
                                 formatList =
                                     placeholders["records_format"] as List<String?>?
-                                formatArr = arrayOfNulls(formatList!!.size)
-//                                formatArr = formatList.toArray(formatArr)
+//                                formatArr = arrayOfNulls(formatList!!.size)
+                                formatArr = formatList!!.toTypedArray() // formatList.toArray(formatArr)
                             }
                             tempCellIndex = cellIndex
                             var detailLength = 0
