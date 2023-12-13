@@ -272,12 +272,8 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                 "number",
                 "general"
             )
-            var templateFolder = SystemParameterService().getParameterValue("Report Template Folder")
-            if (templateFolder == null) {
-                templateFolder = """C:\carpark.v3\reports\"""
-            }
             val ce = CreateExcel(
-                templatePath = """${templateFolder}BIR_Sales_Summary_Report.xlsx""",
+                templatePath = "reports/BIR_Sales_Summary_Report.xlsx",
                 sheetIndex = 0,
                 savePath = savePath + filename,
                 sheetName = SHEET_NAME,
@@ -320,11 +316,11 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
 
         // get first POS Day within range
         val query = em.createQuery(
-            "SELECT t " +
-                    "FROM TransactionDay t " +
-                    "WHERE t.terminal = :terminal AND " +
-                    "t.openedAt BETWEEN :startRange AND :endRange " +
-                    "ORDER BY t.id DESC "
+        "SELECT t " +
+                "FROM TransactionDay t " +
+                "WHERE t.terminal = :terminal AND " +
+                "t.openedAt BETWEEN :startRange AND :endRange " +
+                "ORDER BY t.id DESC "
         )
         query.setParameter("terminal", terminal)
         query.setParameter("startRange", startRange)

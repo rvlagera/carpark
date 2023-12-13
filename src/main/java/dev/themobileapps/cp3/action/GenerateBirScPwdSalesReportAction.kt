@@ -1,6 +1,7 @@
 package dev.themobileapps.cp3.action
 
 import dev.themobileapps.cp3.enums.RetailTransactionStatus
+import dev.themobileapps.cp3.model.DiscountType
 import dev.themobileapps.cp3.model.RetailTransaction
 import dev.themobileapps.cp3.model.Terminal
 import dev.themobileapps.cp3.model.TransactionDay
@@ -155,7 +156,7 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
                     }
                     records.add(
                         listOf(
-                            Common.dateToString(transaction.timeOfExit!!, "MM/dd/yyyy HH:mm"),
+                            Common.dateToString(transaction.timeOfPayment!!, "MM/dd/yyyy HH:mm"),
                             orNo,
                             discountInfo,
                             grossSales.toString(),
@@ -169,7 +170,7 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
                 }
             }
             param["records"] = records
-            param["records_format"] = Arrays.asList(
+            param["records_format"] = listOf(
                 "date",
                 "general",
                 "general",
@@ -180,12 +181,8 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
                 "money",
                 "general"
             )
-            var templateFolder = SystemParameterService().getParameterValue("Report Template Folder")
-            if (templateFolder == null) {
-                templateFolder = """C:\carpark.v3\reports\"""
-            }
             val ce = CreateExcel(
-                templatePath = """${templateFolder}BIR_SC_PWD_Sales_Report.xlsx""",
+                templatePath = "reports/BIR_SC_PWD_Sales_Report.xlsx",
                 sheetIndex = 0,
                 savePath = savePath + filename,
                 sheetName = SHEET_NAME,
@@ -226,13 +223,23 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
             // do nothing
         }
 
-        // get first POS Day within range
+        // get SC and PWD discount type
         var query = em.createQuery(
-            "SELECT t " +
-                    "FROM TransactionDay t " +
-                    "WHERE t.terminal = :terminal AND " +
-                    "t.openedAt BETWEEN :startRange AND :endRange " +
-                    "ORDER BY t.id"
+        "SELECT d " +
+                "FROM DiscountType d " +
+                "WHERE d.code in :discountList"
+        )
+        query.setParameter("discountList", listOf("SC", "PWD"))
+        val discountTypes = query.resultList
+        val searchTypes = discountTypes.map { it as DiscountType }
+
+        // get first POS Day within range
+        query = em.createQuery(
+        "SELECT t " +
+                "FROM TransactionDay t " +
+                "WHERE t.terminal = :terminal AND " +
+                "t.openedAt BETWEEN :startRange AND :endRange " +
+                "ORDER BY t.id"
         )
         query.setParameter("terminal", terminal)
         query.setParameter("startRange", startRange)
@@ -241,17 +248,18 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
         for (posDay in posDays) {
             if (posDay is TransactionDay) {
                 query = em.createQuery(
-                    ("SELECT r " +
-                            "FROM RetailTransaction r " +
-                            "WHERE r.transactionDay = :transactionDay AND " +
-                            "r.status in :statusList AND " +
-                            "(r.remarks like '%[SC]%' OR r.remarks like '%[PWD]%') " +
-                            "ORDER BY r.orNo")
+                "SELECT r " +
+                        "FROM RetailTransaction r " +
+                        "WHERE r.transactionDay = :transactionDay AND " +
+                        "r.status in :statusList AND " +
+                        "r.discountType in :searchTypes " +
+                        "ORDER BY r.orNo"
                 )
                 query.setParameter("transactionDay", posDay)
                 query.setParameter("statusList",
                     EnumSet.of(RetailTransactionStatus.Exited, RetailTransactionStatus.Paid)
                 )
+                query.setParameter("searchTypes", searchTypes)
                 val transactions = query.resultList
                 for (transaction in transactions) {
                     if (transaction is RetailTransaction) {
