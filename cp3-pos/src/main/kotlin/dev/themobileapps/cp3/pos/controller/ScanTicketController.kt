@@ -15,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.springframework.stereotype.Service
+import java.lang.NumberFormatException
 import java.math.BigDecimal
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
@@ -109,11 +110,17 @@ class ScanTicketController(
         processing = true
 
         CoroutineScope(Dispatchers.Default).launch {
-            val transactionId = ("0".repeat(8) + view.txtCardUid.text).takeLast(8).toInt(16)
+            var transactionId = 0
+            try {
+                transactionId = ("0".repeat(8) + view.txtCardUid.text).takeLast(8).toInt(16)
+            } catch (e: NumberFormatException) {
+                // do nothing
+            }
             var transaction = retailTransactionService.getRetailTransaction(transactionId)
             // try by plate no.
             if (transaction == null) {
-                transaction = retailTransactionService.getRetailTransactionByPlateNoAndStatus(view.txtCardUid.text, RetailTransactionStatus.Parked)
+                val plateNo = view.txtCardUid.text.replace("*", "")
+                transaction = retailTransactionService.getRetailTransactionByPlateNoAndStatus(plateNo, RetailTransactionStatus.Parked)
             }
             if (transaction != null) {
                 if (transaction.status == RetailTransactionStatus.Parked) {

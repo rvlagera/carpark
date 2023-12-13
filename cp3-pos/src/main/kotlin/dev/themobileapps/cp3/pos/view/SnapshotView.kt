@@ -9,7 +9,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import net.miginfocom.swing.MigLayout
+import java.awt.Dialog
 import java.awt.Image
+import java.awt.event.MouseAdapter
+import java.awt.event.MouseEvent
+import java.awt.event.MouseListener
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
@@ -94,6 +98,14 @@ class SnapshotView(view: OffsitePosView) {
                     lblEntry1.horizontalTextPosition = JLabel.CENTER
                     lblEntry1.horizontalAlignment = JLabel.CENTER
                     panel.add(lblEntry1, "grow, align center")
+                    lblEntry1.addMouseListener(object :MouseAdapter() {
+                        override fun mouseClicked(e: MouseEvent) {
+                            println("mouse clicked")
+                            val zoomSnapshotView = ZoomSnapshotView(frame, "Entry 1", snapshot.entryImage1!!)
+                            zoomSnapshotView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+                            zoomSnapshotView.showDialog()
+                        }
+                    })
                 }
                 if (snapshot.exitImage1 != null) {
                     lblExit1.icon = ImageIcon(ImageIcon(snapshot.exitImage1).image
@@ -102,6 +114,14 @@ class SnapshotView(view: OffsitePosView) {
                     lblExit1.horizontalTextPosition = JLabel.CENTER
                     lblExit1.horizontalAlignment = JLabel.CENTER
                     panel.add(lblExit1, "grow, align center")
+                    lblExit1.addMouseListener(object :MouseAdapter() {
+                        override fun mouseClicked(e: MouseEvent) {
+                            println("mouse clicked")
+                            val zoomSnapshotView = ZoomSnapshotView(frame, "Exit 1", snapshot.exitImage1!!)
+                            zoomSnapshotView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+                            zoomSnapshotView.showDialog()
+                        }
+                    })
                 }
                 if (snapshot.entryImage2 != null) {
                     lblEntry2.icon = ImageIcon(ImageIcon(snapshot.entryImage2).image
@@ -110,14 +130,30 @@ class SnapshotView(view: OffsitePosView) {
                     lblEntry2.horizontalTextPosition = JLabel.CENTER
                     lblEntry2.horizontalAlignment = JLabel.CENTER
                     panel.add(lblEntry2, "grow, align center")
+                    lblEntry2.addMouseListener(object :MouseAdapter() {
+                        override fun mouseClicked(e: MouseEvent) {
+                            println("mouse clicked")
+                            val zoomSnapshotView = ZoomSnapshotView(frame, "Entry 2", snapshot.entryImage2!!)
+                            zoomSnapshotView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+                            zoomSnapshotView.showDialog()
+                        }
+                    })
                 }
                 if (snapshot.exitImage2 != null) {
                     lblExit2.icon = ImageIcon(ImageIcon(snapshot.exitImage2).image
                         .getScaledInstance(400, 225, Image.SCALE_DEFAULT))
                     lblExit2.verticalTextPosition = JLabel.TOP
                     lblExit2.horizontalTextPosition = JLabel.CENTER
-                    lblExit1.horizontalAlignment = JLabel.CENTER
+                    lblExit2.horizontalAlignment = JLabel.CENTER
                     panel.add(lblExit2, "grow, align center")
+                    lblExit2.addMouseListener(object :MouseAdapter() {
+                        override fun mouseClicked(e: MouseEvent) {
+                            println("mouse clicked")
+                            val zoomSnapshotView = ZoomSnapshotView(frame, "Exit 2", snapshot.exitImage2!!)
+                            zoomSnapshotView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+                            zoomSnapshotView.showDialog()
+                        }
+                    })
                 }
             }
 

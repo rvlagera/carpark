@@ -13,7 +13,7 @@ interface RetailTransactionRepository : JpaRepository<RetailTransaction, Int> {
     @Query("SELECT r FROM RetailTransaction r WHERE r.orNo = :orNo")
     fun findOrNo(@Param("orNo") orNo: Int): RetailTransaction
 
-    fun findFirstByPlateNoAndStatusOrderByIdDesc(plateNo: String, status: RetailTransactionStatus): RetailTransaction
+    fun findFirstByPlateNoAndStatusOrderByIdDesc(plateNo: String, status: RetailTransactionStatus): RetailTransaction?
 
     fun findAllByTransactionShift(shift: TransactionShift): List<RetailTransaction>
 
