@@ -75,20 +75,20 @@
 		<controller name="TypicalNotResetOnSave"/>
 	</module>
 
-	<module name="GenerateBirReportDaily">
-		<model name="GenerateBirReportDaily"/>
-		<controller name="GenerateBirReportDaily"/>
-	</module>
+<!--	<module name="GenerateBirReportDaily">-->
+<!--		<model name="GenerateBirReportDaily"/>-->
+<!--		<controller name="GenerateBirReportDaily"/>-->
+<!--	</module>-->
 
-	<module name="GenerateBirReportMonthly">
-		<model name="GenerateBirReportMonthly"/>
-		<controller name="GenerateBirReportMonthly"/>
-	</module>
+<!--	<module name="GenerateBirReportMonthly">-->
+<!--		<model name="GenerateBirReportMonthly"/>-->
+<!--		<controller name="GenerateBirReportMonthly"/>-->
+<!--	</module>-->
 
-	<module name="GenerateBirReportYearly">
-		<model name="GenerateBirReportYearly"/>
-		<controller name="GenerateBirReportYearly"/>
-	</module>
+<!--	<module name="GenerateBirReportYearly">-->
+<!--		<model name="GenerateBirReportYearly"/>-->
+<!--		<controller name="GenerateBirReportYearly"/>-->
+<!--	</module>-->
 
 	<module name="GenerateBirSalesSummaryReport">
 		<model name="GenerateBirSalesSummaryReport" />
