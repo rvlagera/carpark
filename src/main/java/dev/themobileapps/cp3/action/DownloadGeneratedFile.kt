@@ -22,7 +22,7 @@ class DownloadGeneratedFile : HttpServlet() {
      */
     @Throws(ServletException::class, IOException::class)
     override fun doGet(request: HttpServletRequest, response: HttpServletResponse) {
-        println(">>>>>>>>>>>>>>>>>>DownloadGeneratedFile")
+        println(">>>>>>>>>>>>>>>>>>DownloadGeneratedFile<<<<<<<<<<<<<<<<<<<<<")
         val path = request.getParameter("path")
         val filename = request.getParameter("filename").replace("\\s".toRegex(), "_").replace(" ".toRegex(), "_")
         val file = File(path + filename)

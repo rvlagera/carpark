@@ -16,7 +16,6 @@ import java.util.*
 import kotlin.collections.ArrayList
 import kotlin.collections.HashMap
 
-
 class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
 
     private val SHEET_NAME = "BIRSalesSummaryReport"
@@ -317,11 +316,11 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
 
         // get first POS Day within range
         val query = em.createQuery(
-            "SELECT p.id " +
-                    "FROM TransactionDay p " +
-                    "WHERE p.terminal = :terminal AND " +
-                    "p.openedAt BETWEEN :startRange AND :endRange " +
-                    "ORDER BY p.id DESC "
+            "SELECT t " +
+                    "FROM TransactionDay t " +
+                    "WHERE t.terminal = :terminal AND " +
+                    "t.openedAt BETWEEN :startRange AND :endRange " +
+                    "ORDER BY t.id DESC "
         )
         query.setParameter("terminal", terminal)
         query.setParameter("startRange", startRange)

@@ -41,6 +41,7 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
         // Create the save path initially to avoid error later
         val file = File(savePath)
         if (!file.exists() && !file.mkdirs()) {
+            println("Cannot create save folder!")
             addError("create_directory_error", savePath)
         }
         if (process()) {
@@ -180,7 +181,7 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
                 "general"
             )
             val ce = CreateExcel2(
-                templatePath = "BIR_SC_PWD_Sales_Report.xlsx",
+                templatePath = """C:\carpark.v3\reports\BIR_SC_PWD_Sales_Report.xlsx""",
                 sheetIndex = 0,
                 savePath = savePath + filename,
                 sheetName = SHEET_NAME,
@@ -223,32 +224,37 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
 
         // get first POS Day within range
         var query = em.createQuery(
-            "SELECT t.id " +
+            "SELECT t " +
                     "FROM TransactionDay t " +
                     "WHERE t.terminal = :terminal AND " +
                     "t.openedAt BETWEEN :startRange AND :endRange " +
-                    "ORDER BY t.id", Int::class.java
+                    "ORDER BY t.id"
         )
         query.setParameter("terminal", terminal)
         query.setParameter("startRange", startRange)
         query.setParameter("endRange", endRange)
-        val posDayIds = query.resultList
-        for (posDayId: Int in posDayIds) {
-            val transactionDay = em.find(TransactionDay::class.java, posDayId)
-            query = em.createQuery(
-                ("SELECT r.id " +
-                        "FROM RetailTransaction r " +
-                        "WHERE r.transactionDay = :transactionDay AND " +
-                        "r.status in :statusList AND " +
-                        "(r.remarks like '%[SC]%' OR r.remarks like '%[PWD]%') " +
-                        "ORDER BY r.orNo"), Int::class.java
-            )
-            query.setParameter("transactionDay", transactionDay)
-            query.setParameter(
-                "statusList",
-                EnumSet.of(RetailTransactionStatus.Exited, RetailTransactionStatus.Paid)
-            )
-            result.addAll(query.resultList)
+        val posDays = query.resultList
+        for (posDay in posDays) {
+            if (posDay is TransactionDay) {
+                query = em.createQuery(
+                    ("SELECT r " +
+                            "FROM RetailTransaction r " +
+                            "WHERE r.transactionDay = :transactionDay AND " +
+                            "r.status in :statusList AND " +
+                            "(r.remarks like '%[SC]%' OR r.remarks like '%[PWD]%') " +
+                            "ORDER BY r.orNo")
+                )
+                query.setParameter("transactionDay", posDay)
+                query.setParameter("statusList",
+                    EnumSet.of(RetailTransactionStatus.Exited, RetailTransactionStatus.Paid)
+                )
+                val transactions = query.resultList
+                for (transaction in transactions) {
+                    if (transaction is RetailTransaction) {
+                        transaction.id?.let { result.add(it) }
+                    }
+                }
+            }
         }
 
         if (em.isOpen) {
@@ -291,7 +297,7 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
     }
 
     override fun getForwardURI(): String {
-        return "/DownloadGeneratedFile?path=$savePath&filename=$filename"
+        return ("/DownloadGeneratedFile?path=$savePath&filename=$filename").replace("\\", "/")
     }
 
     override fun inNewWindow(): Boolean {
