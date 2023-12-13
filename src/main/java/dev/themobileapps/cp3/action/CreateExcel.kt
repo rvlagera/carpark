@@ -104,7 +104,7 @@ class CreateExcel(val templatePath: String, val sheetIndex: Int, val savePath: S
                 val sheet = wb.getSheetAt(sheetIndex)
                 wb.setSheetName(sheetIndex, sheetName) // Override the one on the template
                 var row: XSSFRow
-                var cell: XSSFCell
+                var cell: XSSFCell? = null
                 var rowIndex = 0
                 var cellIndex = 0
                 // New: Cell index of the detail placeholder
@@ -119,18 +119,25 @@ class CreateExcel(val templatePath: String, val sheetIndex: Int, val savePath: S
                         row = sheet.getRow(rowIndex)
 
                     } catch (e: NullPointerException) {
-                        row = sheet.createRow(rowIndex)
+                        break
 
                     }
-//                    if (row == null) {
-//                    }
+
 
                     // We only support fixed column length and expanding row.
                     val cellCount = row.getLastCellNum()
                     cellIndex = 0
                     while (cellIndex < cellCount) {
-                        cell = row.getCell(cellIndex)
-                        cellStr = if (cell == null) "" else cell.toString()
+                        try {
+                            cell = row.getCell(cellIndex)
+                            cellStr = cell.toString()
+
+                        } catch (e: NullPointerException) {
+                            break
+
+                        }
+
+//                        cellStr = if (cell == null) "" else cell.toString()
 
                         // Immediately break if cellStr is #end
                         if (cellStr == "#end") {
@@ -153,7 +160,7 @@ class CreateExcel(val templatePath: String, val sheetIndex: Int, val savePath: S
 
                             // This will give a free row for the detail placeholder,
                             // moving the existing rows based on detail row count
-                            val detailCount = getValueArr(cellStr)!!.size
+                            val detailCount = getValueArr(cellStr).size
                             sheet.shiftRows(rowIndex, rowIndex + detailCount, detailCount)
                             var formatList: List<String?>? = null
                             var formatArr: Array<String?>? = null
@@ -165,7 +172,7 @@ class CreateExcel(val templatePath: String, val sheetIndex: Int, val savePath: S
                             }
                             tempCellIndex = cellIndex
                             var detailLength = 0
-                            for (valuesArr in getValueArr(cellStr)!!) {
+                            for (valuesArr in getValueArr(cellStr)) {
                                 row = sheet.createRow(rowIndex++)
                                 var col = 0
                                 for (value in valuesArr) {
@@ -295,13 +302,15 @@ class CreateExcel(val templatePath: String, val sheetIndex: Int, val savePath: S
      * @param cell [Cell]
      * @param value A value
      */
-    private fun setValue(cell: XSSFCell, value: String) {
-        if (value.matches("^\\d+$".toRegex())) {
-            cell.setCellValue(value.toInt().toString())
-        } else if (value.matches("-?\\d+\\.\\d+".toRegex())) {
-            cell.setCellValue(value.toDouble())
-        } else {
-            cell.setCellValue(value)
+    private fun setValue(cell: XSSFCell?, value: String) {
+        if (cell != null) {
+            if (value.matches("^\\d+$".toRegex())) {
+                cell.setCellValue(value.toInt().toString())
+            } else if (value.matches("-?\\d+\\.\\d+".toRegex())) {
+                cell.setCellValue(value.toDouble())
+            } else {
+                cell.setCellValue(value)
+            }
         }
     }
 
