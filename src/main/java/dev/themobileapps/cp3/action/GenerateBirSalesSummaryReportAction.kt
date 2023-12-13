@@ -272,7 +272,7 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
                 "number",
                 "general"
             )
-            val ce = CreateExcel2(
+            val ce = CreateExcel(
                 templatePath = """C:\carpark.v3\reports\BIR_Sales_Summary_Report.xlsx""",
                 sheetIndex = 0,
                 savePath = savePath + filename,

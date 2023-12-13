@@ -6,10 +6,9 @@ import org.apache.poi.xssf.usermodel.XSSFRow
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import java.io.*
 import java.util.*
-import java.util.concurrent.atomic.AtomicInteger
 
 
-class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: String, val sheetName: String, val placeholders: Map<String, Any>) {
+class CreateExcel(val templatePath: String, val sheetIndex: Int, val savePath: String, val sheetName: String, val placeholders: Map<String, Any>) {
 
 //    /**
 //     * Path of the template Excel file.
@@ -336,7 +335,7 @@ class CreateExcel2(val templatePath: String, val sheetIndex: Int, val savePath: 
                 result = if (isAbsolutePath(templatePath)) {
                     FileInputStream(templatePath)
                 } else {
-                    CreateExcel2::class.java.getResourceAsStream("/$templatePath")
+                    CreateExcel::class.java.getResourceAsStream("/$templatePath")
                 }
                 if (result == null) {
                     // Try for relative file
