@@ -69,7 +69,7 @@ class ScanTicketView(view: OffsitePosView) {
 
             lblHeader = JLabel("Scan ticket or entry Card UID", SwingConstants.CENTER)
             panel.add(lblHeader)
-            panel.add(JLabel("Card UID or Plate No."), "gapy 8")
+            panel.add(JLabel("Card UID or *Plate No."), "gapy 8")
             panel.add(txtCardUid)
 
             panel.add(btnNext, "gaptop 12, w 48%, split")

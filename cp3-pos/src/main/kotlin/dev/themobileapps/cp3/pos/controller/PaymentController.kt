@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.awt.Dialog
+import java.lang.NumberFormatException
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormat
@@ -53,6 +54,33 @@ class PaymentController(
                         timeOfPayment
                     )
                 if (!parkingFee.gracePeriod) {
+                    // compute parameter
+                    if (!transaction.computeParameter.isNullOrBlank()) {
+                        val match = Regex("^(\\w+)\\s+(\\d*\\.?\\d+)").find(transaction.computeParameter!!)
+                        if (match != null) {
+                            val keyword = match.groupValues[1]
+                            val param = match.groupValues[2]
+
+                            if (keyword.lowercase() == "add") {
+                                var value = BigDecimal.ZERO
+                                try {
+                                    value = param.toBigDecimal()
+                                    parkingFee.amount += value
+                                } catch (e: NumberFormatException) {
+                                    // do nothing
+                                }
+                            } else if (keyword.lowercase() == "fix") {
+                                var value = BigDecimal.ZERO
+                                try {
+                                    value = param.toBigDecimal()
+                                    parkingFee.amount = value
+                                } catch (e: NumberFormatException) {
+                                    // do nothing
+                                }
+                            }
+                        }
+                    }
+
                     // update record
                     transaction.timeOfPayment = timeOfPayment
                     transaction.subtotal= parkingFee.amount

@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="CashierView cleanup">
-      <change afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/ZoomSnapshotView.kt" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="plate no. search error, zoom snapshot">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/RetailTransactionRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -220,15 +217,7 @@
       <workItem from="1702295103312" duration="1343000" />
       <workItem from="1702343668286" duration="1210000" />
       <workItem from="1702348675146" duration="6371000" />
-      <workItem from="1702430295007" duration="6816000" />
-    </task>
-    <task id="LOCAL-00120" summary="Seda Hotels background display">
-      <option name="closed" value="true" />
-      <created>1701956077040</created>
-      <option name="number" value="00120" />
-      <option name="presentableId" value="LOCAL-00120" />
-      <option name="project" value="LOCAL" />
-      <updated>1701956077040</updated>
+      <workItem from="1702430295007" duration="9477000" />
     </task>
     <task id="LOCAL-00121" summary="remove media files">
       <option name="closed" value="true" />
@@ -614,7 +603,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702431368337</updated>
     </task>
-    <option name="localTasksCounter" value="169" />
+    <task id="LOCAL-00169" summary="plate no. search error, zoom snapshot">
+      <option name="closed" value="true" />
+      <created>1702451078033</created>
+      <option name="number" value="00169" />
+      <option name="presentableId" value="LOCAL-00169" />
+      <option name="project" value="LOCAL" />
+      <updated>1702451078033</updated>
+    </task>
+    <option name="localTasksCounter" value="170" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -633,7 +630,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="open drawer, start of CustomerDisplayService" />
     <MESSAGE value="application.yml serial port cleanup" />
     <MESSAGE value="CustomerDisplayService" />
     <MESSAGE value="customer display" />
@@ -658,7 +654,8 @@
     <MESSAGE value="reports" />
     <MESSAGE value="UpdateNotes" />
     <MESSAGE value="CashierView cleanup" />
-    <option name="LAST_COMMIT_MESSAGE" value="CashierView cleanup" />
+    <MESSAGE value="plate no. search error, zoom snapshot" />
+    <option name="LAST_COMMIT_MESSAGE" value="plate no. search error, zoom snapshot" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -703,7 +700,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>325</line>
+          <line>353</line>
           <option name="timeStamp" value="47" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
@@ -723,7 +720,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>370</line>
+          <line>398</line>
           <option name="timeStamp" value="53" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">

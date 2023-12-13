@@ -65,7 +65,7 @@ class ParkerTypeView(frame: JFrame, title: String, request: ParkerTypeDto) : JDi
 
         panel.add(JLabel("Parker Type"), "gapy 8")
         panel.add(cbParkerType)
-        panel.add(JLabel("Parameter"), "gapy 8")
+        panel.add(JLabel("Parameter (add / fix)"), "gapy 8")
         panel.add(txtParameter)
         panel.add(btnOk, "split")
         panel.add(btnCancel, "gapy 25")
