@@ -15,7 +15,7 @@ import javax.persistence.*
 @View(name = "Standard", members = "#id, entryTerminal; paymentTerminal, exitTerminal; " +
         "payUponEntry, cardUid; " +
         "timeOfEntry, timeOfExit; timeOfPayment; parkingDuration, plateNo; " +
-        "parkerType, notes; status; gracePeriod, complimentary; lostTicket; " +
+        "parkerType, notes; status; gracePeriod, lostTicket; complimentary, complimentaryNo;" +
         "discountType, computeParameter; discountName, discountNo; customer_name, customer_address; " +
         "customer_tin, customer_business; subtotal; vatDiscount, discount; " +
         "totalAmount; amountTendered, changeDue; transNo, reprintNo; orDate, orNo; " +
@@ -25,8 +25,8 @@ import javax.persistence.*
 )
 @View(name = "PlateNo", members = "#cardUid, status; entryTerminal, timeOfEntry; " +
         "parkerType; plateNo, notes; snapshot { snapshot; }")
-@Tab(properties = "id, payUponEntry, cardUid, timeOfEntry, timeOfExit, plateNo, " +
-        "parkerType.code, notes, status, totalAmount, orDate, orNo",
+@Tab(properties = "id, cardUid, timeOfEntry, timeOfExit, plateNo, " +
+        "parkerType.code, complimentary, complimentaryNo, notes, status, totalAmount, orNo",
     defaultOrder = "\${id} desc")
 @Tab(name = "PlateNoUpdate", properties = "cardUid, status, entryTerminal.code, timeOfEntry, " +
         "parkerType.code, plateNo, notes",
