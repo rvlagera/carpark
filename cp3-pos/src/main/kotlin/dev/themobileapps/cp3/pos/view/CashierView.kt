@@ -13,6 +13,7 @@ import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.JButton
 import javax.swing.JFrame
+import javax.swing.JOptionPane
 import javax.swing.JPanel
 
 class CashierView {
@@ -22,9 +23,9 @@ class CashierView {
     lateinit var btnIssueCard: JButton
     lateinit var btnEntryPos: JButton
     lateinit var btnExitPos: JButton
+    lateinit var btnOffsitePos: JButton
     lateinit var btnReprintOr: JButton
     lateinit var btnReprintVoid: JButton
-    lateinit var btnTestPos: JButton
     lateinit var btnLogout: JButton
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
@@ -58,6 +59,8 @@ class CashierView {
                 "[light]background:darken(@background,10%);" +
                 "[dark]background:lighten(@background,10%);")
             btnIssueCard.addActionListener {
+                JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
+                    "Cashier", JOptionPane.DEFAULT_OPTION)
             }
 
             btnEntryPos = JButton("Entry POS")
@@ -65,6 +68,8 @@ class CashierView {
                 "[light]background:darken(@background,10%);" +
                 "[dark]background:lighten(@background,10%);")
             btnEntryPos.addActionListener {
+                JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
+                    "Cashier", JOptionPane.DEFAULT_OPTION)
             }
 
             btnExitPos = JButton("Exit POS")
@@ -72,6 +77,17 @@ class CashierView {
                 "[light]background:darken(@background,10%);" +
                 "[dark]background:lighten(@background,10%);")
             btnExitPos.addActionListener {
+                JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
+                    "Cashier", JOptionPane.DEFAULT_OPTION)
+            }
+
+            btnOffsitePos = JButton("Offsite POS")
+            btnOffsitePos.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnOffsitePos.addActionListener {
+                OffsitePosView()
+                frame.dispose()
             }
 
             btnReprintOr = JButton("Reprint O.R.")
@@ -90,15 +106,6 @@ class CashierView {
                 controller.reprintVoid(this@CashierView)
             }
 
-            btnTestPos = JButton("Offsite POS")
-            btnTestPos.putClientProperty(FlatClientProperties.STYLE,
-                "[light]background:darken(@background,10%);" +
-                        "[dark]background:lighten(@background,10%);")
-            btnTestPos.addActionListener {
-                OffsitePosView()
-                frame.dispose()
-            }
-
             btnLogout = JButton("Logout")
             btnLogout.putClientProperty(FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
@@ -112,9 +119,9 @@ class CashierView {
             panel.add(btnIssueCard, "gapy 10")
             panel.add(btnEntryPos, "gapy 10")
             panel.add(btnExitPos, "gapy 10")
+            panel.add(btnOffsitePos, "gapy 10")
             panel.add(btnReprintOr, "gapy 10")
             panel.add(btnReprintVoid, "gapy 10")
-            panel.add(btnTestPos, "gapy 10")
             panel.add(btnLogout, "gapy 10")
 
             frame.add(panel)
