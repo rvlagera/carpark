@@ -56,7 +56,7 @@ class PaymentController(
                 if (!parkingFee.gracePeriod) {
                     // compute parameter
                     if (!transaction.computeParameter.isNullOrBlank()) {
-                        val match = Regex("^(\\w+)\\s+(\\d*\\.?\\d+)").find(transaction.computeParameter!!)
+                        val match = Regex("^(\\w+)\\s+(\\d+\\.?\\d+)").find(transaction.computeParameter!!)
                         if (match != null) {
                             val keyword = match.groupValues[1]
                             val param = match.groupValues[2]
