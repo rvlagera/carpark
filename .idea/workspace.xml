@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="compute parameter - add, fix">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backup_database.bat" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/backup_database.bat" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="scripts">
+      <change beforePath="$PROJECT_DIR$/scripts/db_reset_car_park3.sql" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/db_reset_car_park3.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,13 +58,14 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\temp\tutorial\cp3\scripts" />
       <recent name="C:\temp\tutorial\cp3\media" />
       <recent name="C:\temp\tutorial\cp3\template" />
       <recent name="C:\temp\tutorial\cp3\relay" />
       <recent name="C:\temp\tutorial\cp3\cp3-core\src\main\kotlin\dev\themobileapps\cp3\core\service" />
-      <recent name="C:\temp\tutorial\cp3\cp3-dispenser\src\main\kotlin\dev\themobileapps\cp3\dispenser\service" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\temp\tutorial\cp3\scripts" />
       <recent name="C:\temp\tutorial\cp3\temp" />
     </key>
     <key name="MoveKotlinTopLevelDeclarationsDialog.RECENTS_KEY">
@@ -218,15 +218,7 @@
       <workItem from="1702343668286" duration="1210000" />
       <workItem from="1702348675146" duration="6371000" />
       <workItem from="1702430295007" duration="12574000" />
-      <workItem from="1702514562717" duration="408000" />
-    </task>
-    <task id="LOCAL-00123" summary="ParkerTypeAction, computeParameter">
-      <option name="closed" value="true" />
-      <created>1702003484436</created>
-      <option name="number" value="00123" />
-      <option name="presentableId" value="LOCAL-00123" />
-      <option name="project" value="LOCAL" />
-      <updated>1702003484436</updated>
+      <workItem from="1702514562717" duration="760000" />
     </task>
     <task id="LOCAL-00124" summary="dispenser.txt">
       <option name="closed" value="true" />
@@ -612,7 +604,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702461764518</updated>
     </task>
-    <option name="localTasksCounter" value="172" />
+    <task id="LOCAL-00172" summary="scripts">
+      <option name="closed" value="true" />
+      <created>1702515033524</created>
+      <option name="number" value="00172" />
+      <option name="presentableId" value="LOCAL-00172" />
+      <option name="project" value="LOCAL" />
+      <updated>1702515033525</updated>
+    </task>
+    <option name="localTasksCounter" value="173" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -631,7 +631,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="CustomerDisplayService" />
     <MESSAGE value="customer display" />
     <MESSAGE value="reset after printing" />
     <MESSAGE value="OR reprint" />
@@ -656,7 +655,8 @@
     <MESSAGE value="CashierView cleanup" />
     <MESSAGE value="plate no. search error, zoom snapshot" />
     <MESSAGE value="compute parameter - add, fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="compute parameter - add, fix" />
+    <MESSAGE value="scripts" />
+    <option name="LAST_COMMIT_MESSAGE" value="scripts" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
