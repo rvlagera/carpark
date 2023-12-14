@@ -3,14 +3,20 @@ update terminal set last_or_no = 0, last_void_no = 0, last_trans_no = 0, status 
 transaction_day_id = null, last_transaction_day_id = null, 
 transaction_shift_id = null, last_transaction_shift_id = null;
 
-truncate system_log restart identity;
+delete from system_log;
+alter sequence system_log_id_seq restart;
 
-truncate retail_transaction restart identity;
+delete from retail_snapshot;
+alter sequence retail_snashot_id_seq restart;
 
-truncate retail_snapshot restart identity;
+delete from retail_transaction;
+alter sequence retail_transaction_id_seq restart;
 
-truncate void_transaction restart identity;
+delete from void_transaction;
+alter sequence void_transaction_id_seq restart;
 
-truncate transaction_shift restart identity;
+delete from transaction_shift;
+alter sequence transaction_shift_id_seq restart;
 
-truncate transaction_day restart identity;
+delete from transaction_day;
+alter sequence transaction_day_id_seq restart;
