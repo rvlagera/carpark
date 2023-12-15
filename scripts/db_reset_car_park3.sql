@@ -7,7 +7,7 @@ delete from system_log;
 alter sequence system_log_id_seq restart;
 
 delete from retail_snapshot;
-alter sequence retail_snashot_id_seq restart;
+alter sequence retail_snapshot_id_seq restart;
 
 delete from retail_transaction;
 alter sequence retail_transaction_id_seq restart;
