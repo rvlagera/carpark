@@ -92,19 +92,25 @@ class LostTicketController(
                             } else {
                                 println("Within Grace Period of Parker Type ${parkerType.code}...")
                                 JOptionPane.showConfirmDialog(view.frame, "Within Grace Period, no charges yet.",
-                                    "POS", JOptionPane.DEFAULT_OPTION)
+                                    "Lost Ticket", JOptionPane.DEFAULT_OPTION)
                             }
 
                         } else {
                             println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
+                            JOptionPane.showConfirmDialog(view.frame, "Error processing lost ticket.",
+                                "Lost Ticket", JOptionPane.DEFAULT_OPTION)
                         }
 
                     } else {
                         println("Status of transaction (Card UID: ${transaction.cardUid}) is not Parked...")
+                        JOptionPane.showConfirmDialog(view.frame, "Error processing lost ticket.",
+                            "Lost Ticket", JOptionPane.DEFAULT_OPTION)
                     }
 
                 } else {
                     println("Cannot create a Lost Ticket RetailTransaction...")
+                    JOptionPane.showConfirmDialog(view.frame, "Error processing lost ticket.",
+                        "Lost Ticket", JOptionPane.DEFAULT_OPTION)
                 }
 
                 view.txtTimeOfEntry.value = Date()
