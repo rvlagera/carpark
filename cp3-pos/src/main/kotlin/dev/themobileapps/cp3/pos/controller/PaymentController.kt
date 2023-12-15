@@ -126,12 +126,18 @@ class PaymentController(
 
                 } else {
                     println("Within Grace Period of Parker Type ${parkerType.code}...")
+                    JOptionPane.showConfirmDialog(view.frame, "Within Grace Period, no charges yet.",
+                        "Payment", JOptionPane.DEFAULT_OPTION)
                 }
             } else {
                 println("ParkerType record (${transaction.parkerType!!.code!!}) not found...")
+                JOptionPane.showConfirmDialog(view.frame, "Error processing payment computation.",
+                    "Payment", JOptionPane.DEFAULT_OPTION)
             }
         } else {
             println("RetailTransaction record not found...")
+            JOptionPane.showConfirmDialog(view.frame, "Error processing payment computation.",
+                "Payment", JOptionPane.DEFAULT_OPTION)
         }
 
     }
@@ -240,6 +246,9 @@ class PaymentController(
                 transaction!!.parkerType = parkerType
                 computeParkingFee(view, parentView)
                 updateDisplay(view, parentView)
+            } else {
+                JOptionPane.showConfirmDialog(view.frame, "Error processing action.",
+                    "Payment", JOptionPane.DEFAULT_OPTION)
             }
         }
     }
@@ -252,6 +261,9 @@ class PaymentController(
                 transaction!!.parkerType = parkerType
                 computeParkingFee(view, parentView)
                 updateDisplay(view, parentView)
+            } else {
+                JOptionPane.showConfirmDialog(view.frame, "Error processing action.",
+                    "Payment", JOptionPane.DEFAULT_OPTION)
             }
         }
     }
@@ -264,6 +276,9 @@ class PaymentController(
                 transaction!!.parkerType = parkerType
                 computeParkingFee(view, parentView)
                 updateDisplay(view, parentView)
+            } else {
+                JOptionPane.showConfirmDialog(view.frame, "Error processing action.",
+                    "Payment", JOptionPane.DEFAULT_OPTION)
             }
         }
     }
@@ -291,6 +306,9 @@ class PaymentController(
                 computeParkingFee(view, parentView)
                 updateDisplay(view, parentView)
             }
+        } else {
+            JOptionPane.showConfirmDialog(view.frame, "Error processing action.",
+                "Payment", JOptionPane.DEFAULT_OPTION)
         }
 
     }
@@ -413,8 +431,11 @@ class PaymentController(
                 computeParkingFee(view, parentView)
                 updateDisplay(view, parentView)
             }
-        }
 
+        } else {
+            JOptionPane.showConfirmDialog(view.frame, "Error processing action.",
+                "Payment", JOptionPane.DEFAULT_OPTION)
+        }
     }
 
     fun btnCustomerInfoAction(view: PaymentView, parentView: OffsitePosView) {
@@ -550,6 +571,11 @@ class PaymentController(
                         println("Amount Tendered less than Total Amount...")
                     }
 
+                } else {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, "Error processing payment.",
+                            "Payment", JOptionPane.DEFAULT_OPTION)
+                    }
                 }
 
             }
