@@ -128,12 +128,10 @@ scanner:
     parity: None
 
 relay:
-  displayDelay: 5_000
-  serialWriteDelay: 200
-  fileDeleteDelay: 1_000
+  processDelay: 500
   relayRequestFolder: './relay'
 
-  serialPort:
+  relayPort:
     comPort: COM1
     baudRate: 9600
     dataBits: 8

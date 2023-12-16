@@ -1,6 +1,6 @@
 package dev.themobileapps.cp3.relay.config
 
-data class SerialPort(
+data class SerialPortDto(
     val comPort: String,
     val baudRate: Int,
     val dataBits: Int,

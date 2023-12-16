@@ -2,20 +2,28 @@ package dev.themobileapps.cp3.relay.service
 
 import dev.themobileapps.cp3.relay.config.AppProperties
 import dev.themobileapps.cp3.relay.utility.getAutonixFormat
+import jssc.SerialPort
+import jssc.SerialPortList
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers.Default
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.springframework.stereotype.Service
-import java.nio.file.*
+import java.io.File
+import java.nio.file.Files
+import java.nio.file.Paths
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 @Service
 class AppService(
     val properties: AppProperties,
-    val serialPortService: SerialPortService
 ) {
 
+    var port: SerialPort? = null
     val channel = Channel<String>()
 
     fun run() {
@@ -24,60 +32,64 @@ class AppService(
         setup()
 
         CoroutineScope(IO).launch {
+            port = SerialPort(properties.relayPort.comPort)
+            port!!.openPort()
+            port!!.setParams(
+                properties.relayPort.baudRate,
+                properties.relayPort.dataBits,
+                properties.relayPort.stopBits,
+                when (properties.relayPort.parity.uppercase()) {
+                    "ODD" -> SerialPort.PARITY_ODD
+                    "EVEN" -> SerialPort.PARITY_EVEN
+                    "MARK" -> SerialPort.PARITY_MARK
+                    "SPACE" -> SerialPort.PARITY_SPACE
+                    else -> SerialPort.PARITY_NONE
+                }
+            )
+
             writeToSerialPort()
         }
 
-        println("Starting a background process for watching folder")
+        println("Monitoring request folder (${properties.relayRequestFolder})...")
 
-        val directory = Path.of(properties.relayRequestFolder)
-        val watchService = FileSystems.getDefault().newWatchService()
+        runBlocking {
+            while (true) {
 
-        val watchKey = directory.register(watchService, StandardWatchEventKinds.ENTRY_CREATE)
+                val files = File(properties.relayRequestFolder).walk()
+                    .filter { file -> Files.isRegularFile(file.toPath()) }
+                    .filter { file -> file.toString().endsWith(".txt") }
 
-        while (true) {
-            for (event in watchKey.pollEvents()) {
-                if (event.kind() == StandardWatchEventKinds.ENTRY_CREATE) {
-                    val filename = event.context().toString()
-                    println("A new file was detected: $filename")
-
+                for (file in files) {
                     CoroutineScope(IO).launch {
-                        processRequestFile(filename)
+                        processRequestFile(file.toString())
                     }
 
+                    // delete file
+                    println("Deleting file $file...")
+                    file.delete()
                 }
 
-            }
-            if (!watchKey.reset()) {
-                watchKey.cancel()
-                watchService.close()
-                break
+                delay(properties.processDelay.toLong())
             }
         }
-
     }
 
     private fun setup() {
         println("Available COM Ports:")
-        serialPortService.listPorts()
-        println()
-        serialPortService.setup()
-        println()
+        for (port in SerialPortList.getPortNames()) {
+            println(port)
+        }
     }
 
     suspend fun processRequestFile(filename: String) {
         if (!(filename.isBlank() || filename == "null")) {
+            println("${DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a")
+                .format(LocalDateTime.now())}:  Processing file $filename...")
             val match = Regex("relay(\\d)active(\\d)sec.txt").find(filename)
             if (match != null) {
                 activateRelay(match.groupValues[1].toInt(), match.groupValues[2].toInt())
             }
-
-            // delete file
-            delay(properties.fileDeleteDelay.toLong())
-            val file = Paths.get(properties.relayRequestFolder, filename).toFile()
-            println("Deleting file $file")
-            file.delete()
         }
-
     }
 
     private suspend fun activateRelay(relayNo: Int, duration: Int) {
@@ -88,7 +100,7 @@ class AppService(
         channel.send(onCmd)
 
         println("Delaying for $duration seconds (relay $relayNo)...")
-        delay((duration * 1_000L) + properties.serialWriteDelay)
+        delay(duration * 1_000L)
 
         println("Closing relay $relayNo...")
         channel.send(offCmd)
@@ -98,7 +110,7 @@ class AppService(
         for (cmd in channel) {
             println("Serial port write request detected...")
 
-            serialPortService.write(getAutonixFormat(cmd.toByteArray()))
+            port!!.writeBytes(getAutonixFormat(cmd.toByteArray()))
         }
     }
 
