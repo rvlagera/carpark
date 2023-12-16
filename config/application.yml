@@ -16,7 +16,7 @@ pos:
   lostTicketHours: 1
   paymentGracePeriod: 15
   openCashDrawer: '1b,70,00'
-  withCustomerDisplay: Yes
+  withCustomerDisplay: No
   customerDisplaySize: 20
   welcomeDisplay1: 'Welcome to'
   welcomeDisplay2: 'Seda Vertis North'
@@ -25,7 +25,7 @@ pos:
   transactionDayMaxHours: 25
   templateFolder: './template'
   eReportFolder: './ereport'
-  printerPort: '\\ZenbookS13\POSPrinter'
+  printerPort: '\\ZenbookS13\PosPrinter'
   relayRequestFolder: './relay'
   relayNo: 1
   relayActiveDuration: 2
