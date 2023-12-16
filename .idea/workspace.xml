@@ -4,14 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="test pos printer">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="change relay implementation&#10;&#10;- from file watch to pooling">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/PosReportService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cp3-relay/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/AppProperties.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/SerialPort.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/SerialPortDto.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/SerialPortService.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/utility/Autonix.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/utility/Autonix.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -242,15 +239,7 @@
       <workItem from="1702695849949" duration="40000" />
       <workItem from="1702731010660" duration="1637000" />
       <workItem from="1702732660201" duration="1524000" />
-      <workItem from="1702734601483" duration="1539000" />
-    </task>
-    <task id="LOCAL-00133" summary="customer display">
-      <option name="closed" value="true" />
-      <created>1702120209438</created>
-      <option name="number" value="00133" />
-      <option name="presentableId" value="LOCAL-00133" />
-      <option name="project" value="LOCAL" />
-      <updated>1702120209438</updated>
+      <workItem from="1702734601483" duration="3991000" />
     </task>
     <task id="LOCAL-00134" summary="reset after printing">
       <option name="closed" value="true" />
@@ -636,7 +625,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702695881166</updated>
     </task>
-    <option name="localTasksCounter" value="182" />
+    <task id="LOCAL-00182" summary="change relay implementation&#10;&#10;- from file watch to pooling">
+      <option name="closed" value="true" />
+      <created>1702736357144</created>
+      <option name="number" value="00182" />
+      <option name="presentableId" value="LOCAL-00182" />
+      <option name="project" value="LOCAL" />
+      <updated>1702736357145</updated>
+    </task>
+    <option name="localTasksCounter" value="183" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -655,7 +652,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Database backup" />
     <MESSAGE value="Supervisor Reports" />
     <MESSAGE value="SalesSummaryLine" />
     <MESSAGE value="VoidTransaction" />
@@ -680,7 +676,8 @@
     <MESSAGE value="reset database" />
     <MESSAGE value="no image in SnapshotView" />
     <MESSAGE value="test pos printer" />
-    <option name="LAST_COMMIT_MESSAGE" value="test pos printer" />
+    <MESSAGE value="change relay implementation&#10;&#10;- from file watch to pooling" />
+    <option name="LAST_COMMIT_MESSAGE" value="change relay implementation&#10;&#10;- from file watch to pooling" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -14,7 +14,6 @@ fun getAutonixFormat(data: ByteArray): ByteArray {
     // convert to 2 digit hex string
     val parityStr = ("00" + parity.toString(16).uppercase()).takeLast(2)
 
-    var index = 0
     result.add(STX)
     for (byte in data) {
         result.add(byte)

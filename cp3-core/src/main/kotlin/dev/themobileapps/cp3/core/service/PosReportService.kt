@@ -1321,7 +1321,7 @@ class PosReportService(
                     if (line.parkerType != null) {
                         if (line.parkerType!!.id!! == parkerType!!.id!!) {
                             line.count += 1
-                            line.amount += (line.amount + transaction.totalAmount!!)
+                            line.amount = (line.amount + transaction.totalAmount!!)
                                 .setScale(2, RoundingMode.HALF_UP)
                             exists = true
                             break
@@ -1352,8 +1352,10 @@ class PosReportService(
                 for (line in result) {
                     if (line.description == ("**VOID" + " ".repeat(descLen)).take(descLen)) {
                         line.count += 1
-                        line.amount += voidTransaction.voidedVat!!
-                        line.amount += voidTransaction.voidedAmount!!
+                        line.amount = (line.amount + voidTransaction.voidedVat!!)
+                            .setScale(2, RoundingMode.HALF_UP)
+                        line.amount = (line.amount +voidTransaction.voidedAmount!!)
+                            .setScale(2, RoundingMode.HALF_UP)
                         break
                     }
                 }
