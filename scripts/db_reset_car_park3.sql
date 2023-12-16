@@ -6,11 +6,11 @@ transaction_shift_id = null, last_transaction_shift_id = null;
 delete from system_log;
 alter sequence system_log_id_seq restart;
 
-delete from retail_snapshot;
-alter sequence retail_snapshot_id_seq restart;
-
 delete from retail_transaction;
 alter sequence retail_transaction_id_seq restart;
+
+delete from retail_snapshot;
+alter sequence retail_snapshot_id_seq restart;
 
 delete from void_transaction;
 alter sequence void_transaction_id_seq restart;

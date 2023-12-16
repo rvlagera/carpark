@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="db_reset_car_park3.sql">
-      <change beforePath="$PROJECT_DIR$/scripts/db_reset_car_park3.sql" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/db_reset_car_park3.sql" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="PaymentController messages">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -222,30 +222,7 @@
       <workItem from="1702518513051" duration="657000" />
       <workItem from="1702519202387" duration="214000" />
       <workItem from="1702519431707" duration="2370000" />
-    </task>
-    <task id="LOCAL-00127" summary="change mainVideo">
-      <option name="closed" value="true" />
-      <created>1702088432378</created>
-      <option name="number" value="00127" />
-      <option name="presentableId" value="LOCAL-00127" />
-      <option name="project" value="LOCAL" />
-      <updated>1702088432378</updated>
-    </task>
-    <task id="LOCAL-00128" summary="open drawer, start of CustomerDisplayService">
-      <option name="closed" value="true" />
-      <created>1702114494636</created>
-      <option name="number" value="00128" />
-      <option name="presentableId" value="LOCAL-00128" />
-      <option name="project" value="LOCAL" />
-      <updated>1702114494636</updated>
-    </task>
-    <task id="LOCAL-00129" summary="application.yml serial port cleanup">
-      <option name="closed" value="true" />
-      <created>1702115098569</created>
-      <option name="number" value="00129" />
-      <option name="presentableId" value="LOCAL-00129" />
-      <option name="project" value="LOCAL" />
-      <updated>1702115098569</updated>
+      <workItem from="1702604532965" duration="2432000" />
     </task>
     <task id="LOCAL-00130" summary="CustomerDisplayService">
       <option name="closed" value="true" />
@@ -615,7 +592,31 @@
       <option name="project" value="LOCAL" />
       <updated>1702543763582</updated>
     </task>
-    <option name="localTasksCounter" value="176" />
+    <task id="LOCAL-00176" summary="ScanTicketController messages">
+      <option name="closed" value="true" />
+      <created>1702604870381</created>
+      <option name="number" value="00176" />
+      <option name="presentableId" value="LOCAL-00176" />
+      <option name="project" value="LOCAL" />
+      <updated>1702604870381</updated>
+    </task>
+    <task id="LOCAL-00177" summary="ScanTicketController messages">
+      <option name="closed" value="true" />
+      <created>1702605098548</created>
+      <option name="number" value="00177" />
+      <option name="presentableId" value="LOCAL-00177" />
+      <option name="project" value="LOCAL" />
+      <updated>1702605098548</updated>
+    </task>
+    <task id="LOCAL-00178" summary="PaymentController messages">
+      <option name="closed" value="true" />
+      <created>1702605757264</created>
+      <option name="number" value="00178" />
+      <option name="presentableId" value="LOCAL-00178" />
+      <option name="project" value="LOCAL" />
+      <updated>1702605757264</updated>
+    </task>
+    <option name="localTasksCounter" value="179" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -634,8 +635,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="reset after printing" />
-    <MESSAGE value="OR reprint" />
     <MESSAGE value="OR reprint, save and print confirmation" />
     <MESSAGE value="Void OR" />
     <MESSAGE value="Reprint Void" />
@@ -659,7 +658,9 @@
     <MESSAGE value="compute parameter - add, fix" />
     <MESSAGE value="scripts" />
     <MESSAGE value="db_reset_car_park3.sql" />
-    <option name="LAST_COMMIT_MESSAGE" value="db_reset_car_park3.sql" />
+    <MESSAGE value="ScanTicketController messages" />
+    <MESSAGE value="PaymentController messages" />
+    <option name="LAST_COMMIT_MESSAGE" value="PaymentController messages" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -704,7 +705,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>353</line>
+          <line>371</line>
           <option name="timeStamp" value="47" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
@@ -724,17 +725,17 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt</url>
-          <line>398</line>
+          <line>416</line>
           <option name="timeStamp" value="53" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt</url>
-          <line>236</line>
+          <line>248</line>
           <option name="timeStamp" value="54" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt</url>
-          <line>253</line>
+          <line>265</line>
           <option name="timeStamp" value="56" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
