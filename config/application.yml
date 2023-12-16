@@ -25,7 +25,7 @@ pos:
   transactionDayMaxHours: 25
   templateFolder: './template'
   eReportFolder: './ereport'
-  printerPort: '\\ZenbookS13\PosPrinter'
+  printerPort: '\\ZenbookS13\POSPrinter'
   relayRequestFolder: './relay'
   relayNo: 1
   relayActiveDuration: 2

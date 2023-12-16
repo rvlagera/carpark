@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="reset database">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SnapshotView.kt" afterDir="false" />
-    </list>
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="no image in SnapshotView" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -226,15 +222,7 @@
       <workItem from="1702519431707" duration="2370000" />
       <workItem from="1702604532965" duration="2432000" />
       <workItem from="1702691777422" duration="348000" />
-      <workItem from="1702692293284" duration="2077000" />
-    </task>
-    <task id="LOCAL-00131" summary="CustomerDisplayService">
-      <option name="closed" value="true" />
-      <created>1702119043516</created>
-      <option name="number" value="00131" />
-      <option name="presentableId" value="LOCAL-00131" />
-      <option name="project" value="LOCAL" />
-      <updated>1702119043516</updated>
+      <workItem from="1702692293284" duration="2378000" />
     </task>
     <task id="LOCAL-00132" summary="customer display">
       <option name="closed" value="true" />
@@ -620,7 +608,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702692044907</updated>
     </task>
-    <option name="localTasksCounter" value="180" />
+    <task id="LOCAL-00180" summary="no image in SnapshotView">
+      <option name="closed" value="true" />
+      <created>1702695797045</created>
+      <option name="number" value="00180" />
+      <option name="presentableId" value="LOCAL-00180" />
+      <option name="project" value="LOCAL" />
+      <updated>1702695797045</updated>
+    </task>
+    <option name="localTasksCounter" value="181" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -639,7 +635,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="Void OR" />
     <MESSAGE value="Reprint Void" />
     <MESSAGE value="Database backup" />
     <MESSAGE value="Supervisor Reports" />
@@ -664,7 +659,8 @@
     <MESSAGE value="ScanTicketController messages" />
     <MESSAGE value="PaymentController messages" />
     <MESSAGE value="reset database" />
-    <option name="LAST_COMMIT_MESSAGE" value="reset database" />
+    <MESSAGE value="no image in SnapshotView" />
+    <option name="LAST_COMMIT_MESSAGE" value="no image in SnapshotView" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
