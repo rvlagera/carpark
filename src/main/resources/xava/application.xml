@@ -41,6 +41,13 @@
 		<controller name="UpdateOnly"/>
 	</module>
 
+	<module name="VoidTransaction">
+		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
+		<model name="VoidTransaction"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
 	<module name="SystemLog">
 		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
 		<model name="SystemLog"/>

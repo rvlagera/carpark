@@ -1,0 +1,11 @@
+Users of cp3_backoffice
+-----------------------
+
+* admin - scan.Park3 - admin account
+
+* support - scan.Park3 - same as admin account, use this instead of admin
+
+* supervisor - #qrcode - ordinary user with report generation and User Access
+
+* cashier - parking - ordinary user without report generation
+

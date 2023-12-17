@@ -8,7 +8,7 @@
 	<packaging>war</packaging>
 
 	<properties>
-		<openxava.version>7.2</openxava.version>
+		<openxava.version>7.2.1</openxava.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- OpenXava applications work nicely with Java 1.8, 11 and 17 -->
 		<maven.compiler.source>17</maven.compiler.source>
@@ -18,8 +18,8 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>org.openxava</groupId>
-			<artifactId>openxava</artifactId>
+			<groupId>com.openxava</groupId>
+			<artifactId>xavapro</artifactId>
 			<version>${openxava.version}</version>
 		</dependency>
 		
@@ -105,18 +105,16 @@
 	<build>
 		<finalName>cp3_backoffice</finalName>
 		<plugins>
+
 			<plugin>
 				<groupId>org.jetbrains.kotlin</groupId>
 				<artifactId>kotlin-maven-plugin</artifactId>
 				<version>${kotlin.version}</version>
-				<extensions>true</extensions> <!-- You can set this option
-            to automatically take information about lifecycles -->
 				<executions>
 					<execution>
 						<id>compile</id>
 						<goals>
-							<goal>compile</goal> <!-- You can skip the <goals> element
-                        if you enable extensions for the plugin -->
+							<goal>compile</goal>
 						</goals>
 						<configuration>
 							<sourceDirs>
@@ -127,8 +125,7 @@
 					</execution>
 					<execution>
 						<id>test-compile</id>
-						<goals> <goal>test-compile</goal> </goals> <!-- You can skip the <goals> element
-                    if you enable extensions for the plugin -->
+						<goals> <goal>test-compile</goal> </goals>
 						<configuration>
 							<sourceDirs>
 								<sourceDir>${project.basedir}/src/test/kotlin</sourceDir>
@@ -143,12 +140,12 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.5.1</version>
 				<executions>
-					<!-- Replacing default-compile as it is treated specially by Maven -->
+					<!-- Replacing default-compile as it is treated specially by maven -->
 					<execution>
 						<id>default-compile</id>
 						<phase>none</phase>
 					</execution>
-					<!-- Replacing default-testCompile as it is treated specially by Maven -->
+					<!-- Replacing default-testCompile as it is treated specially by maven -->
 					<execution>
 						<id>default-testCompile</id>
 						<phase>none</phase>
@@ -169,6 +166,7 @@
 					</execution>
 				</executions>
 			</plugin>
+
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-dependency-plugin</artifactId>
