@@ -16,7 +16,7 @@ pos:
   lostTicketHours: 1
   paymentGracePeriod: 15
   openCashDrawer: '1b,70,00'
-  withCustomerDisplay: No
+  withCustomerDisplay: Yes
   customerDisplaySize: 20
   welcomeDisplay1: 'Welcome to'
   welcomeDisplay2: 'Seda Vertis North'
