@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Autonix, PosReportService" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="application.yml for testing">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-relay/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/pom.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -236,14 +239,8 @@
       <workItem from="1702732660201" duration="1524000" />
       <workItem from="1702734601483" duration="3991000" />
       <workItem from="1702739058501" duration="63000" />
-    </task>
-    <task id="LOCAL-00135" summary="OR reprint">
-      <option name="closed" value="true" />
-      <created>1702129323667</created>
-      <option name="number" value="00135" />
-      <option name="presentableId" value="LOCAL-00135" />
-      <option name="project" value="LOCAL" />
-      <updated>1702129323667</updated>
+      <workItem from="1702777825246" duration="2749000" />
+      <workItem from="1702861850219" duration="2404000" />
     </task>
     <task id="LOCAL-00136" summary="OR reprint, save and print confirmation">
       <option name="closed" value="true" />
@@ -629,7 +626,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702739100816</updated>
     </task>
-    <option name="localTasksCounter" value="184" />
+    <task id="LOCAL-00184" summary="application.yml for testing">
+      <option name="closed" value="true" />
+      <created>1702778499361</created>
+      <option name="number" value="00184" />
+      <option name="presentableId" value="LOCAL-00184" />
+      <option name="project" value="LOCAL" />
+      <updated>1702778499362</updated>
+    </task>
+    <option name="localTasksCounter" value="185" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -648,7 +653,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="SalesSummaryLine" />
     <MESSAGE value="VoidTransaction" />
     <MESSAGE value="SalesSummary" />
     <MESSAGE value="TransactionDay and TransactionShift set after payment" />
@@ -673,7 +677,8 @@
     <MESSAGE value="test pos printer" />
     <MESSAGE value="change relay implementation&#10;&#10;- from file watch to pooling" />
     <MESSAGE value="Autonix, PosReportService" />
-    <option name="LAST_COMMIT_MESSAGE" value="Autonix, PosReportService" />
+    <MESSAGE value="application.yml for testing" />
+    <option name="LAST_COMMIT_MESSAGE" value="application.yml for testing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

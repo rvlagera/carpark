@@ -104,7 +104,7 @@
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib/</classpathPrefix>
-                            <mainClass>dev.themobileapps.cp3.pos.PosApplicationKt</mainClass>
+                            <mainClass>dev.themobileapps.cp3.relay.RelayApplicationKt</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
