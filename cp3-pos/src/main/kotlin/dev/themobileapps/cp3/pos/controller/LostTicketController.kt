@@ -124,6 +124,7 @@ class LostTicketController(
 
     fun cancelTransaction(view: LostTicketView, parentView: OffsitePosView) {
         parentView.posInfo.transaction = null
+        parentView.posInfo.updateStatusIfCanceled = false
         parentView.frame.isEnabled = true
         view.frame.dispose()
 

@@ -176,6 +176,7 @@ class ScanTicketController(
     fun cancelTransaction(view: ScanTicketView, parentView: OffsitePosView) {
         closeSerialPort()
         parentView.posInfo.transaction = null
+        parentView.posInfo.updateStatusIfCanceled = false
         parentView.frame.isEnabled = true
         view.frame.dispose()
 

@@ -504,6 +504,7 @@ class PaymentController(
                 }
             }
             parentView.posInfo.transaction = null
+            parentView.posInfo.updateStatusIfCanceled = false
             parentView.frame.isEnabled = true
             view.frame.dispose()
 

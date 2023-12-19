@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="pom.xml of relay">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="relay retry">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/AppProperties.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/config/AppProperties.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-relay/src/main/kotlin/dev/themobileapps/cp3/relay/service/AppService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -235,15 +232,7 @@
       <workItem from="1702739058501" duration="63000" />
       <workItem from="1702777825246" duration="2749000" />
       <workItem from="1702861850219" duration="4776000" />
-      <workItem from="1702951017305" duration="816000" />
-    </task>
-    <task id="LOCAL-00137" summary="Void OR">
-      <option name="closed" value="true" />
-      <created>1702176049768</created>
-      <option name="number" value="00137" />
-      <option name="presentableId" value="LOCAL-00137" />
-      <option name="project" value="LOCAL" />
-      <updated>1702176049770</updated>
+      <workItem from="1702951017305" duration="1700000" />
     </task>
     <task id="LOCAL-00138" summary="Void OR">
       <option name="closed" value="true" />
@@ -629,7 +618,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702866818758</updated>
     </task>
-    <option name="localTasksCounter" value="186" />
+    <task id="LOCAL-00186" summary="relay retry">
+      <option name="closed" value="true" />
+      <created>1702952103774</created>
+      <option name="number" value="00186" />
+      <option name="presentableId" value="LOCAL-00186" />
+      <option name="project" value="LOCAL" />
+      <updated>1702952103774</updated>
+    </task>
+    <option name="localTasksCounter" value="187" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -648,7 +645,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="SalesSummary" />
     <MESSAGE value="TransactionDay and TransactionShift set after payment" />
     <MESSAGE value="Sales Summary" />
     <MESSAGE value="backup database" />
@@ -673,7 +669,8 @@
     <MESSAGE value="Autonix, PosReportService" />
     <MESSAGE value="application.yml for testing" />
     <MESSAGE value="pom.xml of relay" />
-    <option name="LAST_COMMIT_MESSAGE" value="pom.xml of relay" />
+    <MESSAGE value="relay retry" />
+    <option name="LAST_COMMIT_MESSAGE" value="relay retry" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
