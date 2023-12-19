@@ -15,6 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
+import java.awt.Color
 import java.nio.file.Files
 import java.nio.file.Paths
 import java.time.LocalDateTime
@@ -55,6 +56,7 @@ class ScannerController(
             }
         )
         var processing = false
+        var insertProcessDelay = false
         var dataAvailable = false
         port.addEventListener() { event ->
             if (event.isRXCHAR) {
@@ -68,17 +70,22 @@ class ScannerController(
         CoroutineScope(Dispatchers.Default).launch { Files.deleteIfExists(stopProcessFile) }
         delay(1000)
         println("Waiting for QR code scan event...")
+        view.topLabel.text = "READY:  Scan the QR Code in your receipt!"
+        view.topLabel.foreground = Color.GREEN
 
         while(!Files.exists(stopProcessFile)) {
             while (!dataAvailable) {
                 delay(300)
             }
             processing = true
+            insertProcessDelay = false
             delay(properties.serialPortDelay.toLong())
             var qrCodeData = port.readString().lines().first()
 
             println("${utilityService.getNow()} QR code scanned...")
             println(qrCodeData)
+            view.topLabel.text = "WAIT:  Processing..."
+            view.topLabel.foreground = Color.ORANGE
 
             // pos qr code
             if (qrCodeData.startsWith(">>>")) {
@@ -112,6 +119,8 @@ class ScannerController(
                                         val updatedTransaction = retailTransactionService.save(transaction)
 
                                         takeSnapshotAndOpenBarrier(updatedTransaction)
+
+                                        insertProcessDelay = true
 
                                     } else {
                                         CoroutineScope(Dispatchers.Swing).launch {
@@ -174,6 +183,8 @@ class ScannerController(
 
                                         takeSnapshotAndOpenBarrier(updatedTransaction)
 
+                                        insertProcessDelay = true
+
                                     } else {
                                         CoroutineScope(Dispatchers.Swing).launch {
                                             // play announcement
@@ -200,8 +211,12 @@ class ScannerController(
                 }
             }
 
-            delay(properties.processTimeout.toLong())
+            if (insertProcessDelay) {
+                delay(properties.processTimeout.toLong())
+            }
             println("Waiting for QR code scan event...")
+            view.topLabel.text = "READY:  Scan the QR Code in your receipt!"
+            view.topLabel.foreground = Color.GREEN
             processing = false
             dataAvailable = false
         }

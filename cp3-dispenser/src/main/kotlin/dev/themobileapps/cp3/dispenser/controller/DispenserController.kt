@@ -11,6 +11,7 @@ import jssc.SerialPort
 import kotlinx.coroutines.*
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
+import java.awt.Color
 import java.math.BigDecimal
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -72,12 +73,16 @@ class DispenserController(
         CoroutineScope(Dispatchers.Default).launch { Files.deleteIfExists(stopProcessFile) }
         delay(1000)
         println("Waiting for push button event...")
+        view.topLabel.text = "READY:  Push the button to enter!"
+        view.topLabel.foreground = Color.GREEN
 
         while(!Files.exists(stopProcessFile)) {
             if (dataReceived.length >= 2) {
                 processing = true
                 dataReceived = ""
                 println("${utilityService.getNow()} Button pushed...")
+                view.topLabel.text = "WAIT:  Processing..."
+                view.topLabel.foreground = Color.ORANGE
 
                 // create retail transaction record
                 val transaction = saveEntry()
@@ -144,6 +149,8 @@ class DispenserController(
                 delay(properties.processTimeout.toLong())
                 processing = false
                 println("Waiting for Push Button event...")
+                view.topLabel.text = "READY:  Push the button to enter!"
+                view.topLabel.foreground = Color.GREEN
 
             } else {
                 port.writeString("*")

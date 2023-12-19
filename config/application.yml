@@ -61,7 +61,7 @@ dispenser-qr:
   appTitle: 'CarPark v3 QR Code Dispenser'
   displaySize: '1750,980'
   serialPortDelay: 200
-  processTimeout: 60_000
+  processTimeout: 15_000
   terminal: 'Entry 1'
   validationCodeLen: 8
   templateFile: './template/dispenser.txt'
