@@ -130,6 +130,9 @@ scanner:
 relay:
   processDelay: 500
   relayRequestFolder: './relay'
+  retryActivation: No
+  delayBeforeRetry: 1000
+  retryActiveDuration: 750
 
   relayPort:
     comPort: COM1

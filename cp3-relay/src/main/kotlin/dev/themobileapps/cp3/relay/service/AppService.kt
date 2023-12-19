@@ -99,11 +99,25 @@ class AppService(
         println("Opening relay $relayNo...")
         channel.send(onCmd)
 
-        println("Delaying for $duration seconds (relay $relayNo)...")
+        println("Delaying for ${duration * 1_000} milliseconds (relay $relayNo)...")
         delay(duration * 1_000L)
 
         println("Closing relay $relayNo...")
         channel.send(offCmd)
+
+        if (properties.retryActivation) {
+            println("Retry: Delaying for $duration milliseconds before retry (relay $relayNo)...")
+            delay(properties.delayBeforeRetry.toLong())
+
+            println("Retry: Opening relay $relayNo...")
+            channel.send(onCmd)
+
+            println("Retry: Delaying for $duration milliseconds (relay $relayNo)...")
+            delay(properties.retryActiveDuration.toLong())
+
+            println("Retry: Closing relay $relayNo...")
+            channel.send(offCmd)
+        }
     }
 
     private suspend fun writeToSerialPort() {
