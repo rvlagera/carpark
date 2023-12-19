@@ -356,6 +356,8 @@ class PaymentController(
                     transaction.cashier = cashier
                     posService.updatePayment(properties.terminal, properties.user, transaction)
 
+                    posService.updatePreviousTransaction(properties.terminal, properties.user, transaction)
+
                     // print receipt
                     // compute qr code content
                     var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
@@ -528,6 +530,8 @@ class PaymentController(
                         transaction.cashier = cashier
 
                         posService.updatePayment(properties.terminal, properties.user, transaction)
+
+                        posService.updatePreviousTransaction(properties.terminal, properties.user, transaction)
 
                         // print receipt
                         // compute qr code content

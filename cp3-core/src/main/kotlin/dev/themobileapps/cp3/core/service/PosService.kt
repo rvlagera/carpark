@@ -200,6 +200,23 @@ class PosService(
 
     }
 
+    fun updatePreviousTransaction(terminalCode: String, username: String, transaction: RetailTransaction) {
+        val terminal = terminalService.getTerminal(terminalCode)
+        val userAccess = userAccessService.getUserAccess(username)
+        if (terminal != null && userAccess != null) {
+            // update previous transaction
+            if (transaction.previousTransaction != null) {
+                val prevTransaction = retailTransactionService.getRetailTransaction(transaction.previousTransaction!!.id!!)
+                if (prevTransaction != null) {
+                    prevTransaction.timeOfExit = transaction.timeOfPayment
+                    prevTransaction.status = RetailTransactionStatus.Exited
+                    prevTransaction.exitTerminal = terminal
+                    retailTransactionService.save(prevTransaction)
+                }
+            }
+        }
+    }
+
     fun cancelTransaction(terminalCode: String, username: String, transaction: RetailTransaction) {
         transaction.status = RetailTransactionStatus.Canceled
         retailTransactionService.save(transaction)
