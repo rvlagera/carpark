@@ -4,11 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="update previous transaction status when current pays">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Dispenser and Scanner visual when ready and processing">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-dispenser/src/main/kotlin/dev/themobileapps/cp3/dispenser/controller/DispenserController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-scanner/src/main/kotlin/dev/themobileapps/cp3/scanner/controller/ScannerController.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,7 +84,7 @@
       <recent name="dev.themobileapps.cp3.pos.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.ScannerApplication">
+  <component name="RunManager" selected="Spring Boot.PosApplication">
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -236,15 +234,8 @@
       <workItem from="1702777825246" duration="2749000" />
       <workItem from="1702861850219" duration="4776000" />
       <workItem from="1702951017305" duration="6090000" />
-      <workItem from="1702970005051" duration="1873000" />
-    </task>
-    <task id="LOCAL-00140" summary="Reprint Void">
-      <option name="closed" value="true" />
-      <created>1702177723801</created>
-      <option name="number" value="00140" />
-      <option name="presentableId" value="LOCAL-00140" />
-      <option name="project" value="LOCAL" />
-      <updated>1702177723801</updated>
+      <workItem from="1702970005051" duration="3270000" />
+      <workItem from="1703039175641" duration="2415000" />
     </task>
     <task id="LOCAL-00141" summary="Database backup">
       <option name="closed" value="true" />
@@ -630,7 +621,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702958698763</updated>
     </task>
-    <option name="localTasksCounter" value="189" />
+    <task id="LOCAL-00189" summary="Dispenser and Scanner visual when ready and processing">
+      <option name="closed" value="true" />
+      <created>1702973998421</created>
+      <option name="number" value="00189" />
+      <option name="presentableId" value="LOCAL-00189" />
+      <option name="project" value="LOCAL" />
+      <updated>1702973998422</updated>
+    </task>
+    <option name="localTasksCounter" value="190" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -649,7 +648,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="backup database" />
     <MESSAGE value="eReportFolder" />
     <MESSAGE value="remove printer reset" />
     <MESSAGE value="append to E-Journal file" />
@@ -674,7 +672,8 @@
     <MESSAGE value="relay retry" />
     <MESSAGE value="reset posInfo.updateStatusIfCanceled" />
     <MESSAGE value="update previous transaction status when current pays" />
-    <option name="LAST_COMMIT_MESSAGE" value="update previous transaction status when current pays" />
+    <MESSAGE value="Dispenser and Scanner visual when ready and processing" />
+    <option name="LAST_COMMIT_MESSAGE" value="Dispenser and Scanner visual when ready and processing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -744,12 +743,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt</url>
-          <line>249</line>
+          <line>252</line>
           <option name="timeStamp" value="54" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/ScanTicketController.kt</url>
-          <line>266</line>
+          <line>269</line>
           <option name="timeStamp" value="56" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">

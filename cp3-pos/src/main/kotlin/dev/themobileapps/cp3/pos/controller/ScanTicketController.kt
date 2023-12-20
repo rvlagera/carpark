@@ -79,6 +79,9 @@ class ScanTicketController(
                 delay(properties.serialPortDelay.toLong())
                 var qrCodeData = port!!.readString().lines().first()
 
+                println("${utilityService.getNow()} QR code scanned...")
+                println(qrCodeData)
+
 //            port.closePort()
 //            println("Closing Serial Port...")
 
