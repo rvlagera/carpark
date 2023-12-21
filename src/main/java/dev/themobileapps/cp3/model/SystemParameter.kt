@@ -7,7 +7,7 @@ import javax.persistence.*
 
 @Entity
 @Table(name = "system_parameter",
-    indexes = arrayOf(Index(columnList = "key, applies_to", unique = true)))
+    indexes = [Index(columnList = "key, applies_to", unique = true)])
 @View(members = "#key; appliesTo; value; description; " +
         "notes, tags; createdBy, dateCreated; updatedBy, dateUpdated; " )
 @Tab(properties = "key, appliesTo, value, description, tags",
