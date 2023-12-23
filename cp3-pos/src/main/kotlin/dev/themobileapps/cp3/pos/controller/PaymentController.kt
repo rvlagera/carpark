@@ -13,6 +13,7 @@ import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.awt.Dialog
@@ -504,11 +505,11 @@ class PaymentController(
                 if (parentView.posInfo.updateStatusIfCanceled) {
                     posService.cancelTransaction(properties.terminal, properties.user, transaction)
                 }
+                parentView.posInfo.transaction = null
+                parentView.posInfo.updateStatusIfCanceled = false
+                parentView.frame.isEnabled = true
+                view.frame.dispose()
             }
-            parentView.posInfo.transaction = null
-            parentView.posInfo.updateStatusIfCanceled = false
-            parentView.frame.isEnabled = true
-            view.frame.dispose()
 
             customerDisplayService.clearDisplay()
         }
