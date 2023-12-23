@@ -41,6 +41,15 @@
 		<controller name="UpdateOnly"/>
 	</module>
 
+	<module name="RetailTransactionCancel">
+		<model name="RetailTransaction"/>
+		<view name="PlateNo"/>
+		<tab name="PlateNoUpdate"/>
+		<controller name="RetailTransactionCancel"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
 	<module name="VoidTransaction">
 		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
 		<model name="VoidTransaction"/>

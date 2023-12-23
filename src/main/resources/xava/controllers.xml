@@ -91,4 +91,13 @@
 
     </controller>
 
+    <controller name="RetailTransactionCancel">
+        <action name="cancelTransaction" mode="detail"
+                confirm="true"
+                class="dev.themobileapps.cp3.action.RetailTransactionCancelAction"/>
+        <action name="postSelectedRows" mode="list"
+                confirm="true"
+                class="dev.themobileapps.cp3.action.SelectedRetailTransactionCancelAction"/>
+    </controller>
+
 </controllers>
