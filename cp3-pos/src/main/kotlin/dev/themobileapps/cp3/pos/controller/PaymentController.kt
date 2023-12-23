@@ -507,8 +507,10 @@ class PaymentController(
                 }
                 parentView.posInfo.transaction = null
                 parentView.posInfo.updateStatusIfCanceled = false
-                parentView.frame.isEnabled = true
-                view.frame.dispose()
+                CoroutineScope(Dispatchers.Swing).launch {
+                    parentView.frame.isEnabled = true
+                    view.frame.dispose()
+                }
             }
 
             customerDisplayService.clearDisplay()

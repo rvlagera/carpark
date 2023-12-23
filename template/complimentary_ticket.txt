@@ -4,7 +4,7 @@
 %%FACILITY_ADDRESS2%%
 
             COMPLIMENTARY NO. %%COMPLIMENTARY_NO%%
-                    PLATE NO. %%PLATE_NO%%
+                PLATE NO. %%PLATE_NO%%
 
 %%QR_CODE%%
    %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAID%% %%TIME_PAID%%
