@@ -33,6 +33,7 @@ class RetailTransactionCancelAction : ViewBaseAction() {
             } finally {
                 emt.close()
             }
+
             nextMode = LIST
             addMessage("process_action_executed", "Cancel Retail Transaction", "Retail Transaction")
         }

@@ -36,6 +36,10 @@ class SelectedRetailTransactionCancelAction  : TabBaseAction() {
             }
         }
 
+        tab.deselectAll()
+        resetDescriptionsCache()
+        addMessage("process_action_executed", "Cancel Retail Transaction", "Retail Transaction")
+
         if (em.isOpen) {
             em.close()
         }
