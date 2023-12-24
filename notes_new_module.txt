@@ -1,0 +1,12 @@
+* login as [admin]
+
+* Go to [Admin] - [Folders]
+  - select either [Setup], [Transaction] or [Report]
+  - in Modules [Add] and select the new module
+  - using the arrow up/down to place the new module
+
+* Go to [Admin] - [Roles]
+  - in each [user], [supervisor], and [staff]
+    - in Modules [Add] and select the new module
+    - in [staff] or [supervisor], check [Read only] as needed
+
