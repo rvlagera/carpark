@@ -327,6 +327,7 @@ class ScanTicketController(
                                             parentView.posInfo.updateStatusIfCanceled = true
 
                                             // go to next stage
+                                            closeSerialPort()
                                             view.frame.isEnabled = false
                                             PaymentView(parentView)
                                             parentView.frame.isEnabled = true

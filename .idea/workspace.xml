@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Lost Ticket canceled">
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Complimentary Ticket with Plate No.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/template/complimentary_ticket.txt" beforeDir="false" afterPath="$PROJECT_DIR$/template/complimentary_ticket.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -239,15 +237,8 @@
       <workItem from="1703039175641" duration="3054000" />
       <workItem from="1703149232446" duration="2536000" />
       <workItem from="1703256043314" duration="631000" />
-      <workItem from="1703318578013" duration="2571000" />
-    </task>
-    <task id="LOCAL-00143" summary="Supervisor Reports">
-      <option name="closed" value="true" />
-      <created>1702193391979</created>
-      <option name="number" value="00143" />
-      <option name="presentableId" value="LOCAL-00143" />
-      <option name="project" value="LOCAL" />
-      <updated>1702193391979</updated>
+      <workItem from="1703318578013" duration="4648000" />
+      <workItem from="1703385836092" duration="1426000" />
     </task>
     <task id="LOCAL-00144" summary="Supervisor Reports">
       <option name="closed" value="true" />
@@ -633,7 +624,15 @@
       <option name="project" value="LOCAL" />
       <updated>1703320480041</updated>
     </task>
-    <option name="localTasksCounter" value="192" />
+    <task id="LOCAL-00192" summary="Complimentary Ticket with Plate No.">
+      <option name="closed" value="true" />
+      <created>1703321258809</created>
+      <option name="number" value="00192" />
+      <option name="presentableId" value="LOCAL-00192" />
+      <option name="project" value="LOCAL" />
+      <updated>1703321258809</updated>
+    </task>
+    <option name="localTasksCounter" value="193" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -652,7 +651,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="append to E-Journal file" />
     <MESSAGE value="time from database" />
     <MESSAGE value="write 0x00 after qr, reset printer" />
     <MESSAGE value="reports" />
@@ -677,7 +675,8 @@
     <MESSAGE value="Dispenser and Scanner visual when ready and processing" />
     <MESSAGE value="qrcode display" />
     <MESSAGE value="Lost Ticket canceled" />
-    <option name="LAST_COMMIT_MESSAGE" value="Lost Ticket canceled" />
+    <MESSAGE value="Complimentary Ticket with Plate No." />
+    <option name="LAST_COMMIT_MESSAGE" value="Complimentary Ticket with Plate No." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
