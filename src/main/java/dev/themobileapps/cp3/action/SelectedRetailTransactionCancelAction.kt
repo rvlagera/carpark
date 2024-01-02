@@ -24,7 +24,7 @@ class SelectedRetailTransactionCancelAction  : TabBaseAction() {
                         var notes = transaction.notes ?: ""
                         notes = notes + (if (notes.isBlank()) "" else "; ") +
                                 "Manually canceled by ${Common.getCurrentUser()} at " +
-                                "${Common.dateToString(Date(), "MM/dd/yyyy hh:mm a")}"
+                                Common.dateToString(Date(), "MM/dd/yyyy hh:mm a")
                         transaction.notes = notes
                         val emt = XPersistence.createManager()
                         var tx: EntityTransaction?= null

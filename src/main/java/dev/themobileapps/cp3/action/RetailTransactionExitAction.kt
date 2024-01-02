@@ -9,6 +9,7 @@ import dev.themobileapps.cp3.utility.Common
 import org.openxava.actions.ViewBaseAction
 import org.openxava.jpa.XPersistence
 import java.lang.RuntimeException
+import java.util.*
 import javax.persistence.EntityTransaction
 
 class RetailTransactionExitAction : ViewBaseAction() {
@@ -28,7 +29,9 @@ class RetailTransactionExitAction : ViewBaseAction() {
                 transaction.exitTerminal = TerminalService().getDefaultExitTerminal()
                 transaction.timeOfExit = transaction.timeOfPayment
                 var notes = transaction.notes ?: ""
-                notes = notes + (if (notes.isBlank()) "" else "; ") + "Manually exited by ${Common.getCurrentUser()}"
+                notes = notes + (if (notes.isBlank()) "" else "; ") +
+                        "Manually exited by ${Common.getCurrentUser()} at " +
+                        Common.dateToString(Date(), "MM/dd/yyyy hh:mm a")
                 transaction.notes = notes
                 val emt = XPersistence.createManager()
                 var tx: EntityTransaction?= null
