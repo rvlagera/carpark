@@ -2,9 +2,11 @@ package dev.themobileapps.cp3.action
 
 import dev.themobileapps.cp3.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.model.RetailTransaction
+import dev.themobileapps.cp3.utility.Common
 import org.openxava.actions.ViewBaseAction
 import org.openxava.jpa.XPersistence
 import java.lang.RuntimeException
+import java.util.Date
 import javax.persistence.EntityTransaction
 
 class RetailTransactionCancelAction : ViewBaseAction() {
@@ -20,6 +22,11 @@ class RetailTransactionCancelAction : ViewBaseAction() {
         if (transaction != null) {
             if (transaction.status == RetailTransactionStatus.Parked) {
                 transaction.status = RetailTransactionStatus.Canceled
+                var notes = transaction.notes ?: ""
+                notes = notes + (if (notes.isBlank()) "" else "; ") +
+                        "Manually canceled by ${Common.getCurrentUser()} at " +
+                        "${Common.dateToString(Date(), "MM/dd/yyyy hh:mm a")}"
+                transaction.notes = notes
                 val emt = XPersistence.createManager()
                 var tx: EntityTransaction?= null
                 try {

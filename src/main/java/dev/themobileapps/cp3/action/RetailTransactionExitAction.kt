@@ -2,6 +2,10 @@ package dev.themobileapps.cp3.action
 
 import dev.themobileapps.cp3.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.model.RetailTransaction
+import dev.themobileapps.cp3.model.Terminal
+import dev.themobileapps.cp3.service.SystemParameterService
+import dev.themobileapps.cp3.service.TerminalService
+import dev.themobileapps.cp3.utility.Common
 import org.openxava.actions.ViewBaseAction
 import org.openxava.jpa.XPersistence
 import java.lang.RuntimeException
@@ -21,6 +25,11 @@ class RetailTransactionExitAction : ViewBaseAction() {
             if (transaction.status == RetailTransactionStatus.Paid ||
                 transaction.status == RetailTransactionStatus.Complimentary) {
                 transaction.status = RetailTransactionStatus.Exited
+                transaction.exitTerminal = TerminalService().getDefaultExitTerminal()
+                transaction.timeOfExit = transaction.timeOfPayment
+                var notes = transaction.notes ?: ""
+                notes = notes + (if (notes.isBlank()) "" else "; ") + "Manually exited by ${Common.getCurrentUser()}"
+                transaction.notes = notes
                 val emt = XPersistence.createManager()
                 var tx: EntityTransaction?= null
                 try {
@@ -45,4 +54,6 @@ class RetailTransactionExitAction : ViewBaseAction() {
             em.close()
         }
     }
+
+
 }
