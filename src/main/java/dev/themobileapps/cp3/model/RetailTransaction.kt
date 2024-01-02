@@ -32,6 +32,10 @@ import javax.persistence.*
         "parkerType.code, plateNo, notes",
     baseCondition = "\${status} = 'Parked'",
     defaultOrder = "\${timeOfEntry}")
+@Tab(name = "ExitTransaction", properties = "cardUid, status, entryTerminal.code, timeOfEntry, " +
+        "parkerType.code, plateNo, notes",
+    baseCondition = "\${status} = 'Paid' OR \${status} = 'Complimentary'",
+    defaultOrder = "\${timeOfEntry}")
 class RetailTransaction {
 
     @Id

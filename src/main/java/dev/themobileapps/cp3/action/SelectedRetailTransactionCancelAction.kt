@@ -17,20 +17,22 @@ class SelectedRetailTransactionCancelAction  : TabBaseAction() {
                 val transactionId = item["id"] as Int
                 val transaction = em.find(RetailTransaction::class.java, transactionId)
                 if (transaction != null) {
-                    transaction.status = RetailTransactionStatus.Canceled
-                    val emt = XPersistence.createManager()
-                    var tx: EntityTransaction?= null
-                    try {
-                        tx = emt.transaction
-                        tx.begin()
-                        emt.merge(transaction)
-                        tx.commit()
-                    } catch (e: RuntimeException) {
-                        if (tx != null && tx.isActive) {
-                            tx.rollback()
+                    if (transaction.status == RetailTransactionStatus.Parked)  {
+                        transaction.status = RetailTransactionStatus.Canceled
+                        val emt = XPersistence.createManager()
+                        var tx: EntityTransaction?= null
+                        try {
+                            tx = emt.transaction
+                            tx.begin()
+                            emt.merge(transaction)
+                            tx.commit()
+                        } catch (e: RuntimeException) {
+                            if (tx != null && tx.isActive) {
+                                tx.rollback()
+                            }
+                        } finally {
+                            emt.close()
                         }
-                    } finally {
-                        emt.close()
                     }
                 }
             }

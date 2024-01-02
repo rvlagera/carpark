@@ -100,4 +100,13 @@
                 class="dev.themobileapps.cp3.action.SelectedRetailTransactionCancelAction"/>
     </controller>
 
+    <controller name="RetailTransactionExit">
+        <action name="exitTransaction" mode="detail"
+                confirm="true"
+                class="dev.themobileapps.cp3.action.RetailTransactionExitAction"/>
+        <action name="exitSelectedRows" mode="list"
+                confirm="true"
+                class="dev.themobileapps.cp3.action.SelectedRetailTransactionExitAction"/>
+    </controller>
+
 </controllers>

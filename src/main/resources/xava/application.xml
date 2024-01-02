@@ -50,6 +50,15 @@
 		<controller name="Print"/>
 	</module>
 
+	<module name="RetailTransactionExit">
+		<model name="RetailTransaction"/>
+		<view name="PlateNo"/>
+		<tab name="ExitTransaction"/>
+		<controller name="RetailTransactionExit"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
 	<module name="VoidTransaction">
 		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
 		<model name="VoidTransaction"/>
