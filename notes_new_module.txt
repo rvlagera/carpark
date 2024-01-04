@@ -10,3 +10,6 @@
     - in Modules [Add] and select the new module
     - in [staff] or [supervisor], check [Read only] as needed
 
+NOTE:
+  - add [supervisor] Role in [admin] User
+  - add [supervisor] Role in [support] User
