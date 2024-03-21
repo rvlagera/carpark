@@ -132,6 +132,28 @@ class SupervisorController(
         }
     }
 
+    fun reopenDay(view: SupervisorView) {
+        val confirm = JOptionPane.showConfirmDialog(view.frame, "Reopen Transaction Day?",
+            "Reopen Transaction Day", JOptionPane.YES_NO_OPTION)
+        if (confirm == JOptionPane.YES_OPTION) {
+            CoroutineScope(Dispatchers.Default).launch {
+                val processResult = supervisorService.reopenDay(properties.terminal, properties.user)
+                if (processResult.processed) {
+                    setHeaderDisplayAndButtonStatus(view)
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, "Transaction Day reopened.",
+                            "Reopen Transaction Day", JOptionPane.DEFAULT_OPTION)
+                    }
+                } else {
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame, processResult.errorMessage,
+                            "Reopen Transaction Day", JOptionPane.ERROR_MESSAGE)
+                    }
+                }
+            }
+        }
+    }
+
     fun reports(view: SupervisorView) {
         SupervisorReportView()
         view.frame.dispose()
@@ -298,6 +320,7 @@ class SupervisorController(
                             view.btnOpenShift.isEnabled = false
                             view.btnCloseShift.isEnabled = false
                             view.btnCloseDay.isEnabled = false
+                            view.btnReopen.isEnabled = true
                         }
                         TerminalStatus.DayOpen -> {
                             view.lblHeader.text = "Transaction Day Open"
@@ -305,6 +328,7 @@ class SupervisorController(
                             view.btnOpenShift.isEnabled = true
                             view.btnCloseShift.isEnabled = false
                             view.btnCloseDay.isEnabled = true
+                            view.btnReopen.isEnabled = false
                         }
                         TerminalStatus.ShiftOpen -> {
                             view.lblHeader.text = "Transaction Shift Open"
@@ -312,6 +336,7 @@ class SupervisorController(
                             view.btnOpenShift.isEnabled = false
                             view.btnCloseShift.isEnabled = true
                             view.btnCloseDay.isEnabled = false
+                            view.btnReopen.isEnabled = false
                         }
                     }
                 }

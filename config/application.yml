@@ -79,7 +79,7 @@ dispenser-qr:
   ipCameraAddress1: '192.168.68.118:5001'
   ipCameraUsername1: 'admin'
   ipCameraPassword1: 'montaj1213'
-  dualCamera: Yes
+  dualCamera: No
   ipCameraType2: 'Rover'
   ipCameraAddress2: '192.168.68.118:5001'
   ipCameraUsername2: 'admin'

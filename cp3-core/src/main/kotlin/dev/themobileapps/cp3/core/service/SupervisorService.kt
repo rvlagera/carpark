@@ -280,6 +280,48 @@ class SupervisorService(
     }
 
     @Transactional
+    fun reopenDay(terminalCode: String, username: String): ProcessDto {
+        val result = ProcessDto()
+
+        println("Reopening Transaction Day...")
+        val terminal = terminalService.getTerminal(terminalCode)
+        val userAccess = userAccessService.getUserAccess(username)
+        if (terminal != null && userAccess != null) {
+
+            // check if terminal status is DayClose and lastTransactionDay is not null
+            if (terminal.status == TerminalStatus.DayClose && terminal.lastTransactionDay != null) {
+                val transactionDay = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
+
+                if (transactionDay != null) {
+                    transactionDay.closedBy = null
+                    transactionDay.closedAt = null
+                    transactionDayService.save(transactionDay)
+
+                    // update Terminal Status
+                    terminal.status = TerminalStatus.DayOpen
+                    terminal.transactionDay = transactionDay
+                    terminal.lastTransactionDay = transactionDayService.getPreviousTransactionDay(terminal, transactionDay)
+                    terminalService.save(terminal)
+                    result.processed = true
+                    result.errorMessage = ""
+
+                }  else {
+                    println("Error reopening Transaction Day...")
+                    result.processed = false
+                    result.errorMessage = "Error reopening Transaction Day."
+                }
+            }
+
+        }  else {
+            println("Error closing Transaction Day...")
+            result.processed = false
+            result.errorMessage = "Error closing Transaction Day."
+        }
+
+        return  result
+    }
+
+    @Transactional
     fun voidOr(terminalCode: String, username: String, orNo: Int): VoidTransaction? {
         var result: VoidTransaction? = null
 

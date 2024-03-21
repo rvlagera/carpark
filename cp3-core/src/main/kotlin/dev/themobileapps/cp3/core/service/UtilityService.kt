@@ -31,9 +31,9 @@ class UtilityService(
         return DateTimeFormatter.ofPattern(format).format(date)
     }
 
-    fun formatCurrency(amount: BigDecimal?): String {
+    fun formatCurrency(amount: BigDecimal?, pattern: String = "##,##0.00"): String {
         val symbols = DecimalFormatSymbols()
-        val formatter = DecimalFormat("##,##0.00", symbols)
+        val formatter = DecimalFormat(pattern, symbols)
 
         return formatter.format(amount ?: BigDecimal.ZERO)
     }

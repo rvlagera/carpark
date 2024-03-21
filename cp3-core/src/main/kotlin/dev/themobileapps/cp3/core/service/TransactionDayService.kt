@@ -28,4 +28,18 @@ class TransactionDayService(
     fun save(transactionDay: TransactionDay): TransactionDay {
         return repository.save(transactionDay)
     }
+
+    fun getPreviousTransactionDay(terminal: Terminal, currentTransactionDay: TransactionDay): TransactionDay? {
+        return try {
+            val previousTransactionDay = repository.findFirst2ByTerminalOrderByOpenedAtDesc(terminal).last()
+            if (previousTransactionDay.id == currentTransactionDay.id) {
+                null
+            } else {
+                previousTransactionDay
+            }
+        } catch (e: EmptyResultDataAccessException) {
+            null
+        }
+    }
+
 }

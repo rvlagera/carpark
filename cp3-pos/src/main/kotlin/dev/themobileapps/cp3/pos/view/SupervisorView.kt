@@ -22,6 +22,7 @@ class SupervisorView() {
     lateinit var btnOpenShift: JButton
     lateinit var btnCloseShift: JButton
     lateinit var btnCloseDay: JButton
+    lateinit var btnReopen: JButton
     lateinit var btnReports: JButton
     lateinit var btnReprintOr: JButton
     lateinit var btnVoidOr: JButton
@@ -89,6 +90,14 @@ class SupervisorView() {
                 controller.closeDay(this@SupervisorView)
             }
 
+            btnReopen = JButton("Reopen Transaction Day")
+            btnReopen.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnReopen.addActionListener {
+                controller.reopenDay(this@SupervisorView)
+            }
+
             btnReports = JButton("Reports")
             btnReports.putClientProperty(FlatClientProperties.STYLE,
                 "[light]background:darken(@background,10%);" +
@@ -145,6 +154,7 @@ class SupervisorView() {
             panel.add(btnOpenShift, "gapy 10")
             panel.add(btnCloseShift, "gapy 10")
             panel.add(btnCloseDay, "gapy 10")
+            panel.add(btnReopen, "gapy 10")
             panel.add(btnReports, "gapy 10")
             panel.add(btnReprintOr, "gapy 10")
             panel.add(btnVoidOr, "gapy 10")
