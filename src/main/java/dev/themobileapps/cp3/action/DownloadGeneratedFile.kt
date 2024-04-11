@@ -3,6 +3,7 @@ package dev.themobileapps.cp3.action
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
+import java.nio.file.Paths
 import javax.servlet.ServletException
 import javax.servlet.annotation.WebServlet
 import javax.servlet.http.HttpServlet
@@ -25,7 +26,7 @@ class DownloadGeneratedFile : HttpServlet() {
         println(">>>>>>>>>>>>>>>>>>DownloadGeneratedFile<<<<<<<<<<<<<<<<<<<<<")
         val path = request.getParameter("path")
         val filename = request.getParameter("filename").replace("\\s".toRegex(), "_").replace(" ".toRegex(), "_")
-        val file = File(path + filename)
+        val file = File(Paths.get(path, filename).toString())
         response.setHeader("Content-Length", (file.length()).toString())
         response.contentType = "application/vnd.openxml"
         response.setHeader(
