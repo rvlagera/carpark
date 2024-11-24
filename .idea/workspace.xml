@@ -4,16 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="ScanTicketController failed to close port&#10;&#10;- paid transaction that exceed grace period, port not closed">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="2e9b623f-9d05-4cd8-b39c-b4a0b6ed0e6d" name="Changes" comment="Supervisor - Reopen Transaction Day">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/TransactionDayRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/TransactionDayRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/SupervisorService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/TransactionDayService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/TransactionDayService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-core/src/main/kotlin/dev/themobileapps/cp3/core/service/UtilityService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/SupervisorController.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SupervisorView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/SupervisorView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,6 +23,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;rvlagera&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/rvlagera/cp3.git&quot;,
+    &quot;accountId&quot;: &quot;211fe179-a0f6-45ba-94dd-9308e7d56a76&quot;
+  }
+}</component>
   <component name="JpbToolWindowState">
     <option name="isToolWindowVisible" value="false" />
   </component>
@@ -45,35 +49,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Maven.cp3-core [clean].executor": "Run",
-    "Maven.cp3-core [install].executor": "Run",
-    "Maven.cp3-pos [clean].executor": "Run",
-    "Maven.cp3-pos [install].executor": "Run",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "Spring Boot.DispenserApplication.executor": "Run",
-    "Spring Boot.PosApplication (1).executor": "Run",
-    "Spring Boot.PosApplication.executor": "Run",
-    "Spring Boot.ScannerApplication.executor": "Run",
-    "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/MyFiles2/carpark.v3/cp3",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.cp3-core [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.cp3-core [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.cp3-pos [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.cp3-pos [install].executor&quot;: &quot;Run&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;Spring Boot.DispenserApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.PosApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.PosApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.ScannerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/MyFiles2/carpark.v3/cp3_backoffice&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\temp\tutorial\cp3\scripts" />
@@ -101,7 +106,34 @@
       <recent name="dev.themobileapps.cp3.pos.config" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.PosApplication (1)">
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
+  </component>
+  <component name="RunManager" selected="Spring Boot.PosApplication">
+    <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <option name="ALTERNATIVE_JRE_PATH" value="17" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <module name="cp3-core" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.core.CoreApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <option name="ALTERNATIVE_JRE_PATH" value="17" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <module name="cp3-core" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.core.CoreApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="CoreApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <option name="ALTERNATIVE_JRE_PATH" value="17" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -114,6 +146,34 @@
     <configuration name="DispenserApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-dispenser" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.dispenser.DispenserApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DispenserApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-dispenser" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.dispenser.DispenserApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DispenserApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-dispenser" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.dispenser.DispenserApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DispenserApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="cp3-dispenser" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.dispenser.DispenserApplicationKt" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DispenserApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="cp3-dispenser" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.dispenser.DispenserApplicationKt" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -138,9 +198,63 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="PosApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="cp3-pos" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.PosApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="dev.themobileapps.cp3.pos.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PosApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="cp3-pos" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.PosApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="dev.themobileapps.cp3.pos.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="PosApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-pos" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.PosApplicationKt" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PosApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-pos" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.PosApplicationKt" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PosApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-pos" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.pos.PosApplicationKt" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RelayApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-relay" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.relay.RelayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RelayApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-relay" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.relay.RelayApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -159,9 +273,51 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="RelayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-relay" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.relay.RelayApplicationKt" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RelayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-relay" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.relay.RelayApplicationKt" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="ScannerApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="cp3-scanner" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.ScannerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ScannerApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-scanner" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.ScannerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ScannerApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-scanner" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.ScannerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ScannerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-scanner" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.ScannerApplicationKt" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ScannerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="cp3-scanner" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="dev.themobileapps.cp3.scanner.ScannerApplicationKt" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -189,6 +345,14 @@
         <item itemvalue="Spring Boot.PosApplication (1)" />
       </list>
     </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.19416.15" />
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-IU-241.19416.15" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -286,15 +450,32 @@
       <workItem from="1705481593090" duration="66000" />
       <workItem from="1706756455063" duration="1481000" />
       <workItem from="1706886362268" duration="32000" />
-      <workItem from="1711002085289" duration="2743000" />
-    </task>
-    <task id="LOCAL-00145" summary="Supervisor Reports">
-      <option name="closed" value="true" />
-      <created>1702193950947</created>
-      <option name="number" value="00145" />
-      <option name="presentableId" value="LOCAL-00145" />
-      <option name="project" value="LOCAL" />
-      <updated>1702193950947</updated>
+      <workItem from="1711002085289" duration="3177000" />
+      <workItem from="1712752852798" duration="82000" />
+      <workItem from="1712753425700" duration="848000" />
+      <workItem from="1715479639032" duration="655000" />
+      <workItem from="1720599386478" duration="2601000" />
+      <workItem from="1720622575753" duration="1028000" />
+      <workItem from="1720659008884" duration="1261000" />
+      <workItem from="1720660884653" duration="2747000" />
+      <workItem from="1720692633337" duration="587000" />
+      <workItem from="1720702870430" duration="580000" />
+      <workItem from="1722477883978" duration="53000" />
+      <workItem from="1723261512633" duration="1501000" />
+      <workItem from="1723286461911" duration="1820000" />
+      <workItem from="1723344440940" duration="1247000" />
+      <workItem from="1723383293517" duration="2646000" />
+      <workItem from="1723427823182" duration="4228000" />
+      <workItem from="1723448223785" duration="1196000" />
+      <workItem from="1723465352115" duration="1597000" />
+      <workItem from="1723538518110" duration="5358000" />
+      <workItem from="1723816204211" duration="1405000" />
+      <workItem from="1723820895271" duration="572000" />
+      <workItem from="1723960454462" duration="239000" />
+      <workItem from="1724817981619" duration="1501000" />
+      <workItem from="1727349569949" duration="166000" />
+      <workItem from="1730944763146" duration="4304000" />
+      <workItem from="1732177796552" duration="136000" />
     </task>
     <task id="LOCAL-00146" summary="Supervisor Reports">
       <option name="closed" value="true" />
@@ -680,7 +861,15 @@
       <option name="project" value="LOCAL" />
       <updated>1703836217607</updated>
     </task>
-    <option name="localTasksCounter" value="194" />
+    <task id="LOCAL-00194" summary="Supervisor - Reopen Transaction Day">
+      <option name="closed" value="true" />
+      <created>1711005222853</created>
+      <option name="number" value="00194" />
+      <option name="presentableId" value="LOCAL-00194" />
+      <option name="project" value="LOCAL" />
+      <updated>1711005222854</updated>
+    </task>
+    <option name="localTasksCounter" value="195" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -699,7 +888,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
-    <MESSAGE value="write 0x00 after qr, reset printer" />
     <MESSAGE value="reports" />
     <MESSAGE value="UpdateNotes" />
     <MESSAGE value="CashierView cleanup" />
@@ -724,7 +912,8 @@
     <MESSAGE value="Lost Ticket canceled" />
     <MESSAGE value="Complimentary Ticket with Plate No." />
     <MESSAGE value="ScanTicketController failed to close port&#10;&#10;- paid transaction that exceed grace period, port not closed" />
-    <option name="LAST_COMMIT_MESSAGE" value="ScanTicketController failed to close port&#10;&#10;- paid transaction that exceed grace period, port not closed" />
+    <MESSAGE value="Supervisor - Reopen Transaction Day" />
+    <option name="LAST_COMMIT_MESSAGE" value="Supervisor - Reopen Transaction Day" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
