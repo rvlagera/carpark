@@ -21,7 +21,7 @@ class PosTransactionService(
         val terminal = terminalService.getTerminal(transaction.paymentTerminal!!.id!!)
         if (terminal != null) {
             val day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
-            if (day != null) {
+            if (day != null && day.endTransNo!! < transaction.transNo!!) {
                 if (day.begOrNo == 0)
                     day.begOrNo = transaction.orNo
                 day.endOrNo = transaction.orNo
@@ -90,7 +90,7 @@ class PosTransactionService(
             }
 
             val shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
-            if (shift != null) {
+            if (shift != null && shift.endTransNo!! < transaction.transNo!!) {
                 if (shift.begOrNo == 0)
                     shift.begOrNo = transaction.orNo
                 shift.endOrNo = transaction.orNo
