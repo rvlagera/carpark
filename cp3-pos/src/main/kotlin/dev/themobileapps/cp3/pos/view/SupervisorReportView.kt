@@ -3,7 +3,7 @@ package dev.themobileapps.cp3.pos.view
 import com.formdev.flatlaf.FlatClientProperties
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
-import dev.themobileapps.cp3.pos.service.SupervisorReportController
+import dev.themobileapps.cp3.pos.controller.SupervisorReportController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

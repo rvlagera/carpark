@@ -1,4 +1,4 @@
-package dev.themobileapps.cp3.pos.service
+package dev.themobileapps.cp3.pos.controller
 
 import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.service.PosReportService
