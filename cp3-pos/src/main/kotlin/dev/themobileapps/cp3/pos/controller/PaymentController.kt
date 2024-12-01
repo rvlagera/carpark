@@ -505,32 +505,26 @@ class PaymentController(
     }
 
     fun cancelTransaction(view: PaymentView, parentView: OffsitePosView) {
-        if (processingState.processingInProgress.compareAndSet(false, true)) {
-            val confirm = JOptionPane.showConfirmDialog(
-                view.frame, "Cancel Transaction?",
-                "Payment", JOptionPane.YES_NO_OPTION
-            )
-            if (confirm == JOptionPane.YES_OPTION) {
-                // retrieve transaction record
-                val transaction = parentView.posInfo.transaction!!
-                CoroutineScope(Dispatchers.Default).launch {
-                    if (parentView.posInfo.updateStatusIfCanceled) {
-                        posService.cancelTransaction(properties.terminal, properties.user, transaction)
-                    }
-                    parentView.posInfo.transaction = null
-                    parentView.posInfo.updateStatusIfCanceled = false
-                    CoroutineScope(Dispatchers.Swing).launch {
-                        parentView.frame.isEnabled = true
-                        view.frame.dispose()
-                    }
+        val confirm = JOptionPane.showConfirmDialog(
+            view.frame, "Cancel Transaction?",
+            "Payment", JOptionPane.YES_NO_OPTION
+        )
+        if (confirm == JOptionPane.YES_OPTION) {
+            // retrieve transaction record
+            val transaction = parentView.posInfo.transaction!!
+            CoroutineScope(Dispatchers.Default).launch {
+                if (parentView.posInfo.updateStatusIfCanceled) {
+                    posService.cancelTransaction(properties.terminal, properties.user, transaction)
                 }
-
-                customerDisplayService.clearDisplay()
+                parentView.posInfo.transaction = null
+                parentView.posInfo.updateStatusIfCanceled = false
+                CoroutineScope(Dispatchers.Swing).launch {
+                    parentView.frame.isEnabled = true
+                    view.frame.dispose()
+                }
             }
-            processingState.processingInProgress.set(false)
-        } else {
-            JOptionPane.showConfirmDialog(view.frame, "Processing in progress...",
-                "Payment", JOptionPane.DEFAULT_OPTION)
+
+            customerDisplayService.clearDisplay()
         }
     }
 
