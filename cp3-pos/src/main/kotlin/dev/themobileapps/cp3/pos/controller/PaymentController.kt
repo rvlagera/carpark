@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.core.service.*
+import dev.themobileapps.cp3.pos.component.ProcessingStateComponent
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.dto.CustomerInfoDto
 import dev.themobileapps.cp3.pos.dto.DiscountInfoDto
@@ -34,7 +35,8 @@ class PaymentController(
     private val posReportService: PosReportService,
     private val qrCodeService: QrCodeService,
     private val utilityService: UtilityService,
-    private val customerDisplayService: CustomerDisplayService
+    private val customerDisplayService: CustomerDisplayService,
+    private val processingState: ProcessingStateComponent
 ) {
 
     val initialPos: Byte = 0x03
@@ -57,7 +59,7 @@ class PaymentController(
                 if (!parkingFee.gracePeriod) {
                     // compute parameter
                     if (!transaction.computeParameter.isNullOrBlank()) {
-                        val match = Regex("^(\\w+)\\s+(\\d+\\.?\\d+)").find(transaction.computeParameter!!)
+                        val match = Regex(pattern = "^(\\w+)\\s+(\\d+\\.?\\d+)").find(transaction.computeParameter!!)
                         if (match != null) {
                             val keyword = match.groupValues[1]
                             val param = match.groupValues[2]
@@ -315,16 +317,17 @@ class PaymentController(
     }
 
     fun btnComplimentaryAction(view: PaymentView, parentView: OffsitePosView) {
-        val transaction = parentView.posInfo.transaction
-
-        val complimentaryView = ComplimentaryView(view.frame, "${properties.appTitle} - Complimentary")
-        complimentaryView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
-        val result = complimentaryView.showDialog()
-        if (result.proceed) {
-            if (result.complimentaryNo.isNotBlank()) {
-                // confirm
-                val confirm = JOptionPane.showConfirmDialog(view.frame,
-                    """
+        if (processingState.processingInProgress.compareAndSet(false, true)) {
+            val complimentaryView = ComplimentaryView(view.frame, "${properties.appTitle} - Complimentary")
+            complimentaryView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+            val result = complimentaryView.showDialog()
+            if (result.proceed) {
+                val transaction = parentView.posInfo.transaction
+                if (result.complimentaryNo.isNotBlank()) {
+                    // confirm
+                    val confirm = JOptionPane.showConfirmDialog(
+                        view.frame,
+                        """
                         Complimentary No.:  ${result.complimentaryNo}
                         
                         Choosing YES will make this a zero charge
@@ -332,69 +335,74 @@ class PaymentController(
                         
                         Complimentary parking?
                     """.trimIndent(),
-                    "Complimentary", JOptionPane.YES_NO_OPTION)
-                if (confirm == JOptionPane.YES_OPTION) {
-                    val cashier = userAccessService.getUserAccess(properties.user)
-                    val discountType = discountTypeService.getDiscountType(properties.noDiscount)
-
-                    transaction!!.complimentary = true
-                    transaction.complimentaryNo = result.complimentaryNo
-                    transaction.lostTicket = false
-                    transaction.discountType = discountType
-                    transaction.subtotal = BigDecimal.ZERO
-                    transaction.vatDiscount = BigDecimal.ZERO
-                    transaction.discount = BigDecimal.ZERO
-                    transaction.totalAmount = BigDecimal.ZERO
-                    transaction.amountTendered = BigDecimal.ZERO
-                    transaction.changeDue = BigDecimal.ZERO
-                    transaction.vatSales = BigDecimal.ZERO
-                    transaction.vat = BigDecimal.ZERO
-                    transaction.vatExempt = BigDecimal.ZERO
-                    transaction.zeroRated = BigDecimal.ZERO
-
-                    transaction.status = RetailTransactionStatus.Paid
-                    transaction.timeOfPayment = utilityService.getNow()
-                    transaction.cashier = cashier
-                    posService.updatePayment(properties.terminal, properties.user, transaction)
-
-                    posService.updatePreviousTransaction(properties.terminal, properties.user, transaction)
-
-                    // print receipt
-                    // compute qr code content
-                    var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
-                            utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                    qrCodeContent += "|" + qrCodeService.getQrValidationCode(
-                        baseSeed = transaction.cardUid!!,
-                        initial = initialPos,
-                        content = qrCodeContent
-                    ).takeLast(properties.validationCodeLen)
-                    qrCodeContent = ">>>$qrCodeContent"
-
-                    // print qr
-                    println("Printing O.R...")
-                    posReportService.printReceipt(
-                        terminalCode = properties.terminal,
-                        username = properties.user,
-                        request = PosReportDto(
-                            transactionId = transaction.id!!,
-                            templateFolder = properties.templateFolder,
-                            eReportFolder = properties.eReportFolder,
-                            qrContent = qrCodeContent,
-                            printerPort = properties.printerPort,
-                            reprint = false,
-                            paymentGracePeriod = properties.paymentGracePeriod,
-                            openCashDrawer = ""
-                        )
+                        "Complimentary", JOptionPane.YES_NO_OPTION
                     )
+                    if (confirm == JOptionPane.YES_OPTION) {
+                        val cashier = userAccessService.getUserAccess(properties.user)
+                        val discountType = discountTypeService.getDiscountType(properties.noDiscount)
 
-                    parentView.posInfo.processed = true
-                    parentView.frame.isEnabled = true
-                    view.frame.dispose()
+                        transaction!!.complimentary = true
+                        transaction.complimentaryNo = result.complimentaryNo
+                        transaction.lostTicket = false
+                        transaction.discountType = discountType
+                        transaction.subtotal = BigDecimal.ZERO
+                        transaction.vatDiscount = BigDecimal.ZERO
+                        transaction.discount = BigDecimal.ZERO
+                        transaction.totalAmount = BigDecimal.ZERO
+                        transaction.amountTendered = BigDecimal.ZERO
+                        transaction.changeDue = BigDecimal.ZERO
+                        transaction.vatSales = BigDecimal.ZERO
+                        transaction.vat = BigDecimal.ZERO
+                        transaction.vatExempt = BigDecimal.ZERO
+                        transaction.zeroRated = BigDecimal.ZERO
+
+                        transaction.status = RetailTransactionStatus.Paid
+                        transaction.timeOfPayment = utilityService.getNow()
+                        transaction.cashier = cashier
+                        posService.updatePayment(properties.terminal, properties.user, transaction)
+
+                        posService.updatePreviousTransaction(properties.terminal, properties.user, transaction)
+
+                        // print receipt
+                        // compute qr code content
+                        var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                                utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                        qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                            baseSeed = transaction.cardUid!!,
+                            initial = initialPos,
+                            content = qrCodeContent
+                        ).takeLast(properties.validationCodeLen)
+                        qrCodeContent = ">>>$qrCodeContent"
+
+                        // print qr
+                        println("Printing O.R...")
+                        posReportService.printReceipt(
+                            terminalCode = properties.terminal,
+                            username = properties.user,
+                            request = PosReportDto(
+                                transactionId = transaction.id!!,
+                                templateFolder = properties.templateFolder,
+                                eReportFolder = properties.eReportFolder,
+                                qrContent = qrCodeContent,
+                                printerPort = properties.printerPort,
+                                reprint = false,
+                                paymentGracePeriod = properties.paymentGracePeriod,
+                                openCashDrawer = ""
+                            )
+                        )
+
+                        parentView.posInfo.processed = true
+                        parentView.frame.isEnabled = true
+                        view.frame.dispose()
+                    }
+
                 }
-
             }
+            processingState.processingInProgress.set(false)
+        } else {
+            JOptionPane.showConfirmDialog(view.frame, "Processing in progress...",
+                "Payment", JOptionPane.DEFAULT_OPTION)
         }
-
     }
 
     fun btnLostTicketAction(view: PaymentView, parentView: OffsitePosView) {
@@ -497,96 +505,117 @@ class PaymentController(
     }
 
     fun cancelTransaction(view: PaymentView, parentView: OffsitePosView) {
-        val transaction = parentView.posInfo.transaction!!
-        val confirm = JOptionPane.showConfirmDialog(view.frame, "Cancel Transaction?",
-            "Payment", JOptionPane.YES_NO_OPTION)
-        if (confirm == JOptionPane.YES_OPTION) {
-            CoroutineScope(Dispatchers.Default).launch {
-                if (parentView.posInfo.updateStatusIfCanceled) {
-                    posService.cancelTransaction(properties.terminal, properties.user, transaction)
+        if (processingState.processingInProgress.compareAndSet(false, true)) {
+            val confirm = JOptionPane.showConfirmDialog(
+                view.frame, "Cancel Transaction?",
+                "Payment", JOptionPane.YES_NO_OPTION
+            )
+            if (confirm == JOptionPane.YES_OPTION) {
+                // retrieve transaction record
+                val transaction = parentView.posInfo.transaction!!
+                CoroutineScope(Dispatchers.Default).launch {
+                    if (parentView.posInfo.updateStatusIfCanceled) {
+                        posService.cancelTransaction(properties.terminal, properties.user, transaction)
+                    }
+                    parentView.posInfo.transaction = null
+                    parentView.posInfo.updateStatusIfCanceled = false
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        parentView.frame.isEnabled = true
+                        view.frame.dispose()
+                    }
                 }
-                parentView.posInfo.transaction = null
-                parentView.posInfo.updateStatusIfCanceled = false
-                CoroutineScope(Dispatchers.Swing).launch {
-                    parentView.frame.isEnabled = true
-                    view.frame.dispose()
-                }
-            }
 
-            customerDisplayService.clearDisplay()
+                customerDisplayService.clearDisplay()
+            }
+            processingState.processingInProgress.set(false)
+        } else {
+            JOptionPane.showConfirmDialog(view.frame, "Processing in progress...",
+                "Payment", JOptionPane.DEFAULT_OPTION)
         }
     }
 
     fun saveAndPrint(view: PaymentView, parentView: OffsitePosView) {
-        val transaction = parentView.posInfo.transaction!!
-        val confirm = JOptionPane.showConfirmDialog(view.frame, "Proceed with save and print?",
-            "Payment", JOptionPane.YES_NO_OPTION)
-        if (confirm == JOptionPane.YES_OPTION) {
-            CoroutineScope(Dispatchers.Default).launch {
-                // retrieve transaction record
-                val transaction = parentView.posInfo.transaction
-                if (transaction != null) {
-                    if (transaction.amountTendered!! >= transaction.totalAmount!!) {
-                        val cashier = userAccessService.getUserAccess(properties.user)
-                        // update values
-                        transaction.status = RetailTransactionStatus.Paid
-                        transaction.cashier = cashier
+        if (processingState.processingInProgress.compareAndSet(false,true)) {
+            val confirm = JOptionPane.showConfirmDialog(
+                view.frame, "Proceed with save and print?",
+                "Payment", JOptionPane.YES_NO_OPTION
+            )
+            if (confirm == JOptionPane.YES_OPTION) {
+                CoroutineScope(Dispatchers.Default).launch {
+                    // retrieve transaction record
+                    val transaction = parentView.posInfo.transaction
+                    if (transaction != null) {
+                        if (transaction.amountTendered!! >= transaction.totalAmount!!) {
+                            val cashier = userAccessService.getUserAccess(properties.user)
+                            // update values
+                            transaction.status = RetailTransactionStatus.Paid
+                            transaction.cashier = cashier
 
-                        posService.updatePayment(properties.terminal, properties.user, transaction)
+                            posService.updatePayment(properties.terminal, properties.user, transaction)
 
-                        posService.updatePreviousTransaction(properties.terminal, properties.user, transaction)
+                            posService.updatePreviousTransaction(properties.terminal, properties.user, transaction)
 
-                        // print receipt
-                        // compute qr code content
-                        var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
-                                utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                        qrCodeContent += "|" + qrCodeService.getQrValidationCode(
-                            baseSeed = transaction.cardUid!!,
-                            initial = initialPos,
-                            content = qrCodeContent
-                        ).takeLast(properties.validationCodeLen)
-                        qrCodeContent = ">>>$qrCodeContent"
+                            // print receipt
+                            // compute qr code content
+                            var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
+                                    utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
+                            qrCodeContent += "|" + qrCodeService.getQrValidationCode(
+                                baseSeed = transaction.cardUid!!,
+                                initial = initialPos,
+                                content = qrCodeContent
+                            ).takeLast(properties.validationCodeLen)
+                            qrCodeContent = ">>>$qrCodeContent"
 
-                        // print qr
-                        println("Printing QR Code...")
-                        posReportService.printReceipt(
-                            terminalCode = properties.terminal,
-                            username = properties.user,
-                            request = PosReportDto(
-                                transactionId = transaction.id!!,
-                                templateFolder = properties.templateFolder,
-                                eReportFolder = properties.eReportFolder,
-                                qrContent = qrCodeContent,
-                                printerPort = properties.printerPort,
-                                reprint = false,
-                                paymentGracePeriod = properties.paymentGracePeriod,
-                                openCashDrawer = properties.openCashDrawer
+                            // print qr
+                            println("Printing QR Code...")
+                            posReportService.printReceipt(
+                                terminalCode = properties.terminal,
+                                username = properties.user,
+                                request = PosReportDto(
+                                    transactionId = transaction.id!!,
+                                    templateFolder = properties.templateFolder,
+                                    eReportFolder = properties.eReportFolder,
+                                    qrContent = qrCodeContent,
+                                    printerPort = properties.printerPort,
+                                    reprint = false,
+                                    paymentGracePeriod = properties.paymentGracePeriod,
+                                    openCashDrawer = properties.openCashDrawer
+                                )
                             )
-                        )
 
-                        parentView.posInfo.processed = true
-                        parentView.frame.isEnabled = true
-                        view.frame.dispose()
-                        parentView.updateDisplay(parentView)
+                            parentView.posInfo.processed = true
+                            parentView.frame.isEnabled = true
+                            view.frame.dispose()
+                            parentView.updateDisplay(parentView)
 
-                        customerDisplayService.displayThankYou()
+                            customerDisplayService.displayThankYou()
+
+                        } else {
+                            CoroutineScope(Dispatchers.Swing).launch {
+                                JOptionPane.showConfirmDialog(
+                                    view.frame, "Amount Tendered less than Total Amount.",
+                                    "Payment", JOptionPane.DEFAULT_OPTION
+                                )
+                            }
+                            println("Amount Tendered less than Total Amount...")
+                        }
 
                     } else {
                         CoroutineScope(Dispatchers.Swing).launch {
-                            JOptionPane.showConfirmDialog(view.frame, "Amount Tendered less than Total Amount.",
-                                "Payment", JOptionPane.DEFAULT_OPTION)
+                            JOptionPane.showConfirmDialog(
+                                view.frame, "Error processing payment.",
+                                "Payment", JOptionPane.DEFAULT_OPTION
+                            )
                         }
-                        println("Amount Tendered less than Total Amount...")
                     }
 
-                } else {
-                    CoroutineScope(Dispatchers.Swing).launch {
-                        JOptionPane.showConfirmDialog(view.frame, "Error processing payment.",
-                            "Payment", JOptionPane.DEFAULT_OPTION)
-                    }
                 }
-
             }
+            processingState.processingInProgress.set(false)
+        } else {
+            JOptionPane.showConfirmDialog(view.frame, "Processing in progress...",
+                "Payment", JOptionPane.DEFAULT_OPTION)
         }
     }
+
 }
