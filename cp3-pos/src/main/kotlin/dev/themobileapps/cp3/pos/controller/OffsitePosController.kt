@@ -82,60 +82,6 @@ class OffsitePosController(
         }
     }
 
-    fun saveAndPrint(view: OffsitePosView) {
-        CoroutineScope(Dispatchers.Default).launch {
-            // retrieve transaction record
-            val transaction = view.transaction
-            if (transaction != null) {
-                val cashier = userAccessService.getUserAccess(properties.user)
-                // update values
-                transaction.plateNo = view.txtPlateNo.text
-                transaction.amountTendered = BigDecimal(view.txtAmountTendered.value.toString())
-                transaction.changeDue = BigDecimal(view.txtChangeDue.value.toString())
-                transaction.status = RetailTransactionStatus.Paid
-                transaction.cashier = cashier
-                posService.updatePayment(properties.terminal, properties.user, transaction)
-
-                // print receipt
-                // compute qr code content
-                var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
-                        utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy HH:mm")
-                qrCodeContent += "|" + qrCodeService.getQrValidationCode(
-                    baseSeed = transaction.cardUid!!,
-                    initial = initialPos,
-                    content = qrCodeContent
-                ).takeLast(properties.validationCodeLen)
-                qrCodeContent = ">>>$qrCodeContent"
-
-                // print qr
-                println("Printing QR Code...")
-                posReportService.printReceipt(
-                    terminalCode = properties.terminal,
-                    username = properties.user,
-                    request = PosReportDto(
-                        transactionId = transaction.id!!,
-                        templateFolder = properties.templateFolder,
-                        eReportFolder = properties.eReportFolder,
-                        qrContent = qrCodeContent,
-                        printerPort = properties.printerPort,
-                        reprint = false,
-                        paymentGracePeriod = properties.paymentGracePeriod,
-                        openCashDrawer = properties.openCashDrawer
-                    )
-                )
-
-                // clear display
-                view.transaction = null
-                view.txtTimeOfEntry.text = ""
-                view.txtPlateNo.text = ""
-                view.txtTotalAmount.value = BigDecimal.ZERO
-                view.txtAmountTendered.value = BigDecimal.ZERO
-                view.txtChangeDue.value = BigDecimal.ZERO
-            }
-
-        }
-    }
-
     fun reprintOr(view: OffsitePosView) {
         if (view.posInfo.processed) {
             val transaction = view.posInfo.transaction
