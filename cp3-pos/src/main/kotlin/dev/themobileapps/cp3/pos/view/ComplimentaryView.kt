@@ -32,6 +32,7 @@ class ComplimentaryView(frame: JFrame, title: String) : JDialog(frame, title) {
             isVisible = false
             dispose()
         }
+        btnOk.multiClickThreshhold = 1000
 
         val btnCancel = JButton("Cancel")
         btnCancel.putClientProperty(
@@ -43,6 +44,7 @@ class ComplimentaryView(frame: JFrame, title: String) : JDialog(frame, title) {
             isVisible = false
             dispose()
         }
+        btnCancel.multiClickThreshhold = 1000
 
         panel.add(JLabel("Complimentry No."), "gapy 8")
         panel.add(txtComplimentaryNo)
