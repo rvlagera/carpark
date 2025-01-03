@@ -25,7 +25,7 @@ pos:
   transactionDayMaxHours: 25
   templateFolder: './template'
   eReportFolder: './ereport'
-  printerPort: '\\ZenbookS13\POSPrinter'
+  printerPort: '\\ZenbookS14\POSPrinter'
   relayRequestFolder: './relay'
   relayNo: 1
   relayActiveDuration: 2
@@ -65,7 +65,7 @@ dispenser-qr:
   terminal: 'Entry 1'
   validationCodeLen: 8
   templateFile: './template/dispenser.txt'
-  printerPort: '\\ZenbookS13\POSPrinter'
+  printerPort: '\\ZenbookS14\POSPrinter'
   mainVideo: './media/seda_vertis.mp4'
   voicePrompt1: './media/seda_welcome.mp3'
   voicePromptVolume: 70
