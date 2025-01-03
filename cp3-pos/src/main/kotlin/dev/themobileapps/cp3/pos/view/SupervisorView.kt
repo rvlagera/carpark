@@ -65,6 +65,7 @@ class SupervisorView() {
             btnOpenDay.addActionListener {
                 controller.openDay(this@SupervisorView)
             }
+            btnOpenDay.multiClickThreshhold = 1000
 
             btnOpenShift = JButton("Open Cashier Shift")
             btnOpenShift.putClientProperty(FlatClientProperties.STYLE,
@@ -73,6 +74,7 @@ class SupervisorView() {
             btnOpenShift.addActionListener {
                 controller.openShift(this@SupervisorView)
             }
+            btnOpenShift.multiClickThreshhold = 1000
 
             btnCloseShift = JButton("Close Cashier Shift")
             btnCloseShift.putClientProperty(FlatClientProperties.STYLE,
@@ -81,6 +83,7 @@ class SupervisorView() {
             btnCloseShift.addActionListener {
                 controller.closeShift(this@SupervisorView)
             }
+            btnCloseShift.multiClickThreshhold = 1000
 
             btnCloseDay = JButton("Close Transaction Day")
             btnCloseDay.putClientProperty(FlatClientProperties.STYLE,
@@ -89,6 +92,7 @@ class SupervisorView() {
             btnCloseDay.addActionListener {
                 controller.closeDay(this@SupervisorView)
             }
+            btnCloseDay.multiClickThreshhold = 1000
 
             btnReopen = JButton("Reopen Transaction Day")
             btnReopen.putClientProperty(FlatClientProperties.STYLE,
@@ -97,6 +101,7 @@ class SupervisorView() {
             btnReopen.addActionListener {
                 controller.reopenDay(this@SupervisorView)
             }
+            btnReopen.multiClickThreshhold = 1000
 
             btnReports = JButton("Reports")
             btnReports.putClientProperty(FlatClientProperties.STYLE,
@@ -105,6 +110,7 @@ class SupervisorView() {
             btnReports.addActionListener {
                 controller.reports(this@SupervisorView)
             }
+            btnReports.multiClickThreshhold = 1000
 
             btnReprintOr = JButton("Reprint O.R.")
             btnReprintOr.putClientProperty(FlatClientProperties.STYLE,
@@ -113,6 +119,7 @@ class SupervisorView() {
             btnReprintOr.addActionListener {
                 controller.reprintOr(this@SupervisorView)
             }
+            btnReprintOr.multiClickThreshhold = 1000
 
             btnVoidOr = JButton("Void O.R.")
             btnVoidOr.putClientProperty(FlatClientProperties.STYLE,
@@ -121,6 +128,7 @@ class SupervisorView() {
             btnVoidOr.addActionListener {
                 controller.voidOr(this@SupervisorView)
             }
+            btnVoidOr.multiClickThreshhold = 1000
 
             btnReprintVoid = JButton("Reprint Void")
             btnReprintVoid.putClientProperty(FlatClientProperties.STYLE,
@@ -129,6 +137,7 @@ class SupervisorView() {
             btnReprintVoid.addActionListener {
                 controller.reprintVoid(this@SupervisorView)
             }
+            btnReprintVoid.multiClickThreshhold = 1000
 
             btnBackupDatabase = JButton("Backup Database")
             btnBackupDatabase.putClientProperty(FlatClientProperties.STYLE,
@@ -137,6 +146,7 @@ class SupervisorView() {
             btnBackupDatabase.addActionListener {
                 controller.backupDatabase(this@SupervisorView)
             }
+            btnBackupDatabase.multiClickThreshhold = 1000
 
             btnLogout = JButton("Logout")
             btnLogout.putClientProperty(
@@ -148,6 +158,7 @@ class SupervisorView() {
                 LoginView()
                 frame.dispose()
             }
+            btnLogout.multiClickThreshhold = 1000
 
             panel.add(lblHeader, "")
             panel.add(btnOpenDay, "gapy 10")
