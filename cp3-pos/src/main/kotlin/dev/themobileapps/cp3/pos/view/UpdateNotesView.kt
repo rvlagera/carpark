@@ -34,6 +34,7 @@ class UpdateNotesView(frame: JFrame, title: String, oldNotes: String?) : JDialog
             isVisible = false
             dispose()
         }
+        btnOk.multiClickThreshhold = 1000
 
         val btnCancel = JButton("Cancel")
         btnCancel.putClientProperty(
@@ -45,6 +46,7 @@ class UpdateNotesView(frame: JFrame, title: String, oldNotes: String?) : JDialog
             isVisible = false
             dispose()
         }
+        btnCancel.multiClickThreshhold = 1000
 
         panel.add(JLabel("Notes"), "gapy 8")
         panel.add(txtNotes)
