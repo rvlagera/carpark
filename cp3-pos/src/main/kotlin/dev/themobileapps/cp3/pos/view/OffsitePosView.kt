@@ -100,6 +100,7 @@ class OffsitePosView {
                 //btnNewTrans.isEnabled = false
                 controller.newTransaction(this@OffsitePosView)
             }
+            btnNewTrans.multiClickThreshhold = 1000
 
             btnClose = JButton("Close")
             btnClose.putClientProperty(
@@ -109,6 +110,7 @@ class OffsitePosView {
             btnClose.addActionListener {
                 controller.closeView(this@OffsitePosView)
             }
+            btnClose.multiClickThreshhold = 1000
 
             btnLostTicket = JButton("Lost Ticket")
             btnLostTicket.putClientProperty(
@@ -118,6 +120,7 @@ class OffsitePosView {
             btnLostTicket.addActionListener {
                 controller.lostTicket(this@OffsitePosView)
             }
+            btnLostTicket.multiClickThreshhold = 1000
 
             btnReprintOr = JButton("Reprint O.R.")
             btnReprintOr.putClientProperty(
@@ -128,6 +131,7 @@ class OffsitePosView {
                 controller.reprintOr(this@OffsitePosView)
 
             }
+            btnReprintOr.multiClickThreshhold = 1000
 
             panel.add(JLabel("Time of Entry"), "gapy 8")
             panel.add(txtTimeOfEntry)
