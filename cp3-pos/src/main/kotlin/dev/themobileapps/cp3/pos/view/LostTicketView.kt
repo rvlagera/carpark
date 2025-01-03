@@ -70,6 +70,7 @@ class LostTicketView(view: OffsitePosView) {
             btnNext.addActionListener {
                 controller.nextStage(this@LostTicketView, parentView)
             }
+            btnNext.multiClickThreshhold = 1000
 
             btnCancel = JButton("Cancel")
             btnCancel.putClientProperty(
@@ -79,6 +80,7 @@ class LostTicketView(view: OffsitePosView) {
             btnCancel.addActionListener {
                 controller.cancelTransaction(this@LostTicketView, parentView)
             }
+            btnCancel.multiClickThreshhold = 1000
 
             lblHeader = JLabel("Enter Date and Time of Entry", SwingConstants.CENTER)
             panel.add(lblHeader)
