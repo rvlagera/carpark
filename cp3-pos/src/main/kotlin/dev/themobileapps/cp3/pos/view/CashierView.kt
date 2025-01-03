@@ -62,6 +62,7 @@ class CashierView {
                 JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
                     "Cashier", JOptionPane.DEFAULT_OPTION)
             }
+            btnIssueCard.multiClickThreshhold = 1000
 
             btnEntryPos = JButton("Entry POS")
             btnEntryPos.putClientProperty(FlatClientProperties.STYLE,
@@ -71,6 +72,7 @@ class CashierView {
                 JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
                     "Cashier", JOptionPane.DEFAULT_OPTION)
             }
+            btnEntryPos.multiClickThreshhold = 1000
 
             btnExitPos = JButton("Exit POS")
             btnExitPos.putClientProperty(FlatClientProperties.STYLE,
@@ -80,6 +82,7 @@ class CashierView {
                 JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
                     "Cashier", JOptionPane.DEFAULT_OPTION)
             }
+            btnExitPos.multiClickThreshhold = 1000
 
             btnOffsitePos = JButton("Offsite POS")
             btnOffsitePos.putClientProperty(FlatClientProperties.STYLE,
@@ -89,6 +92,7 @@ class CashierView {
                 OffsitePosView()
                 frame.dispose()
             }
+            btnOffsitePos.multiClickThreshhold = 1000
 
             btnReprintOr = JButton("Reprint O.R.")
             btnReprintOr.putClientProperty(FlatClientProperties.STYLE,
@@ -97,6 +101,7 @@ class CashierView {
             btnReprintOr.addActionListener {
                 controller.reprintOr(this@CashierView)
             }
+            btnReprintOr.multiClickThreshhold = 1000
 
             btnReprintVoid = JButton("Reprint Void")
             btnReprintVoid.putClientProperty(FlatClientProperties.STYLE,
@@ -105,6 +110,7 @@ class CashierView {
             btnReprintVoid.addActionListener {
                 controller.reprintVoid(this@CashierView)
             }
+            btnReprintVoid.multiClickThreshhold = 1000
 
             btnLogout = JButton("Logout")
             btnLogout.putClientProperty(FlatClientProperties.STYLE,
@@ -115,6 +121,7 @@ class CashierView {
                 LoginView()
                 frame.dispose()
             }
+            btnLogout.multiClickThreshhold = 1000
 
             panel.add(btnIssueCard, "gapy 10")
             panel.add(btnEntryPos, "gapy 10")
