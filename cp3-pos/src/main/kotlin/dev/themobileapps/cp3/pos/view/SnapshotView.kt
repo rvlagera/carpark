@@ -66,6 +66,7 @@ class SnapshotView(view: OffsitePosView) {
             btnNext.addActionListener {
                 controller.nextStage(this@SnapshotView, parentView)
             }
+            btnNext.multiClickThreshhold = 1000
 
             btnCancel = JButton("Cancel")
             btnCancel.putClientProperty(
@@ -75,6 +76,7 @@ class SnapshotView(view: OffsitePosView) {
             btnCancel.addActionListener {
                 controller.cancelTransaction(this@SnapshotView, parentView)
             }
+            btnCancel.multiClickThreshhold = 1000
 
             txtPlateNo = JTextField()
             lblEntry1 = JLabel("Entry 1")
