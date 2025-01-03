@@ -59,6 +59,7 @@ class LoginView() {
                     controller.process(this@LoginView)
                 }
             }
+            btnLogin.multiClickThreshhold = 1000
 
             txtUsername.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter your username or email")
             txtPassword.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter your password")
