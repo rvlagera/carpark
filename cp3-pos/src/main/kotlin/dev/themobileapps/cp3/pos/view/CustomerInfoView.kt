@@ -48,6 +48,7 @@ class CustomerInfoView(frame: JFrame, title: String, request: CustomerInfoDto) :
             isVisible = false
             dispose()
         }
+        btnOk.multiClickThreshhold = 1000
 
         val btnCancel = JButton("Cancel")
         btnCancel.putClientProperty(
@@ -59,6 +60,7 @@ class CustomerInfoView(frame: JFrame, title: String, request: CustomerInfoDto) :
             isVisible = false
             dispose()
         }
+        btnCancel.multiClickThreshhold = 1000
 
         panel.add(JLabel("Name"), "gapy 8")
         panel.add(txtName)
