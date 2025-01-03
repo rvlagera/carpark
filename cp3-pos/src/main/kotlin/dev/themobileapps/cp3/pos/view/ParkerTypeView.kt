@@ -51,6 +51,7 @@ class ParkerTypeView(frame: JFrame, title: String, request: ParkerTypeDto) : JDi
             isVisible = false
             dispose()
         }
+        btnOk.multiClickThreshhold = 1000
 
         val btnCancel = JButton("Cancel")
         btnCancel.putClientProperty(
@@ -62,6 +63,7 @@ class ParkerTypeView(frame: JFrame, title: String, request: ParkerTypeDto) : JDi
             isVisible = false
             dispose()
         }
+        btnCancel.multiClickThreshhold = 1000
 
         panel.add(JLabel("Parker Type"), "gapy 8")
         panel.add(cbParkerType)
