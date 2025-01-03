@@ -70,6 +70,7 @@ class PaymentView(view: OffsitePosView) {
             mniCar.addActionListener {
                 controller.btnCarAction(this@PaymentView, parentView)
             }
+            mniCar.multiClickThreshhold = 1000
 
             val mniMotorcycle = JMenuItem("Motorcycle")
             mniMotorcycle.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F3, 0)
@@ -82,42 +83,49 @@ class PaymentView(view: OffsitePosView) {
             mniDelivery.addActionListener {
                 controller.btnDeliveryAction(this@PaymentView, parentView)
             }
+            mniDelivery.multiClickThreshhold = 1000
 
             val mniParkerType = JMenuItem("Parker Type")
             mniParkerType.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0)
             mniParkerType.addActionListener {
                 controller.btnParkerTypeAction(this@PaymentView, parentView)
             }
+            mniParkerType.multiClickThreshhold = 1000
 
             val mniComplimentary = JMenuItem("Complimentary")
             mniComplimentary.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F6, 0)
             mniComplimentary.addActionListener {
                 controller.btnComplimentaryAction(this@PaymentView, parentView)
             }
+            mniComplimentary.multiClickThreshhold = 1000
 
             val mniLostTicket = JMenuItem("Lost Ticket")
             mniLostTicket.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F7, 0)
             mniLostTicket.addActionListener {
                 controller.btnLostTicketAction(this@PaymentView, parentView)
             }
+            mniLostTicket.multiClickThreshhold = 1000
 
             val mniDiscountInfo = JMenuItem("Discount Info")
             mniDiscountInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F8, 0)
             mniDiscountInfo.addActionListener {
                 controller.btnDiscountInfoAction(this@PaymentView, parentView)
             }
+            mniDiscountInfo.multiClickThreshhold = 1000
 
             val mniCustomerInfo = JMenuItem("Customer Info")
             mniCustomerInfo.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F9, 0)
             mniCustomerInfo.addActionListener {
                 controller.btnCustomerInfoAction(this@PaymentView, parentView)
             }
+            mniCustomerInfo.multiClickThreshhold = 1000
 
             val mniUpdateNotes = JMenuItem("Update Notes")
             mniUpdateNotes.accelerator = KeyStroke.getKeyStroke(KeyEvent.VK_F10, 0)
             mniUpdateNotes.addActionListener {
                 controller.btnUpdateNotesAction(this@PaymentView, parentView)
             }
+            mniUpdateNotes.multiClickThreshhold = 1000
 
             mnuAction.add(mniHelp)
             mnuAction.add(Separator())
@@ -224,6 +232,7 @@ class PaymentView(view: OffsitePosView) {
             btnSaveAndPrint.addActionListener {
                 controller.saveAndPrint(this@PaymentView, parentView)
             }
+            btnSaveAndPrint.multiClickThreshhold = 1000
 
             btnCancel = JButton("Cancel")
             btnCancel.putClientProperty(
@@ -233,6 +242,7 @@ class PaymentView(view: OffsitePosView) {
             btnCancel.addActionListener {
                 controller.cancelTransaction(this@PaymentView, parentView)
             }
+            btnCancel.multiClickThreshhold = 1000
 
             panel.add(JLabel("Press F1 for Actions available", SwingConstants.CENTER), "span, align center")
             panel.add(lblTimeOfEntry)
