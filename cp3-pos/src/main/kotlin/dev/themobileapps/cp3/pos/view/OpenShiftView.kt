@@ -40,6 +40,7 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
             isVisible = false
             dispose()
         }
+        btnOk.multiClickThreshhold = 1000
 
         val btnCancel = JButton("Cancel")
         btnCancel.putClientProperty(
@@ -51,6 +52,7 @@ class OpenShiftView(frame: JFrame, title: String) : JDialog(frame, title) {
             isVisible = false
             dispose()
         }
+        btnCancel.multiClickThreshhold = 1000
 
         txtCashier.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Cashier")
         txtCashFund.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Enter Cash Fund")
