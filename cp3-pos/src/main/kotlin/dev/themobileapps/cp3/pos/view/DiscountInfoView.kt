@@ -58,6 +58,7 @@ class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) :
             isVisible = false
             dispose()
         }
+        btnOk.multiClickThreshhold = 1000
 
         val btnCancel = JButton("Cancel")
         btnCancel.putClientProperty(
@@ -69,6 +70,7 @@ class DiscountInfoView(frame: JFrame, title: String, request: DiscountInfoDto) :
             isVisible = false
             dispose()
         }
+        btnCancel.multiClickThreshhold = 1000
 
         panel.add(JLabel("Discount Type"), "gapy 8")
         panel.add(cbDiscountType)
