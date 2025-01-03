@@ -34,6 +34,7 @@ class VoidOrView(frame: JFrame, title: String) : JDialog(frame, title) {
             isVisible = false
             dispose()
         }
+        btnOk.multiClickThreshhold = 1000
 
         val btnCancel = JButton("Cancel")
         btnCancel.putClientProperty(
@@ -45,6 +46,7 @@ class VoidOrView(frame: JFrame, title: String) : JDialog(frame, title) {
             isVisible = false
             dispose()
         }
+        btnCancel.multiClickThreshhold = 1000
 
         panel.add(lblTitle)
         panel.add(JLabel("O.R. No."), "gapy 8")
