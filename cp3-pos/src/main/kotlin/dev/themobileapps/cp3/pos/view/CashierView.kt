@@ -20,7 +20,6 @@ class CashierView {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
-    lateinit var btnIssueCard: JButton
     lateinit var btnEntryPos: JButton
     lateinit var btnExitPos: JButton
     lateinit var btnOffsitePos: JButton
@@ -53,16 +52,6 @@ class CashierView {
                 "arc:20;" +
                 "[light]background:darken(@background,3%);" +
                 "[dark]background:lighten(@background,3%);")
-
-            btnIssueCard = JButton("Issue Card")
-            btnIssueCard.putClientProperty(FlatClientProperties.STYLE,
-                "[light]background:darken(@background,10%);" +
-                "[dark]background:lighten(@background,10%);")
-            btnIssueCard.addActionListener {
-                JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
-                    "Cashier", JOptionPane.DEFAULT_OPTION)
-            }
-            btnIssueCard.multiClickThreshhold = 1000
 
             btnEntryPos = JButton("Entry POS")
             btnEntryPos.putClientProperty(FlatClientProperties.STYLE,
@@ -123,7 +112,6 @@ class CashierView {
             }
             btnLogout.multiClickThreshhold = 1000
 
-            panel.add(btnIssueCard, "gapy 10")
             panel.add(btnEntryPos, "gapy 10")
             panel.add(btnExitPos, "gapy 10")
             panel.add(btnOffsitePos, "gapy 10")

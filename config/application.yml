@@ -44,7 +44,7 @@ pos:
   databaseBackupCommand: './backup_database.bat'
 
   scannerPort:
-    comPort: COM3
+    comPort: COM4
     baudRate: 9600
     dataBits: 8
     stopBits: 1
