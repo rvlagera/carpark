@@ -105,7 +105,7 @@ class ScanTicketController(
         }
     }
 
-    fun nextStage(view: ScanTicketView, parentView: OffsitePosView) {
+    fun nextStage(view: ScanTicketView, parentView: ParentPosView) {
         parentView.transaction = null
         processing = true
 
@@ -173,7 +173,7 @@ class ScanTicketController(
 
     }
 
-    fun cancelTransaction(view: ScanTicketView, parentView: OffsitePosView) {
+    fun cancelTransaction(view: ScanTicketView, parentView: ParentPosView) {
         closeSerialPort()
         parentView.posInfo.transaction = null
         parentView.posInfo.updateStatusIfCanceled = false

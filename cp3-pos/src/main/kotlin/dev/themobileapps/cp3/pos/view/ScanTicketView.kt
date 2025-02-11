@@ -13,7 +13,7 @@ import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
 
-class ScanTicketView(view: OffsitePosView) {
+class ScanTicketView(view: ParentPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -21,7 +21,7 @@ class ScanTicketView(view: OffsitePosView) {
     lateinit var txtCardUid: JTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
-    val parentView: OffsitePosView
+    val parentView: ParentPosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("scanTicketController") as ScanTicketController

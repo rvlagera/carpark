@@ -19,7 +19,7 @@ import javax.swing.*
 import javax.swing.text.DateFormatter
 import javax.swing.text.DefaultFormatterFactory
 
-class LostTicketView(view: OffsitePosView) {
+class LostTicketView(view: ParentPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -27,7 +27,7 @@ class LostTicketView(view: OffsitePosView) {
     lateinit var txtTimeOfEntry: JFormattedTextField
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
-    val parentView: OffsitePosView
+    val parentView: ParentPosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("lostTicketController") as LostTicketController
