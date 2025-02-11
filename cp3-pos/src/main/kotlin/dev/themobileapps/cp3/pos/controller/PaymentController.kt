@@ -41,7 +41,7 @@ class PaymentController(
 
     val initialPos: Byte = 0x03
 
-    fun computeParkingFee(view: PaymentView, parentView: OffsitePosView) {
+    fun computeParkingFee(view: PaymentView, parentView: ParentPosView) {
         val transaction = parentView.posInfo.transaction
 
         if (transaction != null) {
@@ -159,7 +159,7 @@ class PaymentController(
         view.txtChangeDue.value = 0.0
     }
 
-    fun updateDisplay(view: PaymentView, parentView: OffsitePosView) {
+    fun updateDisplay(view: PaymentView, parentView: ParentPosView) {
         val transaction = parentView.posInfo.transaction ?: return
 
         view.txtTimeOfEntry.text = utilityService.formatDate(transaction.timeOfEntry, "MM/dd/yyyy hh:mm a")
@@ -202,7 +202,7 @@ class PaymentController(
                 " / ${transaction.customerTin ?: "<TIN>"} / ${transaction.customerBusiness ?: "<Business Style>"}"
     }
 
-    fun recomputeChangeDue(view: PaymentView, parentView: OffsitePosView) {
+    fun recomputeChangeDue(view: PaymentView, parentView: ParentPosView) {
         var changeDue = BigDecimal.ZERO
         if (BigDecimal(view.txtAmountTendered.value.toString()) > BigDecimal.ZERO) {
             changeDue = BigDecimal(view.txtAmountTendered.value.toString()) -
@@ -216,7 +216,7 @@ class PaymentController(
         }
     }
 
-    fun updatePlateNo(view : PaymentView, parentView: OffsitePosView) {
+    fun updatePlateNo(view : PaymentView, parentView: ParentPosView) {
         val transaction = parentView.posInfo.transaction
         if (transaction != null) {
             transaction.plateNo = view.txtPlateNo.text
@@ -241,7 +241,7 @@ class PaymentController(
             "Payment", JOptionPane.DEFAULT_OPTION)
     }
 
-    fun btnCarAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnCarAction(view: PaymentView, parentView: ParentPosView) {
         CoroutineScope(Dispatchers.Default).launch {
             val transaction = parentView.posInfo.transaction
             val parkerType = parkerTypeService.getParkerType("CAR")
@@ -256,7 +256,7 @@ class PaymentController(
         }
     }
 
-    fun btnMotorcycleAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnMotorcycleAction(view: PaymentView, parentView: ParentPosView) {
         CoroutineScope(Dispatchers.Default).launch {
             val transaction = parentView.posInfo.transaction
             val parkerType = parkerTypeService.getParkerType("MOTORCYCLE")
@@ -271,7 +271,7 @@ class PaymentController(
         }
     }
 
-    fun btnDeliveryAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnDeliveryAction(view: PaymentView, parentView: ParentPosView) {
         CoroutineScope(Dispatchers.Default).launch {
             val transaction = parentView.posInfo.transaction
             val parkerType = parkerTypeService.getParkerType("DELIVERY")
@@ -286,7 +286,7 @@ class PaymentController(
         }
     }
 
-    fun btnParkerTypeAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnParkerTypeAction(view: PaymentView, parentView: ParentPosView) {
         val transaction = parentView.posInfo.transaction
         var parkerType = parkerTypeService.getParkerType(transaction!!.parkerType!!.id!!)
         if (parkerType != null) {
@@ -316,7 +316,7 @@ class PaymentController(
 
     }
 
-    fun btnComplimentaryAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnComplimentaryAction(view: PaymentView, parentView: ParentPosView) {
         if (processingState.processingInProgress.compareAndSet(false, true)) {
             val complimentaryView = ComplimentaryView(view.frame, "${properties.appTitle} - Complimentary")
             complimentaryView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
@@ -405,13 +405,13 @@ class PaymentController(
         }
     }
 
-    fun btnLostTicketAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnLostTicketAction(view: PaymentView, parentView: ParentPosView) {
         parentView.posInfo.transaction!!.lostTicket = !parentView.posInfo.transaction!!.lostTicket!!
         computeParkingFee(view, parentView)
         updateDisplay(view, parentView)
     }
 
-    fun btnDiscountInfoAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnDiscountInfoAction(view: PaymentView, parentView: ParentPosView) {
         val transaction = parentView.posInfo.transaction
         val discountType = discountTypeService.getDiscountType(transaction!!.discountType!!.id!!)
         if (discountType != null) {
@@ -449,7 +449,7 @@ class PaymentController(
         }
     }
 
-    fun btnCustomerInfoAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnCustomerInfoAction(view: PaymentView, parentView: ParentPosView) {
         val transaction = parentView.posInfo.transaction
         val customerInfoView = CustomerInfoView(view.frame, "${properties.appTitle} - Open Cashier Shift",
             CustomerInfoDto(
@@ -487,7 +487,7 @@ class PaymentController(
         }
     }
 
-    fun btnUpdateNotesAction(view: PaymentView, parentView: OffsitePosView) {
+    fun btnUpdateNotesAction(view: PaymentView, parentView: ParentPosView) {
         val transaction = parentView.posInfo.transaction
         val updateNotesView = UpdateNotesView(view.frame, "${properties.appTitle} - Open Cashier Shift",
             transaction!!.notes)
@@ -504,7 +504,7 @@ class PaymentController(
         }
     }
 
-    fun cancelTransaction(view: PaymentView, parentView: OffsitePosView) {
+    fun cancelTransaction(view: PaymentView, parentView: ParentPosView) {
         val confirm = JOptionPane.showConfirmDialog(
             view.frame, "Cancel Transaction?",
             "Payment", JOptionPane.YES_NO_OPTION
@@ -528,7 +528,7 @@ class PaymentController(
         }
     }
 
-    fun saveAndPrint(view: PaymentView, parentView: OffsitePosView) {
+    fun saveAndPrint(view: PaymentView, parentView: ParentPosView) {
         if (processingState.processingInProgress.compareAndSet(false,true)) {
             val confirm = JOptionPane.showConfirmDialog(
                 view.frame, "Proceed with save and print?",
@@ -580,7 +580,7 @@ class PaymentController(
                             parentView.posInfo.processed = true
                             parentView.frame.isEnabled = true
                             view.frame.dispose()
-                            parentView.updateDisplay(parentView)
+                            parentView.updateDisplay()
 
                             customerDisplayService.displayThankYou()
 

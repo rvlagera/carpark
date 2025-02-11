@@ -8,6 +8,7 @@ import dev.themobileapps.cp3.pos.service.CustomerDisplayService
 import dev.themobileapps.cp3.pos.view.LostTicketView
 import dev.themobileapps.cp3.pos.view.PaymentView
 import dev.themobileapps.cp3.pos.view.OffsitePosView
+import dev.themobileapps.cp3.pos.view.ParentPosView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -33,7 +34,7 @@ class LostTicketController(
 
     var processing = false
 
-    fun nextStage(view: LostTicketView, parentView: OffsitePosView) {
+    fun nextStage(view: LostTicketView, parentView: ParentPosView) {
         val confirm = JOptionPane.showConfirmDialog(view.frame, "Create Lost Ticket record (" +
                 "${SimpleDateFormat("MM/dd/yyyy hh:mm a").format(view.txtTimeOfEntry.value as Date)})?",
             "Lost Ticket", JOptionPane.YES_NO_OPTION)
@@ -122,7 +123,7 @@ class LostTicketController(
 
     }
 
-    fun cancelTransaction(view: LostTicketView, parentView: OffsitePosView) {
+    fun cancelTransaction(view: LostTicketView, parentView: ParentPosView) {
         parentView.posInfo.transaction = null
         parentView.posInfo.updateStatusIfCanceled = false
         parentView.frame.isEnabled = true

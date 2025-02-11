@@ -20,10 +20,13 @@ import javax.swing.*
 import javax.swing.text.DefaultFormatterFactory
 import javax.swing.text.NumberFormatter
 
-class OffsitePosView {
+class OffsitePosView(
+    override var frame: JFrame,
+    override var panel: JPanel,
+    override var posInfo: PosInfoDto,
+    override var transaction: RetailTransaction?
+) : ParentPosView() {
 
-    lateinit var frame: JFrame
-    lateinit var panel: JPanel
     lateinit var txtTimeOfEntry: JTextField
     lateinit var txtPlateNo: JTextField
     lateinit var txtTotalAmount: JFormattedTextField
@@ -34,12 +37,8 @@ class OffsitePosView {
     lateinit var btnReprintOr: JButton
     lateinit var btnClose: JButton
 
-    lateinit var posInfo: PosInfoDto
-
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("offsitePosController") as OffsitePosController
-
-    var transaction: RetailTransaction? = null
 
     init {
         CoroutineScope(Dispatchers.Swing).launch {
@@ -54,7 +53,6 @@ class OffsitePosView {
                     controller.closeView(this@OffsitePosView)
                 }
             })
-
 
             panel = JPanel(MigLayout("wrap,fillx,insets 20 35 25 35", "fill,300:330"))
             panel.putClientProperty(
@@ -174,7 +172,8 @@ class OffsitePosView {
 
     }
 
-    fun updateDisplay(view: OffsitePosView) {
-        controller.updateDisplay(view)
+    override fun updateDisplay() {
+        controller.updateDisplay(this)
     }
+
 }

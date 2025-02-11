@@ -18,7 +18,7 @@ import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.*
 
-class SnapshotView(view: OffsitePosView) {
+class SnapshotView(view: ParentPosView) {
 
     lateinit var frame: JFrame
     lateinit var panel: JPanel
@@ -29,7 +29,7 @@ class SnapshotView(view: OffsitePosView) {
     lateinit var lblExit2: JLabel
     lateinit var btnNext: JButton
     lateinit var btnCancel: JButton
-    lateinit var parentView: OffsitePosView
+    lateinit var parentView: ParentPosView
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("snapshotController") as SnapshotController

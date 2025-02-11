@@ -5,10 +5,7 @@ import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.service.CustomerDisplayService
-import dev.themobileapps.cp3.pos.view.CashierView
-import dev.themobileapps.cp3.pos.view.LostTicketView
-import dev.themobileapps.cp3.pos.view.ScanTicketView
-import dev.themobileapps.cp3.pos.view.OffsitePosView
+import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

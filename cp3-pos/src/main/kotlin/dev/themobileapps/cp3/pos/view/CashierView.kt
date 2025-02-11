@@ -1,8 +1,10 @@
 package dev.themobileapps.cp3.pos.view
 
 import com.formdev.flatlaf.FlatClientProperties
+import dev.themobileapps.cp3.core.model.RetailTransaction
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.controller.CashierController
+import dev.themobileapps.cp3.pos.dto.PosInfoDto
 import dev.themobileapps.cp3.pos.service.ApplicationContextProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -78,7 +80,7 @@ class CashierView {
                 "[light]background:darken(@background,10%);" +
                         "[dark]background:lighten(@background,10%);")
             btnOffsitePos.addActionListener {
-                OffsitePosView()
+                OffsitePosView(JFrame(), JPanel(), PosInfoDto(), RetailTransaction())
                 frame.dispose()
             }
             btnOffsitePos.multiClickThreshhold = 1000
