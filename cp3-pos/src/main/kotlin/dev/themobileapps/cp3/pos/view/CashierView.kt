@@ -70,8 +70,8 @@ class CashierView {
                 "[light]background:darken(@background,10%);" +
                 "[dark]background:lighten(@background,10%);")
             btnExitPos.addActionListener {
-                JOptionPane.showConfirmDialog(frame, "Not applicable for this installation.",
-                    "Cashier", JOptionPane.DEFAULT_OPTION)
+                ExitPosView(JFrame(), JPanel(), PosInfoDto(), RetailTransaction())
+                frame.dispose()
             }
             btnExitPos.multiClickThreshhold = 1000
 
