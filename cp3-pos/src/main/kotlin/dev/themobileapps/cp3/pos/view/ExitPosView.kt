@@ -37,6 +37,7 @@ class ExitPosView(
     lateinit var btnLostTicket: JButton
     lateinit var btnReprintOr: JButton
     lateinit var btnClose: JButton
+    lateinit var btnIssueTicket: JButton
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
     private val controller = ApplicationContextProvider.getBean("exitPosController") as ExitPosController
@@ -128,9 +129,18 @@ class ExitPosView(
                         "[dark]background:lighten(@background,10%);")
             btnReprintOr.addActionListener {
                 controller.reprintOr(this@ExitPosView)
-
             }
             btnReprintOr.multiClickThreshhold = 1000
+
+            btnIssueTicket = JButton("Issue Ticket")
+            btnIssueTicket.putClientProperty(
+                FlatClientProperties.STYLE, "" +
+                        "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnIssueTicket.addActionListener {
+                controller.issueTicket(this@ExitPosView)
+            }
+            btnIssueTicket.multiClickThreshhold = 1000
 
             panel.add(JLabel("Time of Entry"), "gapy 8")
             panel.add(txtTimeOfEntry)
@@ -147,6 +157,7 @@ class ExitPosView(
             panel.add(btnClose, "w 48%, wrap")
             panel.add(btnLostTicket, "w 48%, split")
             panel.add(btnReprintOr, "w 48%, wrap")
+            panel.add(btnIssueTicket, "w 48%, wrap")
 
             frame.add(panel)
             frame.pack()

@@ -129,6 +129,10 @@ class ExitPosController(
         }
     }
 
+    fun issueTicket(view: ExitPosView) {
+        LostTicketView(view)
+    }
+
     fun recomputeChangeDue(view: ExitPosView) {
         println(BigDecimal(view.txtTotalAmount.value.toString()))
         println(BigDecimal(view.txtAmountTendered.value.toString()))

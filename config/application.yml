@@ -16,7 +16,7 @@ pos:
   lostTicketHours: 1
   paymentGracePeriod: 3
   openCashDrawer: '1b,70,00'
-  withCustomerDisplay: Yes
+  withCustomerDisplay: No
   customerDisplaySize: 20
   welcomeDisplay1: 'Welcome to'
   welcomeDisplay2: 'Seda Vertis North'
@@ -44,7 +44,7 @@ pos:
   databaseBackupCommand: './backup_database.bat'
 
   scannerPort:
-    comPort: COM4
+    comPort: COM2
     baudRate: 9600
     dataBits: 8
     stopBits: 1
