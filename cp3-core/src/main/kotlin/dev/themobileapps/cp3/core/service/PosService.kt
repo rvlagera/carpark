@@ -26,7 +26,7 @@ class PosService(
 
         val terminal = terminalService.getTerminal(terminalCode)
         if (terminal != null) {
-            val parkerType = parkerTypeService.getParkerType(
+            val parkerType = parkerTypeService.getParkerType(transactionReq.parkerType ?:
                 systemParameterService.getParameterValue("Default Retail Parker Type"))
             val discountType = discountTypeService.getDiscountType(
                 systemParameterService.getParameterValue("Default Discount Type"))

@@ -24,6 +24,7 @@ class IssueTicketView(view: ParentPosView) {
     lateinit var panel: JPanel
     lateinit var lblHeader: JLabel
     lateinit var txtPlateNo: JTextField
+    lateinit var cbParkerType: JComboBox<String>
     lateinit var btnSave: JButton
     lateinit var btnCancel: JButton
     val parentView: ParentPosView
@@ -57,6 +58,9 @@ class IssueTicketView(view: ParentPosView) {
 
             txtPlateNo = JFormattedTextField()
 
+            val parkerTypes = controller.getParkerTypeCodes()
+            cbParkerType.selectedIndex = parkerTypes.indexOf(controller.getDefaultParkerType())
+
             btnSave = JButton("Save")
             btnSave.putClientProperty(
                 FlatClientProperties.STYLE, "" +
@@ -81,6 +85,8 @@ class IssueTicketView(view: ParentPosView) {
             panel.add(lblHeader)
             panel.add(JLabel("Plate No."), "gapy 8")
             panel.add(txtPlateNo)
+            panel.add(JLabel("Parker Type"), "gapy 8")
+            panel.add(cbParkerType)
 
             panel.add(btnSave, "gaptop 12, w 48%, split")
             panel.add(btnCancel, "w 48%, wrap")

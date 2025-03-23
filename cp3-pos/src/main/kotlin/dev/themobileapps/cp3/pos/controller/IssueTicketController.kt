@@ -26,6 +26,8 @@ import javax.swing.JOptionPane
 @Controller
 class IssueTicketController(
     private val properties: AppProperties,
+    private val parkerTypeService: ParkerTypeService,
+    private val systemParameterService: SystemParameterService,
     private val qrCodeService: QrCodeService,
     private val dispenserReportService: DispenserReportService,
     private val snapshotService: SnapshotService,
@@ -47,7 +49,7 @@ class IssueTicketController(
 
             CoroutineScope(Dispatchers.Default).launch {
                 // create retail transaction record
-                val transaction = saveEntry(view.txtPlateNo.text)
+                val transaction = saveEntry(view.txtPlateNo.text, view.cbParkerType.selectedItem.toString())
                 if (transaction != null) {
                     // compute qr code content
                     var qrCodeContent = "${transaction.cardUid!!}|${properties.terminal}|" +
@@ -121,13 +123,14 @@ class IssueTicketController(
         customerDisplayService.clearDisplay()
     }
 
-    private fun saveEntry(plateNo: String): RetailTransaction? {
+    private fun saveEntry(plateNo: String, parkerType: String): RetailTransaction? {
         val transactionReq = RetailTransactionDto().apply {
             payUponEntry = false
             timeOfEntry = utilityService.getNow()
             // replace with id after saving
             cardUid = utilityService.formatDate(utilityService.getNow(), "MM/dd HH:mm:ss")
             this.plateNo = plateNo
+            this.parkerType = parkerType
             parkingDuration = 0
             status = (RetailTransactionStatus.Parked).toString()
             gracePeriod = false
@@ -150,7 +153,23 @@ class IssueTicketController(
         return posService.saveEntry(properties.terminal, transactionReq)
     }
 
+    fun getParkerTypeCodes(): Array<String> {
+        val result = mutableListOf<String>()
+
+        val parkerTypes = parkerTypeService.getAllParkerType()
+        for (parkerType in parkerTypes) {
+            result.add(parkerType.code ?: "")
+        }
+
+        return  result.toTypedArray()
+    }
+
+    fun getDefaultParkerType(): String {
+        return systemParameterService.getParameterValue("Default Retail Parker Type") ?: ""
+    }
+
     fun getNow(): LocalDateTime {
         return utilityService.getNow()
     }
+
 }
