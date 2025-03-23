@@ -23,7 +23,7 @@ class IssueTicketView(view: ParentPosView) {
     lateinit var frame: JFrame
     lateinit var panel: JPanel
     lateinit var lblHeader: JLabel
-    lateinit var txtTimeOfEntry: JFormattedTextField
+    lateinit var txtPlateNo: JTextField
     lateinit var btnSave: JButton
     lateinit var btnCancel: JButton
     val parentView: ParentPosView
@@ -55,11 +55,7 @@ class IssueTicketView(view: ParentPosView) {
                         "[light]background:darken(@background,3%);" +
                         "[dark]background:lighten(@background,3%);")
 
-            txtTimeOfEntry = JFormattedTextField()
-            txtTimeOfEntry.formatterFactory = DefaultFormatterFactory(DateFormatter(SimpleDateFormat("MM/dd/yyyy hh:mm a")))
-            txtTimeOfEntry.value = Date.from(
-                controller.getNow().minusHours(properties.lostTicketHours.toLong())
-                    .atZone(ZoneId.systemDefault()).toInstant())
+            txtPlateNo = JFormattedTextField()
 
             btnSave = JButton("Save")
             btnSave.putClientProperty(
@@ -81,10 +77,10 @@ class IssueTicketView(view: ParentPosView) {
             }
             btnCancel.multiClickThreshhold = 1000
 
-            lblHeader = JLabel("Enter Date and Time of Entry", SwingConstants.CENTER)
+            lblHeader = JLabel("Enter Plate No.", SwingConstants.CENTER)
             panel.add(lblHeader)
-            panel.add(JLabel("Time of Entry"), "gapy 8")
-            panel.add(txtTimeOfEntry)
+            panel.add(JLabel("Plate No."), "gapy 8")
+            panel.add(txtPlateNo)
 
             panel.add(btnSave, "gaptop 12, w 48%, split")
             panel.add(btnCancel, "w 48%, wrap")

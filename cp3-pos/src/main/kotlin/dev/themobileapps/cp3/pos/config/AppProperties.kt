@@ -44,6 +44,7 @@ class AppProperties {
     lateinit var ipCameraPassword2: String
     lateinit var databaseBackupCommand: String
     lateinit var templateFolder: String
+    lateinit var issueTicketTemplate: String
     lateinit var eReportFolder: String
     lateinit var scannerPort: SerialPortDto
     lateinit var displayPort: SerialPortDto
