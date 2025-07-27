@@ -358,7 +358,7 @@ class GenerateBirSalesSummaryReportAction : ViewBaseAction(), IForwardAction {
         val posDays = query.resultList
         for (posDay in posDays) {
             if (posDay is TransactionDay) {
-                result = posDay.begGrandSales!!
+                result = posDay.endGrandSales!!
                 break
             }
         }
