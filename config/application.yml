@@ -7,7 +7,7 @@ spring:
 pos:
   appTitle: 'CarPark v3 POS'
   serialPortDelay: 200
-  terminal: 'Offsite 1'
+  terminal: 'Offsite 2'
   validationCodeLen: 8
   noDiscount: '--'
   scDiscount: 'SC'
@@ -45,7 +45,7 @@ pos:
   databaseBackupCommand: './backup_database.bat'
 
   scannerPort:
-    comPort: COM2
+    comPort: COM3
     baudRate: 9600
     dataBits: 8
     stopBits: 1
@@ -104,7 +104,7 @@ scanner:
   voicePrompt1: './media/seda_thank_you.mp3'
   voicePrompt2: './media/seda_exceed_grace_period.mp3'
   voicePromptVolume: 70
-  paymentGracePeriod: 3
+  paymentGracePeriod: 15
   relayRequestFolder: './relay'
   relayNo: 2
   relayActiveDuration: 2
