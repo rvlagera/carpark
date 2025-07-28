@@ -1,9 +1,11 @@
 package dev.themobileapps.cp3.pos.controller
 
 import dev.themobileapps.cp3.core.dto.PosReportDto
+import dev.themobileapps.cp3.core.model.Terminal
 import dev.themobileapps.cp3.core.service.PosReportService
 import dev.themobileapps.cp3.core.service.QrCodeService
 import dev.themobileapps.cp3.core.service.RetailTransactionService
+import dev.themobileapps.cp3.core.service.TerminalService
 import dev.themobileapps.cp3.core.service.UtilityService
 import dev.themobileapps.cp3.pos.config.AppProperties
 import dev.themobileapps.cp3.pos.view.CashierView
@@ -21,6 +23,7 @@ class CashierController(
     private val properties: AppProperties,
     private val retailTransactionService: RetailTransactionService,
     private val posReportService: PosReportService,
+    private val terminalService: TerminalService,
     private val qrCodeService: QrCodeService,
     private val utilityService: UtilityService
 ) {
@@ -32,7 +35,8 @@ class CashierController(
         reprintOrView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
         val result = reprintOrView.showDialog()
         if (result.proceed) {
-            val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
+            val terminal = terminalService.getTerminal(properties.terminal)
+            val transaction = retailTransactionService.getRetailTransactionByTerminalAndOrNo(terminal, result.orNo.toInt())
 
             if (transaction != null) {
                 val confirm = JOptionPane.showConfirmDialog(
