@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.LocalDate
-import java.time.LocalDateTime
 
 @Service
 class SupervisorService(
@@ -330,7 +329,7 @@ class SupervisorService(
         if (terminal != null && user != null) {
             val shift = transactionShiftService.getTransactionShift(terminal.transactionShift!!.id!!)
             if (shift != null) {
-                val transaction = retailTransactionService.getRetailTransactionByOrNo(orNo)
+                val transaction = retailTransactionService.getRetailTransactionByTerminalAndOrNo(terminal, orNo)
                 if (transaction != null) {
                     val transNo = terminal.lastTransNo!! + 1
                     val voidNo = terminal.lastVoidNo!! + 1
