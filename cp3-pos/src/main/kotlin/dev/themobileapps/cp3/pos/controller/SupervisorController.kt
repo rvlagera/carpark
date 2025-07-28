@@ -164,7 +164,8 @@ class SupervisorController(
         reprintOrView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
         val result = reprintOrView.showDialog()
         if (result.proceed) {
-            val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
+            val terminal = terminalService.getTerminal(properties.terminal)
+            val transaction = retailTransactionService.getRetailTransactionByTerminalAndOrNo(terminal, result.orNo.toInt())
 
             if (transaction != null) {
                 val confirm = JOptionPane.showConfirmDialog(
@@ -212,7 +213,8 @@ class SupervisorController(
         voidOrView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
         val result = voidOrView.showDialog()
         if (result.proceed) {
-            val transaction = retailTransactionService.getRetailTransactionByOrNo(result.orNo.toInt())
+            val terminal = terminalService.getTerminal(properties.terminal)
+            val transaction = retailTransactionService.getRetailTransactionByTerminalAndOrNo(terminal, result.orNo.toInt())
             if (transaction != null) {
                 val dupVoidTransaction = voidTransactionService.getVoidTransactionByRefOrNo(transaction.orNo)
                 if (dupVoidTransaction == null) {
