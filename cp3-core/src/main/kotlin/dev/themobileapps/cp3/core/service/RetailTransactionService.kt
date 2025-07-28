@@ -2,9 +2,9 @@ package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.enums.RetailTransactionStatus
 import dev.themobileapps.cp3.core.model.RetailTransaction
+import dev.themobileapps.cp3.core.model.Terminal
 import dev.themobileapps.cp3.core.model.TransactionShift
 import dev.themobileapps.cp3.core.repository.RetailTransactionRepository
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
@@ -19,10 +19,11 @@ class RetailTransactionService(
         return repository.findByIdOrNull(retailTransactionId)
     }
 
-    fun getRetailTransactionByOrNo(orNo: Int?): RetailTransaction? {
+    fun getRetailTransactionByTerminalAndOrNo(terminal: Terminal?, orNo: Int?): RetailTransaction? {
+        if (terminal == null) return null
         if (orNo == null) return null
 
-        return repository.findOrNo(orNo)
+        return repository.findExitTerminalAndOrNo(terminal, orNo)
     }
 
     fun getRetailTransactionByPlateNoAndStatus(plateNo: String?, status: RetailTransactionStatus?): RetailTransaction? {
