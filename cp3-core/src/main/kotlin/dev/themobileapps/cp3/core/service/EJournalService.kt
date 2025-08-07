@@ -22,12 +22,12 @@ class EJournalService(
             day = transactionDayService.getTransactionDay(terminal.transactionDay!!.id!!)
             if (day != null) {
                 transactionDate = day.openedAt
-            } else {
-                if (terminal.lastTransactionDay != null) {
-                    day = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
-                    if (day != null) {
-                        transactionDate = day.openedAt
-                    }
+            }
+        } else {
+            if (terminal.lastTransactionDay != null) {
+                day = transactionDayService.getTransactionDay(terminal.lastTransactionDay!!.id!!)
+                if (day != null) {
+                    transactionDate = day.openedAt
                 }
             }
         }
