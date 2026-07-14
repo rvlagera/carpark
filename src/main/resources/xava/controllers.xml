@@ -50,6 +50,51 @@
                 class="dev.themobileapps.cp3.action.GenerateBirScPwdSalesReportAction"/>
     </controller>
 
+    <controller name="GenerateOccupancyReport">
+        <action name="Generate" description="Generates an excel file that contains occupancy report within specified date range."
+                class="dev.themobileapps.cp3.action.GenerateOccupancyReportAction"/>
+    </controller>
+
+    <controller name="GenerateAccountabilityReport">
+        <action name="Generate" description="Generates an excel file that contains accountability report within specified date range."
+                class="dev.themobileapps.cp3.action.GenerateAccountabilityReportAction"/>
+    </controller>
+
+    <controller name="GenerateStayInReport">
+        <action name="Generate" description="Generates an excel file that contains stay-in report within specified date range."
+                class="dev.themobileapps.cp3.action.GenerateStayInReportAction"/>
+    </controller>
+
+    <controller name="GenerateRetailTransactionReport">
+        <action name="Generate" description="Generates an excel file that contains retail transaction report within specified date range."
+                class="dev.themobileapps.cp3.action.GenerateRetailTransactionReportAction"/>
+    </controller>
+
+    <controller name="GenerateDiscountedTransactionReport">
+        <action name="Generate" description="Generates an excel file that contains discounted transaction report within specified date range."
+                class="dev.themobileapps.cp3.action.GenerateDiscountedTransactionReportAction"/>
+    </controller>
+
+    <controller name="GenerateZeroAmountTransactionReport">
+        <action name="Generate" description="Generates an excel file that contains zero amount transaction report within specified date range."
+                class="dev.themobileapps.cp3.action.GenerateZeroAmountTransactionReportAction"/>
+    </controller>
+
+    <controller name="GeneratePaymentTypeTransactionReport">
+        <action name="Generate" description="Generates an excel file that contains payment type transaction report within specified date range."
+                class="dev.themobileapps.cp3.action.GeneratePaymentTypeTransactionReportAction"/>
+    </controller>
+
+    <controller name="GenerateTransactionDayReport">
+        <action name="Generate" description="Generates a report file of selected transaction day."
+                class="dev.themobileapps.cp3.action.GenerateTransactionDayReportAction"/>
+    </controller>
+
+    <controller name="GenerateTransactionShiftReport">
+        <action name="Generate" description="Generates a report file of selected transaction shift."
+                class="dev.themobileapps.cp3.action.GenerateTransactionShiftReportAction"/>
+    </controller>
+
     <controller name="SystemLog">
         <extends controller="Navigation"/>
         <action name="generatePdf" mode="list"

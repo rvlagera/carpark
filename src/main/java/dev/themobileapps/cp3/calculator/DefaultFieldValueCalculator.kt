@@ -18,7 +18,7 @@ class DefaultFieldValueCalculator : ICalculator {
         return when (fieldName) {
             "Rate.startDay" -> {
                 key = "Default Rate Start Day"
-                value = SystemParameterService().getParameterValue(key)
+                value = SystemParameterService.getParameterValue(key)
                 if (value != null) {
                     DayOfWeek.valueOf(value)
                 } else {
@@ -27,7 +27,7 @@ class DefaultFieldValueCalculator : ICalculator {
             }
             "Rate.endDay" -> {
                 key = "Default Rate End Day"
-                value = SystemParameterService().getParameterValue(key)
+                value = SystemParameterService.getParameterValue(key)
                 if (value != null) {
                     DayOfWeek.valueOf(value)
                 } else {
@@ -36,7 +36,7 @@ class DefaultFieldValueCalculator : ICalculator {
             }
             "Terminal.terminalType" -> {
                 key = "Default Terminal Type"
-                value = SystemParameterService().getParameterValue(key)
+                value = SystemParameterService.getParameterValue(key)
                 if (value != null) {
                     TerminalType.valueOf(value)
                 } else {
@@ -45,7 +45,7 @@ class DefaultFieldValueCalculator : ICalculator {
             }
             "Terminal.status" -> {
                 key = "Default Terminal Status"
-                value = SystemParameterService().getParameterValue(key)
+                value = SystemParameterService.getParameterValue(key)
                 if (value != null) {
                     TerminalStatus.valueOf(value)
                 } else {
@@ -54,7 +54,7 @@ class DefaultFieldValueCalculator : ICalculator {
             }
             "UserAccess.userType" -> {
                 key = "Default User Type"
-                value = SystemParameterService().getParameterValue(key)
+                value = SystemParameterService.getParameterValue(key)
                 if (value != null) {
                     UserType.valueOf(value)
                 } else {

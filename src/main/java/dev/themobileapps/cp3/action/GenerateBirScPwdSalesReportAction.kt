@@ -104,12 +104,11 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
             terminal = em.find(Terminal::class.java, getTerminal()!!.id)
         }
 
-        val systemParameterService = SystemParameterService()
-        val companyName: String = systemParameterService.getParameterValue("Company Name") ?: ""
-        val facilityName: String = systemParameterService.getParameterValue("Facility Name") ?: ""
-        val facilityAddress: String = systemParameterService.getParameterValue("Facility Address") ?: ""
-        val companyTIN: String = systemParameterService.getParameterValue("Company TIN") ?: ""
-        val posName: String = systemParameterService.getParameterValue("POS Name") ?: ""
+        val companyName: String = SystemParameterService.getParameterValue("Company Name") ?: ""
+        val facilityName: String = SystemParameterService.getParameterValue("Facility Name") ?: ""
+        val facilityAddress: String = SystemParameterService.getParameterValue("Facility Address") ?: ""
+        val companyTIN: String = SystemParameterService.getParameterValue("Company TIN") ?: ""
+        val posName: String = SystemParameterService.getParameterValue("POS Name") ?: ""
         var currentUser = Users.getCurrentUserInfo().email
         currentUser = if (currentUser == null || currentUser === "") Users.getCurrent() else currentUser
         currentUser = currentUser ?: ""

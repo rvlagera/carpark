@@ -37,7 +37,7 @@
 	      maxTotal="100" maxIdle="20" maxWaitMillis="10000"
 	      username="cp3_user" password="scan.me-Q"
 	      driverClassName="org.postgresql.Driver" 
-	      url="jdbc:postgresql://localhost:5433/car_park3"/>
+	      url="jdbc:postgresql://localhost:5433/car_park31"/>
 
 	
 	<!-- Oracle 

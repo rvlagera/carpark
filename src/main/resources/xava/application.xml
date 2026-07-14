@@ -24,6 +24,12 @@
 		<controller name="TypicalNotResetOnSave"/>
 	</module>
 
+	<module name="PaymentType">
+		<model name="PaymentType"/>
+		<view name="Standard"/>
+		<controller name="TypicalNotResetOnSave"/>
+	</module>
+
 	<module name="RetailTransaction">
 		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
 		<model name="RetailTransaction"/>
@@ -123,6 +129,51 @@
 	<module name="GenerateBirScPwdSalesReport">
 		<model name="GenerateBirScPwdSalesReport" />
 		<controller name="GenerateBirScPwdSalesReport" />
+	</module>
+
+	<module name="GenerateOccupancyReport">
+		<model name="GenerateOccupancyReport"/>
+		<controller name="GenerateOccupancyReport"/>
+	</module>
+
+	<module name="GenerateAccountabilityReport">
+		<model name="GenerateAccountabilityReport"/>
+		<controller name="GenerateAccountabilityReport"/>
+	</module>
+
+	<module name="GenerateStayInReport">
+		<model name="GenerateStayInReport"/>
+		<controller name="GenerateStayInReport"/>
+	</module>
+
+	<module name="GenerateRetailTransactionReport">
+		<model name="GenerateRetailTransactionReport"/>
+		<controller name="GenerateRetailTransactionReport"/>
+	</module>
+
+	<module name="GenerateDiscountedTransactionReport">
+		<model name="GenerateDiscountedTransactionReport"/>
+		<controller name="GenerateDiscountedTransactionReport"/>
+	</module>
+
+	<module name="GenerateZeroAmountTransactionReport">
+		<model name="GenerateZeroAmountTransactionReport"/>
+		<controller name="GenerateZeroAmountTransactionReport"/>
+	</module>
+
+	<module name="GeneratePaymentTypeTransactionReport">
+		<model name="GeneratePaymentTypeTransactionReport"/>
+		<controller name="GeneratePaymentTypeTransactionReport"/>
+	</module>
+
+	<module name="GenerateTransactionDayReport">
+		<model name="GenerateTransactionDayReport"/>
+		<controller name="GenerateTransactionDayReport"/>
+	</module>
+
+	<module name="GenerateTransactionShiftReport">
+		<model name="GenerateTransactionShiftReport"/>
+		<controller name="GenerateTransactionShiftReport"/>
 	</module>
 
 	<!-- 

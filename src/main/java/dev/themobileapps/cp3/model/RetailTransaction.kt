@@ -18,8 +18,8 @@ import javax.persistence.*
         "parkerType, notes; status; gracePeriod, lostTicket; complimentary, complimentaryNo;" +
         "discountType, computeParameter; discountName, discountNo; customer_name, customer_address; " +
         "customer_tin, customer_business; subtotal; vatDiscount, discount; " +
-        "totalAmount; amountTendered, changeDue; transNo, reprintNo; orDate, orNo; " +
-        "vatSales, vat; vatExempt, zeroRated; cashier; transactionDay, transactionShift; " +
+        "totalAmount; amountTendered, changeDue; paymentType, paymentRefNo; transNo, reprintNo; " +
+        "orDate, orNo; vatSales, vat; vatExempt, zeroRated; cashier; transactionDay, transactionShift; " +
         "previousTransaction; " +
         "snapshot { snapshot; } "
 )
@@ -182,6 +182,16 @@ class RetailTransaction {
     @Stereotype("MONEY")
     var changeDue: BigDecimal? = null
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "payment_type_id")
+    @DescriptionsList(descriptionProperties = "code, description")
+    @ReadOnly
+    var paymentType: PaymentType? = null
+
+    @Column(name = "payment_ref_no", length = 50)
+    @ReadOnly
+    var paymentRefNo: String? = null
+
     @Column(name = "trans_no", nullable = false)
     @ReadOnly
     var transNo: Int? = null
@@ -247,4 +257,5 @@ class RetailTransaction {
     @JoinColumn(name = "snapshot_id")
     @ReadOnly
     var snapshot: RetailSnapshot? = null
+
 }

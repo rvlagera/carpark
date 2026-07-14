@@ -8,7 +8,7 @@ class TerminalService {
     fun getDefaultExitTerminal(): Terminal? {
         var result: Terminal? = null
 
-        var terminalCode = SystemParameterService().getParameterValue("Default Exit Terminal")
+        var terminalCode = SystemParameterService.getParameterValue("Default Exit Terminal")
         if (terminalCode != null) {
             result = getTerminalByCode(terminalCode)
         }

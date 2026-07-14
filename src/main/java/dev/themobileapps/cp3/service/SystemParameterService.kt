@@ -4,9 +4,8 @@ import dev.themobileapps.cp3.model.SystemParameter
 import dev.themobileapps.cp3.utility.Common
 import org.openxava.jpa.XPersistence
 import javax.persistence.EntityManager
-import javax.persistence.TypedQuery
 
-class SystemParameterService {
+object SystemParameterService {
 
     fun getParameterValue(key: String) : String? {
         var result: String? = null

@@ -3,7 +3,8 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>dev.themobileapps</groupId>
-	<artifactId>cp3_backoffice</artifactId>
+	<artifactId>cp3.1_backoffice</artifactId>
+	<name>cp3.1_backoffice</name>
 	<version>1.0-SNAPSHOT</version>
 	<packaging>war</packaging>
 
@@ -103,6 +104,8 @@
 	</dependencies>
 
 	<build>
+		<!-- Keep the established OpenXava runtime/context name to preserve URLs,
+		     resource-bundle lookup and deployment configuration. -->
 		<finalName>cp3_backoffice</finalName>
 		<plugins>
 
