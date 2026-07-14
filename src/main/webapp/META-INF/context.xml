@@ -17,7 +17,7 @@
 	-->
 	 
 	<!-- HSQLDB
-    <Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+    <Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="sa" password="" 
 	      driverClassName="org.hsqldb.jdbc.JDBCDriver"
@@ -25,15 +25,15 @@
 	-->
 	      
 	<!-- MySQL       
-    <Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+    <Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="root" password="" 
 	      driverClassName="com.mysql.cj.jdbc.Driver"
-	      url="jdbc:mysql://localhost:3306/cp3_backofficedb"/>	      
+	      url="jdbc:mysql://localhost:3306/cp31_backofficedb"/>
 	-->      
 	
 	<!-- PostgreSQL -->
-	<Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+	<Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="100" maxIdle="20" maxWaitMillis="10000"
 	      username="cp3_user" password="scan.me-Q"
 	      driverClassName="org.postgresql.Driver" 
@@ -41,51 +41,51 @@
 
 	
 	<!-- Oracle 
-	<Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+	<Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="user" password=""
 	      driverClassName="oracle.jdbc.OracleDriver" 
-	      url="jdbc:oracle:thin:@localhost:1521:cp3_backofficedb"/>
+	      url="jdbc:oracle:thin:@localhost:1521:cp31_backofficedb"/>
 	-->	
 	
 	<!-- AS/400 
-	<Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+	<Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="user" password=""
 	      driverClassName="com.ibm.as400.access.AS400JDBCDriver" 
-	      url="jdbc:as400:localhost/cp3_backofficelib"/>
+	      url="jdbc:as400:localhost/cp31_backofficelib"/>
 	-->
 	
 	<!-- Microsoft SQL Server
-	<Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+	<Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="user" password=""
 	      driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver" 
-	      url="jdbc:sqlserver://localhost:1433;databaseName=cp3_backofficedb"/>
+	      url="jdbc:sqlserver://localhost:1433;databaseName=cp31_backofficedb"/>
 	-->
 	
 	<!-- Informix
-	<Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+	<Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="user" password=""
 	      driverClassName="com.informix.jdbc.IfxDriver" 
-	      url="jdbc:informix-sqli://localhost:1533/cp3_backofficedb:INFORMIXSERVER=yourserver"/>
+	      url="jdbc:informix-sqli://localhost:1533/cp31_backofficedb:INFORMIXSERVER=yourserver"/>
 	-->            
 	
 	<!-- Db2
-	<Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+	<Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="user" password=""
 	      driverClassName="com.ibm.db2.jcc.DB2Driver" 
-	      url="jdbc:db2://localhost:50000/cp3_backofficedb"/>
+	      url="jdbc:db2://localhost:50000/cp31_backofficedb"/>
 	-->
 	
 	<!-- Firebird
-	<Resource name="jdbc/cp3_backofficeDS" auth="Container" type="javax.sql.DataSource"
+	<Resource name="jdbc/cp31_backofficeDS" auth="Container" type="javax.sql.DataSource"
 	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
 	      username="user" password=""
 	      driverClassName="org.firebirdsql.jdbc.FBDriver" 
-	      url="jdbc:firebirdsql://localhost:3050/c:/db/cp3_backoffice.fdb"/>
+	      url="jdbc:firebirdsql://localhost:3050/c:/db/cp31_backoffice.fdb"/>
 	-->
 	      	      
 </Context>

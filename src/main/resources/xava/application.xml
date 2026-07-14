@@ -2,7 +2,7 @@
 
 <!DOCTYPE application SYSTEM "dtds/application.dtd">
 
-<application name="cp3_backoffice"> 
+<application name="cp31_backoffice">
 	
 	<!-- 
 	A default module for each entity is assumed with the
