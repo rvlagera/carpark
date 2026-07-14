@@ -4,16 +4,16 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>cp3</artifactId>
+    <artifactId>cp3.1</artifactId>
     <groupId>dev.themobileapps</groupId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <modules>
-        <module>cp3-core</module>
-        <module>cp3-pos</module>
-        <module>cp3-dispenser</module>
-        <module>cp3-scanner</module>
-        <module>cp3-relay</module>
+        <module>cp3.1-core</module>
+        <module>cp3.1-pos</module>
+        <module>cp3.1-dispenser</module>
+        <module>cp3.1-scanner</module>
+        <module>cp3.1-relay</module>
     </modules>
 </project>

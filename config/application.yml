@@ -1,17 +1,18 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/car_park3
+    url: jdbc:postgresql://localhost:5433/car_park31
     hikari:
       maximum-pool-size: 2
 
 pos:
   appTitle: 'CarPark v3 POS'
   serialPortDelay: 200
-  terminal: 'Offsite 2'
+  terminal: 'Hybrid 1'
   validationCodeLen: 8
   noDiscount: '--'
   scDiscount: 'SC'
   pwdDiscount: 'PWD'
+  cashPayment: 'CASH'
   vatRate: 12.0
   lostTicketHours: 1
   paymentGracePeriod: 3
@@ -28,21 +29,34 @@ pos:
   eReportFolder: './ereport'
   printerPort: '\\ZenbookS14\POSPrinter'
   relayRequestFolder: './relay'
-  relayNo: 1
+  relayNoExit: 1
+  relayNoEntry: 2
   relayActiveDuration: 2
   takeSnapshot: No
   snapshotImageFolder: './snapshot'
   curlCommand: 'curl'
-  ipCameraType1: 'Samsung'
-  ipCameraAddress1: '192.168.254.120:5001'
-  ipCameraUsername1: 'admin'
-  ipCameraPassword1: 'montaj1213'
+  ipCameraEntryType1: 'Samsung'
+  ipCameraEntryAddress1: '192.168.254.120:5001'
+  ipCameraEntryUsername1: 'admin'
+  ipCameraEntryPassword1: 'montaj1213'
   dualCamera: Yes
-  ipCameraType2: 'Rover'
-  ipCameraAddress2: '192.168.254.120:5001'
-  ipCameraUsername2: 'admin'
-  ipCameraPassword2: 'montaj1213'
+  ipCameraEntryType2: 'Rover'
+  ipCameraEntryAddress2: '192.168.254.120:5001'
+  ipCameraEntryUsername2: 'admin'
+  ipCameraEntryPassword2: 'montaj1213'
+  ipCameraExitType1: 'Samsung'
+  ipCameraExitAddress1: '192.168.254.120:5001'
+  ipCameraExitUsername1: 'admin'
+  ipCameraExitPassword1: 'montaj1213'
+  ipCameraExitType2: 'Rover'
+  ipCameraExitAddress2: '192.168.254.120:5001'
+  ipCameraExitUsername2: 'admin'
+  ipCameraExitPassword2: 'montaj1213'
   databaseBackupCommand: './backup_database.bat'
+  enabledFeatures:
+    - '0123456789abcdef0123456789abcdef'
+    - 'fedcba9876543210fedcba9876543210'
+    - '8bbf6713f1ab67f4e758f70106b5b3b6'
 
   scannerPort:
     comPort: COM3
@@ -104,7 +118,7 @@ scanner:
   voicePrompt1: './media/seda_thank_you.mp3'
   voicePrompt2: './media/seda_exceed_grace_period.mp3'
   voicePromptVolume: 70
-  paymentGracePeriod: 15
+  paymentGracePeriod: 3
   relayRequestFolder: './relay'
   relayNo: 2
   relayActiveDuration: 2

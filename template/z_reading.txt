@@ -56,7 +56,7 @@
 
         TENDER TYPE
         --------------------------------------
-          CASH           : P%%NET_SALES%%
+          %%PAYMENT_TYPE_LINES%%
 
         PREPARED BY:
 

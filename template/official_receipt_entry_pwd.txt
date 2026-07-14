@@ -28,8 +28,8 @@
          ==============================
          TOTAL AMOUNT     : P %%TOTAL_AMOUNT%%
          AMOUNT TENDERED  : P %%AMOUNT_TENDERED%%
-         CHANGE DUE:      : P %%CHANGE_DUE%%
-         TENDER TYPE      : CASH
+         CHANGE DUE       : P %%CHANGE_DUE%%
+         TENDER TYPE: %%PAYMENT_TYPE_INFO%%
          ==============================
          VATABLE SALES    : P 0.00
          VAT AMOUNT       : P 0.00
@@ -60,8 +60,3 @@
          THIS RECEIPT SHALL BE VALID
          FOR FIVE (5) YEARS FROM THE
           DATE OF THE PERMIT TO USE.
-
-%%QR_CODE%%
-   %%TERMINAL_NAME%% - %%CARD_UID%% - %%DATE_PAID%% %%TIME_PAID%%
-
-   *** Exit before %%DATE_GRACE_PERIOD%% %%TIME_GRACE_PERIOD%% ***

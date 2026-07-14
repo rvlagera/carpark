@@ -46,6 +46,7 @@
         NET SALES        : P%%NET_SALES%%
 
         CASH IN DRAWER   : P%%CASH_IN_DRAWER%%
+        %%NON_CASH_LINES%%
 
         PREPARED BY:
 

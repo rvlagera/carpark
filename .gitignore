@@ -42,4 +42,7 @@ relay/
 snapshot/
 temp/
 ereport/
-/media/
+
+media/
+
+.claude/
