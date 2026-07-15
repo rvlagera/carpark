@@ -7,7 +7,6 @@ import dev.themobileapps.cp3.core.model.ParkerType
 import dev.themobileapps.cp3.core.repository.HolidayRateInitialRepository
 import dev.themobileapps.cp3.core.repository.HolidayRateRepository
 import dev.themobileapps.cp3.core.repository.HolidayRateSubsequentRepository
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 import java.math.BigDecimal
 import java.time.LocalDateTime
@@ -39,54 +38,26 @@ class HolidayRateService(
 
         val rate = findRate(parkerType, referenceTime, atEntry)
         if (rate != null) {
-            // check if initial or subsequent
-            var initialPeriod = false
-            if (firstPeriod == null) {
-                initialPeriod = true
-//                firstPeriod = rate
-            } else if (firstPeriod is HolidayRate) {
-                if (firstPeriod.id == rate.id) {
-                    initialPeriod = true
-                }
-            }
+            val sameAsFirstPeriod = firstPeriod is HolidayRate && firstPeriod.id == rate.id
+            val sameAsLastPeriod = lastPeriod is HolidayRate && lastPeriod.id == rate.id
+            val initialPeriod = firstPeriod == null ||
+                    (sameAsFirstPeriod && (lastPeriod == null || sameAsLastPeriod))
+            val currentPeriodDuration = if (sameAsLastPeriod) periodDuration else 0
 
-            // check if same as last period, use period duration
-            var computedAmount: ComputedAmountDto? = null
-            var computed = false
-            if (lastPeriod != null && lastPeriod is HolidayRate) {
-                if (lastPeriod.id == rate.id) {
-                    computedAmount = computeAmount(
-                        rate = rate,
-                        referenceTime = referenceTime,
-                        periodDuration = periodDuration,
-                        initialPeriod = initialPeriod
-                    )
-                    computed = true
-                }
-            }
+            val computedAmount = computeAmount(
+                rate = rate,
+                referenceTime = referenceTime,
+                periodDuration = currentPeriodDuration,
+                initialPeriod = initialPeriod
+            )
 
-            // new period, set period duration to zero
-            if (!computed) {
-                computedAmount = computeAmount(
-                    rate = rate,
-                    referenceTime = referenceTime,
-                    periodDuration = periodDuration,
-                    initialPeriod = initialPeriod
-                )
-
-            }
-
-            if (computedAmount != null) {
-                if (computedAmount.computed) {
-                    result.computed = true
-                    result.referenceTime = computedAmount.referenceTime
-                    result.amount = computedAmount.amount
-                    result.rateCode = computedAmount.rateCode
-                    result.period = rate
-                    result.periodDuration = computedAmount.periodDuration
-                } else {
-                    result.withError = true
-                }
+            if (computedAmount.computed) {
+                result.computed = true
+                result.referenceTime = computedAmount.referenceTime
+                result.amount = computedAmount.amount
+                result.rateCode = computedAmount.rateCode
+                result.period = rate
+                result.periodDuration = computedAmount.periodDuration
             } else {
                 result.withError = true
             }
@@ -102,7 +73,7 @@ class HolidayRateService(
 
         val rates =
             repository
-                .findAllByParkerTypeAndStartDateGreaterThanEqualAndEndDateLessThanEqualAndAtEntryOrderByStartDate(
+                .findAllByParkerTypeAndStartDateLessThanEqualAndEndDateGreaterThanEqualAndAtEntryOrderByStartDate(
                     parkerType = parkerType,
                     startDate = dateTime,
                     endDate = dateTime,
@@ -115,7 +86,7 @@ class HolidayRateService(
         if (result == null && atEntry) {
             val ratesNotAtEntry =
                 repository
-                    .findAllByParkerTypeAndStartDateGreaterThanEqualAndEndDateLessThanEqualAndAtEntryOrderByStartDate(
+                    .findAllByParkerTypeAndStartDateLessThanEqualAndEndDateGreaterThanEqualAndAtEntryOrderByStartDate(
                         parkerType = parkerType,
                         startDate = dateTime,
                         endDate = dateTime,

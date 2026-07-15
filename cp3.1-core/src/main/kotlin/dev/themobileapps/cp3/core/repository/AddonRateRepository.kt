@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository
 
 interface AddonRateRepository : JpaRepository<AddonRate, Int> {
 
+    fun existsByParkerType(parkerType: ParkerType): Boolean
+
     fun findAllByParkerTypeAndAtEntryOrderByStartDayAscStartTimeAsc(
         parkerType: ParkerType,
         atEntry: Boolean

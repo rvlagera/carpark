@@ -1,11 +1,13 @@
 package dev.themobileapps.cp3.core.service
 
 import dev.themobileapps.cp3.core.dto.ComputedParkingFeeDto
+import dev.themobileapps.cp3.core.model.AddonRate
+import dev.themobileapps.cp3.core.model.BaseRate
 import dev.themobileapps.cp3.core.model.ComputedRate
+import dev.themobileapps.cp3.core.model.HolidayRate
 import dev.themobileapps.cp3.core.model.ParkerType
 import org.springframework.stereotype.Service
 import java.math.BigDecimal
-import java.math.RoundingMode
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
@@ -21,6 +23,10 @@ class ComputationService(
         timeOfEntry: LocalDateTime,
         timeOfExit: LocalDateTime
     ): ComputedParkingFeeDto {
+        if (timeOfExit.isBefore(timeOfEntry)) {
+            throw RateComputationException("Exit time must not be before entry time")
+        }
+
         val result = ComputedParkingFeeDto(
             amount = BigDecimal.ZERO,
             actualDuration = 0,
@@ -57,19 +63,17 @@ class ComputationService(
                 lastPeriod = lastPeriod,
                 periodDuration = periodDuration
             )
+            if (computedRate.withError) {
+                computationError("holiday", parkerType, referenceTime)
+            }
             if (computedRate.computed) {
-                if (computedRate.withError) {
-                    println(
-                        "Cannot compute holiday rate - Parker Type: ${parkerType.code}; " +
-                                "Reference Time: $referenceTime"
-                    )
-                    break;
-                }
                 amount += computedRate.amount
                 referenceTime = computedRate.referenceTime
                 if (atEntry) {
                     atEntry = false
                     firstPeriod = computedRate.period
+                } else {
+                    firstPeriod = updateFirstPeriod(firstPeriod, lastPeriod, computedRate.period)
                 }
                 rateCodes += computedRate.rateCode + " "
                 lastPeriod = computedRate.period
@@ -86,30 +90,24 @@ class ComputationService(
                 lastPeriod = lastPeriod,
                 periodDuration = periodDuration
             )
+            if (computedRate.withError) {
+                computationError("base", parkerType, referenceTime)
+            }
             if (computedRate.computed) {
-                if (computedRate.withError) {
-                    println(
-                        "Cannot compute base rate - Parker Type: ${parkerType.code}; " +
-                                "Reference Time: $referenceTime"
-                    )
-                    break;
-                }
                 amount += computedRate.amount
                 referenceTime = computedRate.referenceTime
                 if (atEntry) {
                     atEntry = false
                     firstPeriod = computedRate.period
+                } else {
+                    firstPeriod = updateFirstPeriod(firstPeriod, lastPeriod, computedRate.period)
                 }
                 rateCodes += computedRate.rateCode + " "
                 lastPeriod = computedRate.period
                 periodDuration = computedRate.periodDuration
                 continue
             }
-            println(
-                "Cannot compute - Parker Type: ${parkerType.code}; " +
-                        "Reference Time: $referenceTime"
-            )
-            break
+            computationError("base", parkerType, referenceTime)
         }
 
         // update result
@@ -124,8 +122,9 @@ class ComputationService(
         firstPeriod = null
         lastPeriod = null
         periodDuration = 0
+        val hasAddonRates = addonRateService.hasRates(parkerType)
 
-        while (referenceTime.isBefore(timeOfExit)) {
+        while (hasAddonRates && referenceTime.isBefore(timeOfExit)) {
             // add-on rate
             computedRate = addonRateService.computedAddonRate(
                 parkerType = parkerType,
@@ -135,34 +134,56 @@ class ComputationService(
                 lastPeriod = lastPeriod,
                 periodDuration = periodDuration
             )
+            if (computedRate.withError) {
+                computationError("add-on", parkerType, referenceTime)
+            }
             if (computedRate.computed) {
-                if (computedRate.withError) {
-                    println(
-                        "Cannot compute add-on rate - Parker Type: ${parkerType.code}; " +
-                                "Reference Time: $referenceTime"
-                    )
-                    break;
-                }
                 amount += computedRate.amount
                 referenceTime = computedRate.referenceTime
                 if (atEntry) {
                     atEntry = false
                     firstPeriod = computedRate.period
+                } else {
+                    firstPeriod = updateFirstPeriod(firstPeriod, lastPeriod, computedRate.period)
                 }
                 rateCodes += computedRate.rateCode + " "
                 lastPeriod = computedRate.period
                 periodDuration = computedRate.periodDuration
                 continue
             }
-            println(
-                "Cannot compute add-on - Parker Type: ${parkerType.code}; " +
-                        "Reference Time: $referenceTime"
-            )
-            break
+            computationError("add-on", parkerType, referenceTime)
         }
 
         result.amount = amount
         result.rateCodes = rateCodes
         return result
     }
+
+    private fun computationError(
+        phase: String,
+        parkerType: ParkerType,
+        referenceTime: LocalDateTime
+    ): Nothing {
+        throw RateComputationException(
+            "Cannot compute $phase rate for parker type ${parkerType.code} at $referenceTime"
+        )
+    }
+
+    internal fun updateFirstPeriod(firstPeriod: Any?, lastPeriod: Any?, currentPeriod: Any?): Any? {
+        if (firstPeriod == null || firstPeriod === SubsequentPeriod || lastPeriod == null) {
+            return firstPeriod
+        }
+        return if (samePeriod(lastPeriod, currentPeriod)) firstPeriod else SubsequentPeriod
+    }
+
+    private fun samePeriod(left: Any?, right: Any?): Boolean {
+        return when {
+            left is BaseRate && right is BaseRate -> left.id == right.id
+            left is HolidayRate && right is HolidayRate -> left.id == right.id
+            left is AddonRate && right is AddonRate -> left.id == right.id
+            else -> false
+        }
+    }
+
+    private object SubsequentPeriod
 }

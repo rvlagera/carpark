@@ -7,7 +7,7 @@ import java.time.LocalDateTime
 
 interface HolidayRateRepository : JpaRepository<HolidayRate, Int> {
 
-    fun findAllByParkerTypeAndStartDateGreaterThanEqualAndEndDateLessThanEqualAndAtEntryOrderByStartDate(
+    fun findAllByParkerTypeAndStartDateLessThanEqualAndEndDateGreaterThanEqualAndAtEntryOrderByStartDate(
         parkerType: ParkerType,
         startDate: LocalDateTime,
         endDate: LocalDateTime,
