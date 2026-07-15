@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
+import javax.swing.JOptionPane
 
 @Controller
 class LoginController(
@@ -52,20 +53,35 @@ class LoginController(
                             } else {
                                 println("Invalid Cashier in Shift or no Shift open...")
                                 properties.user = ""
+                                showLoginError(view, "Cashier is not assigned to the current open shift.")
                             }
                         }
                     }
 
                 } else {
                     println("Invalid Username or Password...")
+                    showLoginError(view, "Invalid username or password.")
                 }
 
             } else {
                 println("Terminal ${properties.terminal} is not a POS...")
+                showLoginError(view, "Terminal ${properties.terminal} is not configured for POS operation.")
             }
 
         } else {
             println("Terminal ${properties.terminal} not found...")
+            showLoginError(view, "Terminal ${properties.terminal} was not found.")
+        }
+    }
+
+    private fun showLoginError(view: LoginView, message: String) {
+        CoroutineScope(Dispatchers.Swing).launch {
+            JOptionPane.showMessageDialog(
+                view.frame,
+                message,
+                "Login Failed",
+                JOptionPane.ERROR_MESSAGE
+            )
         }
     }
 }
