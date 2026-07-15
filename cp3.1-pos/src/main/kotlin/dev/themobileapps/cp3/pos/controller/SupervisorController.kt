@@ -310,6 +310,15 @@ class SupervisorController(
         }
     }
 
+    fun testParkingRate(view: SupervisorView) {
+        val testParkingRateView = TestParkingRateView(
+            view.frame,
+            "${properties.appTitle} - Test Parking Rate"
+        )
+        testParkingRateView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
+        testParkingRateView.showDialog()
+    }
+
     fun setHeaderDisplayAndButtonStatus(view: SupervisorView) {
         CoroutineScope(Dispatchers.Default).launch {
             val terminal = terminalService.getTerminal(properties.terminal)
