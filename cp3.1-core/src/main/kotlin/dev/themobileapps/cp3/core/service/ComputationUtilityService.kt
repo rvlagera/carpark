@@ -3,6 +3,7 @@ package dev.themobileapps.cp3.core.service
 import dev.themobileapps.cp3.core.enums.DayOfWeek
 import org.springframework.stereotype.Service
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 @Service
@@ -60,71 +61,32 @@ class ComputationUtilityService {
     fun getEndOfPeriod(
         dateTime: LocalDateTime, startDay: DayOfWeek, startTime: String, endDay: DayOfWeek, endTime: String
     ): LocalDateTime {
-        var result = dateTime
-        var totalMinutes = 0
-
         val timeFormat = DateTimeFormatter.ofPattern("HH:mm")
-        var searchKey = "${dayOfWeek(dateTime)}-${dateTime.format(timeFormat)}"
-        val miniPeriods: MutableList<String> = arrayListOf()
-        val startDayOrd = startDay.ordinal
-        val endDayOrd = endDay.ordinal
-        var wrappedDays = false
-
-        // same start and end day, end time after start time
-        if (startDay == endDay && startTime <= endTime) {
-            miniPeriods.add("$startDayOrd-$startTime $endDayOrd-$endTime")
-        }
-        // same start and end day, end time before start time
-        else if (startDay == endDay && startTime > endTime) {
-            miniPeriods.add("$startDayOrd-$startTime ${DayOfWeek.Saturday.ordinal}-23:59")
-            miniPeriods.add("${DayOfWeek.Sunday.ordinal}-00:00 ${endDayOrd + 7}-$endTime")
-            wrappedDays = true
-        }
-        // start day before end day
-        else if (startDay < endDay) {
-            miniPeriods.add("$startDayOrd-$startTime $endDayOrd-$endTime")
-        }
-        // end day pass Saturday
-        else if (startDayOrd > endDayOrd) {
-            miniPeriods.add("$startDayOrd-$startTime ${DayOfWeek.Saturday.ordinal}-23:59")
-            miniPeriods.add("${DayOfWeek.Sunday.ordinal}-00:00 ${endDayOrd + 7}-$endTime")
-            wrappedDays = true
+        if (!isWithinPeriod(dateTime, startDay, startTime, endDay, endTime)) {
+            return dateTime
         }
 
-        var periodFound = false
-        for (period in miniPeriods) {
-            val (startDayTime, endDayTime) = period.split("""\s+""".toRegex(), limit = 2)
-            if (startDayTime <= searchKey && endDayTime >= searchKey) {
-                if (!periodFound) {
-                    totalMinutes += computeDuration(startDayTime, endDayTime)
-                    periodFound = true
-                    continue
-                }
-                if (periodFound) {
-                    totalMinutes += computeDuration(startDayTime, endDayTime)
-                }
-            }
+        val minutesPerDay = 24 * 60
+        val startLocalTime = LocalTime.parse(startTime, timeFormat)
+        val endLocalTime = LocalTime.parse(endTime, timeFormat)
+        val startWeekMinute = startDay.ordinal * minutesPerDay +
+                startLocalTime.hour * 60 + startLocalTime.minute
+        val endWeekMinute = endDay.ordinal * minutesPerDay +
+                endLocalTime.hour * 60 + endLocalTime.minute
+        val currentDay = dayOfWeek(dateTime)
+        val currentWeekMinute = currentDay * minutesPerDay +
+                dateTime.hour * 60 + dateTime.minute
+
+        val wrapsPastSaturday = startWeekMinute > endWeekMinute
+        val daysUntilEnd = if (wrapsPastSaturday && currentWeekMinute >= startWeekMinute) {
+            7 - currentDay + endDay.ordinal
+        } else {
+            endDay.ordinal - currentDay
         }
 
-        if (!periodFound && wrappedDays) {
-            searchKey = "${dayOfWeek(dateTime) + 7}-${dateTime.format(timeFormat)}"
-            for (period in miniPeriods) {
-                var (startDayTime, endDayTime) = period.split("""\s+""".toRegex(), limit = 2)
-                if (startDayTime <= searchKey && endDayTime >= searchKey) {
-                    if (!periodFound) {
-                        totalMinutes += computeDuration(startDayTime, endDayTime)
-                        periodFound = true
-                        continue
-                    }
-                    if (periodFound) {
-                        totalMinutes += computeDuration(startDayTime, endDayTime)
-                    }
-                }
-            }
-        }
-
-        result = result.plusMinutes(totalMinutes.toLong())
-        return result
+        return dateTime.toLocalDate()
+            .plusDays(daysUntilEnd.toLong())
+            .atTime(endLocalTime)
     }
 
     fun computeDuration(startDayTime: String, endDayTime: String): Int {
