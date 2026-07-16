@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.swing.Swing
 import org.springframework.stereotype.Controller
 import java.awt.Dialog
+import java.io.File
 import java.text.DecimalFormat
 import javax.swing.JOptionPane
 
@@ -23,7 +24,8 @@ class SupervisorController(
     private val voidTransactionService: VoidTransactionService,
     private val posReportService: PosReportService,
     private val qrCodeService: QrCodeService,
-    private val utilityService: UtilityService
+    private val utilityService: UtilityService,
+    private val rateVerificationService: RateVerificationService
 ) {
 
     val initialPos: Byte = 0x03
@@ -317,6 +319,45 @@ class SupervisorController(
         )
         testParkingRateView.modalityType = Dialog.ModalityType.APPLICATION_MODAL
         testParkingRateView.showDialog()
+    }
+
+    fun verifyParkingRate(view: SupervisorView) {
+        val confirm = JOptionPane.showConfirmDialog(view.frame,
+            "Verify parking rate configuration and save a status report?",
+            "Verify Parking Rate", JOptionPane.YES_NO_OPTION)
+        if (confirm == JOptionPane.YES_OPTION) {
+            view.frame.isEnabled = false
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    val now = utilityService.getNow()
+                    val statuses = rateVerificationService.verify()
+                    val report = rateVerificationService.buildReport(
+                        statuses = statuses,
+                        generatedAt = utilityService.formatDate(now, "MM/dd/yyyy hh:mm a"),
+                        terminal = properties.terminal
+                    )
+                    val filename = "parking_rate_status_${utilityService.formatDate(now, "yyyyMMddHHmm")}.txt"
+                    val file = File(properties.eReportFolder, filename)
+                    file.writeText(report)
+
+                    val totalIssues = statuses.sumOf { it.issueCount }
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame,
+                            "Parking rate status saved to:\n${file.absolutePath}\n\n$totalIssues issue(s) found.",
+                            "Verify Parking Rate", JOptionPane.DEFAULT_OPTION)
+                        view.frame.isEnabled = true
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    CoroutineScope(Dispatchers.Swing).launch {
+                        JOptionPane.showConfirmDialog(view.frame,
+                            "Error verifying parking rate: ${e.message}",
+                            "Verify Parking Rate", JOptionPane.ERROR_MESSAGE)
+                        view.frame.isEnabled = true
+                    }
+                }
+            }
+        }
     }
 
     fun setHeaderDisplayAndButtonStatus(view: SupervisorView) {

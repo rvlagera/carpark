@@ -14,4 +14,6 @@ interface HolidayRateRepository : JpaRepository<HolidayRate, Int> {
         atEntry: Boolean
     ) : List<HolidayRate>
 
+    fun findAllByParkerTypeOrderByStartDate(parkerType: ParkerType): List<HolidayRate>
+
 }

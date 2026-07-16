@@ -29,6 +29,7 @@ class SupervisorView() {
     lateinit var btnReprintVoid: JButton
     lateinit var btnBackupDatabase: JButton
     lateinit var btnTestParkingRate: JButton
+    lateinit var btnVerifyParkingRate: JButton
     lateinit var btnLogout: JButton
 
     private val properties = ApplicationContextProvider.getBean("appProperties") as AppProperties
@@ -158,6 +159,15 @@ class SupervisorView() {
             }
             btnTestParkingRate.multiClickThreshhold = 1000
 
+            btnVerifyParkingRate = JButton("Verify Parking Rate")
+            btnVerifyParkingRate.putClientProperty(FlatClientProperties.STYLE,
+                "[light]background:darken(@background,10%);" +
+                        "[dark]background:lighten(@background,10%);")
+            btnVerifyParkingRate.addActionListener {
+                controller.verifyParkingRate(this@SupervisorView)
+            }
+            btnVerifyParkingRate.multiClickThreshhold = 1000
+
             btnLogout = JButton("Logout")
             btnLogout.putClientProperty(
                 FlatClientProperties.STYLE, "" +
@@ -182,6 +192,7 @@ class SupervisorView() {
             panel.add(btnReprintVoid, "gapy 10")
             panel.add(btnBackupDatabase, "gapy 10")
             panel.add(btnTestParkingRate, "gapy 10")
+            panel.add(btnVerifyParkingRate, "gapy 10")
             panel.add(btnLogout, "gapy 10")
 
             frame.add(panel)
