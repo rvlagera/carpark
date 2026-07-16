@@ -62,11 +62,18 @@ class PaymentController(
                 // compute amount due
                 val timeOfPayment = utilityService.getNow().withSecond(0).withNano(0)
                 val parkingFee =
-                    computationService.computeParkingFee(
-                        parkerType,
-                        transaction.timeOfEntry!!,
-                        timeOfPayment
-                    )
+                    try {
+                        computationService.computeParkingFee(
+                            parkerType,
+                            transaction.timeOfEntry!!,
+                            timeOfPayment
+                        )
+                    } catch (e: RateComputationException) {
+                        println("Cannot compute parking fee: ${e.message}")
+                        JOptionPane.showConfirmDialog(view.frame, "Cannot compute parking fee. Please check the rate configuration.",
+                            "Payment", JOptionPane.DEFAULT_OPTION)
+                        return
+                    }
                 if (!parkingFee.gracePeriod) {
                     // compute parameter
                     if (!transaction.computeParameter.isNullOrBlank()) {

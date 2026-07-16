@@ -86,7 +86,14 @@ class ScanTicketController(
 
                 // validate dispenser qr code
                 if (qrCodeService.isValidQrCode(initialDispenser, qrCodeData)) {
-                    processDispenserQrCode(view, parentView, qrCodeData)
+                    try {
+                        processDispenserQrCode(view, parentView, qrCodeData)
+                    } catch (e: RateComputationException) {
+                        println("Cannot compute parking fee: ${e.message}")
+                        JOptionPane.showConfirmDialog(view.frame,
+                            "Cannot compute parking fee. Please check the rate configuration.",
+                            "Scan Ticket", JOptionPane.DEFAULT_OPTION)
+                    }
 
                 // valid pos qr code
                 } else if (qrCodeData.startsWith(">>>")) {
@@ -311,9 +318,19 @@ class ScanTicketController(
                                     if (parkerType != null) {
                                         // compute amount due
                                         val timeOfPayment = utilityService.getNow().withSecond(0).withNano(0)
-                                        val parkingFee =
+                                        val parkingFee = try {
                                             computationService.computeParkingFee(parkerType, newTransaction.timeOfEntry!!, timeOfPayment)
-                                        if (!parkingFee.gracePeriod) {
+                                        } catch (e: RateComputationException) {
+                                            // fail closed: cancel the just-created entry so no orphan Parked row remains
+                                            println("Cannot compute parking fee: ${e.message}")
+                                            posService.cancelTransaction(properties.terminal, properties.user, newTransaction)
+                                            JOptionPane.showConfirmDialog(view.frame,
+                                                "Cannot compute parking fee. Please check the rate configuration.",
+                                                "Scan Ticket", JOptionPane.DEFAULT_OPTION)
+                                            processing = false
+                                            null
+                                        }
+                                        if (parkingFee != null && !parkingFee.gracePeriod) {
                                             // update new record
                                             newTransaction.plateNo = transaction.plateNo
                                             newTransaction.entryTerminal = transaction.entryTerminal
@@ -346,7 +363,7 @@ class ScanTicketController(
                                             parentView.frame.isEnabled = true
                                             view.frame.dispose()
 
-                                        } else {
+                                        } else if (parkingFee != null) {
                                             println("Within Grace Period of Parker Type ${parkerType.code}...")
                                             JOptionPane.showConfirmDialog(
                                                 view.frame, "Within Grace Period, no charges yet.",

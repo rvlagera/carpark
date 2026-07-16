@@ -78,9 +78,17 @@ class LostTicketController(
                         if (parkerType != null) {
                             // compute amount due
                             val timeOfPayment = utilityService.getNow()
-                            val parkingFee =
+                            val parkingFee = try {
                                 computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
-                            if (!parkingFee.gracePeriod) {
+                            } catch (e: RateComputationException) {
+                                // fail closed: cancel the just-created entry so no orphan Parked row remains
+                                println("Cannot compute parking fee: ${e.message}")
+                                posService.cancelTransaction(properties.terminal, properties.user, transaction)
+                                JOptionPane.showConfirmDialog(view.frame, "Cannot compute parking fee. Please check the rate configuration.",
+                                    "Lost Ticket", JOptionPane.DEFAULT_OPTION)
+                                null
+                            }
+                            if (parkingFee != null && !parkingFee.gracePeriod) {
                                 // update record
                                 parentView.posInfo.transaction = transaction
                                 parentView.posInfo.updateStatusIfCanceled = true
@@ -91,7 +99,7 @@ class LostTicketController(
                                 parentView.frame.isEnabled = true
                                 view.frame.dispose()
 
-                            } else {
+                            } else if (parkingFee != null) {
                                 println("Within Grace Period of Parker Type ${parkerType.code}...")
                                 JOptionPane.showConfirmDialog(view.frame, "Within Grace Period, no charges yet.",
                                     "Lost Ticket", JOptionPane.DEFAULT_OPTION)

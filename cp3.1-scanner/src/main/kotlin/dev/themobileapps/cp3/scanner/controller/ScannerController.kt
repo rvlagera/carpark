@@ -163,12 +163,18 @@ class ScannerController(
                                 if (parkerType != null) {
                                     // compute amount due
                                     val timeOfExit = utilityService.getNow().withSecond(0).withNano(0)
-                                    val parkingFee = computationService.computeParkingFee(
-                                        parkerType,
-                                        transaction.timeOfEntry!!,
-                                        timeOfExit
-                                    )
-                                    if (parkingFee.gracePeriod) {
+                                    val parkingFee = try {
+                                        computationService.computeParkingFee(
+                                            parkerType,
+                                            transaction.timeOfEntry!!,
+                                            timeOfExit
+                                        )
+                                    } catch (e: RateComputationException) {
+                                        // fail closed: deny exit but keep the gate loop alive
+                                        println("Cannot compute parking fee: ${e.message}")
+                                        null
+                                    }
+                                    if (parkingFee != null && parkingFee.gracePeriod) {
                                         CoroutineScope(Dispatchers.Swing).launch {
                                             // play announcement
                                             view.playAudio1()
