@@ -5,7 +5,7 @@ spring:
       maximum-pool-size: 2
 
 pos:
-  appTitle: 'CarPark v3 POS'
+  appTitle: 'CarPark v3.1 POS'
   serialPortDelay: 200
   terminal: 'Hybrid 1'
   validationCodeLen: 8
@@ -73,7 +73,7 @@ pos:
     parity: None
 
 dispenser-qr:
-  appTitle: 'CarPark v3 QR Code Dispenser'
+  appTitle: 'CarPark v3.1 QR Code Dispenser'
   displaySize: '1750,980'
   serialPortDelay: 200
   processTimeout: 15_000
@@ -108,7 +108,7 @@ dispenser-qr:
     parity: None
 
 scanner:
-  appTitle: 'CarPark v3 QR Code Scanner'
+  appTitle: 'CarPark v3.1 QR Code Scanner'
   displaySize: '1750,980'
   processDelay: 200
   serialPortDelay: 200
