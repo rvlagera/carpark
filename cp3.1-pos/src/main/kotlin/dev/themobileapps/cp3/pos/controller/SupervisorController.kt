@@ -337,7 +337,7 @@ class SupervisorController(
                         terminal = properties.terminal
                     )
                     val filename = "parking_rate_status_${utilityService.formatDate(now, "yyyyMMddHHmm")}.txt"
-                    val file = File(properties.eReportFolder, filename)
+                    val file = File(filename)
                     file.writeText(report)
 
                     val totalIssues = statuses.sumOf { it.issueCount }
