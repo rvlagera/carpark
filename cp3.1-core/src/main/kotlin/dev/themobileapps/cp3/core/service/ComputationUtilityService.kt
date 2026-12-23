@@ -73,6 +73,14 @@ class ComputationUtilityService {
                 startLocalTime.hour * 60 + startLocalTime.minute
         val endWeekMinute = endDay.ordinal * minutesPerDay +
                 endLocalTime.hour * 60 + endLocalTime.minute
+
+        // a window with no gap in the week never closes, so its weekly cutoff must not
+        // start a new charge; it runs for a full week from the reference time instead
+        val minutesPerWeek = 7 * minutesPerDay
+        if ((endWeekMinute + 1) % minutesPerWeek == startWeekMinute) {
+            return dateTime.plusMinutes(minutesPerWeek - 1L)
+        }
+
         val currentDay = dayOfWeek(dateTime)
         val currentWeekMinute = currentDay * minutesPerDay +
                 dateTime.hour * 60 + dateTime.minute

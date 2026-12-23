@@ -55,4 +55,47 @@ class ComputationUtilityServiceTest {
 
         assertEquals(LocalDateTime.of(2026, 7, 19, 17, 59), result)
     }
+
+    @Test
+    fun `whole week window does not end at Saturday midnight`() {
+        val referenceTime = LocalDateTime.of(2026, 7, 18, 21, 42)
+
+        val result = service.getEndOfPeriod(
+            referenceTime,
+            DayOfWeek.Sunday,
+            "00:00",
+            DayOfWeek.Saturday,
+            "23:59"
+        )
+
+        assertEquals(referenceTime.plusDays(7), result.plusMinutes(1))
+    }
+
+    @Test
+    fun `whole week window starting midweek does not end at its weekly cutoff`() {
+        val referenceTime = LocalDateTime.of(2026, 7, 15, 7, 30)
+
+        val result = service.getEndOfPeriod(
+            referenceTime,
+            DayOfWeek.Wednesday,
+            "08:00",
+            DayOfWeek.Wednesday,
+            "07:59"
+        )
+
+        assertEquals(referenceTime.plusDays(7), result.plusMinutes(1))
+    }
+
+    @Test
+    fun `window with a gap in the week still ends at its cutoff`() {
+        val result = service.getEndOfPeriod(
+            LocalDateTime.of(2026, 7, 18, 21, 42),
+            DayOfWeek.Sunday,
+            "00:00",
+            DayOfWeek.Saturday,
+            "23:58"
+        )
+
+        assertEquals(LocalDateTime.of(2026, 7, 18, 23, 58), result)
+    }
 }
