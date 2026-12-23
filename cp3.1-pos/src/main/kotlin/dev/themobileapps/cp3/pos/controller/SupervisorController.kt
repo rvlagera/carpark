@@ -4,6 +4,7 @@ import dev.themobileapps.cp3.core.dto.PosReportDto
 import dev.themobileapps.cp3.core.enums.TerminalStatus
 import dev.themobileapps.cp3.core.service.*
 import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp3.pos.service.DatabaseBackupService
 import dev.themobileapps.cp3.pos.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +19,7 @@ import javax.swing.JOptionPane
 @Controller
 class SupervisorController(
     private val properties: AppProperties,
+    private val databaseBackupService: DatabaseBackupService,
     private val supervisorService: SupervisorService,
     private val terminalService: TerminalService,
     private val retailTransactionService: RetailTransactionService,
@@ -299,13 +301,17 @@ class SupervisorController(
         if (confirm == JOptionPane.YES_OPTION) {
             view.frame.isEnabled = false
             CoroutineScope(Dispatchers.IO).launch {
-                ProcessBuilder(properties.databaseBackupCommand)
-                    .redirectOutput(ProcessBuilder.Redirect.INHERIT)
-                    .start()
-                    .waitFor()
+                val result = databaseBackupService.backup()
                 CoroutineScope(Dispatchers.Swing).launch {
-                    JOptionPane.showConfirmDialog(view.frame, "Database backup completed.",
-                        "Backup Database", JOptionPane.DEFAULT_OPTION)
+                    if (result.completed) {
+                        JOptionPane.showMessageDialog(view.frame,
+                            "Database backup completed.\n\n${result.message}",
+                            "Backup Database", JOptionPane.INFORMATION_MESSAGE)
+                    } else {
+                        JOptionPane.showMessageDialog(view.frame,
+                            "Database backup FAILED.\n\n${result.message}",
+                            "Backup Database", JOptionPane.ERROR_MESSAGE)
+                    }
                     view.frame.isEnabled = true
                 }
             }
