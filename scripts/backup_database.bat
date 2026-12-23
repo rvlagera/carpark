@@ -1,10 +1,10 @@
 @echo off
-rem Backs up the CarPark 3.1 database to a new dated file on every run.
+rem Backs up the CarPark 3.2 database to a new dated file on every run.
 rem Existing backups are never overwritten or deleted.
 setlocal
 
 set "PG_DUMP=C:\Users\rommc\AppData\Local\Programs\pgAdmin 4\v7\runtime\pg_dump.exe"
-set "DB_NAME=car_park31"
+set "DB_NAME=car_park32"
 set "BACKUP_DIR=C:\temp"
 
 if not exist "%PG_DUMP%" goto no_pg_dump

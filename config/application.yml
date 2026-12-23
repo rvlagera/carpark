@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/car_park31
+    url: jdbc:postgresql://localhost:5433/car_park32
     hikari:
       maximum-pool-size: 2
 
