@@ -10,7 +10,7 @@
     </parent>
     <groupId>dev.themobileapps</groupId>
     <artifactId>cp3.1-pos</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>3.2.0-SNAPSHOT</version>
     <name>cp3.1-pos</name>
     <description>cp3.1-pos</description>
     <properties>
@@ -53,7 +53,7 @@
         <dependency>
             <groupId>dev.themobileapps</groupId>
             <artifactId>cp3.1-core</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>3.2.0-SNAPSHOT</version>
         </dependency>
 
         <dependency>
