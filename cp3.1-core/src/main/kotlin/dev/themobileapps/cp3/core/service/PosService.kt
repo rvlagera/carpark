@@ -214,7 +214,7 @@ class PosService(
             // check if exit terminal
             if (terminal.terminalType == TerminalType.Exit) {
                 transaction.exitTerminal = terminal
-                transaction.timeOfExit = utilityService.getNow().withSecond(0).withNano(0)
+                transaction.timeOfExit = utilityService.getNow()
                 transaction.status = RetailTransactionStatus.Exited
             }
 

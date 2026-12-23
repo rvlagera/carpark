@@ -164,7 +164,7 @@ class DispenserController(
     private fun saveEntry(): RetailTransaction? {
         val transactionReq = RetailTransactionDto().apply {
             payUponEntry = false
-            timeOfEntry = utilityService.getNow().withSecond(0).withNano(0)
+            timeOfEntry = utilityService.getNow()
             // replace with id after saving
             cardUid = utilityService.formatDate(utilityService.getNow(), "MM/dd HH:mm:ss")
             parkingDuration = 0

@@ -137,7 +137,7 @@ class ScanTicketController(
                     val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                     if (parkerType != null) {
                         // compute amount due
-                        val timeOfPayment = utilityService.getNow().withSecond(0).withNano(0)
+                        val timeOfPayment = utilityService.getNow()
                         val parkingFee =
                             computationService.computeParkingFee(parkerType, transaction.timeOfEntry!!, timeOfPayment)
                         val terminal = terminalService.getTerminal(properties.terminal)
@@ -215,7 +215,7 @@ class ScanTicketController(
                 val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                 if (parkerType != null) {
                     // compute amount due
-                    val timeOfPayment = utilityService.getNow().withSecond(0).withNano(0)
+                    val timeOfPayment = utilityService.getNow()
                     val parkingFee =
                         computationService.computeParkingFee(
                             parkerType,
@@ -273,7 +273,7 @@ class ScanTicketController(
         if (transaction != null) {
             if (transaction.status == RetailTransactionStatus.Paid) {
                 if (properties.paymentGracePeriod < ChronoUnit.MINUTES.between(transaction.timeOfPayment,
-                        utilityService.getNow().withSecond(0).withNano(0))) {
+                        utilityService.getNow())) {
                     // exceeded grace period ask if new record will be created
                     val timeOfEntryDisplay = utilityService.formatDate(transaction.timeOfPayment!!,
                         "MM/dd/yyyy hh:mm a")
@@ -286,7 +286,7 @@ class ScanTicketController(
 
                         CoroutineScope(Dispatchers.Default).launch {
                             // create entry record
-                            val timeOfEntry = transaction.timeOfPayment!!.withSecond(0).withNano(0)
+                            val timeOfEntry = transaction.timeOfPayment!!
                             val transactionReq = RetailTransactionDto().apply {
                                 payUponEntry = false
                                 this.timeOfEntry = timeOfEntry
@@ -317,7 +317,7 @@ class ScanTicketController(
                                     val parkerType = parkerTypeService.getParkerType(newTransaction.parkerType!!.id!!)
                                     if (parkerType != null) {
                                         // compute amount due
-                                        val timeOfPayment = utilityService.getNow().withSecond(0).withNano(0)
+                                        val timeOfPayment = utilityService.getNow()
                                         val parkingFee = try {
                                             computationService.computeParkingFee(parkerType, newTransaction.timeOfEntry!!, timeOfPayment)
                                         } catch (e: RateComputationException) {

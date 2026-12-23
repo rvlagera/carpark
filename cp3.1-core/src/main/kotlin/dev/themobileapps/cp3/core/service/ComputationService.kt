@@ -42,18 +42,23 @@ class ComputationService(
             return result
         }
 
+        // charge by the minutes shown on the ticket and receipt, so that a few seconds
+        // over do not start another hour; the grace period above still uses the actual time
+        val entryTime = timeOfEntry.truncatedTo(ChronoUnit.MINUTES)
+        val exitTime = timeOfExit.truncatedTo(ChronoUnit.MINUTES)
+
         var amount = BigDecimal.ZERO
 
         // base rate and holiday rate
         var rateCodes = ""
         var atEntry = true
-        var referenceTime = timeOfEntry
+        var referenceTime = entryTime
         var firstPeriod: Any? = null
         var lastPeriod: Any? = null
         var periodDuration = 0
 
         var computedRate: ComputedRate
-        while (referenceTime.isBefore(timeOfExit)) {
+        while (referenceTime.isBefore(exitTime)) {
             // holiday rate
             computedRate = holidayRateService.computedHolidayRate(
                 parkerType = parkerType,
@@ -111,20 +116,20 @@ class ComputationService(
         }
 
         // update result
-        var actualDuration = ChronoUnit.MINUTES.between(timeOfEntry, timeOfExit)
+        var actualDuration = ChronoUnit.MINUTES.between(entryTime, exitTime)
         result.actualDuration = actualDuration.toInt()
-        var chargedDuration = ChronoUnit.MINUTES.between(timeOfEntry, referenceTime)
+        var chargedDuration = ChronoUnit.MINUTES.between(entryTime, referenceTime)
         result.chargedDuration = chargedDuration.toInt()
 
         // add-on rate
         atEntry = true
-        referenceTime = timeOfEntry
+        referenceTime = entryTime
         firstPeriod = null
         lastPeriod = null
         periodDuration = 0
         val hasAddonRates = addonRateService.hasRates(parkerType)
 
-        while (hasAddonRates && referenceTime.isBefore(timeOfExit)) {
+        while (hasAddonRates && referenceTime.isBefore(exitTime)) {
             // add-on rate
             computedRate = addonRateService.computedAddonRate(
                 parkerType = parkerType,

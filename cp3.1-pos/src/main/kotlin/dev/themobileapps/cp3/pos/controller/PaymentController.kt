@@ -60,7 +60,7 @@ class PaymentController(
             val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
             if (parkerType != null) {
                 // compute amount due
-                val timeOfPayment = utilityService.getNow().withSecond(0).withNano(0)
+                val timeOfPayment = utilityService.getNow()
                 val parkingFee =
                     try {
                         computationService.computeParkingFee(
@@ -396,7 +396,7 @@ class PaymentController(
                         transaction.zeroRated = BigDecimal.ZERO
 
                         transaction.status = RetailTransactionStatus.Paid
-                        transaction.timeOfPayment = utilityService.getNow().withSecond(0).withNano(0)
+                        transaction.timeOfPayment = utilityService.getNow()
                         transaction.cashier = cashier
                         transaction.paymentType = paymentType
                         posService.updatePayment(properties.terminal, properties.user, transaction)

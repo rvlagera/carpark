@@ -104,7 +104,7 @@ class ScannerController(
                                 val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                                 if (parkerType != null) {
                                     // compute amount due
-                                    val timeOfExit = utilityService.getNow().withSecond(0).withNano(0)
+                                    val timeOfExit = utilityService.getNow()
                                     val timeOfPayment = transaction.timeOfPayment
                                     if (properties.paymentGracePeriod >= ChronoUnit.MINUTES.between(timeOfPayment, timeOfExit)) {
                                         CoroutineScope(Dispatchers.Swing).launch {
@@ -162,7 +162,7 @@ class ScannerController(
                                 val parkerType = parkerTypeService.getParkerType(transaction.parkerType!!.id!!)
                                 if (parkerType != null) {
                                     // compute amount due
-                                    val timeOfExit = utilityService.getNow().withSecond(0).withNano(0)
+                                    val timeOfExit = utilityService.getNow()
                                     val parkingFee = try {
                                         computationService.computeParkingFee(
                                             parkerType,

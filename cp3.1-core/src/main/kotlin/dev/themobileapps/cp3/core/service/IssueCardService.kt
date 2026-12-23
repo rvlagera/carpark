@@ -19,7 +19,7 @@ class IssueCardService(
         if (terminal != null && userAccess != null) {
             val retailEntry = RetailEntry()
             retailEntry.terminal = terminal
-            retailEntry.timeOfEntry = utilityService.getNow().withSecond(0).withNano(0)
+            retailEntry.timeOfEntry = utilityService.getNow()
             retailEntry.cardUid = cardUid
             retailEntry.plateNo = plateNo
             retailEntry.user = userAccess

@@ -127,7 +127,7 @@ class IssueTicketController(
     private fun saveEntry(plateNo: String, parkerType: String): RetailTransaction? {
         val transactionReq = RetailTransactionDto().apply {
             payUponEntry = false
-            timeOfEntry = utilityService.getNow().withSecond(0).withNano(0)
+            timeOfEntry = utilityService.getNow()
             // replace with id after saving
             cardUid = utilityService.formatDate(utilityService.getNow(), "MM/dd HH:mm:ss")
             this.plateNo = plateNo
