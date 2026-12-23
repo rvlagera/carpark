@@ -28,16 +28,6 @@ object Common {
         return System.getProperty("os.name").lowercase().contains("win")
     }
 
-    fun getSavePath(): String {
-        val homePath = StringBuilder()
-        if (Common.isWindows()) {
-            return System.getenv("USERPROFILE") + "\\Desktop\\GeneratedReports\\"
-        } else {
-            homePath.append(System.getenv("HOME"))
-        }
-        return homePath.append("/").toString().replace("\\\\".toRegex(), "/")
-    }
-
     fun getReportSavePath(): String {
         val osName = System.getProperty("os.name").lowercase()
         return when {

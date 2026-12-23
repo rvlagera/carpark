@@ -34,7 +34,7 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
 
     init {
         current = Date()
-        savePath = Common.getSavePath()
+        savePath = Common.getReportSavePath()
     }
 
     @Throws(Exception::class)
@@ -308,7 +308,7 @@ class GenerateBirScPwdSalesReportAction : ViewBaseAction(), IForwardAction {
     }
 
     override fun getForwardURI(): String {
-        return ("/DownloadGeneratedFile?path=$savePath&filename=$filename").replace("\\", "/")
+        return "/DownloadGeneratedFile?filename=$filename"
     }
 
     override fun inNewWindow(): Boolean {

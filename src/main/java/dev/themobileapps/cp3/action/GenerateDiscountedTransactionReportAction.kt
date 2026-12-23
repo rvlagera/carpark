@@ -226,9 +226,7 @@ class GenerateDiscountedTransactionReportAction : ViewBaseAction(), IForwardActi
     }
 
     override fun getForwardURI(): String {
-        return ("/DownloadGeneratedFile" +
-                "?path=" + Common.getReportSavePath() +
-                "&filename=" + getFilename()).replace("\\", "/")
+        return "/DownloadGeneratedFile?filename=" + getFilename()
     }
 
     override fun inNewWindow(): Boolean {

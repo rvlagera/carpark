@@ -1,65 +1,55 @@
 package dev.themobileapps.cp3.action
 
+import dev.themobileapps.cp3.utility.Common
 import java.io.File
-import java.io.FileInputStream
-import java.nio.file.Paths
+import java.io.IOException
 import javax.servlet.annotation.WebServlet
 import javax.servlet.http.HttpServlet
 import javax.servlet.http.HttpServletRequest
 import javax.servlet.http.HttpServletResponse
-import kotlin.ByteArray
 
-private const val BUFFER_SIZE = 4096
-
+/**
+ * Downloads a report from the generated reports folder.
+ *
+ * OpenXava's sign in filter does not cover this address, so the servlet checks the session itself.
+ */
 @WebServlet("/DownloadGeneratedFile")
-class DownloadGeneratedFile : HttpServlet() {
+class DownloadGeneratedFile(
+    private val reportFolder: File = File(Common.getReportSavePath())
+) : HttpServlet() {
 
     override fun doGet(request: HttpServletRequest, response: HttpServletResponse) {
-        val path = request.getParameter("path")
-        val filename = request.getParameter("filename")
-            .replace("""\s""".toRegex(), "_")
-        val pathFileName = Paths.get(path + filename).toString()
-        val file = File(pathFileName)
-
-        val inputStream = FileInputStream(file)
-        val outputStream = response.outputStream
-
-        response.setContentLength(file.length().toInt())
-        response.setHeader("Content-Disposition", "attachment; filename=\"" + file.name + "\"")
-
-        val buffer = ByteArray(BUFFER_SIZE)
-        var bytesRead: Int
-        while (inputStream.read(buffer).also { bytesRead = it } != -1) {
-            outputStream.write(buffer, 0, bytesRead)
+        if (!isSignedIn(request)) {
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED)
+            return
         }
 
-        inputStream.close()
-        outputStream.close()
+        val file = findReport(request.getParameter("filename"))
+        if (file == null) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND)
+            return
+        }
+
+        response.setContentLengthLong(file.length())
+        response.setHeader("Content-Disposition", "attachment; filename=\"" + file.name + "\"")
+        file.inputStream().use { it.copyTo(response.outputStream) }
     }
 
-//    @Throws(ServletException::class, IOException::class)
-//    override fun doGet(request: HttpServletRequest, response: HttpServletResponse) {
-//        println(">>>>>>>>>>>>>>>>>>DownloadGeneratedFile<<<<<<<<<<<<<<<<<<<<<")
-//        val path = request.getParameter("path")
-//        val filename = request.getParameter("filename").replace("\\s".toRegex(), "_").replace(" ".toRegex(), "_")
-//        val file = File(Paths.get(path, filename).toString())
-//        response.setHeader("Content-Length", (file.length()).toString())
-//        response.contentType = "application/vnd.openxml"
-//        response.setHeader(
-//            "Content-Disposition",
-//            "attachment;filename=$filename"
-//        )
-//        val `in` = FileInputStream(file)
-//        val out = response.outputStream
-//        val buffer = ByteArray(BUFFER_SIZE)
-//        var bytesRead = 0
-//        // Copy binary content to output stream
-//        while (`in`.read(buffer, 0, BUFFER_SIZE).also { bytesRead = it } != -1) {
-//            out.write(buffer, 0, bytesRead)
-//        }
-//        `in`.close()
-//        out.flush()
-//        out.close()
-//    }
+    private fun isSignedIn(request: HttpServletRequest): Boolean {
+        val user = request.getSession(false)?.getAttribute("naviox.user") as? String
+        return !user.isNullOrBlank()
+    }
+
+    /** Only files directly inside the reports folder are returned, whatever the name contains. */
+    private fun findReport(filename: String?): File? {
+        if (filename.isNullOrBlank()) return null
+
+        return try {
+            val file = File(reportFolder, filename.replace("""\s""".toRegex(), "_")).canonicalFile
+            file.takeIf { it.isFile && it.parentFile == reportFolder.canonicalFile }
+        } catch (e: IOException) {
+            null
+        }
+    }
 
 }

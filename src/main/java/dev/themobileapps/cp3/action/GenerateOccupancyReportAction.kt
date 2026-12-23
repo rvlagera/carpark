@@ -330,9 +330,7 @@ class GenerateOccupancyReportAction : ViewBaseAction(), IForwardAction {
     }
 
     override fun getForwardURI(): String {
-        return ("/DownloadGeneratedFile" +
-                "?path=" + Common.getReportSavePath() +
-                "&filename=" + getFilename()).replace("\\", "/")
+        return "/DownloadGeneratedFile?filename=" + getFilename()
     }
 
     override fun inNewWindow(): Boolean {
