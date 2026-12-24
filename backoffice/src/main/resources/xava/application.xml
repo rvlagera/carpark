@@ -1,0 +1,187 @@
+<?xml version = "1.0" encoding = "ISO-8859-1"?>
+
+<!DOCTYPE application SYSTEM "dtds/application.dtd">
+
+<application name="cp31_backoffice">
+	
+	<!-- 
+	A default module for each entity is assumed with the
+	controllers on <default-module/>
+	-->
+	<default-module>		  
+		<controller name="TypicalNotResetOnSave"/>
+	</default-module>
+
+	<module name="DiscountType">
+		<model name="DiscountType"/>
+		<view name="Standard"/>
+		<controller name="TypicalNotResetOnSave"/>
+	</module>
+
+	<module name="ParkerType">
+		<model name="ParkerType"/>
+		<view name="Standard"/>
+		<controller name="TypicalNotResetOnSave"/>
+	</module>
+
+	<module name="PaymentType">
+		<model name="PaymentType"/>
+		<view name="Standard"/>
+		<controller name="TypicalNotResetOnSave"/>
+	</module>
+
+	<module name="RetailTransaction">
+		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
+		<model name="RetailTransaction"/>
+		<view name="Standard"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
+	<module name="RetailTransactionPlateNo">
+		<model name="RetailTransaction"/>
+		<view name="PlateNo"/>
+		<tab name="PlateNoUpdate"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+		<controller name="UpdateOnly"/>
+	</module>
+
+	<module name="RetailTransactionCancel">
+		<model name="RetailTransaction"/>
+		<view name="PlateNo"/>
+		<tab name="PlateNoUpdate"/>
+		<controller name="RetailTransactionCancel"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
+	<module name="RetailTransactionExit">
+		<model name="RetailTransaction"/>
+		<view name="PlateNo"/>
+		<tab name="ExitTransaction"/>
+		<controller name="RetailTransactionExit"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
+	<module name="VoidTransaction">
+		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
+		<model name="VoidTransaction"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
+	<module name="SystemLog">
+		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
+		<model name="SystemLog"/>
+		<controller name="SystemLog"/>
+	</module>
+
+	<module name="Terminal">
+		<model name="Terminal"/>
+		<view name="Standard"/>
+		<controller name="TypicalNotResetOnSave"/>
+	</module>
+
+	<module name="TransactionDay">
+		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
+		<model name="TransactionDay"/>
+		<view name="Standard"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
+	<module name="TransactionShift">
+		<env-var name="XAVA_SEARCH_ACTION" value="CRUD.searchReadOnly"/>
+		<model name="TransactionShift"/>
+		<view name="Standard"/>
+		<controller name="Navigation"/>
+		<controller name="Print"/>
+	</module>
+
+	<module name="UserAccess">
+		<model name="UserAccess"/>
+		<view name="Standard"/>
+		<controller name="TypicalNotResetOnSave"/>
+	</module>
+
+<!--	<module name="GenerateBirReportDaily">-->
+<!--		<model name="GenerateBirReportDaily"/>-->
+<!--		<controller name="GenerateBirReportDaily"/>-->
+<!--	</module>-->
+
+<!--	<module name="GenerateBirReportMonthly">-->
+<!--		<model name="GenerateBirReportMonthly"/>-->
+<!--		<controller name="GenerateBirReportMonthly"/>-->
+<!--	</module>-->
+
+<!--	<module name="GenerateBirReportYearly">-->
+<!--		<model name="GenerateBirReportYearly"/>-->
+<!--		<controller name="GenerateBirReportYearly"/>-->
+<!--	</module>-->
+
+	<module name="GenerateBirSalesSummaryReport">
+		<model name="GenerateBirSalesSummaryReport" />
+		<controller name="GenerateBirSalesSummaryReport" />
+	</module>
+
+	<module name="GenerateBirScPwdSalesReport">
+		<model name="GenerateBirScPwdSalesReport" />
+		<controller name="GenerateBirScPwdSalesReport" />
+	</module>
+
+	<module name="GenerateOccupancyReport">
+		<model name="GenerateOccupancyReport"/>
+		<controller name="GenerateOccupancyReport"/>
+	</module>
+
+	<module name="GenerateAccountabilityReport">
+		<model name="GenerateAccountabilityReport"/>
+		<controller name="GenerateAccountabilityReport"/>
+	</module>
+
+	<module name="GenerateStayInReport">
+		<model name="GenerateStayInReport"/>
+		<controller name="GenerateStayInReport"/>
+	</module>
+
+	<module name="GenerateRetailTransactionReport">
+		<model name="GenerateRetailTransactionReport"/>
+		<controller name="GenerateRetailTransactionReport"/>
+	</module>
+
+	<module name="GenerateDiscountedTransactionReport">
+		<model name="GenerateDiscountedTransactionReport"/>
+		<controller name="GenerateDiscountedTransactionReport"/>
+	</module>
+
+	<module name="GenerateZeroAmountTransactionReport">
+		<model name="GenerateZeroAmountTransactionReport"/>
+		<controller name="GenerateZeroAmountTransactionReport"/>
+	</module>
+
+	<module name="GeneratePaymentTypeTransactionReport">
+		<model name="GeneratePaymentTypeTransactionReport"/>
+		<controller name="GeneratePaymentTypeTransactionReport"/>
+	</module>
+
+	<module name="GenerateTransactionDayReport">
+		<model name="GenerateTransactionDayReport"/>
+		<controller name="GenerateTransactionDayReport"/>
+	</module>
+
+	<module name="GenerateTransactionShiftReport">
+		<model name="GenerateTransactionShiftReport"/>
+		<controller name="GenerateTransactionShiftReport"/>
+	</module>
+
+	<!-- 
+	You can define additional modules, for example:	  
+	<module name="OnlyReadTeacher">
+		<model name="Teacher"/>
+		<controller name="Print"/>
+	</module>		
+	-->
+	
+</application>
