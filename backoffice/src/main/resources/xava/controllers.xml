@@ -104,8 +104,6 @@
                 keystroke="Control Alt P">
             <set property="type" value="pdf"/>
         </action>
-        <action name="serverLog" mode="list"
-                class="dev.themobileapps.cp.action.LoadServerLogAction"/>
     </controller>
 
     <controller name="UpdateOnly">
