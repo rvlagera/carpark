@@ -1,4 +1,4 @@
-Users of cp31_backoffice
+Users of cp_backoffice
 -----------------------
 
 * admin - scan.Park3 - admin account

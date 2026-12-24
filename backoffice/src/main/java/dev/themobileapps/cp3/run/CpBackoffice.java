@@ -8,11 +8,11 @@ import org.openxava.util.*;
  * With OpenXava Studio/Eclipse: Right mouse button > Run As > Java Application
  */
 
-public class Cp31Backoffice {
+public class CpBackoffice {
 
 	public static void main(String[] args) throws Exception {
-//		DBServer.start("cp31_backoffice-db"); // To use your own database comment this line and configure src/main/webapp/META-INF/context.xml
-		AppServer.run("cp31_backoffice"); // Use AppServer.run("") to run in root context
+//		DBServer.start("cp_backoffice-db"); // To use your own database comment this line and configure src/main/webapp/META-INF/context.xml
+		AppServer.run("cp_backoffice"); // Use AppServer.run("") to run in root context
 	}
 
 }
