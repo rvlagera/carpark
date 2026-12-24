@@ -25,7 +25,7 @@ This approach provides:
 ## Implementation Steps
 
 ### Step 1: Add Property to AppProperties
-**File**: `cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/config/AppProperties.kt`
+**File**: `cp-pos/src/main/kotlin/dev/themobileapps/cp/pos/config/AppProperties.kt`
 
 Add after line 41 (after `dualCamera`):
 ```kotlin
@@ -41,13 +41,13 @@ withPaymentType: No
 ```
 
 ### Step 3: Create FeatureService
-**File**: `cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/service/FeatureService.kt`
+**File**: `cp-pos/src/main/kotlin/dev/themobileapps/cp/pos/service/FeatureService.kt`
 
 ```kotlin
-package dev.themobileapps.cp3.pos.service
+package dev.themobileapps.cp.pos.service
 
-import dev.themobileapps.cp3.core.service.SystemParameterService
-import dev.themobileapps.cp3.pos.config.AppProperties
+import dev.themobileapps.cp.core.service.SystemParameterService
+import dev.themobileapps.cp.pos.config.AppProperties
 import org.springframework.stereotype.Service
 
 @Service
@@ -91,7 +91,7 @@ class FeatureService(
 ```
 
 ### Step 4: Update PaymentController
-**File**: `cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt`
+**File**: `cp-pos/src/main/kotlin/dev/themobileapps/cp/pos/controller/PaymentController.kt`
 
 Inject FeatureService and add guard at start of `btnPaymentTypeAction()` (line 523):
 
@@ -113,7 +113,7 @@ class PaymentController(
 ```
 
 ### Step 5: Update PaymentView - Conditionally Render UI Elements
-**File**: `cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/view/PaymentView.kt`
+**File**: `cp-pos/src/main/kotlin/dev/themobileapps/cp/pos/view/PaymentView.kt`
 
 Add FeatureService reference and make txtPaymentTypeInfo nullable:
 
@@ -153,7 +153,7 @@ if (featureService.isPaymentTypeEnabled()) {
 ```
 
 ### Step 6: Update PaymentController.updateDisplay()
-**File**: `cp3-pos/src/main/kotlin/dev/themobileapps/cp3/pos/controller/PaymentController.kt`
+**File**: `cp-pos/src/main/kotlin/dev/themobileapps/cp/pos/controller/PaymentController.kt`
 
 Update line 179 to handle nullable txtPaymentTypeInfo:
 ```kotlin
@@ -184,11 +184,11 @@ VALUES ('Feature_PaymentType_Enabled', '*', 'Yes', 'Enable PaymentType globally'
 
 | File | Action | Change |
 |------|--------|--------|
-| `cp3-pos/.../config/AppProperties.kt` | MODIFY | Add `withPaymentType: Boolean = false` |
+| `cp-pos/.../config/AppProperties.kt` | MODIFY | Add `withPaymentType: Boolean = false` |
 | `config/application.yml` | MODIFY | Add `withPaymentType: No` |
-| `cp3-pos/.../service/FeatureService.kt` | CREATE | New service for feature flag logic |
-| `cp3-pos/.../controller/PaymentController.kt` | MODIFY | Inject FeatureService, add guard, safe call |
-| `cp3-pos/.../view/PaymentView.kt` | MODIFY | Conditionally render menu item & info field |
+| `cp-pos/.../service/FeatureService.kt` | CREATE | New service for feature flag logic |
+| `cp-pos/.../controller/PaymentController.kt` | MODIFY | Inject FeatureService, add guard, safe call |
+| `cp-pos/.../view/PaymentView.kt` | MODIFY | Conditionally render menu item & info field |
 | Database `system_parameter` | INSERT | Records for paying clients |
 
 ---

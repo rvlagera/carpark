@@ -20,8 +20,8 @@ start_date <= reference_time AND end_date >= reference_time
 
 Changed files:
 
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/HolidayRateRepository.kt`
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/HolidayRateService.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/repository/HolidayRateRepository.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/HolidayRateService.kt`
 
 ### 2. Duration was carried into a different parent rate
 
@@ -31,9 +31,9 @@ Base, holiday, and addon services now preserve `periodDuration` only while the c
 
 Changed files:
 
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/BaseRateService.kt`
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/HolidayRateService.kt`
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/AddonRateService.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/BaseRateService.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/HolidayRateService.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/AddonRateService.kt`
 
 ### 3. Initial tiers could reactivate after returning to the first parent
 
@@ -43,7 +43,7 @@ Each computation pass now enters a permanent Subsequent state after its first pa
 
 Changed file:
 
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationService.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/ComputationService.kt`
 
 ### 4. Incomplete computation returned a partial payable fee
 
@@ -60,10 +60,10 @@ Error state is checked before the `computed` flag, so a holiday-tier error canno
 
 Changed files:
 
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/ComputationService.kt`
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/RateComputationException.kt`
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/repository/AddonRateRepository.kt`
-- `cp3.1-core/src/main/kotlin/dev/themobileapps/cp3/core/service/AddonRateService.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/ComputationService.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/RateComputationException.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/repository/AddonRateRepository.kt`
+- `cp-core/src/main/kotlin/dev/themobileapps/cp/core/service/AddonRateService.kt`
 
 ## Remaining non-high issues
 
