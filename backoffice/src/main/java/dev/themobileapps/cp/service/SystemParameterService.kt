@@ -1,0 +1,46 @@
+package dev.themobileapps.cp.service
+
+import dev.themobileapps.cp.model.SystemParameter
+import dev.themobileapps.cp.utility.Common
+import org.openxava.jpa.XPersistence
+import javax.persistence.EntityManager
+
+object SystemParameterService {
+
+    fun getParameterValue(key: String) : String? {
+        var result: String? = null
+        val em: EntityManager = XPersistence.createManager()
+        var params: List<Any?>? = null
+
+        // check appliesTo user
+        val query = em.createQuery(
+            "SELECT s " +
+                    "FROM SystemParameter s " +
+                    "WHERE s.key = :key AND s.appliesTo = :appliesTo")
+        query.setParameter("key", key)
+        query.setParameter("appliesTo", Common.getCurrentUser())
+        params = query.resultList.toList()
+        for (param in params) {
+            if (param is SystemParameter)
+            result = param.value
+            break
+        }
+
+        // check appliesTo all (*)
+        if (result == null) {
+            query.setParameter("key", key)
+            query.setParameter("appliesTo", "*")
+            params = query.resultList.toList()
+            for (param in params) {
+                if (param is SystemParameter) {
+                    result = param.value
+                    break
+                }
+            }
+        }
+
+        if (em.isOpen) em.close()
+        return result
+    }
+
+}

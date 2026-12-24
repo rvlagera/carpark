@@ -24,75 +24,75 @@
 
     <controller name="GenerateBirReportDaily">
         <action name="Generate" description="Generates Daily BIR Report based on the given parameters"
-                class="dev.themobileapps.cp3.action.GenerateBirReportDaily">
+                class="dev.themobileapps.cp.action.GenerateBirReportDaily">
         </action>
     </controller>
 
     <controller name="GenerateBirReportMonthly">
         <action name="Generate" description="Generates Monthly BIR Report based on the given parameter"
-                class="dev.themobileapps.cp3.action.GenerateBirReportMonthly">
+                class="dev.themobileapps.cp.action.GenerateBirReportMonthly">
         </action>
     </controller>
 
     <controller name="GenerateBirReportYearly">
         <action name="Generate" description="Generates Yearly BIR Report based on the given parameter"
-                class="dev.themobileapps.cp3.action.GenerateBirReportYearly">
+                class="dev.themobileapps.cp.action.GenerateBirReportYearly">
         </action>
     </controller>
 
     <controller name="GenerateBirSalesSummaryReport">
         <action name="Generate" description="Generate BIR Sales Summary Report"
-                class="dev.themobileapps.cp3.action.GenerateBirSalesSummaryReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateBirSalesSummaryReportAction"/>
     </controller>
 
     <controller name="GenerateBirScPwdSalesReport">
         <action name="Generate" description="Generate BIR SC/PWD Sales Report"
-                class="dev.themobileapps.cp3.action.GenerateBirScPwdSalesReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateBirScPwdSalesReportAction"/>
     </controller>
 
     <controller name="GenerateOccupancyReport">
         <action name="Generate" description="Generates an excel file that contains occupancy report within specified date range."
-                class="dev.themobileapps.cp3.action.GenerateOccupancyReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateOccupancyReportAction"/>
     </controller>
 
     <controller name="GenerateAccountabilityReport">
         <action name="Generate" description="Generates an excel file that contains accountability report within specified date range."
-                class="dev.themobileapps.cp3.action.GenerateAccountabilityReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateAccountabilityReportAction"/>
     </controller>
 
     <controller name="GenerateStayInReport">
         <action name="Generate" description="Generates an excel file that contains stay-in report within specified date range."
-                class="dev.themobileapps.cp3.action.GenerateStayInReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateStayInReportAction"/>
     </controller>
 
     <controller name="GenerateRetailTransactionReport">
         <action name="Generate" description="Generates an excel file that contains retail transaction report within specified date range."
-                class="dev.themobileapps.cp3.action.GenerateRetailTransactionReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateRetailTransactionReportAction"/>
     </controller>
 
     <controller name="GenerateDiscountedTransactionReport">
         <action name="Generate" description="Generates an excel file that contains discounted transaction report within specified date range."
-                class="dev.themobileapps.cp3.action.GenerateDiscountedTransactionReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateDiscountedTransactionReportAction"/>
     </controller>
 
     <controller name="GenerateZeroAmountTransactionReport">
         <action name="Generate" description="Generates an excel file that contains zero amount transaction report within specified date range."
-                class="dev.themobileapps.cp3.action.GenerateZeroAmountTransactionReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateZeroAmountTransactionReportAction"/>
     </controller>
 
     <controller name="GeneratePaymentTypeTransactionReport">
         <action name="Generate" description="Generates an excel file that contains payment type transaction report within specified date range."
-                class="dev.themobileapps.cp3.action.GeneratePaymentTypeTransactionReportAction"/>
+                class="dev.themobileapps.cp.action.GeneratePaymentTypeTransactionReportAction"/>
     </controller>
 
     <controller name="GenerateTransactionDayReport">
         <action name="Generate" description="Generates a report file of selected transaction day."
-                class="dev.themobileapps.cp3.action.GenerateTransactionDayReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateTransactionDayReportAction"/>
     </controller>
 
     <controller name="GenerateTransactionShiftReport">
         <action name="Generate" description="Generates a report file of selected transaction shift."
-                class="dev.themobileapps.cp3.action.GenerateTransactionShiftReportAction"/>
+                class="dev.themobileapps.cp.action.GenerateTransactionShiftReportAction"/>
     </controller>
 
     <controller name="SystemLog">
@@ -105,7 +105,7 @@
             <set property="type" value="pdf"/>
         </action>
         <action name="serverLog" mode="list"
-                class="dev.themobileapps.cp3.action.LoadServerLogAction"/>
+                class="dev.themobileapps.cp.action.LoadServerLogAction"/>
     </controller>
 
     <controller name="UpdateOnly">
@@ -139,19 +139,19 @@
     <controller name="RetailTransactionCancel">
         <action name="cancelTransaction" mode="detail"
                 confirm="true"
-                class="dev.themobileapps.cp3.action.RetailTransactionCancelAction"/>
+                class="dev.themobileapps.cp.action.RetailTransactionCancelAction"/>
         <action name="cancelSelectedRows" mode="list"
                 confirm="true"
-                class="dev.themobileapps.cp3.action.SelectedRetailTransactionCancelAction"/>
+                class="dev.themobileapps.cp.action.SelectedRetailTransactionCancelAction"/>
     </controller>
 
     <controller name="RetailTransactionExit">
         <action name="exitTransaction" mode="detail"
                 confirm="true"
-                class="dev.themobileapps.cp3.action.RetailTransactionExitAction"/>
+                class="dev.themobileapps.cp.action.RetailTransactionExitAction"/>
         <action name="exitSelectedRows" mode="list"
                 confirm="true"
-                class="dev.themobileapps.cp3.action.SelectedRetailTransactionExitAction"/>
+                class="dev.themobileapps.cp.action.SelectedRetailTransactionExitAction"/>
     </controller>
 
 </controllers>

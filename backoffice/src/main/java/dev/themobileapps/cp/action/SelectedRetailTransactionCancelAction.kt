@@ -1,0 +1,56 @@
+package dev.themobileapps.cp.action
+
+import dev.themobileapps.cp.enums.RetailTransactionStatus
+import dev.themobileapps.cp.model.RetailTransaction
+import dev.themobileapps.cp.utility.Common
+import org.openxava.actions.TabBaseAction
+import org.openxava.jpa.XPersistence
+import java.lang.RuntimeException
+import java.util.*
+import javax.persistence.EntityTransaction
+
+class SelectedRetailTransactionCancelAction  : TabBaseAction() {
+    override fun execute() {
+        val em = XPersistence.createManager()
+
+        val selectedItems = selectedKeys
+        if (selectedItems != null) {
+            for (item in selectedItems) {
+                val transactionId = item["id"] as Int
+                val transaction = em.find(RetailTransaction::class.java, transactionId)
+                if (transaction != null) {
+                    if (transaction.status == RetailTransactionStatus.Parked)  {
+                        transaction.status = RetailTransactionStatus.Canceled
+                        var notes = transaction.notes ?: ""
+                        notes = notes + (if (notes.isBlank()) "" else "; ") +
+                                "Manually canceled by ${Common.getCurrentUser()} at " +
+                                Common.dateToString(Date(), "MM/dd/yyyy hh:mm a")
+                        transaction.notes = notes
+                        val emt = XPersistence.createManager()
+                        var tx: EntityTransaction?= null
+                        try {
+                            tx = emt.transaction
+                            tx.begin()
+                            emt.merge(transaction)
+                            tx.commit()
+                        } catch (e: RuntimeException) {
+                            if (tx != null && tx.isActive) {
+                                tx.rollback()
+                            }
+                        } finally {
+                            emt.close()
+                        }
+                    }
+                }
+            }
+        }
+
+        tab.deselectAll()
+        resetDescriptionsCache()
+        addMessage("process_action_executed", "Cancel Retail Transaction", "Retail Transaction")
+
+        if (em.isOpen) {
+            em.close()
+        }
+    }
+}
