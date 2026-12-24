@@ -2,7 +2,7 @@
 
 Written 24 Dec 2026, when `C:\MyFiles2\carpark.v3` was put back to its original layout. The new repo was created in `C:\MyFiles2\carpark` on the same day.
 
-The fixes made on 23 Dec 2026 are described in [FIXES_DONE.md](FIXES_DONE.md). None of them is applied in the original folders. The new repo has all that apply to 3.2.0.
+The fixes made on 23 Dec 2026 are described in [FIXES_DONE.md](FIXES_DONE.md). They are applied in the original folders as local commits, and the new repo has all that apply to 3.2.0.
 
 ## Decided
 
@@ -53,7 +53,7 @@ The fixes made on 23 Dec 2026 are described in [FIXES_DONE.md](FIXES_DONE.md). N
 
 ## Still to decide
 
-1. When to apply the approved fixes to 3.0 and 3.1 in the old repos.
+1. When to test the fixed 3.0 and 3.1 with devices and install them.
 2. The GitHub name of the new repo.
 3. Whether to keep `3.2.0` as the number of the BIR version.
 4. Whether and when Seda moves to a newer version, and when support for 3.0 ends.

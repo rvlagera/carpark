@@ -1,6 +1,13 @@
 # Fixes made on 23 Dec 2026, for review
 
-**Status:** not applied in the original folders, not installed at any site, not tested with devices. Unit tests were added where noted.
+**Status on 24 Dec 2026:** all six approved. Applied as local commits in the original folders in `C:\MyFiles2\carpark.v3`, and already part of 3.2.0 in this repo. Not installed at any site and not tested with devices. Unit tests were added where noted.
+
+| Repo | Commits, in order |
+|---|---|
+| `cp3` | `102a8bd` (fix 1), `1507453` (fix 6), `8d0e380` (fix 5) |
+| `cp3_backoffice` | `a016258` (fix 4) |
+| `cp3.1` | `3a17427` (fix 3), `471884d` (fix 2), `a36a16f` (fix 5) |
+| `cp3.1_backoffice` | `3cbbec6` (fix 4) |
 
 Each fix is saved as a patch in `C:\MyFiles2\carpark.v3_saved\patches\<version>\<project>`. The patches were tested: applied to the original code, they give exactly the fixed code.
 
@@ -13,7 +20,7 @@ Each fix is saved as a patch in `C:\MyFiles2\carpark.v3_saved\patches\<version>\
 | 5 | Backup says "completed" when it failed | `18299ca` | `e5ef963` | yes|
 | 6 | Failed POS login shows no reason | `32edb76` | Already there | yes|
 
-Fill in the Decision column as you review. The commit IDs are in the joined bundles.
+The commit IDs in this second table are the ones in the joined bundles.
 
 ## 1. Seconds start another paid hour (3.0, app)
 
@@ -88,9 +95,9 @@ Saved in `patches\main`. They only change the version number, the titles on scre
 - Seda 3.0.1: https://claude.ai/artifact/4C4gce5Qpk7ZgcAdG5cx69
 - BLOC 50 3.1.1: https://claude.ai/artifact/RhHifz3UvEiAc5Bh5XZ6FT
 
-## How to apply one fix later
+## How to apply one fix from its patch
 
-Run this in the original project folder, for example `cp3`:
+This is already done in the original folders. If a fix ever has to be applied again, run this in the project folder, for example `cp3`:
 
 ```powershell
 git am --keep-cr C:\MyFiles2\carpark.v3_saved\patches\3.0\cp\0001-Ignore-seconds-when-computing-parking-fees.patch
